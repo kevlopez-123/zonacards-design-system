@@ -32,7 +32,10 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "slots": [
+      "[zcAccordionAside]"
+     ]
     },
     {
      "selector": "zc-accordion",
@@ -135,7 +138,10 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "slots": [
+      "[zcAlertAction]"
+     ]
     },
     {
      "selector": "[zcAlertAction]",
@@ -338,6 +344,11 @@
        "params": "",
        "doc": "La app lo llama cuando <zc-mfa-setup zcAuthMfaSetup> termina: completa el ingreso."
       }
+     ],
+     "slots": [
+      "[zcAuthLogo]",
+      "[zcAuthCaptcha]",
+      "[zcAuthMfaSetup]"
      ]
     }
    ]
@@ -718,7 +729,10 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "slots": [
+      "[zcBulletHead]"
+     ]
     }
    ]
   },
@@ -1170,7 +1184,13 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "slots": [
+      "[zcCardMedia]",
+      "[zcCardLead]",
+      "[zcCardAside]",
+      "[zcCardFooter]"
+     ]
     }
    ]
   },
@@ -1327,7 +1347,10 @@
        "type": "void"
       }
      ],
-     "methods": []
+     "methods": [],
+     "slots": [
+      "[zcChartFilters]"
+     ]
     },
     {
      "selector": "zc-map",
@@ -1583,7 +1606,11 @@
        "type": "ZcCartLine"
       }
      ],
-     "methods": []
+     "methods": [],
+     "slots": [
+      "[zcCartCoupon]",
+      "[zcCartEmpty]"
+     ]
     },
     {
      "selector": "ng-template[zcCheckoutStep]",
@@ -3806,7 +3833,10 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "slots": [
+      "[zcSuffix]"
+     ]
     }
    ]
   },
@@ -4461,6 +4491,9 @@
        "params": "s: Step",
        "doc": "Cambia de paso y lleva el foco al título (se anuncia la pantalla nueva)."
       }
+     ],
+     "slots": [
+      "[zcMfaCancel]"
      ]
     }
    ]
@@ -4608,7 +4641,10 @@
        "type": "void"
       }
      ],
-     "methods": []
+     "methods": [],
+     "slots": [
+      "[zcMobileAction]"
+     ]
     },
     {
      "selector": "zc-bottom-nav",
@@ -4653,7 +4689,10 @@
        "doc": "La página actualiza y llama a done() (o pone [busy] en false)."
       }
      ],
-     "methods": []
+     "methods": [],
+     "slots": [
+      "[zcBannerAction]"
+     ]
     },
     {
      "selector": "zc-pull-refresh",
@@ -5204,6 +5243,10 @@
        "params": "e: PointerEvent",
        "doc": "Bottom sheet: deslizar hacia abajo desde el asa o el encabezado cierra (más de 80 px)."
       }
+     ],
+     "slots": [
+      "[zcOverlayMeta]",
+      "[zcOverlayFooter]"
      ]
     }
    ]
@@ -5252,7 +5295,11 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "slots": [
+      "[zcHeaderLead]",
+      "[zcHeaderMeta]"
+     ]
     }
    ]
   },
@@ -5681,7 +5728,10 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "slots": [
+      "[zcRadioAside]"
+     ]
     }
    ]
   },
@@ -6296,6 +6346,9 @@
        "params": "next: 'full' | 'rail'",
        "doc": "Expandido o riel en desktop (se recuerda por usuario)."
       }
+     ],
+     "slots": [
+      "[zcSidebarBrand]"
      ]
     }
    ]
@@ -6681,7 +6734,11 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "slots": [
+      "[zcSplitStart]",
+      "[zcSplitEnd]"
+     ]
     }
    ]
   },
@@ -7110,6 +7167,11 @@
        "params": "id: string",
        "doc": "Primer clic ascendente; el siguiente alterna."
       }
+     ],
+     "slots": [
+      "[zcTableTools]",
+      "[zcTableEmpty]",
+      "[zcTableFooter]"
      ]
     },
     {
@@ -7227,6 +7289,9 @@
        "params": "id: string, v: boolean",
        "doc": "Agrega o quita un id (checkbox de una tarjeta)."
       }
+     ],
+     "slots": [
+      "[zcDataViewBar]"
      ]
     },
     {
@@ -7642,7 +7707,13 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "slots": [
+      "[zcPageHeader]",
+      "[zcPageKpis]",
+      "[zcPageFilters]",
+      "[zcPageFooter]"
+     ]
     },
     {
      "selector": "zc-detail-page",
@@ -7651,7 +7722,12 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "slots": [
+      "[zcPageHeader]",
+      "[zcPageTabs]",
+      "[zcPageAside]"
+     ]
     },
     {
      "selector": "zc-form-page",
@@ -7660,7 +7736,12 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "slots": [
+      "[zcPageHeader]",
+      "[zcPageSteps]",
+      "[zcPageActions]"
+     ]
     },
     {
      "selector": "zc-dashboard-page",
@@ -7669,7 +7750,12 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "slots": [
+      "[zcPageHeader]",
+      "[zcPageKpis]",
+      "[zcPageAside]"
+     ]
     }
    ]
   },

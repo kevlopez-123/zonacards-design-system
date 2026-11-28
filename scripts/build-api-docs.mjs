@@ -107,7 +107,9 @@ for (const entry of entries) {
       const body = src.slice(start, next < 0 ? undefined : next);
       const classDoc = docBefore(src.slice(0, m.index).split('\n'), src.slice(0, m.index).split('\n').length);
       const { members, methods } = parseClass(body, m[3]);
-      blocks.push({ kind: m[1], sel, cls: m[3], doc: classDoc.split(/ - | · /).slice(0, 2).join(' · ').slice(0, 400), members, methods });
+      // Huecos de proyección: <ng-content select="[zcCardAside]"> → quien arme la pantalla pone ese atributo en el hijo.
+      const slots = [...new Set([...m[2].matchAll(/ng-content\s+select="([^"]+)"/g)].map(x => x[1]))];
+      blocks.push({ slots, kind: m[1], sel, cls: m[3], doc: classDoc.split(/ - | · /).slice(0, 2).join(' · ').slice(0, 400), members, methods });
       count++;
     }
   }
@@ -133,6 +135,7 @@ for (const entry of entries) {
       models: b.members.filter(x => x.kind === 'model').map(x => ({ name: x.name, type: x.type, doc: x.doc || undefined })),
       outputs: b.members.filter(x => x.kind === 'output').map(x => ({ name: x.name, type: x.type, doc: x.doc || undefined })),
       methods: b.methods.map(x => ({ name: x.name, params: x.params, doc: x.doc })),
+      ...(b.slots.length ? { slots: b.slots } : {}),
     })),
     ...(fns.length ? { functions: fns.map(x => ({ name: x.name, signature: x.sig.replace(/\s+/g, ' '), doc: x.doc || undefined })) } : {}),
   };
@@ -151,6 +154,7 @@ for (const entry of entries) {
     }
     const ex = exampleFor(b.sel);
     if (ex) md += '```html\n' + ex + '\n```\n\n';
+    if (b.slots.length) md += 'Slots (atributo en el hijo): ' + b.slots.map(s => `\`${s}\``).join(' · ') + '\n\n';
     if (b.methods.length) md += 'Métodos: ' + b.methods.map(x => `\`${x.name}(${x.params})\` ${x.doc.slice(0, 140)}`).join(' · ') + '\n\n';
   }
   if (fns.length) {

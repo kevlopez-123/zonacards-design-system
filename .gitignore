@@ -58,3 +58,6 @@ projects/zonacards-tokens/dist/
 projects/zonacards-native/ios/Catalog/*.xcodeproj
 projects/zonacards-native/ios/.build/
 projects/zonacards-native/ios/.swiftpm/
+
+# Capturas de scripts/capture.mjs
+/.captures/

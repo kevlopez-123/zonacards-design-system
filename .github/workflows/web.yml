@@ -39,6 +39,14 @@ jobs:
         run: git diff --exit-code -- projects/zonacards-tokens/tokens
       # Los puntos de quiebre son los mismos en los tokens, en TypeScript y en Tailwind.
       - run: node scripts/check-breakpoints.mjs
+      # Reglas del sistema que se leen en el código: imports por punto de entrada, sin <select> ni title ni window.confirm nativos, textos con i18n…
+      - run: node scripts/zc-check.mjs --self-test
+      - run: node scripts/zc-check.mjs
+      # Las recetas de pantalla usan solo componentes, inputs y slots que existen (manifest.json) y pasan zc-check.
+      - run: node scripts/check-recipes.mjs --self-test
+      - run: node scripts/check-recipes.mjs
+      # El servidor MCP local (API, recetas, validador y captura para agentes) responde el protocolo y sus herramientas.
+      - run: node scripts/mcp/zc-mcp.mjs --self-test
       # La paleta del catálogo muestra los mismos valores que las rampas de tokens.css.
       - run: node scripts/check-palette.mjs
       # Nada de valores sueltos donde hay token (tamaños de texto, opacidad de estados, sombras, forma de tarjetas, quiebres…).

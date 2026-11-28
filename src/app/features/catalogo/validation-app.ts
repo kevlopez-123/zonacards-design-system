@@ -95,7 +95,7 @@ const RESULTS: Record<Exclude<ScanResult, 'valid'>, Res> = {
             <zc-field label="Número del vale (16 dígitos)" [required]="true" [error]="manualErr()" hint="Está bajo el código QR del vale.">
               <input #manual zcInput inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" [value]="manualCode()" (input)="onManual($any($event.target))" />
             </zc-field>
-            <div class="grid grid-cols-[1fr_1.4fr] gap-3"><button zcButton variant="ghost" (click)="sheetOpen.set(false)">Cancelar</button><button zcButton (click)="checkManual()">Validar</button></div>
+            <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-3"><button zcButton variant="ghost" (click)="sheetOpen.set(false)">Cancelar</button><button zcButton (click)="checkManual()">Validar</button></div>
           }
           @case ('valid') {
             <ng-container *ngTemplateOutlet="resBlock; context: { $implicit: { tone: 'ok', icon: 's:check-circle', title: 'Vale válido', text: 'KFC · 6040 •••• •••• 9014' } }" />
@@ -103,16 +103,16 @@ const RESULTS: Record<Exclude<ScanResult, 'valid'>, Res> = {
             <zc-field label="Monto a canjear" [required]="true" [error]="amtErr()" hint="Puede ser parcial; el resto queda como saldo.">
               <zc-input-group prefixText="S/"><input zcInput inputmode="decimal" [value]="amount()" (input)="amount.set($any($event.target).value)" /></zc-input-group>
             </zc-field>
-            <div class="grid grid-cols-[1fr_1.4fr] gap-3"><button zcButton variant="ghost" (click)="sheetOpen.set(false)">Cancelar</button><button zcButton [loading]="confirming()" (click)="confirm()">Confirmar canje</button></div>
+            <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-3"><button zcButton variant="ghost" (click)="sheetOpen.set(false)">Cancelar</button><button zcButton [loading]="confirming()" (click)="confirm()">Confirmar canje</button></div>
           }
           @case ('done') {
             <ng-container *ngTemplateOutlet="resBlock; context: { $implicit: { tone: 'ok', icon: 's:check-circle', title: 'Canje confirmado', text: money(lastAmount()) + ' · Operación #CJ-40921' } }" />
             <p class="text-center text-caption text-muted">Saldo restante: {{ money(bal - lastAmount()) }}</p>
-            <div class="grid grid-cols-[1fr_1.4fr] gap-3"><button zcButton variant="ghost" (click)="sheetOpen.set(false)">Ver comprobante</button><button zcButton (click)="sheetOpen.set(false)">Escanear otro</button></div>
+            <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-3"><button zcButton variant="ghost" (click)="sheetOpen.set(false)">Ver comprobante</button><button zcButton (click)="sheetOpen.set(false)">Escanear otro</button></div>
           }
           @default {
             @if (failRes(); as r) { <ng-container *ngTemplateOutlet="resBlock; context: { $implicit: r }" /> }
-            <div class="grid grid-cols-[1fr_1.4fr] gap-3"><button zcButton variant="ghost" (click)="openManual()">Ingresar código</button><button zcButton (click)="sheetOpen.set(false)">Escanear otro</button></div>
+            <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-3"><button zcButton variant="ghost" (click)="openManual()">Ingresar código</button><button zcButton (click)="sheetOpen.set(false)">Escanear otro</button></div>
           }
         }
       </div>

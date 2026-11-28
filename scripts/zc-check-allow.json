@@ -1,0 +1,4 @@
+[
+  {"rule":"emoji","file":"projects/zonacards-ui/rich-text/rich-text-html.ts","text":"[·•o§▪–-]","reason":"Expresión que reconoce los marcadores de viñeta que Word pega como texto (· • o § ▪); no es un emoji en la interfaz."},
+  {"rule":"constructor-di","file":"projects/zonacards-ui/ubigeo/ubigeo.ts","text":"constructor(readonly file: UbigeoFile)","reason":"Clase de datos que se crea con new Ubigeo(archivo) desde una función, no un servicio de Angular: no hay inyección."}
+]

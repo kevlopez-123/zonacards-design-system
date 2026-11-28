@@ -38,7 +38,9 @@ Para armar pantallas y flujos: compón con los componentes \`zc-*\` existentes y
 
 ## Componentes
 - [Catálogo de componentes](skills/zonacards-ui/references/components.md): para qué sirve cada punto de entrada, sus selectores y cuándo no usarlo.
-- [Referencia de la API](skills/zonacards-ui/references/api.md): inputs (tipo, valor por defecto, obligatorio), models, outputs y métodos de cada componente y directiva.
+- [Referencia de la API](skills/zonacards-ui/references/api.md): inputs (tipo, valor por defecto, obligatorio), models, outputs, slots y métodos de cada componente y directiva.
+- [Recetas de pantalla](skills/zonacards-ui/references/recipes.md): listado, ficha, formulario, flujo de varios pasos y dashboard compuestos con \`zc-*\`; empieza por la que se parezca a tu pantalla.
+- [Manifiesto de componentes (JSON)](skills/zonacards-ui/references/manifest.json): el mismo contenido de la API para herramientas y validadores.
 
 ## Principios comunes (todas las plataformas)
 - [Principios de Zonacards](../zonacards-tokens/skills/zonacards-principles/SKILL.md): fuente única, tokens, estados, textos, formato, accesibilidad y marcas. Si instalaste \`@zonacards/tokens\`, está en \`node_modules/@zonacards/tokens/skills/zonacards-principles/SKILL.md\`.
@@ -54,6 +56,7 @@ files[`${UI}/llms-full.txt`] = bundle('Zonacards UI · guías completas',
     ['@zonacards/tokens · skills/zonacards-principles/SKILL.md', `${tokSkill}/SKILL.md`],
     ['skills/zonacards-ui/references/setup.md', `${uiSkill}/references/setup.md`],
     ['skills/zonacards-ui/references/components.md', `${uiSkill}/references/components.md`],
+    ['skills/zonacards-ui/references/recipes.md', `${uiSkill}/references/recipes.md`],
     ['skills/zonacards-ui/references/checklist.md', `${uiSkill}/references/checklist.md`],
   ]);
 

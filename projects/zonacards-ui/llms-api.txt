@@ -26,6 +26,8 @@ Importa siempre desde la subruta: `import { X } from '@zonacards/ui/<entrada>'`.
 <zc-accordion-item title="¿Cuándo se activa un código?" [open]="true">Al enviarse por correo o WhatsApp, o al activarse de forma masiva. Un código creado no tiene saldo disponible.</zc-accordion-item>
 ```
 
+Slots (atributo en el hijo): `[zcAccordionAside]`
+
 ### `zc-accordion` · AccordionComponent
 
 <zc-accordion> · sobre spartan brain accordion. Flechas arriba/abajo, Inicio y Fin recorren los encabezados; Enter o Espacio abren.
@@ -73,6 +75,8 @@ Métodos: `toggleAll()` Expandir o contraer todo: solo los ítems habilitados.
 ```html
 <zc-alert tone="warning" title="Antes de pagar">{{ n }}</zc-alert>
 ```
+
+Slots (atributo en el hijo): `[zcAlertAction]`
 
 ### `[zcAlertAction]` · AlertActionDirective
 
@@ -146,6 +150,8 @@ Organismo de autenticación (o-auth de index.html). · admin: Microsoft Entra ID
 ```html
 <zc-auth #auth [variant]="$any(authVariant())" [login]="demoLogin" [verifyOtp]="demoOtp" userName="Ana" (signedIn)="toastDone()" (ssoStart)="ssoToast($event)" />
 ```
+
+Slots (atributo en el hijo): `[zcAuthLogo]` · `[zcAuthCaptcha]` · `[zcAuthMfaSetup]`
 
 Métodos: `go(v: AuthView)` Cambia de vista y lleva el foco al título (se anuncia la pantalla nueva). · `setupDone()` La app lo llama cuando <zc-mfa-setup zcAuthMfaSetup> termina: completa el ingreso.
 
@@ -295,6 +301,8 @@ Métodos: `downloadErrors(it: UploadItem)` Informe de errores: CSV con Fila, Col
 <zc-bullet [value]="38" [min]="50" [reorder]="66" [max]="160" [scale]="200" label="Stock 38, mínimo 50, máximo 160, punto de pedido 66">
 ```
 
+Slots (atributo en el hijo): `[zcBulletHead]`
+
 ## `@zonacards/ui/button`
 
 ### `button[zcButton], a[zcButton]` · ButtonDirective
@@ -421,6 +429,8 @@ Slots de <zc-card>: imagen arriba a sangre, inicio del encabezado (avatar), extr
 <zc-card title="Navidad 2026" subtitle="#02829 · Interbank" icon="s:box" link="/lotes">
 ```
 
+Slots (atributo en el hijo): `[zcCardMedia]` · `[zcCardLead]` · `[zcCardAside]` · `[zcCardFooter]`
+
 ## `@zonacards/ui/carousel`
 
 ### `ng-template[zcSlide]` · SlideDirective
@@ -482,6 +492,8 @@ Contenido de cada diapositiva: <ng-template zcSlide let-item let-i="index">…</
 <zc-chart kind="line" title="Las redenciones crecen al ritmo de las emisiones" [subtitle]="'Códigos por día · ' + periodText(trendPeriod()) + ' · ' + countryText(trendCountry())"
   [data]="trend()" categoryLabel="Día" [loading]="chartState() === 'loading'" [error]="chartState() === 'error'" reference="ZC-91C0-7F2A" (retry)="retryChart()">
 ```
+
+Slots (atributo en el hijo): `[zcChartFilters]`
 
 ### `zc-map` · MapComponent
 
@@ -577,6 +589,8 @@ Centro de ayuda y chat (o-chat de index.html): burbujas con estado de envío y l
 ```html
 <zc-cart class="lg:sticky lg:top-22 lg:order-2" [(lines)]="cart" country="pe" [discount]="cpn.total()" [fees]="fees()">
 ```
+
+Slots (atributo en el hijo): `[zcCartCoupon]` · `[zcCartEmpty]`
 
 ### `ng-template[zcCheckoutStep]` · CheckoutStepDirective
 
@@ -1374,6 +1388,8 @@ Métodos: `add(files: FileList | File[])` Valida tipo y peso al instante, medida
 <zc-input-group prefixIcon="s:letter" class="border-focus! shadow-(--focus-halo)!"><input zcInput type="email" value="ana.torres@interbank.pe" /></zc-input-group>
 ```
 
+Slots (atributo en el hijo): `[zcSuffix]`
+
 ## `@zonacards/ui/intro`
 
 ### `zc-step-dots` · StepDotsComponent
@@ -1608,6 +1624,8 @@ Métodos: `openAt(point: { x: number; y: number }, origin: HTMLElement)` Abre el
   secret="JBSWY3DPEHPK3PXP" account="Zonacards · ana@promotick.com" [verify]="demoOtp" [recoveryCodes]="recoveryCodes" (finished)="toastMfa()" />
 ```
 
+Slots (atributo en el hijo): `[zcMfaCancel]`
+
 Métodos: `go(s: Step)` Cambia de paso y lleva el foco al título (se anuncia la pantalla nueva).
 
 ## `@zonacards/ui/misc`
@@ -1693,6 +1711,8 @@ Patrones de app móvil (o-mobile de index.html). Respetan áreas seguras (env(sa
   </zc-mobile-bar>
 ```
 
+Slots (atributo en el hijo): `[zcMobileAction]`
+
 ### `zc-bottom-nav` · BottomNavComponent
 
 | Nombre | Tipo | Defecto | Descripción |
@@ -1715,6 +1735,8 @@ Patrones de app móvil (o-mobile de index.html). Respetan áreas seguras (env(sa
 ```html
 <zc-system-banner tone="offline">Sin conexión. No se pueden validar canjes hasta reconectar.</zc-system-banner>
 ```
+
+Slots (atributo en el hijo): `[zcBannerAction]`
 
 ### `zc-pull-refresh` · PullRefreshComponent
 
@@ -1931,6 +1953,8 @@ Campana de la barra superior con su panel (Notificaciones de index.html): contad
 <zc-modal [title]="zoom() ?? ''" subtitle="Imagen de categoría · 1200 × 900" size="lg" [open]="!!zoom()" (openChange)="!$event && zoom.set(null)">
 ```
 
+Slots (atributo en el hijo): `[zcOverlayMeta]` · `[zcOverlayFooter]`
+
 Métodos: `dragStart(e: PointerEvent)` Bottom sheet: deslizar hacia abajo desde el asa o el encabezado cierra (más de 80 px).
 
 ## `@zonacards/ui/page-header`
@@ -1954,6 +1978,8 @@ Métodos: `dragStart(e: PointerEvent)` Bottom sheet: deslizar hacia abajo desde 
   <button zcButton><zc-icon name="s:add" [size]="16" />Nuevo lote</button>
   </zc-page-header>
 ```
+
+Slots (atributo en el hijo): `[zcHeaderLead]` · `[zcHeaderMeta]`
 
 ## `@zonacards/ui/pagination`
 
@@ -2138,6 +2164,8 @@ Métodos: `go(p: number, e: Event | null)` Va a la página (limitada a 1..N). Si
 ```html
 <zc-radio value="mail">Correo electrónico</zc-radio>
 ```
+
+Slots (atributo en el hijo): `[zcRadioAside]`
 
 ## `@zonacards/ui/rating`
 
@@ -2358,6 +2386,8 @@ Aviso de sesión por expirar (o-filter de index.html): alertdialog con cuenta re
   </zc-sidebar>
 ```
 
+Slots (atributo en el hijo): `[zcSidebarBrand]`
+
 Métodos: `open()` Abre el drawer (móvil) o el menú completo sobre el contenido (tablet). El foco vuelve al disparador al cerrar. · `setPref(next: 'full' | 'rail')` Expandido o riel en desktop (se recuerda por usuario).
 
 ## `@zonacards/ui/signature`
@@ -2502,6 +2532,8 @@ Asa de arrastre: botón con aria-pressed mientras está tomado. Ponle aria-label
 ```html
 <zc-split class="h-72 rounded-md border border-border" storageKey="catalogo-split" label="Ancho de la lista" [initial]="38">
 ```
+
+Slots (atributo en el hijo): `[zcSplitStart]` · `[zcSplitEnd]`
 
 ## `@zonacards/ui/sso-button`
 
@@ -2686,6 +2718,8 @@ Métodos: `waLink(n: string)` WhatsApp abre el chat con solo los dígitos del n�
   [loading]="tableState() === 'loading'" [(sort)]="sort" [(selection)]="selection" maxHeight="560px">
 ```
 
+Slots (atributo en el hijo): `[zcTableTools]` · `[zcTableEmpty]` · `[zcTableFooter]`
+
 Métodos: `toggleSort(id: string)` Primer clic ascendente; el siguiente alterna.
 
 ### `ng-template[zcCardsView]` · CardsViewDirective
@@ -2732,6 +2766,8 @@ Métodos: `toggle(id: string, v: boolean)` Agrega o quita un id (checkbox de una
 ```html
 <zc-data-view [(view)]="view">
 ```
+
+Slots (atributo en el hijo): `[zcDataViewBar]`
 
 Métodos: `toggle(id: string, v: boolean)` Agrega o quita un id (checkbox de una tarjeta).
 
@@ -2887,11 +2923,19 @@ Plantillas de página (t-templates de index.html): solo distribuyen organismos, 
 <zc-list-page>
 ```
 
+Slots (atributo en el hijo): `[zcPageHeader]` · `[zcPageKpis]` · `[zcPageFilters]` · `[zcPageFooter]`
+
 ### `zc-detail-page` · DetailPageComponent
+
+Slots (atributo en el hijo): `[zcPageHeader]` · `[zcPageTabs]` · `[zcPageAside]`
 
 ### `zc-form-page` · FormPageComponent
 
+Slots (atributo en el hijo): `[zcPageHeader]` · `[zcPageSteps]` · `[zcPageActions]`
+
 ### `zc-dashboard-page` · DashboardPageComponent
+
+Slots (atributo en el hijo): `[zcPageHeader]` · `[zcPageKpis]` · `[zcPageAside]`
 
 ## `@zonacards/ui/time-field`
 

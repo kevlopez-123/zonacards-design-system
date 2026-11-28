@@ -11,7 +11,9 @@ Para armar pantallas y flujos: compón con los componentes `zc-*` existentes y l
 
 ## Componentes
 - [Catálogo de componentes](skills/zonacards-ui/references/components.md): para qué sirve cada punto de entrada, sus selectores y cuándo no usarlo.
-- [Referencia de la API](skills/zonacards-ui/references/api.md): inputs (tipo, valor por defecto, obligatorio), models, outputs y métodos de cada componente y directiva.
+- [Referencia de la API](skills/zonacards-ui/references/api.md): inputs (tipo, valor por defecto, obligatorio), models, outputs, slots y métodos de cada componente y directiva.
+- [Recetas de pantalla](skills/zonacards-ui/references/recipes.md): listado, ficha, formulario, flujo de varios pasos y dashboard compuestos con `zc-*`; empieza por la que se parezca a tu pantalla.
+- [Manifiesto de componentes (JSON)](skills/zonacards-ui/references/manifest.json): el mismo contenido de la API para herramientas y validadores.
 
 ## Principios comunes (todas las plataformas)
 - [Principios de Zonacards](../zonacards-tokens/skills/zonacards-principles/SKILL.md): fuente única, tokens, estados, textos, formato, accesibilidad y marcas. Si instalaste `@zonacards/tokens`, está en `node_modules/@zonacards/tokens/skills/zonacards-principles/SKILL.md`.

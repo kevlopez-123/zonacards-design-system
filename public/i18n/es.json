@@ -87,6 +87,11 @@
     "sinResultados": {"titulo": "Sin resultados", "texto": "Ninguna solicitud coincide con la búsqueda o los filtros.", "accion": "Limpiar filtros"},
     "error": {"titulo": "No se pudieron cargar las solicitudes", "texto": "El servicio no respondió a tiempo. Tus filtros se conservaron.", "accion": "Reintentar"}
   },
+  "paginas": {
+    "inicio": {"titulo": "Hola, {{name}}", "texto": "El dashboard por rol se construye en la etapa 6 (ver docs/tareas-claude-code.md).", "lotes": "Ir a Lotes", "catalogo": "Ver catálogo"},
+    "sinAcceso": {"titulo": "No tienes acceso a esta sección", "texto": "Pide a un administrador que agregue el permiso a tu rol.", "volver": "Volver al inicio"},
+    "noEncontrada": {"titulo": "No encontramos esta página", "texto": "Puede que el enlace esté mal escrito o que el elemento se haya eliminado.", "volver": "Ir al inicio"}
+  },
   "sesion": {
     "menu": "Usuario: {{name}}, {{role}}",
     "cambiar": "Cambiar de usuario (demostración)"

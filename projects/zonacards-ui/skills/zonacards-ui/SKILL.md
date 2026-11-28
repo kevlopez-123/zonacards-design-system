@@ -14,7 +14,7 @@ Tu trabajo con esta skill: **componer pantallas con componentes `zc-*` existente
 ## Flujo de trabajo
 
 1. **¿Está instalado?** Revisa `package.json`. Si falta, sigue [references/setup.md](references/setup.md) (instalación, estilos, assets, traducciones).
-2. **Elige la plantilla de página** (sección "Pantallas"). Casi toda pantalla nueva es un listado, una ficha, un formulario o un dashboard.
+2. **Elige la plantilla de página** (sección "Pantallas") y **parte de su receta** en [references/recipes.md](references/recipes.md): listado, ficha, formulario, flujo de varios pasos y dashboard, ya compuestos con `zc-*` y comprobados contra la API. Casi toda pantalla nueva se parece a una de ellas.
 3. **Elige componentes** con la tabla de decisión de abajo y el catálogo de [references/components.md](references/components.md). Antes de usar uno, mira su API exacta y un ejemplo real en [references/api.md](references/api.md): no adivines inputs.
 4. **Cubre todos los estados**: cargando, vacío, sin resultados, error, y la vista móvil.
 5. **Textos en i18n** del proyecto, montos y fechas con los helpers de `@zonacards/ui/core`.
@@ -227,6 +227,8 @@ Los slots `zcPage*` son directivas exportadas por `@zonacards/ui/templates` (`Pa
 
 - [references/components.md](references/components.md): catálogo completo por punto de entrada, con selectores y cuándo usar cada uno.
 - [references/api.md](references/api.md): API de cada componente (inputs con tipo y valor por defecto, models, outputs, métodos) con un ejemplo real del catálogo, y las funciones de `core`.
+- [references/recipes.md](references/recipes.md): cinco pantallas completas (listado, ficha, formulario, flujo de varios pasos, dashboard) con el archivo real de donde salen.
+- [references/manifest.json](references/manifest.json): el contenido de api.md en JSON (inputs, models, outputs, slots, métodos y "para / no para") para herramientas.
 - [references/setup.md](references/setup.md): instalación y configuración en un proyecto nuevo.
 - [references/checklist.md](references/checklist.md): revisión antes de terminar.
 - README del paquete: `node_modules/@zonacards/ui/README.md`. Tipos y API exactos: `node_modules/@zonacards/ui/<entrada>/index.d.ts`.

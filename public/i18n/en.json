@@ -87,6 +87,11 @@
     "sinResultados": {"titulo": "No results", "texto": "No request matches the search or filters.", "accion": "Clear filters"},
     "error": {"titulo": "Requests could not be loaded", "texto": "The service did not respond in time. Your filters were kept.", "accion": "Retry"}
   },
+  "paginas": {
+    "inicio": {"titulo": "Hello, {{name}}", "texto": "The dashboard by role is built in stage 6 (see docs/tareas-claude-code.md).", "lotes": "Go to Batches", "catalogo": "View catalog"},
+    "sinAcceso": {"titulo": "You do not have access to this section", "texto": "Ask an administrator to add the permission to your role.", "volver": "Back to start"},
+    "noEncontrada": {"titulo": "We could not find this page", "texto": "The link may be mistyped or the item may have been deleted.", "volver": "Go to start"}
+  },
   "sesion": {
     "menu": "User: {{name}}, {{role}}",
     "cambiar": "Switch user (demo)"
