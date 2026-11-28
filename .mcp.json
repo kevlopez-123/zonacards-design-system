@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "zonacards": {
+      "command": "node",
+      "args": ["scripts/mcp/zc-mcp.mjs"]
+    }
+  }
+}

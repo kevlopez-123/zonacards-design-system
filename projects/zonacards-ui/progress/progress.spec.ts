@@ -60,3 +60,27 @@ describe('zc-progress', () => {
     expect(bar.dataset['state']).toBe('indeterminate');
   });
 });
+
+@Component({
+  imports: [ProgressComponent],
+  template: `
+    <zc-progress label="Activados" [value]="25" />
+    <zc-progress label="Oculta" [showLabel]="false" [value]="10" />`,
+})
+class TextHost {}
+
+describe('zc-progress · texto visible', () => {
+  it('sin texto propio muestra el porcentaje', async () => {
+    const f = TestBed.createComponent(TextHost);
+    await f.whenStable();
+    expect((f.nativeElement as HTMLElement).querySelectorAll('zc-progress')[0].textContent).toContain('25%');
+  });
+
+  it('con showLabel=false no dibuja la fila de texto pero conserva el nombre accesible', async () => {
+    const f = TestBed.createComponent(TextHost);
+    await f.whenStable();
+    const el = (f.nativeElement as HTMLElement).querySelectorAll('zc-progress')[1] as HTMLElement;
+    expect(el.textContent?.trim()).toBe('');
+    expect(el.querySelector('[role="progressbar"]')?.getAttribute('aria-label')).toBe('Oculta');
+  });
+});

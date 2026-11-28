@@ -1307,48 +1307,6 @@
       "$description": "Alto de los campos; cada marca lo cambia."
     }
   },
-  "easing": {
-    "ease": {
-      "$type": "cubicBezier",
-      "$value": [
-        0.2,
-        0.7,
-        0.2,
-        1
-      ],
-      "$description": "Curva de movimiento por defecto."
-    },
-    "standard": {
-      "$type": "cubicBezier",
-      "$value": [
-        0.2,
-        0,
-        0,
-        1
-      ],
-      "$description": "Curva de movimiento: standard, enter (entrada) y exit (salida)."
-    },
-    "enter": {
-      "$type": "cubicBezier",
-      "$value": [
-        0.32,
-        0.72,
-        0,
-        1
-      ],
-      "$description": "Curva de movimiento: standard, enter (entrada) y exit (salida)."
-    },
-    "exit": {
-      "$type": "cubicBezier",
-      "$value": [
-        0.3,
-        0,
-        0.8,
-        0.15
-      ],
-      "$description": "Curva de movimiento: standard, enter (entrada) y exit (salida)."
-    }
-  },
   "duration": {
     "default": {
       "$type": "duration",
@@ -1433,6 +1391,38 @@
       "$type": "shadow",
       "$value": "0 0 0 1px rgb(0 0 0 / .08)",
       "$description": "Sombra de línea fina de 1 px (borde sin ocupar espacio)."
+    }
+  },
+  "easing": {
+    "standard": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "$description": "Curva de movimiento: standard, enter (entrada) y exit (salida)."
+    },
+    "enter": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.32,
+        0.72,
+        0,
+        1
+      ],
+      "$description": "Curva de movimiento: standard, enter (entrada) y exit (salida)."
+    },
+    "exit": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.3,
+        0,
+        0.8,
+        0.15
+      ],
+      "$description": "Curva de movimiento: standard, enter (entrada) y exit (salida)."
     }
   }
 }

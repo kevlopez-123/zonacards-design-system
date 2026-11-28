@@ -28,6 +28,6 @@ export class HlmProgressIndicator {
   );
 
   constructor() {
-    classes(() => 'h-full w-full flex-1 rounded-full bg-[var(--zc-bar,var(--text))] transition-transform duration-300 ease-(--ease)');
+    classes(() => 'h-full w-full flex-1 rounded-full bg-[var(--zc-bar,var(--text))] transition-transform duration-300 ease-standard');
   }
 }

@@ -79,7 +79,6 @@
   "field-bg": "Relleno de los campos de entrada.",
   "field-bd": "Borde de los campos de entrada (3:1 contra lo que los rodea, WCAG 1.4.11).",
 
-  "ease": "Curva de movimiento por defecto.",
   "dur": "Duración de movimiento por defecto: alias de dur-exit (160 ms), la de los cambios de estado (hover, foco, pulsado).",
   "dur-fast": "Duración corta (cambios de color y estado).",
   "dur-base": "Duración base (apertura de popovers y sheets).",

@@ -133,7 +133,7 @@ function serve() {
   const rl = readline.createInterface({ input: process.stdin });
   rl.on('line', async line => {
     if (!line.trim()) return;
-    let msg; try { msg = JSON.parse(line); } catch { process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'JSON inválido' } }) + '\n'); return; }
+    let msg; try { msg = JSON.parse(line.replace(/^﻿/, '')); } catch { process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'JSON inválido' } }) + '\n'); return; }
     const res = await handle(msg);
     if (res) process.stdout.write(JSON.stringify(res) + '\n');
   });

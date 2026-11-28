@@ -2269,7 +2269,6 @@ object ZcMotion {
     const val base = 200
     const val slow = 280
     const val exit = 160
-    val easeEasing = CubicBezierEasing(0.2f, 0.7f, 0.2f, 1f)
     val standardEasing = CubicBezierEasing(0.2f, 0f, 0f, 1f)
     val enterEasing = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
     val exitEasing = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)

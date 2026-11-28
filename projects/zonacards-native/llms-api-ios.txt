@@ -846,6 +846,38 @@ Pila de avisos arriba (bajo la barra superior). VoiceOver los anuncia al aparece
 
 `ZCToaster(state: ZCToastState)`
 
+## ZCPages.swift
+
+### ZCPageHeader
+
+Encabezado de página: título (encabezado para VoiceOver), subtítulo y acciones. Desde 768 las acciones van a la derecha del título; antes, debajo y a lo ancho.
+
+`ZCPageHeader(_ title: String, subtitle: String? = …, @ViewBuilder actions: () -> Actions)`
+
+### ZCListPage
+
+Plantilla de listado: encabezado → KPI → filtros → contenido → pie (paginador a la derecha).
+
+`ZCListPage(@ViewBuilder header: () -> Header, @ViewBuilder kpis: () -> Kpis, @ViewBuilder filters: () -> Filters, @ViewBuilder content: () -> Content, @ViewBuilder footer: () -> Footer)`
+
+### ZCDetailPage
+
+Plantilla de ficha: encabezado → pestañas → contenido y, desde 1024, una columna lateral (2/3 y 1/3); antes, debajo.
+
+`ZCDetailPage(@ViewBuilder header: () -> Header, @ViewBuilder tabs: () -> Tabs, @ViewBuilder content: () -> Content, @ViewBuilder aside: () -> Aside)`
+
+### ZCFormPage
+
+Plantilla de formulario: ancho máximo 880 centrado, encabezado → pasos → secciones; las acciones van en un pie fijo abajo, con borde superior, alineadas a la derecha (en teléfono, sobre `surface`).
+
+`ZCFormPage(@ViewBuilder header: () -> Header, @ViewBuilder steps: () -> Steps, @ViewBuilder content: () -> Content, @ViewBuilder actions: () -> Actions)`
+
+### ZCDashboardPage
+
+Plantilla de panel: encabezado → KPI → gráficos (2 columnas desde 1024, separación 16) → alertas a todo el ancho. Los gráficos se pasan como lista: `charts: [AnyView(ZCChart(...)), AnyView(...)]`.
+
+`ZCDashboardPage(@ViewBuilder header: () -> Header, @ViewBuilder kpis: () -> Kpis, charts: [AnyView], @ViewBuilder aside: () -> Aside)`
+
 ## ZCRating.swift
 
 ### ZCRatingSize

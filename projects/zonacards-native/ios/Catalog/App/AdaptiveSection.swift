@@ -47,6 +47,46 @@ struct AdaptiveSection: View {
                 .frame(height: 160)
                 .clipShape(RoundedRectangle(cornerRadius: ZCRadius.md))
             }
+            group("Plantillas de página") {
+                ZCText("Listado, ficha, formulario y panel: solo distribuyen organismos (encabezado, KPI, filtros, contenido, pie). Desde 768 las acciones del encabezado van a la derecha; la ficha y el panel usan dos columnas desde 1024.", style: ZCType.caption, tone: .muted)
+                ZCText("Listado", style: ZCType.bodySm)
+                ZCListPage(header: {
+                    ZCPageHeader("Lotes", subtitle: "128 lotes") { ZCButton("Nuevo lote", size: .sm) {} }
+                }, content: {
+                    ZCText("Aquí van los filtros, las tarjetas o la tabla y el paginador.", style: ZCType.caption, tone: .muted)
+                })
+                .frame(height: 200)
+                .clipShape(RoundedRectangle(cornerRadius: ZCRadius.md))
+                ZCText("Ficha", style: ZCType.bodySm)
+                ZCDetailPage(header: {
+                    ZCPageHeader("Navidad 2026", subtitle: "#02829 · Interbank")
+                }, tabs: {
+                    ZCText("Datos · Códigos · Envíos", style: ZCType.caption, tone: .muted)
+                }, content: {
+                    ZCText("Contenido principal de la ficha.", style: ZCType.body)
+                })
+                .frame(height: 200)
+                .clipShape(RoundedRectangle(cornerRadius: ZCRadius.md))
+                ZCText("Formulario", style: ZCType.bodySm)
+                ZCFormPage(header: {
+                    ZCPageHeader("Nuevo cliente")
+                }, content: {
+                    ZCText("Los campos del formulario, uno por fila en teléfono.", style: ZCType.body)
+                }, actions: {
+                    ZCButton("Cancelar", variant: .ghost) {}
+                    ZCButton("Guardar") {}
+                })
+                .frame(height: 240)
+                .clipShape(RoundedRectangle(cornerRadius: ZCRadius.md))
+                ZCText("Panel", style: ZCType.bodySm)
+                ZCDashboardPage(header: {
+                    ZCPageHeader("Resumen")
+                }, kpis: {
+                    ZCText("Emitidas 12,480 · Redención 73.2 %", style: ZCType.body)
+                }, charts: [AnyView(ZCText("Gráfico 1", style: ZCType.caption, tone: .muted)), AnyView(ZCText("Gráfico 2", style: ZCType.caption, tone: .muted))])
+                .frame(height: 200)
+                .clipShape(RoundedRectangle(cornerRadius: ZCRadius.md))
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

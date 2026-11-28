@@ -108,7 +108,7 @@
   --color-whatsapp: var(--brand-whatsapp); --color-on-whatsapp: var(--on-brand-whatsapp);
   --shadow-1: var(--shadow-1); --shadow-2: var(--shadow-2);
   --animate-shimmer: shimmer 1.4s linear infinite;
-  --animate-indeterminate: indeterminate 1.6s var(--ease) infinite;
+  --animate-indeterminate: indeterminate 1.6s var(--motion-ease-standard) infinite;
   @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
   /* Un segmento de 40 % que cruza la pista de izquierda a derecha (recorta en lugar de desplazar: nunca sale de su pista). */
   @keyframes indeterminate { from { clip-path: inset(0 100% 0 -40% round 9999px); } to { clip-path: inset(0 -40% 0 100% round 9999px); } }

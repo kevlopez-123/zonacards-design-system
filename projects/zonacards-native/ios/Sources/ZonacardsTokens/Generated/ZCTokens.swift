@@ -2281,7 +2281,6 @@ public enum ZCMotion {
     public static let base: Double = 0.2
     public static let slow: Double = 0.28
     public static let exit: Double = 0.16
-    public static let easeCurve: (Double, Double, Double, Double) = (0.2, 0.7, 0.2, 1)
     public static let standardCurve: (Double, Double, Double, Double) = (0.2, 0, 0, 1)
     public static let enterCurve: (Double, Double, Double, Double) = (0.32, 0.72, 0, 1)
     public static let exitCurve: (Double, Double, Double, Double) = (0.3, 0, 0.8, 0.15)
