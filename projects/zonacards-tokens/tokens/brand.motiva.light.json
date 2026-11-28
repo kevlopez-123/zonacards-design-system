@@ -3,26 +3,31 @@
     "family": {
       "sans": {
         "$type": "fontFamily",
-        "$value": "\"Geist\", ui-sans-serif, system-ui, sans-serif"
+        "$value": "\"Geist\", ui-sans-serif, system-ui, sans-serif",
+        "$description": "Familia tipográfica del sistema; cada marca puede cambiarla."
       }
     }
   },
   "color": {
     "brand-accent": {
       "$type": "color",
-      "$value": "#14b8a6"
+      "$value": "#14b8a6",
+      "$description": "Color de acento de la marca para destacar sin competir con la acción principal."
     },
     "primary": {
       "$type": "color",
-      "$value": "#171717"
+      "$value": "#171717",
+      "$description": "Color de la acción principal."
     },
     "secondary": {
       "$type": "color",
-      "$value": "#0f3d3a"
+      "$value": "#0f3d3a",
+      "$description": "Color secundario de la marca."
     },
     "chart-1": {
       "$type": "color",
-      "$value": "#0f766e"
+      "$value": "#0f766e",
+      "$description": "Serie de color de los gráficos (1 a 6): paleta de datos, no de marca."
     }
   }
 }

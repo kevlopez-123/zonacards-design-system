@@ -1,6 +1,6 @@
 # Catálogo de componentes @zonacards/ui
 
-Generado desde el código del paquete. Importa siempre desde la subruta indicada. Para inputs y outputs exactos, abre `node_modules/@zonacards/ui/<entrada>/index.d.ts`.
+Generado desde el código del paquete (`node scripts/build-components-doc.mjs`): los selectores y las clases salen de los decoradores; el "para qué" y el "no para" salen de `scripts/components-guidance.json`. Importa siempre desde la subruta indicada. Para inputs y outputs exactos, mira `references/api.md`.
 
 `@zonacards/ui/helm` (primitivas de spartan) es interno: no lo uses en pantallas.
 
@@ -10,6 +10,13 @@ Generado desde el código del paquete. Importa siempre desde la subruta indicada
 - **No para:** Navegar entre vistas: usa zc-tabs
 - **Selectores:** `zc-accordion-item`, `zc-accordion`
 - **Exporta:** `AccordionItemComponent`, `AccordionComponent`
+
+### `@zonacards/ui/action-bar`
+
+- **Para:** Barra flotante de acciones sobre una selección (aprobar, exportar, eliminar N elementos)
+- **No para:** Acciones de una sola fila: usa el menú ⋮ o los botones de la tarjeta
+- **Selectores:** `zc-action-bar`
+- **Exporta:** `ActionBarComponent`
 
 ### `@zonacards/ui/alert`
 
@@ -44,7 +51,7 @@ Generado desde el código del paquete. Importa siempre desde la subruta indicada
 - **Para:** Texto libre con sugerencias (búsqueda remota)
 - **No para:** Lista cerrada: usa zc-select/zc-combobox
 - **Selectores:** `zc-autocomplete`
-- **Exporta:** `RecentSearches`, `AutocompleteComponent`
+- **Exporta:** `AutocompleteComponent`
 
 ### `@zonacards/ui/avatar`
 
@@ -90,7 +97,7 @@ Generado desde el código del paquete. Importa siempre desde la subruta indicada
 
 - **Para:** Toda acción. Variantes primary, secondary, outline, ghost, danger, danger-soft, link; tamaños md, sm, icon, icon-sm
 - **No para:** Navegar a otra página dentro de texto: a[zcLink]
-- **Selectores:** `button[zcButton], a[zcButton]`
+- **Selectores:** `button[zcButton]`, `a[zcButton]`
 - **Exporta:** `ButtonDirective`
 
 ### `@zonacards/ui/calendar`
@@ -138,8 +145,8 @@ Generado desde el código del paquete. Importa siempre desde la subruta indicada
 
 - **Para:** Selección múltiple o aceptación que se confirma al guardar
 - **No para:** Efecto inmediato: zc-switch
-- **Selectores:** `zc-checkbox`
-- **Exporta:** `CheckboxComponent`
+- **Selectores:** `zc-checkbox-group`, `zc-checkbox`
+- **Exporta:** `CheckboxGroupComponent`, `CheckboxComponent`
 
 ### `@zonacards/ui/checkout`
 
@@ -190,7 +197,7 @@ Generado desde el código del paquete. Importa siempre desde la subruta indicada
 
 - **Para:** Helpers sin UI: formatMoney, formatDate, formatRelative, formatPhone, zcValidators, fieldError, injectTranslate, injectMedia, COUNTRIES, toCsv/toXlsx/toPdf, máquinas de estado (canTransition, *_LOOK), validadores de RUC/NIT/RUT/RFC, zcScrollArea, ZcTranslocoLoader
 - **Selectores:** `[zcScrollArea]`
-- **Exporta:** `ZcTranslocoLoader`, `ScrollAreaDirective`, `Viewport`
+- **Exporta:** `ScrollAreaDirective`
 
 ### `@zonacards/ui/count`
 
@@ -224,6 +231,13 @@ Generado desde el código del paquete. Importa siempre desde la subruta indicada
 - **Para:** Rango de fechas con atajos
 - **Selectores:** `zc-date-range`
 - **Exporta:** `DateRangeComponent`
+
+### `@zonacards/ui/datetime-field`
+
+- **Para:** Fecha y hora juntas en un solo campo (programar envíos, vencimientos con hora)
+- **No para:** Solo fecha: usa zc-date-field; solo hora: zc-time-field
+- **Selectores:** `zc-datetime-field`
+- **Exporta:** `DateTimeFieldComponent`
 
 ### `@zonacards/ui/delete-account`
 
@@ -262,8 +276,15 @@ Generado desde el código del paquete. Importa siempre desde la subruta indicada
 
 - **Para:** Envoltura de todo campo: label, hint, error, optional, counter. Con input[zcInput] o textarea[zcInput]
 - **No para:** Inputs sin etiqueta visible
-- **Selectores:** `zc-field`, `input[zcInput], textarea[zcInput]`
+- **Selectores:** `zc-field`, `input[zcInput]`, `textarea[zcInput]`
 - **Exporta:** `FieldComponent`, `InputDirective`
+
+### `@zonacards/ui/fieldset`
+
+- **Para:** Agrupar campos relacionados con una leyenda (dirección, datos de contacto)
+- **No para:** Separar secciones largas de una página: usa un encabezado de sección
+- **Selectores:** `zc-fieldset`
+- **Exporta:** `FieldsetComponent`
 
 ### `@zonacards/ui/file-upload`
 
@@ -310,8 +331,8 @@ Generado desde el código del paquete. Importa siempre desde la subruta indicada
 
 - **Para:** Introducción a pantalla completa de la primera vez (diapositivas con Saltar, Continuar y Empezar) y puntos de avance reutilizables
 - **No para:** Una lista de tareas de inicio: zc-onboarding
-- **Selectores:** `zc-intro-slides`, `zc-step-dots`
-- **Exporta:** `IntroSlidesComponent`, `StepDotsComponent`
+- **Selectores:** `zc-step-dots`, `zc-intro-slides`
+- **Exporta:** `StepDotsComponent`, `IntroSlidesComponent`
 
 ### `@zonacards/ui/kanban`
 
@@ -344,7 +365,7 @@ Generado desde el código del paquete. Importa siempre desde la subruta indicada
 - **Para:** Punto exacto en el mapa (dirección de entrega, local): pin que se arrastra o se coloca con un clic, latitud y longitud escritas y "Usar mi ubicación". `[center]` lo centra mientras no hay punto
 - **No para:** Mostrar lugares o datos por país: zc-geo-map o zc-map
 - **Selectores:** `zc-location-picker`
-- **Exporta:** `LocationPickerComponent`, `isValidLatLng`, `parseCoord`, `formatLatLng`
+- **Exporta:** `LocationPickerComponent`
 
 ### `@zonacards/ui/logo`
 
@@ -369,7 +390,7 @@ Generado desde el código del paquete. Importa siempre desde la subruta indicada
 ### `@zonacards/ui/misc`
 
 - **Para:** kbd[zcKbd], zc-separator, [zcButtonGroup], zc-close-button, a[zcLink]
-- **Selectores:** `kbd[zcKbd]`, `zc-separator`, `[zcButtonGroup]`, `zc-close-button`, `a[zcLink], button[zcLink]`
+- **Selectores:** `kbd[zcKbd]`, `zc-separator`, `[zcButtonGroup]`, `zc-close-button`, `a[zcLink]`, `button[zcLink]`
 - **Exporta:** `KbdDirective`, `SeparatorComponent`, `ButtonGroupDirective`, `CloseButtonComponent`, `LinkComponent`
 
 ### `@zonacards/ui/mobile`
@@ -421,7 +442,7 @@ Generado desde el código del paquete. Importa siempre desde la subruta indicada
 
 - **Para:** zc-modal (formulario corto, confirmación), zc-drawer (detalle lateral, filtros; sheet en móvil), zc-alert-dialog (destructivo, con confirmWord). Pie en <div zcOverlayFooter>
 - **No para:** Sheet sobre sheet, <dialog> propio
-- **Selectores:** `zc-alert-dialog`, `zc-modal, zc-drawer`
+- **Selectores:** `zc-alert-dialog`, `zc-modal`, `zc-drawer`
 - **Exporta:** `AlertDialogComponent`, `OverlayComponent`
 
 ### `@zonacards/ui/page-header`
@@ -442,7 +463,7 @@ Generado desde el código del paquete. Importa siempre desde la subruta indicada
 - **Para:** Base de paneles flotantes propios (popover desktop / sheet móvil / subpantalla)
 - **No para:** Filtros: zc-drawer
 - **Selectores:** `zc-panel`
-- **Exporta:** `Panel`, `PanelComponent`
+- **Exporta:** `PanelComponent`
 
 ### `@zonacards/ui/pay-badge`
 
@@ -495,6 +516,13 @@ Generado desde el código del paquete. Importa siempre desde la subruta indicada
 - **Selectores:** `zc-radio-group`, `zc-radio`
 - **Exporta:** `RadioGroupComponent`, `RadioComponent`
 
+### `@zonacards/ui/rating`
+
+- **Para:** Calificación con estrellas, de solo lectura (con cantidad de opiniones) o editable con teclado
+- **No para:** Medir avance o nivel: usa zc-progress o zc-bullet
+- **Selectores:** `zc-rating`
+- **Exporta:** `RatingComponent`
+
 ### `@zonacards/ui/recipients-editor`
 
 - **Para:** Lista de destinatarios (correo/teléfono) con validación
@@ -544,7 +572,7 @@ Generado desde el código del paquete. Importa siempre desde la subruta indicada
 
 - **Para:** zc-select (lista cerrada, multiple, searchable) y zc-combobox (con escritura)
 - **No para:** <select> nativo
-- **Selectores:** `zc-select, zc-combobox`
+- **Selectores:** `zc-select`, `zc-combobox`
 - **Exporta:** `SelectComponent`
 
 ### `@zonacards/ui/session-timeout`
@@ -634,7 +662,7 @@ Generado desde el código del paquete. Importa siempre desde la subruta indicada
 - **Para:** Ayuda y soporte: horario y una fila-enlace por canal (llamar, WhatsApp, correo, centro de ayuda) en una hoja
 - **No para:** Preguntas frecuentes largas o un chat: zc-chat
 - **Selectores:** `zc-support-sheet`
-- **Exporta:** `SupportSheetComponent`, `prettyPhone`
+- **Exporta:** `SupportSheetComponent`
 
 ### `@zonacards/ui/switch`
 
@@ -692,7 +720,7 @@ Generado desde el código del paquete. Importa siempre desde la subruta indicada
 - **Para:** ToastService para avisos breves; <zc-toaster /> una vez en el layout
 - **No para:** Errores que bloquean: zc-alert
 - **Selectores:** `zc-toast`, `zc-toaster`
-- **Exporta:** `ToastService`, `ToastComponent`, `ToasterComponent`
+- **Exporta:** `ToastComponent`, `ToasterComponent`
 
 ### `@zonacards/ui/tooltip`
 
@@ -719,17 +747,18 @@ Generado desde el código del paquete. Importa siempre desde la subruta indicada
 - **Para:** Departamento › provincia › distrito del Perú (INEI) en cascada; el valor es el código de distrito de 6 dígitos y `(located)` entrega sus coordenadas. Datos en `geo/ubigeo-pe.json` (MIT)
 - **No para:** Países sin ubigeo cargado: usa zc-select con sus propias listas
 - **Selectores:** `zc-ubigeo-select`
-- **Exporta:** `UbigeoSelectComponent`, `Ubigeo`, `loadUbigeo`
+- **Exporta:** `UbigeoSelectComponent`
 
 ### `@zonacards/ui/unsaved`
 
 - **Para:** Aviso de cambios sin guardar al salir de un formulario (`unsavedChangesGuard` + `<zc-confirm-host />` en el shell) y confirmaciones por código con `ConfirmService.ask()`
 - **No para:** `window.confirm()` o `zc-alert-dialog` armado a mano para una pregunta de sí o no
 - **Selectores:** `zc-confirm-host`
-- **Exporta:** `ConfirmHostComponent`, `ConfirmService`, `unsavedChangesGuard`
+- **Exporta:** `ConfirmHostComponent`
 
 ### `@zonacards/ui/wallet`
 
 - **Para:** zc-giftcard-pass (giftcard en Google y Apple Wallet: saldo, número enmascarado, PIN, vencimiento, CODE 128, CODE 39 o QR, hero o strip) y zc-wallet-pass (lealtad: puntos y nivel)
 - **Selectores:** `zc-giftcard-pass`, `zc-wallet-pass`
 - **Exporta:** `GiftcardPassComponent`, `WalletPassComponent`
+

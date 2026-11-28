@@ -15,6 +15,8 @@ import { LinkComponent } from '@zonacards/ui/misc';
 import { DescriptionListComponent, ZcDescription } from '@zonacards/ui/description-list';
 import { ToastService } from '@zonacards/ui/toast';
 import { AuthComponent, LoginResult } from '@zonacards/ui/auth';
+import { CaptchaComponent } from '@zonacards/ui/captcha';
+import { MfaSetupComponent } from '@zonacards/ui/mfa-setup';
 import { ChatComponent, ChatMessage } from '@zonacards/ui/chat';
 import { TourComponent, TourStep } from '@zonacards/ui/tour';
 import { SsoProvider } from '@zonacards/ui/sso-button';
@@ -31,7 +33,7 @@ const PREVIEW: Record<AppLang, PreviewText> = {
 @Component({
   selector: 'zc-catalogo-structure-advanced',
   imports: [BadgeComponent, ButtonDirective, FlagComponent, IconComponent, FieldComponent, SegmentedComponent, SelectComponent, DsSectionComponent,
-    LinkComponent, DescriptionListComponent, AuthComponent, ChatComponent, TourComponent],
+    LinkComponent, DescriptionListComponent, AuthComponent, CaptchaComponent, MfaSetupComponent, ChatComponent, TourComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'grid min-w-0 grid-cols-[minmax(0,1fr)] gap-12' },
   template: `
@@ -77,6 +79,24 @@ const PREVIEW: Record<AppLang, PreviewText> = {
           <button zcLink class="text-body-sm" (click)="auth.reset()">Reiniciar demostración</button>
         </div>
         <zc-auth #auth [variant]="$any(authVariant())" [login]="demoLogin" [verifyOtp]="demoOtp" userName="Ana" (signedIn)="toastDone()" (ssoStart)="ssoToast($event)" />
+
+        <h3 class="m-0 mt-4 text-title-sm font-semibold">Segundo factor: configurar la app de autenticación</h3>
+        <p class="m-0 text-body-sm text-muted">Tres pasos: escanear el QR (o escribir la clave), confirmar con el código de 6 dígitos y guardar los códigos de recuperación. El servidor genera el QR y valida el código. Prueba con 123456.</p>
+        <div class="max-w-(--content-narrow)">
+          <zc-mfa-setup #mfa qrImage="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M0 0h3v3H0zM5 0h3v3H5zM0 5h3v3H0zM4 4h1v1H4zM6 5h2v1H6zM5 7h1v1H5zM7 7h1v1H7z'/%3E%3C/svg%3E"
+            secret="JBSWY3DPEHPK3PXP" account="Zonacards · ana@promotick.com" [verify]="demoOtp" [recoveryCodes]="recoveryCodes" (finished)="toastMfa()" />
+        </div>
+
+        <h3 class="m-0 mt-4 text-title-sm font-semibold">Verificación anti-bot (captcha)</h3>
+        <p class="m-0 text-body-sm text-muted">Para formularios públicos (consulta de saldo, registro, recuperar contraseña). El script del proveedor se descarga recién al dibujarse el componente: aquí, al pulsar el botón. Usa la clave de prueba de Turnstile; en producción la clave pública es de cada sitio y el servidor valida el token con la clave secreta.</p>
+        <div class="grid grid-cols-[minmax(0,1fr)] justify-items-start gap-3">
+          @if (captchaOn()) {
+            <zc-captcha provider="turnstile" siteKey="1x00000000000000000000AA" action="demo" [(token)]="captchaToken" />
+            <span class="text-caption text-muted" role="status">{{ captchaToken() ? 'Verificado: el token se envía con el formulario.' : 'Sin verificar: el envío queda deshabilitado.' }}</span>
+          } @else {
+            <button zcButton variant="outline" (click)="captchaOn.set(true)"><zc-icon name="s:shield-check" [size]="16" />Mostrar verificación</button>
+          }
+        </div>
       </zc-ds-section>
     }
 
@@ -137,6 +157,10 @@ export class StructureAdvancedSection {
   readonly authVariant = signal<string | null>('admin');
   readonly demoLogin = (email: string, pw: string) => new Promise<LoginResult>(r => setTimeout(() => r(email.toLowerCase() === 'ana@promotick.com' && pw === 'Demo#2026' ? 'otp' : 'bad'), 700));
   readonly demoOtp = (code: string) => Promise.resolve(code === '123456');
+  readonly recoveryCodes = ['4F7K-9QX2', 'B8TM-3LD6', 'W2RN-7HC5', 'P6VE-1ZJ8', 'S9AY-4GU3', 'D5KX-8MB7', 'N3QH-6TF2', 'L7WC-2RV9'];
+  readonly captchaOn = signal(false);
+  readonly captchaToken = signal('');
+  toastMfa() { this.toast.success('Segundo factor activado', { text: 'En la app vuelve a la configuración de seguridad de la cuenta.' }); }
   toastDone() { this.toast.success('Sesión iniciada', { text: 'En la app te lleva al dashboard según tu rol.' }); }
   ssoToast(p: SsoProvider) { this.toast.info('Proveedor externo', { text: `En la app se abre la ventana de ${p === 'google' ? 'Google' : p === 'apple' ? 'Apple' : 'Microsoft'} y vuelve con la sesión iniciada.` }); }
 

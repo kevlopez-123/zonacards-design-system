@@ -1,0 +1,8046 @@
+{
+ "package": "@zonacards/ui",
+ "generatedBy": "node scripts/build-api-docs.mjs",
+ "entries": {
+  "accordion": {
+   "import": "@zonacards/ui/accordion",
+   "use": "Secciones plegables (FAQ, detalle secundario)",
+   "notFor": "Navegar entre vistas: usa zc-tabs",
+   "components": [
+    {
+     "selector": "zc-accordion-item",
+     "class": "AccordionItemComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "subtitle",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "icon",
+       "type": "IconName | null",
+       "required": false,
+       "default": "null"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-accordion",
+     "class": "AccordionComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "variant",
+       "type": "'card' | 'flush'",
+       "required": false,
+       "default": "'card'"
+      },
+      {
+       "name": "label",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Título del grupo; en multiple agrega el botón Expandir todo / Contraer todo."
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": [
+      {
+       "name": "toggleAll",
+       "params": "",
+       "doc": "Expandir o contraer todo: solo los ítems habilitados."
+      }
+     ]
+    }
+   ]
+  },
+  "action-bar": {
+   "import": "@zonacards/ui/action-bar",
+   "use": "Barra flotante de acciones sobre una selección (aprobar, exportar, eliminar N elementos)",
+   "notFor": "Acciones de una sola fila: usa el menú ⋮ o los botones de la tarjeta",
+   "components": [
+    {
+     "selector": "zc-action-bar",
+     "class": "ActionBarComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "count",
+       "type": "number",
+       "required": true,
+       "doc": "Cuántos elementos están seleccionados; con 0 la barra no se dibuja."
+      },
+      {
+       "name": "actions",
+       "type": "ActionBarAction[]",
+       "required": false,
+       "default": "[]"
+      },
+      {
+       "name": "floating",
+       "type": "",
+       "required": false,
+       "default": "true"
+      }
+     ],
+     "models": [],
+     "outputs": [
+      {
+       "name": "action",
+       "type": "string",
+       "doc": "Id de la acción pulsada."
+      },
+      {
+       "name": "cleared",
+       "type": "void",
+       "doc": "Se pulsó la X: quien la usa vacía su selección."
+      }
+     ],
+     "methods": []
+    }
+   ]
+  },
+  "alert": {
+   "import": "@zonacards/ui/alert",
+   "use": "Mensaje persistente en la página o formulario (error, aviso, info)",
+   "notFor": "Confirmación de una acción puntual: usa toast",
+   "components": [
+    {
+     "selector": "zc-alert",
+     "class": "AlertComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "tone",
+       "type": "AlertTone",
+       "required": false,
+       "default": "'info'"
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "[zcAlertAction]",
+     "class": "AlertActionDirective",
+     "kind": "directive",
+     "inputs": [],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "announcement": {
+   "import": "@zonacards/ui/announcement",
+   "use": "Novedades del producto (zc-announcement) y primeros pasos (zc-onboarding)",
+   "notFor": "Errores",
+   "components": [
+    {
+     "selector": "zc-announcement",
+     "class": "AnnouncementComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "label",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "icon",
+       "type": "IconName",
+       "required": false,
+       "default": "'l:sparkles'"
+      }
+     ],
+     "models": [
+      {
+       "name": "open",
+       "type": ""
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-onboarding",
+     "class": "OnboardingComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "steps",
+       "type": "readonly string[]",
+       "required": true
+      }
+     ],
+     "models": [
+      {
+       "name": "open",
+       "type": ""
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "art": {
+   "import": "@zonacards/ui/art",
+   "use": "Ilustración de reemplazo por categoría cuando falta imagen",
+   "notFor": "Íconos de UI",
+   "components": [
+    {
+     "selector": "zc-art",
+     "class": "ArtComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "category",
+       "type": "ArtCategory | string",
+       "required": true
+      },
+      {
+       "name": "size",
+       "type": "16 | 20 | 24 | 32",
+       "required": false,
+       "default": "32"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "auth": {
+   "import": "@zonacards/ui/auth",
+   "use": "Pantallas de acceso: login, recuperación, MFA",
+   "notFor": "Formularios generales",
+   "components": [
+    {
+     "selector": "zc-auth",
+     "class": "AuthComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "variant",
+       "type": "AuthVariant",
+       "required": false,
+       "default": "'admin'"
+      },
+      {
+       "name": "login",
+       "type": "(email: string, password: string) => Promise<LoginResult>",
+       "required": true,
+       "doc": "Valida correo y contraseña (en la app, el servicio de identidad)."
+      },
+      {
+       "name": "verifyOtp",
+       "type": "(code: string) => Promise<boolean>",
+       "required": true
+      },
+      {
+       "name": "userName",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "forgot",
+       "type": "((email: string) => Promise<void>) | null",
+       "required": false,
+       "default": "(email: string) => Promise<void>",
+       "doc": "Envía el enlace de recuperación (en la app, POST /auth/recuperar). Siempre se muestra \"Revisa tu correo\", exista o no la cuenta; solo un error de red o del servidor (promesa rechazada) muestra el aviso. Sin función, el enlace no se envía a ningún lado."
+      },
+      {
+       "name": "resendOtp",
+       "type": "(() => Promise<void>) | null",
+       "required": false,
+       "default": "() => Promise<void>",
+       "doc": "Pide un nuevo código OTP."
+      },
+      {
+       "name": "headingLevel",
+       "type": "1 | 2 | 3 | 4",
+       "required": false,
+       "default": "1",
+       "doc": "Nivel del título de cada vista (1 por defecto: la pantalla de acceso es la página)."
+      },
+      {
+       "name": "termsUrl",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Enlaces del pie legal; sin ambos no se muestra."
+      },
+      {
+       "name": "privacyUrl",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "verifyRecoveryCode",
+       "type": "((code: string) => Promise<boolean>) | null",
+       "required": false,
+       "default": "(code: string) => Promise<boolean>",
+       "doc": "Valida un código de recuperación (\"Usar otro método\" en el paso OTP; sin función, la opción no aparece)."
+      },
+      {
+       "name": "submitBlocked",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Bloquea \"Ingresar\" mientras falte algo de la app, como el CAPTCHA de [zcAuthCaptcha] sin resolver."
+      }
+     ],
+     "models": [],
+     "outputs": [
+      {
+       "name": "signedIn",
+       "type": "void"
+      },
+      {
+       "name": "ssoStart",
+       "type": "SsoProvider"
+      }
+     ],
+     "methods": [
+      {
+       "name": "go",
+       "params": "v: AuthView",
+       "doc": "Cambia de vista y lleva el foco al título (se anuncia la pantalla nueva)."
+      },
+      {
+       "name": "setupDone",
+       "params": "",
+       "doc": "La app lo llama cuando <zc-mfa-setup zcAuthMfaSetup> termina: completa el ingreso."
+      }
+     ]
+    }
+   ]
+  },
+  "autocomplete": {
+   "import": "@zonacards/ui/autocomplete",
+   "use": "Texto libre con sugerencias (búsqueda remota)",
+   "notFor": "Lista cerrada: usa zc-select/zc-combobox",
+   "components": [
+    {
+     "selector": "zc-autocomplete",
+     "class": "AutocompleteComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "options",
+       "type": "readonly ZcOption<T>[]",
+       "required": false,
+       "default": "[]",
+       "doc": "Opciones locales (se filtran aquí) o una búsqueda propia con `search`."
+      },
+      {
+       "name": "search",
+       "type": "((q: string) => Promise<ZcOption<T>[]> | ZcOption<T>[]) | null",
+       "required": false,
+       "default": "(q: string) => Promise<ZcOption<T>[]> | ZcOption<T>[]"
+      },
+      {
+       "name": "recentKey",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Clave de las búsquedas recientes (una lista por campo)."
+      },
+      {
+       "name": "placeholder",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "minChars",
+       "type": "",
+       "required": false,
+       "default": "2"
+      },
+      {
+       "name": "debounce",
+       "type": "",
+       "required": false,
+       "default": "250"
+      },
+      {
+       "name": "maxResults",
+       "type": "",
+       "required": false,
+       "default": "8"
+      },
+      {
+       "name": "allowCreate",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "searchAll",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "invalid",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": ""
+      }
+     ],
+     "outputs": [
+      {
+       "name": "picked",
+       "type": "AutocompletePick<T>"
+      }
+     ],
+     "methods": []
+    }
+   ]
+  },
+  "avatar": {
+   "import": "@zonacards/ui/avatar",
+   "use": "Persona o empresa; zc-avatar-group para varios",
+   "components": [
+    {
+     "selector": "zc-avatar-group",
+     "class": "AvatarGroupComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "label",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "people",
+       "type": "AvatarPerson[]",
+       "required": true
+      },
+      {
+       "name": "max",
+       "type": "",
+       "required": false,
+       "default": "3"
+      },
+      {
+       "name": "size",
+       "type": "AvatarSize",
+       "required": false,
+       "default": "'sm'"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-avatar",
+     "class": "AvatarComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "name",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "src",
+       "type": "string | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "size",
+       "type": "AvatarSize",
+       "required": false,
+       "default": "'md'"
+      },
+      {
+       "name": "shape",
+       "type": "'circle' | 'square'",
+       "required": false,
+       "default": "'circle'"
+      },
+      {
+       "name": "presence",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "initials",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Iniciales propias cuando el nombre no las da bien (\"Interbank\" → \"IB\")."
+      },
+      {
+       "name": "tone",
+       "type": "'neutral' | 'brand'",
+       "required": false,
+       "default": "'neutral'",
+       "doc": "brand: fondo secundario de la marca (empresas y clientes, como el avatar cuadrado de index.html)."
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "badge": {
+   "import": "@zonacards/ui/badge",
+   "use": "Estado o etiqueta corta con tono e ícono",
+   "notFor": "Acciones (no es clickeable): usa zc-chip o botón",
+   "components": [
+    {
+     "selector": "zc-badge",
+     "class": "BadgeComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "tone",
+       "type": "Tone",
+       "required": false,
+       "default": "'neutral'"
+      },
+      {
+       "name": "icon",
+       "type": "IconName | null",
+       "required": false,
+       "default": "null"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "brand-logo": {
+   "import": "@zonacards/ui/brand-logo",
+   "use": "Logo de la marca activa (Zonacards, Giftealo, Enjoy, Motiva)",
+   "notFor": "Logos de terceros: zc-logo",
+   "components": [
+    {
+     "selector": "zc-brand-logo",
+     "class": "BrandLogoComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "name",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "src",
+       "type": "string | null",
+       "required": false,
+       "default": "null"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "breadcrumbs": {
+   "import": "@zonacards/ui/breadcrumbs",
+   "use": "Ruta jerárquica (normalmente vía [crumbs] de zc-page-header)",
+   "components": [
+    {
+     "selector": "zc-breadcrumbs",
+     "class": "BreadcrumbsComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "items",
+       "type": "readonly Crumb[]",
+       "required": true
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "bulk-import": {
+   "import": "@zonacards/ui/bulk-import",
+   "use": "Importación masiva desde Excel o CSV: plantilla descargable con ejemplo e instrucciones, validación fila por fila en el navegador, tabla de errores con descarga y entrega de las filas válidas ya convertidas. El núcleo puro está en `core`: `readXlsx`, `parseCsv`, `processMatrix`, `bulkTemplate`, `toXlsxSheets`",
+   "notFor": "Subir un archivo sin validar (zc-file-upload) o importar sin revisión del servidor",
+   "components": [
+    {
+     "selector": "zc-bulk-import",
+     "class": "BulkImportComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "columns",
+       "type": "readonly BulkColumn[]",
+       "required": true
+      },
+      {
+       "name": "keyOf",
+       "type": "((v: BulkValues) => string) | undefined",
+       "required": false,
+       "default": "(v: BulkValues) => string",
+       "doc": "Llave que identifica cada fila para rechazar repetidas (\"el correo\")."
+      },
+      {
+       "name": "maxRows",
+       "type": "",
+       "required": false,
+       "default": "1000"
+      },
+      {
+       "name": "maxMb",
+       "type": "",
+       "required": false,
+       "default": "5"
+      },
+      {
+       "name": "templateName",
+       "type": "",
+       "required": false,
+       "default": "'plantilla'",
+       "doc": "Nombre de la plantilla descargada (\"plantilla-destinatarios-2026-11-20.xlsx\")."
+      },
+      {
+       "name": "busy",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [],
+     "outputs": [
+      {
+       "name": "imported",
+       "type": "BulkValues[]",
+       "doc": "Filas válidas, con sus valores convertidos."
+      }
+     ],
+     "methods": [
+      {
+       "name": "downloadErrors",
+       "params": "it: UploadItem",
+       "doc": "Informe de errores: CSV con Fila, Columna y Error."
+      }
+     ]
+    }
+   ]
+  },
+  "bullet": {
+   "import": "@zonacards/ui/bullet",
+   "use": "Avance contra meta o stock",
+   "notFor": "Series en el tiempo: zc-sparkline",
+   "components": [
+    {
+     "selector": "zc-bullet",
+     "class": "BulletComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "value",
+       "type": "number",
+       "required": true
+      },
+      {
+       "name": "min",
+       "type": "number",
+       "required": true
+      },
+      {
+       "name": "max",
+       "type": "number",
+       "required": true
+      },
+      {
+       "name": "reorder",
+       "type": "number | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "scale",
+       "type": "number | null",
+       "required": false,
+       "default": "null",
+       "doc": "Fin de la escala; por defecto 1,25 × máximo."
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "button": {
+   "import": "@zonacards/ui/button",
+   "use": "Toda acción. Variantes primary, secondary, outline, ghost, danger, danger-soft, link; tamaños md, sm, icon, icon-sm",
+   "notFor": "Navegar a otra página dentro de texto: a[zcLink]",
+   "components": [
+    {
+     "selector": "button[zcButton], a[zcButton]",
+     "class": "ButtonDirective",
+     "kind": "directive",
+     "inputs": [
+      {
+       "name": "variant",
+       "type": "ButtonVariants['variant']",
+       "required": false,
+       "default": "'primary'"
+      },
+      {
+       "name": "size",
+       "type": "ButtonVariants['size']",
+       "required": false,
+       "default": "'md'"
+      },
+      {
+       "name": "block",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "loading",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "type",
+       "type": "'button' | 'submit' | 'reset'",
+       "required": false,
+       "default": "'button'"
+      },
+      {
+       "name": "class",
+       "type": "",
+       "required": false,
+       "default": "''"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "calendar": {
+   "import": "@zonacards/ui/calendar",
+   "use": "Calendario inline (agenda, disponibilidad)",
+   "notFor": "Campo de fecha: zc-date-field",
+   "components": [
+    {
+     "selector": "zc-calendar",
+     "class": "CalendarComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "selected",
+       "type": "IsoDate | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "rangeStart",
+       "type": "IsoDate | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "rangeEnd",
+       "type": "IsoDate | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "min",
+       "type": "IsoDate | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "max",
+       "type": "IsoDate | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "unavailable",
+       "type": "((d: IsoDate) => boolean) | null",
+       "required": false,
+       "default": "(d: IsoDate) => boolean",
+       "doc": "Fechas que no se pueden elegir además de las que quedan fuera de [min, max] (feriados, días sin cupo). Una función nueva cada vez que cambia la regla."
+      },
+      {
+       "name": "today",
+       "type": "IsoDate",
+       "required": true
+      },
+      {
+       "name": "hideOutside",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "showPrev",
+       "type": "",
+       "required": false,
+       "default": "true"
+      },
+      {
+       "name": "showNext",
+       "type": "",
+       "required": false,
+       "default": "true"
+      },
+      {
+       "name": "autoFocus",
+       "type": "",
+       "required": false,
+       "default": "true",
+       "doc": "Tomar el foco al cambiar focusDay (solo cuando el usuario navega en esta rejilla)."
+      }
+     ],
+     "models": [
+      {
+       "name": "month",
+       "type": "IsoDate",
+       "doc": "Primer día del mes visible."
+      },
+      {
+       "name": "focusDay",
+       "type": "IsoDate",
+       "doc": "Día con foco itinerante; puede cambiar de mes con el teclado."
+      }
+     ],
+     "outputs": [
+      {
+       "name": "pick",
+       "type": "IsoDate"
+      },
+      {
+       "name": "hover",
+       "type": "IsoDate"
+      }
+     ],
+     "methods": []
+    }
+   ]
+  },
+  "captcha": {
+   "import": "@zonacards/ui/captcha",
+   "use": "Verificación anti-bot en formularios públicos (Turnstile, hCaptcha o reCAPTCHA); el token se valida en el servidor",
+   "notFor": "Formularios con sesión iniciada",
+   "components": [
+    {
+     "selector": "zc-captcha",
+     "class": "CaptchaComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "provider",
+       "type": "ZcCaptchaProvider",
+       "required": false,
+       "default": "'turnstile'"
+      },
+      {
+       "name": "siteKey",
+       "type": "string",
+       "required": true,
+       "doc": "Clave pública del sitio (la secreta vive solo en el servidor)."
+      },
+      {
+       "name": "action",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Acción para los reportes del proveedor (Turnstile): \"consulta-saldo\"."
+      }
+     ],
+     "models": [
+      {
+       "name": "token",
+       "type": "",
+       "doc": "Token resuelto; vacío mientras no se verifica o cuando vence."
+      }
+     ],
+     "outputs": [
+      {
+       "name": "expired",
+       "type": "void"
+      }
+     ],
+     "methods": [
+      {
+       "name": "reset",
+       "params": "",
+       "doc": "Nuevo desafío: después de un envío (el token es de un solo uso) o si el servidor lo rechazó."
+      }
+     ]
+    }
+   ]
+  },
+  "card": {
+   "import": "@zonacards/ui/card",
+   "use": "Tarjeta de registro en listados; [link] hace clickeable toda la tarjeta",
+   "notFor": "Contenedores genéricos de layout",
+   "components": [
+    {
+     "selector": "[zcCardMedia]",
+     "class": "CardMediaDirective",
+     "kind": "directive",
+     "inputs": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "subtitle",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "eyebrow",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Línea pequeña sobre el título (tipo · número)."
+      },
+      {
+       "name": "icon",
+       "type": "IconName | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "link",
+       "type": "string | unknown[] | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "selected",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Tarjeta elegida (selección múltiple): borde del color primario."
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "[zcCardLead]",
+     "class": "CardLeadDirective",
+     "kind": "directive",
+     "inputs": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "subtitle",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "eyebrow",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Línea pequeña sobre el título (tipo · número)."
+      },
+      {
+       "name": "icon",
+       "type": "IconName | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "link",
+       "type": "string | unknown[] | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "selected",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Tarjeta elegida (selección múltiple): borde del color primario."
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "[zcCardAside]",
+     "class": "CardAsideDirective",
+     "kind": "directive",
+     "inputs": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "subtitle",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "eyebrow",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Línea pequeña sobre el título (tipo · número)."
+      },
+      {
+       "name": "icon",
+       "type": "IconName | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "link",
+       "type": "string | unknown[] | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "selected",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Tarjeta elegida (selección múltiple): borde del color primario."
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "[zcCardFooter]",
+     "class": "CardFooterDirective",
+     "kind": "directive",
+     "inputs": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "subtitle",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "eyebrow",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Línea pequeña sobre el título (tipo · número)."
+      },
+      {
+       "name": "icon",
+       "type": "IconName | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "link",
+       "type": "string | unknown[] | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "selected",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Tarjeta elegida (selección múltiple): borde del color primario."
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-card",
+     "class": "CardComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "subtitle",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "eyebrow",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Línea pequeña sobre el título (tipo · número)."
+      },
+      {
+       "name": "icon",
+       "type": "IconName | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "link",
+       "type": "string | unknown[] | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "selected",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Tarjeta elegida (selección múltiple): borde del color primario."
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "carousel": {
+   "import": "@zonacards/ui/carousel",
+   "use": "Carrusel de imágenes o tarjetas",
+   "notFor": "Contenido crítico (queda oculto)",
+   "components": [
+    {
+     "selector": "ng-template[zcSlide]",
+     "class": "SlideDirective",
+     "kind": "directive",
+     "inputs": [
+      {
+       "name": "label",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "items",
+       "type": "readonly T[]",
+       "required": true
+      },
+      {
+       "name": "itemLabel",
+       "type": "(it: T) => string",
+       "required": false,
+       "default": "it: T"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-carousel",
+     "class": "CarouselComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "label",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "items",
+       "type": "readonly T[]",
+       "required": true
+      },
+      {
+       "name": "itemLabel",
+       "type": "(it: T) => string",
+       "required": false,
+       "default": "it: T"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "charts": {
+   "import": "@zonacards/ui/charts",
+   "use": "zc-chart (line, bar, area, pie, funnel, waterfall, heatmap, treemap, calendar, sankey, gauge) y zc-map (LatAm). Siempre en @defer (on viewport)",
+   "notFor": "Números sueltos: zc-kpi",
+   "components": [
+    {
+     "selector": "zc-chart",
+     "class": "ChartComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "kind",
+       "type": "ChartKind",
+       "required": true
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "required": true,
+       "doc": "La conclusión, no el nombre de la métrica: \"Gastronomía lidera las redenciones\"."
+      },
+      {
+       "name": "subtitle",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "data",
+       "type": "ChartData | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "loading",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "error",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "reference",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "categoryLabel",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Encabezado de la primera columna en Datos y descargas (\"Día\", \"Cliente\")."
+      },
+      {
+       "name": "totalLabel",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Rótulo bajo el total de la dona."
+      },
+      {
+       "name": "format",
+       "type": "((v: number) => string) | null",
+       "required": false,
+       "default": "(v: number) => string",
+       "doc": "Formato de los valores (montos con formatMoney); por defecto, número del idioma."
+      },
+      {
+       "name": "frame",
+       "type": "",
+       "required": false,
+       "default": "true",
+       "doc": "false: sin borde, fondo ni título visible (el título queda para lectores de pantalla), con Gráfico/Datos y la descarga en una sola fila. Para un gráfico dentro de un widget o una tarjeta que ya tiene su encabezado."
+      },
+      {
+       "name": "height",
+       "type": "string | null",
+       "required": false,
+       "default": "null",
+       "doc": "Alto del gráfico (\"160px\", \"12rem\"); por defecto el token --chart-h (240 px, 280 desde tablet)."
+      }
+     ],
+     "models": [],
+     "outputs": [
+      {
+       "name": "retry",
+       "type": "void"
+      }
+     ],
+     "methods": []
+    },
+    {
+     "selector": "zc-map",
+     "class": "MapComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "label",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "points",
+       "type": "readonly ZcMapPoint[]",
+       "required": true
+      },
+      {
+       "name": "scope",
+       "type": "readonly string[]",
+       "required": false,
+       "default": "[]",
+       "doc": "Códigos de país del alcance (se pintan con --map-scope)."
+      },
+      {
+       "name": "unit",
+       "type": "",
+       "required": false,
+       "default": "''"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "chat": {
+   "import": "@zonacards/ui/chat",
+   "use": "Conversación / soporte",
+   "components": [
+    {
+     "selector": "zc-chat",
+     "class": "ChatComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "title",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "status",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "messages",
+       "type": "ChatMessage[]",
+       "required": false,
+       "default": "[]"
+      },
+      {
+       "name": "quick",
+       "type": "string[]",
+       "required": false,
+       "default": "[]"
+      },
+      {
+       "name": "typing",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [],
+     "outputs": [
+      {
+       "name": "send",
+       "type": "string"
+      },
+      {
+       "name": "human",
+       "type": "void"
+      },
+      {
+       "name": "openArticle",
+       "type": "ChatMessage"
+      }
+     ],
+     "methods": []
+    }
+   ]
+  },
+  "checkbox": {
+   "import": "@zonacards/ui/checkbox",
+   "use": "Selección múltiple o aceptación que se confirma al guardar",
+   "notFor": "Efecto inmediato: zc-switch",
+   "components": [
+    {
+     "selector": "zc-checkbox-group",
+     "class": "CheckboxGroupComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "label",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "options",
+       "type": "readonly CheckboxOption[]",
+       "required": false,
+       "default": "[]"
+      },
+      {
+       "name": "hint",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "error",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "required",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "orientation",
+       "type": "'vertical' | 'horizontal'",
+       "required": false,
+       "default": "'vertical'"
+      },
+      {
+       "name": "selectAllLabel",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Texto de \"Seleccionar todo\" (sin él no hay casilla padre)."
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": "readonly string[]"
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-checkbox",
+     "class": "CheckboxComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "description",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "invalid",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "name",
+       "type": "string | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "ariaLabel",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Sin texto visible (celdas de tabla): nombre accesible y fila compacta de 32 px."
+      }
+     ],
+     "models": [
+      {
+       "name": "checked",
+       "type": ""
+      },
+      {
+       "name": "indeterminate",
+       "type": ""
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "checkout": {
+   "import": "@zonacards/ui/checkout",
+   "use": "Flujo de compra: zc-checkout-steps (ng-template zcCheckoutStep) y zc-cart",
+   "components": [
+    {
+     "selector": "zc-cart",
+     "class": "CartComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "country",
+       "type": "CountryCode",
+       "required": true
+      },
+      {
+       "name": "discount",
+       "type": "",
+       "required": false,
+       "default": "0",
+       "doc": "Descuento de cupones (se limita al subtotal)."
+      },
+      {
+       "name": "fees",
+       "type": "readonly ZcCartFee[]",
+       "required": false,
+       "default": "[]"
+      }
+     ],
+     "models": [
+      {
+       "name": "lines",
+       "type": "ZcCartLine[]"
+      }
+     ],
+     "outputs": [
+      {
+       "name": "removed",
+       "type": "ZcCartLine"
+      }
+     ],
+     "methods": []
+    },
+    {
+     "selector": "ng-template[zcCheckoutStep]",
+     "class": "CheckoutStepDirective",
+     "kind": "directive",
+     "inputs": [
+      {
+       "name": "steps",
+       "type": "readonly ZcCheckoutStep[]",
+       "required": true
+      }
+     ],
+     "models": [
+      {
+       "name": "current",
+       "type": ""
+      }
+     ],
+     "outputs": [],
+     "methods": [
+      {
+       "name": "go",
+       "params": "i: number",
+       "doc": "Cambia de paso y lleva el foco a su título (lectores de pantalla oyen el paso nuevo)."
+      }
+     ]
+    },
+    {
+     "selector": "zc-checkout-steps",
+     "class": "CheckoutStepsComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "steps",
+       "type": "readonly ZcCheckoutStep[]",
+       "required": true
+      }
+     ],
+     "models": [
+      {
+       "name": "current",
+       "type": ""
+      }
+     ],
+     "outputs": [],
+     "methods": [
+      {
+       "name": "go",
+       "params": "i: number",
+       "doc": "Cambia de paso y lleva el foco a su título (lectores de pantalla oyen el paso nuevo)."
+      }
+     ]
+    }
+   ]
+  },
+  "chip": {
+   "import": "@zonacards/ui/chip",
+   "use": "Filtros activos, selección removible",
+   "notFor": "Estados: zc-badge",
+   "components": [
+    {
+     "selector": "zc-chip",
+     "class": "ChipComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "label",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "icon",
+       "type": "IconName | null",
+       "required": false,
+       "default": "null",
+       "doc": "Ícono decorativo antes del texto (chips de contexto: \"Actualizado hace 3 horas\")."
+      },
+      {
+       "name": "removable",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "selectable",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "invalid",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [
+      {
+       "name": "selected",
+       "type": ""
+      }
+     ],
+     "outputs": [
+      {
+       "name": "remove",
+       "type": "void"
+      }
+     ],
+     "methods": []
+    }
+   ]
+  },
+  "code-block": {
+   "import": "@zonacards/ui/code-block",
+   "use": "Código y JSON de solo lectura con resaltado, números de línea y copiar",
+   "notFor": "Edición de código",
+   "components": [
+    {
+     "selector": "zc-code-block",
+     "class": "CodeBlockComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "code",
+       "type": "string | object | null",
+       "required": true,
+       "doc": "Texto o un objeto (se formatea como JSON con 2 espacios)."
+      },
+      {
+       "name": "language",
+       "type": "ZcCodeLanguage",
+       "required": false,
+       "default": "'json'"
+      },
+      {
+       "name": "title",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "lineNumbers",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "wrap",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Salto de línea en vez de desplazamiento horizontal (logs largos)."
+      },
+      {
+       "name": "copyable",
+       "type": "",
+       "required": false,
+       "default": "true"
+      },
+      {
+       "name": "maxHeight",
+       "type": "string | null",
+       "required": false,
+       "default": "null",
+       "doc": "Alto máximo con desplazamiento (\"320px\"); por defecto sin límite."
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "color": {
+   "import": "@zonacards/ui/color",
+   "use": "Elegir color (zc-color-field, zc-color-picker) con contraste",
+   "components": [
+    {
+     "selector": "zc-color-field",
+     "class": "ColorFieldComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "against",
+       "type": "",
+       "required": false,
+       "default": "'#FFFFFF'",
+       "doc": "Color del texto que irá sobre este color (o del fondo sobre el que irá)."
+      },
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": ""
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-color-picker",
+     "class": "ColorPickerComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "palette",
+       "type": "",
+       "required": false,
+       "default": "BRAND_PALETTE"
+      },
+      {
+       "name": "footer",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": ""
+      }
+     ],
+     "outputs": [
+      {
+       "name": "applied",
+       "type": "string"
+      },
+      {
+       "name": "cancel",
+       "type": "void"
+      }
+     ],
+     "methods": [
+      {
+       "name": "apply",
+       "params": "",
+       "doc": "Guarda el color en recientes (máximo 8) y lo confirma."
+      }
+     ]
+    }
+   ]
+  },
+  "command-palette": {
+   "import": "@zonacards/ui/command-palette",
+   "use": "Búsqueda global Ctrl + K",
+   "components": [
+    {
+     "selector": "zc-command-palette",
+     "class": "CommandPaletteComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "commands",
+       "type": "ZcCommand[]",
+       "required": true
+      },
+      {
+       "name": "placeholder",
+       "type": "",
+       "required": false,
+       "default": "''"
+      }
+     ],
+     "models": [],
+     "outputs": [
+      {
+       "name": "run",
+       "type": "ZcCommand"
+      }
+     ],
+     "methods": []
+    }
+   ]
+  },
+  "commerce": {
+   "import": "@zonacards/ui/commerce",
+   "use": "zc-product-card, zc-cta-card, zc-help-card, zc-amount-picker, zc-coupon-field, zc-password-field, zc-password-rules",
+   "components": [
+    {
+     "selector": "zc-cta-card",
+     "class": "CtaCardComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "text",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "icon",
+       "type": "IconName",
+       "required": true
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-help-card",
+     "class": "HelpCardComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "text",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "icon",
+       "type": "IconName",
+       "required": false,
+       "default": "'s:headphones-round'"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-amount-picker",
+     "class": "AmountPickerComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "amounts",
+       "type": "number[]",
+       "required": true
+      },
+      {
+       "name": "soldOut",
+       "type": "number[]",
+       "required": false,
+       "default": "[]"
+      },
+      {
+       "name": "allowOther",
+       "type": "",
+       "required": false,
+       "default": "true"
+      },
+      {
+       "name": "min",
+       "type": "",
+       "required": false,
+       "default": "10"
+      },
+      {
+       "name": "max",
+       "type": "",
+       "required": false,
+       "default": "1000"
+      },
+      {
+       "name": "country",
+       "type": "CountryCode",
+       "required": false,
+       "default": "'pe'"
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": "number | null",
+       "doc": "Monto elegido; null si \"Otro\" está vacío."
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-coupon-field",
+     "class": "CouponFieldComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "validate",
+       "type": "(code: string) => Promise<CouponCheck>",
+       "required": true
+      },
+      {
+       "name": "subtotal",
+       "type": "",
+       "required": false,
+       "default": "0"
+      },
+      {
+       "name": "country",
+       "type": "CountryCode",
+       "required": false,
+       "default": "'pe'"
+      },
+      {
+       "name": "max",
+       "type": "",
+       "required": false,
+       "default": "3"
+      },
+      {
+       "name": "hint",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Texto de ayuda cuando no hay otro mensaje (ej. códigos de prueba)."
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": "Coupon[]"
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-password-field",
+     "class": "PasswordFieldComponent",
+     "kind": "component",
+     "inputs": [],
+     "models": [
+      {
+       "name": "value",
+       "type": ""
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-password-rules",
+     "class": "PasswordRulesComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "for",
+       "type": "PasswordFieldComponent",
+       "required": true
+      },
+      {
+       "name": "id",
+       "type": "",
+       "required": false,
+       "default": "`zc-pwr-${++seq}`"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-product-card",
+     "class": "ProductCardComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "name",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "brand",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "category",
+       "type": "",
+       "required": false,
+       "default": "'Gastronomía'"
+      },
+      {
+       "name": "description",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "price",
+       "type": "number",
+       "required": true
+      },
+      {
+       "name": "country",
+       "type": "CountryCode",
+       "required": true
+      },
+      {
+       "name": "image",
+       "type": "string | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "logo",
+       "type": "string | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "isNew",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [
+      {
+       "name": "favorite",
+       "type": ""
+      }
+     ],
+     "outputs": [
+      {
+       "name": "buy",
+       "type": "void"
+      }
+     ],
+     "methods": []
+    }
+   ]
+  },
+  "copy-button": {
+   "import": "@zonacards/ui/copy-button",
+   "use": "Copiar un ID, código o URL con confirmación",
+   "notFor": "Claves secretas: zc-secret-field",
+   "components": [
+    {
+     "selector": "zc-copy-button",
+     "class": "CopyButtonComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "value",
+       "type": "string",
+       "required": true,
+       "doc": "Texto que se copia."
+      },
+      {
+       "name": "label",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Nombre accesible (\"Copiar el número de pedido\"); por defecto \"Copiar\"."
+      },
+      {
+       "name": "showText",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "variant",
+       "type": "'ghost' | 'outline'",
+       "required": false,
+       "default": "'ghost'"
+      }
+     ],
+     "models": [],
+     "outputs": [
+      {
+       "name": "copied",
+       "type": "string"
+      },
+      {
+       "name": "failed",
+       "type": "void"
+      }
+     ],
+     "methods": []
+    }
+   ]
+  },
+  "core": {
+   "import": "@zonacards/ui/core",
+   "use": "Helpers sin UI: formatMoney, formatDate, formatRelative, formatPhone, zcValidators, fieldError, injectTranslate, injectMedia, COUNTRIES, toCsv/toXlsx/toPdf, máquinas de estado (canTransition, *_LOOK), validadores de RUC/NIT/RUT/RFC, zcScrollArea, ZcTranslocoLoader",
+   "components": [
+    {
+     "selector": "[zcScrollArea]",
+     "class": "ScrollAreaDirective",
+     "kind": "directive",
+     "inputs": [
+      {
+       "name": "zcScrollAreaFocusable",
+       "type": "",
+       "required": false,
+       "default": "true"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ],
+   "functions": [
+    {
+     "name": "minWidth",
+     "signature": "(bp: keyof typeof BREAKPOINT)",
+     "doc": "`(min-width: …px)` para un punto de quiebre."
+    },
+    {
+     "name": "belowWidth",
+     "signature": "(bp: keyof typeof BREAKPOINT)",
+     "doc": "`(max-width: …px)`: hasta justo antes del punto de quiebre."
+    },
+    {
+     "name": "cn",
+     "signature": "(...inputs: ClassValue[])",
+     "doc": "Une clases de Tailwind resolviendo conflictos (la última gana)."
+    },
+    {
+     "name": "rememberMenuTrigger",
+     "signature": "(el: HTMLElement)",
+     "doc": "zc-menu lo llama al elegir un ítem: su disparador es el destino de reserva del overlay que abra esa acción."
+    },
+    {
+     "name": "restoreFocus",
+     "signature": "(target: HTMLElement | null | undefined): boolean",
+     "doc": "Enfoca target si sigue en el documento; si no, el disparador del último menú. Devuelve si pudo enfocar algo."
+    },
+    {
+     "name": "fieldError",
+     "signature": "(control: AbstractControl, overrides: Record<string, string> = {}): Signal<string | null>",
+     "doc": "Mensaje de error de un control para <zc-field [error]>, en el idioma activo. Solo aparece después de salir del campo (touched) o al intentar enviar (markAllAsTouched). Cada clave de error se traduce desde \"validacion.<cl"
+    },
+    {
+     "name": "applyServerErrors",
+     "signature": "(form: AbstractControl, errors: ServerErrors): string[]",
+     "doc": "Pone los errores del servidor en sus controles (equivale a `validationErrors` del formulario de HeroUI): cada mensaje queda como error `server` del control (los campos anidados se nombran con punto, `direccion.calle`) y "
+    },
+    {
+     "name": "focusFirstInvalid",
+     "signature": "(root: ParentNode, frames = 8): Promise<HTMLElement | null>",
+     "doc": "Lleva el foco al primer campo con error dentro de `root` (en el orden de la pantalla) y lo muestra si estaba fuera de vista. El error y `aria-invalid` aparecen un instante después de la validación (los mensajes se arman "
+    },
+    {
+     "name": "mergeTranslations",
+     "signature": "(base: Translation, over: Translation): Translation",
+     "doc": "Combina traducciones en profundidad: las claves de `over` reemplazan a las de `base`."
+    },
+    {
+     "name": "rejectsInput",
+     "signature": "(e: InputEvent, allowed: RegExp): boolean",
+     "doc": "Filtro de caracteres al escribir o pegar (beforeinput). - Una tecla no permitida se bloquea. - Un texto pegado con caracteres mezclados (\"987-654-321\") entra y el componente lo limpia en (input). Devuelve true si había c"
+    },
+    {
+     "name": "injectLang",
+     "signature": "(): Signal<'es' | 'en'>",
+     "doc": "Idioma activo como signal ('es' | 'en'), para formatear fechas y montos con Intl."
+    },
+    {
+     "name": "injectTranslate",
+     "signature": "(): (key: string, params?: Record<string, unknown>) => string",
+     "doc": "translate() que se puede usar dentro de computed(): se recalcula al cambiar de idioma y al terminar de cargar las traducciones (sin esto, un computed evaluado antes de la carga se queda con la clave, ej. \"ui.codigoPais\")"
+    },
+    {
+     "name": "animateOut",
+     "signature": "(el: Element | null | undefined, frames: Keyframe[], duration: number, done: ()"
+    },
+    {
+     "name": "sheetOut",
+     "signature": "(sheet: Element | null | undefined, backdrop: Element | null | undefined, done: ()",
+     "doc": "Bottom sheet: baja hasta salir por el borde inferior; el scrim se desvanece a la vez."
+    },
+    {
+     "name": "drawerOut",
+     "signature": "(drawer: Element | null | undefined, backdrop: Element | null | undefined, done: ()",
+     "doc": "Drawer lateral: sale por la derecha."
+    },
+    {
+     "name": "modalOut",
+     "signature": "(modal: Element | null | undefined, backdrop: Element | null | undefined, done: ()",
+     "doc": "Modal: se desvanece y se achica apenas (inverso de su entrada)."
+    },
+    {
+     "name": "popoverOut",
+     "signature": "(panel: Element | null | undefined, done: ()",
+     "doc": "Popover y menú: se desvanecen hacia su ancla."
+    },
+    {
+     "name": "placeIndicator",
+     "signature": "(indicator: HTMLElement | null | undefined, active: HTMLElement | null | undefined, animate: boolean): void",
+     "doc": "Indicador deslizante (pestañas, control segmentado): lo lleva bajo el elemento activo con transform y ancho. La primera vez se coloca sin animar; después se desliza con la curva estándar."
+    },
+    {
+     "name": "injectMedia",
+     "signature": "(query: string): Signal<boolean>",
+     "doc": "Una media query como signal; se desuscribe al destruir el componente."
+    },
+    {
+     "name": "stripAccents",
+     "signature": "(s: string)"
+    },
+    {
+     "name": "normalizeHeader",
+     "signature": "(s: string)",
+     "doc": "Encabezado normalizado: sin tildes, sin «*», en minúsculas."
+    },
+    {
+     "name": "parseBulkDate",
+     "signature": "(s: string): string | null",
+     "doc": "Fecha AAAA-MM-DD, dd/mm/aaaa o número de serie de Excel → «AAAA-MM-DD» (o `null`)."
+    },
+    {
+     "name": "processMatrix",
+     "signature": "(columns: BulkColumn[], matrix: string[][], keyOf?: (v: BulkValues)",
+     "doc": "Procesa la matriz de una hoja. `keyOf` arma la llave que identifica cada fila (las repetidas se rechazan desde la segunda)."
+    },
+    {
+     "name": "parseCsv",
+     "signature": "(text: string): string[][]",
+     "doc": "Texto simple de un CSV (comillas dobles, coma o punto y coma como separador, BOM) → matriz de textos."
+    },
+    {
+     "name": "bulkTemplate",
+     "signature": "(columns: readonly BulkColumn[], l: BulkTemplateLabels): XlsxSheet[]",
+     "doc": "Plantilla descargable: hoja «Datos» (encabezados, con «*» en los obligatorios, y una fila de ejemplo) y hoja de instrucciones con qué escribir en cada columna. Se escribe con `toXlsxSheets`."
+    },
+    {
+     "name": "isHex",
+     "signature": "(v: string): boolean"
+    },
+    {
+     "name": "hexToRgb",
+     "signature": "(h: string): Rgb"
+    },
+    {
+     "name": "rgbToHex",
+     "signature": "(r: number, g: number, b: number): string"
+    },
+    {
+     "name": "rgbToHsv",
+     "signature": "(r: number, g: number, b: number): Hsv"
+    },
+    {
+     "name": "hsvToRgb",
+     "signature": "(h: number, s: number, v: number): Rgb"
+    },
+    {
+     "name": "hsvToHex",
+     "signature": "(h: number, s: number, v: number)"
+    },
+    {
+     "name": "hexToHsv",
+     "signature": "(hex: string): Hsv"
+    },
+    {
+     "name": "luminance",
+     "signature": "(hex: string): number",
+     "doc": "Luminancia relativa WCAG."
+    },
+    {
+     "name": "contrastRatio",
+     "signature": "(a: string, b: string): number",
+     "doc": "Contraste WCAG entre dos colores hexadecimales (1 a 21)."
+    },
+    {
+     "name": "contrastLevel",
+     "signature": "(r: number): ContrastLevel"
+    },
+    {
+     "name": "bestTextOn",
+     "signature": "(bg: string): '#FFFFFF' | '#000000'",
+     "doc": "Color de texto con mejor contraste sobre un fondo."
+    },
+    {
+     "name": "normalizeHexInput",
+     "signature": "(raw: string): string",
+     "doc": "Normaliza lo que se escribe en un campo hexadecimal: mayúsculas, # al inicio y solo dígitos hexadecimales."
+    },
+    {
+     "name": "countryByCode",
+     "signature": "(code: CountryCode): Country"
+    },
+    {
+     "name": "dialCountry",
+     "signature": "(code: string): DialCountry"
+    },
+    {
+     "name": "isScopeCountry",
+     "signature": "(code: string): code is CountryCode"
+    },
+    {
+     "name": "formatDate",
+     "signature": "(d: Date, style: DateStyle, o: DateFormatOptions = {}): string"
+    },
+    {
+     "name": "isIsoDate",
+     "signature": "(s: unknown): s is IsoDate"
+    },
+    {
+     "name": "isoToDate",
+     "signature": "(iso: IsoDate): Date",
+     "doc": "Medianoche UTC del día: úsala con formatDate(…, { timeZone: 'UTC' })."
+    },
+    {
+     "name": "todayIso",
+     "signature": "(timeZone = 'America/Lima', now: Date = new Date()",
+     "doc": "Hoy en la zona horaria del país de la operación."
+    },
+    {
+     "name": "addDays",
+     "signature": "(iso: IsoDate, n: number): IsoDate"
+    },
+    {
+     "name": "addMonths",
+     "signature": "(iso: IsoDate, n: number): IsoDate",
+     "doc": "Suma meses al primer día del mes (navegación del calendario)."
+    },
+    {
+     "name": "startOfMonth",
+     "signature": "(iso: IsoDate): IsoDate"
+    },
+    {
+     "name": "endOfMonth",
+     "signature": "(iso: IsoDate): IsoDate"
+    },
+    {
+     "name": "startOfWeek",
+     "signature": "(iso: IsoDate): IsoDate",
+     "doc": "Lunes de la semana del día."
+    },
+    {
+     "name": "daysInRange",
+     "signature": "(from: IsoDate, to: IsoDate): number",
+     "doc": "Días del rango contando ambos extremos."
+    },
+    {
+     "name": "sameMonth",
+     "signature": "(a: IsoDate, b: IsoDate)"
+    },
+    {
+     "name": "monthGrid",
+     "signature": "(month: IsoDate): IsoDate[]",
+     "doc": "42 días (6 semanas, de lunes a domingo) que cubren el mes."
+    },
+    {
+     "name": "maskDmy",
+     "signature": "(raw: string): string",
+     "doc": "Máscara dd/mm/aaaa mientras se escribe: solo dígitos y barras automáticas."
+    },
+    {
+     "name": "parseDmy",
+     "signature": "(s: string): IsoDate | null",
+     "doc": "\"dd/mm/aaaa\" → ISO, o null si el formato o la fecha no existen (31/02)."
+    },
+    {
+     "name": "formatDmy",
+     "signature": "(iso: IsoDate): string"
+    },
+    {
+     "name": "maskHm",
+     "signature": "(raw: string): string",
+     "doc": "Máscara hh:mm (24 h) mientras se escribe."
+    },
+    {
+     "name": "isValidHm",
+     "signature": "(s: string): boolean"
+    },
+    {
+     "name": "timeSlots",
+     "signature": "(from = '00:00', to = '23:30', step = 30): string[]",
+     "doc": "Horas cada `step` minutos entre dos horas (incluidas)."
+    },
+    {
+     "name": "formatRange",
+     "signature": "(a: Date, b: Date, o: DateFormatOptions = {}): string",
+     "doc": "Rango compacto: \"1–15 mar 2026\" (periodos, vigencias, filtros). Sin repetir mes ni año cuando coinciden."
+    },
+    {
+     "name": "formatRelative",
+     "signature": "(d: Date, now: Date = new Date()",
+     "doc": "\"hace 3 horas\", \"mañana\", \"dentro de 3 días\". Mostrar la fecha completa en tooltip."
+    },
+    {
+     "name": "toCsv",
+     "signature": "(rows: Rows): string"
+    },
+    {
+     "name": "crc32",
+     "signature": "(data: Uint8Array): number"
+    },
+    {
+     "name": "zipStore",
+     "signature": "(files: readonly { name: string; data: string }[]): Uint8Array<ArrayBuffer>",
+     "doc": "ZIP sin compresión (método 0): suficiente para un XLSX de pocas filas y sin dependencias."
+    },
+    {
+     "name": "toXlsxSheets",
+     "signature": "(sheets: readonly XlsxSheet[]): Uint8Array<ArrayBuffer>",
+     "doc": "Libro de Excel con una o más hojas (Office Open XML con cadenas en línea, ZIP sin compresión)."
+    },
+    {
+     "name": "toXlsx",
+     "signature": "(rows: Rows, sheetName = 'Datos'): Uint8Array<ArrayBuffer>",
+     "doc": "Libro de una sola hoja."
+    },
+    {
+     "name": "pdfTextWidth",
+     "signature": "(text: string, size: number, bold = false): number",
+     "doc": "Ancho en puntos de un texto a ese tamaño (la negrita se aproxima con un 6 % más). Las letras con tilde miden como su base."
+    },
+    {
+     "name": "toPdf",
+     "signature": "(rows: Rows, o: PdfOptions): Uint8Array<ArrayBuffer>"
+    },
+    {
+     "name": "exportFileName",
+     "signature": "(title: string, ext: string, isoDate: string): string",
+     "doc": "Nombre de archivo seguro: minúsculas, sin tildes, con fecha ISO. \"ventas-por-dia-2026-10-10.xlsx\"."
+    },
+    {
+     "name": "downloadBlob",
+     "signature": "(data: BlobPart, type: string, fileName: string)"
+    },
+    {
+     "name": "inflateRaw",
+     "signature": "(datos: Uint8Array): Uint8Array",
+     "doc": "Descomprime datos DEFLATE sin encabezado zlib (método 8 de los ZIP). Lanza `Error` si están dañados."
+    },
+    {
+     "name": "formatMoney",
+     "signature": "(amount: number, country: CountryCode, opts: MoneyOptions = {}): string",
+     "doc": "Monto completo con la moneda y los decimales del país."
+    },
+    {
+     "name": "formatMoneyWhole",
+     "signature": "(amount: number, country: CountryCode, opts: MoneyOptions = {}): string",
+     "doc": "Monto entero, sin decimales (chips de monto: \"S/ 50\")."
+    },
+    {
+     "name": "formatNumber",
+     "signature": "(n: number, country: CountryCode): string",
+     "doc": "Número con los separadores del país, sin moneda (\"1,000\")."
+    },
+    {
+     "name": "currencySymbol",
+     "signature": "(country: CountryCode, opts: MoneyOptions = {}): string",
+     "doc": "Moneda para el prefijo de un campo de monto: \"S/\", \"Bs\" o el código (\"CLP\") cuando el símbolo sería \"$\" (con 'auto')."
+    },
+    {
+     "name": "formatMoneyCompact",
+     "signature": "(amount: number, country: CountryCode, opts: MoneyOptions = {}): string",
+     "doc": "Monto abreviado (K, M, MM) con un decimal y el separador del país. Menos de 1.000 solo pierde los decimales. Nunca se usa en tablas, exportaciones ni documentos."
+    },
+    {
+     "name": "passwordChecks",
+     "signature": "(v: string): Record<PasswordRule, boolean>"
+    },
+    {
+     "name": "passwordScore",
+     "signature": "(v: string): 0 | 1 | 2 | 3 | 4",
+     "doc": "0 = sin evaluar (vacía) · 1 a 4 = baja, media, buena, alta."
+    },
+    {
+     "name": "formatPhone",
+     "signature": "(digits: string): string",
+     "doc": "Número nacional en grupos de 3 (\"987 654 321\")."
+    },
+    {
+     "name": "phoneDigits",
+     "signature": "(raw: string, country: string): string",
+     "doc": "Solo dígitos, recortado al largo del país."
+    },
+    {
+     "name": "isValidPhone",
+     "signature": "(country: string, digits: string): boolean"
+    },
+    {
+     "name": "formatPhoneIntl",
+     "signature": "(country: string, digits: string): string",
+     "doc": "Formato internacional para mostrar o enviar: \"+51 987 654 321\"."
+    },
+    {
+     "name": "nthOfMonth",
+     "signature": "(iso: IsoDate)",
+     "doc": "Semana del mes del día (0 = primera … 4 = quinta o última), para \"el segundo lunes\"."
+    },
+    {
+     "name": "recurInvalid",
+     "signature": "(r: RecurRule): 'days' | null",
+     "doc": "La regla no produce fechas (semanal sin días)."
+    },
+    {
+     "name": "occurrences",
+     "signature": "(r: RecurRule, start: IsoDate, max: number): IsoDate[]",
+     "doc": "Próximas fechas desde start (incluida) según la regla; como máximo max."
+    },
+    {
+     "name": "sortWeekdays",
+     "signature": "(days: number[])",
+     "doc": "Días ordenados de lunes a domingo (como se leen en la frase)."
+    },
+    {
+     "name": "isValidRucPe",
+     "signature": "(v: string): boolean",
+     "doc": "Perú · RUC: 11 dígitos, prefijo 10/15/16/17/20 y verificador módulo 11."
+    },
+    {
+     "name": "isValidRucEc",
+     "signature": "(v: string): boolean",
+     "doc": "Ecuador · RUC: 13 dígitos, provincia 01–24 o 30 y establecimiento 001 en adelante."
+    },
+    {
+     "name": "nitCheckDigit",
+     "signature": "(base: string): number",
+     "doc": "Colombia · NIT: 9 dígitos + verificador (módulo 11 con pesos primos de la DIAN)."
+    },
+    {
+     "name": "isValidNitCo",
+     "signature": "(v: string): boolean"
+    },
+    {
+     "name": "rutCheckDigit",
+     "signature": "(body: string): string",
+     "doc": "Chile · RUT: cuerpo de 7 u 8 dígitos y verificador módulo 11 (0–9 o K)."
+    },
+    {
+     "name": "isValidRutCl",
+     "signature": "(v: string): boolean"
+    },
+    {
+     "name": "isValidRfcMx",
+     "signature": "(v: string): boolean",
+     "doc": "México · RFC: 3 (moral) o 4 (física) letras, fecha AAMMDD válida y homoclave de 3."
+    },
+    {
+     "name": "columnIndex",
+     "signature": "(ref: string): number",
+     "doc": "Índice de columna (0 = A) de una referencia de celda («C12»)."
+    },
+    {
+     "name": "readXlsx",
+     "signature": "(data: ArrayBuffer | Uint8Array): SheetRead[]",
+     "doc": "Lee todas las hojas del libro. Lanza `InvalidWorkbookError` si el archivo no es un Excel válido."
+    },
+    {
+     "name": "serialToDate",
+     "signature": "(n: number): string",
+     "doc": "Fecha de un número de serie de Excel (días desde 1899-12-30) en formato AAAA-MM-DD."
+    }
+   ]
+  },
+  "count": {
+   "import": "@zonacards/ui/count",
+   "use": "Contador numérico pequeño (notificaciones, pestañas)",
+   "components": [
+    {
+     "selector": "zc-count",
+     "class": "CountComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "value",
+       "type": "number | string",
+       "required": false,
+       "default": "0"
+      },
+      {
+       "name": "variant",
+       "type": "'neutral' | 'danger' | 'dot'",
+       "required": false,
+       "default": "'neutral'"
+      },
+      {
+       "name": "label",
+       "type": "",
+       "required": false,
+       "default": "''"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "country-switcher": {
+   "import": "@zonacards/ui/country-switcher",
+   "use": "Cambiar país de operación",
+   "notFor": "Campo de país en formulario: zc-select",
+   "components": [
+    {
+     "selector": "zc-country-switcher",
+     "class": "CountrySwitcherComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "allowed",
+       "type": "readonly CountryCode[] | null",
+       "required": false,
+       "default": "null",
+       "doc": "Países del alcance del rol; null = todos."
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": "CountryCode"
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "dashboard": {
+   "import": "@zonacards/ui/dashboard",
+   "use": "Grilla de widgets reordenable (ng-template zcWidgetBody)",
+   "notFor": "Dashboard fijo simple: zc-dashboard-page",
+   "components": [
+    {
+     "selector": "ng-template[zcWidgetBody]",
+     "class": "WidgetBodyDirective",
+     "kind": "directive",
+     "inputs": [
+      {
+       "name": "catalog",
+       "type": "readonly ZcWidgetDef[]",
+       "required": true
+      },
+      {
+       "name": "defaults",
+       "type": "readonly string[]",
+       "required": true
+      },
+      {
+       "name": "viewActions",
+       "type": "((w: ZcWidget) => ZcMenuItem[]) | null",
+       "required": false,
+       "default": "(w: ZcWidget) => ZcMenuItem[]",
+       "doc": "Menú del widget fuera de la edición (acciones de la app); null o [] = sin menú."
+      }
+     ],
+     "models": [
+      {
+       "name": "layout",
+       "type": "ZcWidget[]"
+      }
+     ],
+     "outputs": [
+      {
+       "name": "saved",
+       "type": "ZcWidget[]"
+      },
+      {
+       "name": "widgetAction",
+       "type": "{ widget: ZcWidget; item: ZcMenuItem }"
+      }
+     ],
+     "methods": [
+      {
+       "name": "flexOf",
+       "params": "w: ZcWidget",
+       "doc": "Base de cada widget según las columnas (gap de 12 px); flex-grow con su proporción llena la fila."
+      },
+      {
+       "name": "resizeStart",
+       "params": "e: PointerEvent, w: ZcWidget",
+       "doc": "Esquina: arrastrar en horizontal cambia el ancho a 1, 2 o 4 columnas."
+      }
+     ]
+    },
+    {
+     "selector": "ng-template[zcWidgetAction]",
+     "class": "WidgetActionDirective",
+     "kind": "directive",
+     "inputs": [
+      {
+       "name": "catalog",
+       "type": "readonly ZcWidgetDef[]",
+       "required": true
+      },
+      {
+       "name": "defaults",
+       "type": "readonly string[]",
+       "required": true
+      },
+      {
+       "name": "viewActions",
+       "type": "((w: ZcWidget) => ZcMenuItem[]) | null",
+       "required": false,
+       "default": "(w: ZcWidget) => ZcMenuItem[]",
+       "doc": "Menú del widget fuera de la edición (acciones de la app); null o [] = sin menú."
+      }
+     ],
+     "models": [
+      {
+       "name": "layout",
+       "type": "ZcWidget[]"
+      }
+     ],
+     "outputs": [
+      {
+       "name": "saved",
+       "type": "ZcWidget[]"
+      },
+      {
+       "name": "widgetAction",
+       "type": "{ widget: ZcWidget; item: ZcMenuItem }"
+      }
+     ],
+     "methods": [
+      {
+       "name": "flexOf",
+       "params": "w: ZcWidget",
+       "doc": "Base de cada widget según las columnas (gap de 12 px); flex-grow con su proporción llena la fila."
+      },
+      {
+       "name": "resizeStart",
+       "params": "e: PointerEvent, w: ZcWidget",
+       "doc": "Esquina: arrastrar en horizontal cambia el ancho a 1, 2 o 4 columnas."
+      }
+     ]
+    },
+    {
+     "selector": "zc-dashboard-grid",
+     "class": "DashboardGridComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "catalog",
+       "type": "readonly ZcWidgetDef[]",
+       "required": true
+      },
+      {
+       "name": "defaults",
+       "type": "readonly string[]",
+       "required": true
+      },
+      {
+       "name": "viewActions",
+       "type": "((w: ZcWidget) => ZcMenuItem[]) | null",
+       "required": false,
+       "default": "(w: ZcWidget) => ZcMenuItem[]",
+       "doc": "Menú del widget fuera de la edición (acciones de la app); null o [] = sin menú."
+      }
+     ],
+     "models": [
+      {
+       "name": "layout",
+       "type": "ZcWidget[]"
+      }
+     ],
+     "outputs": [
+      {
+       "name": "saved",
+       "type": "ZcWidget[]"
+      },
+      {
+       "name": "widgetAction",
+       "type": "{ widget: ZcWidget; item: ZcMenuItem }"
+      }
+     ],
+     "methods": [
+      {
+       "name": "flexOf",
+       "params": "w: ZcWidget",
+       "doc": "Base de cada widget según las columnas (gap de 12 px); flex-grow con su proporción llena la fila."
+      },
+      {
+       "name": "resizeStart",
+       "params": "e: PointerEvent, w: ZcWidget",
+       "doc": "Esquina: arrastrar en horizontal cambia el ancho a 1, 2 o 4 columnas."
+      }
+     ]
+    }
+   ]
+  },
+  "date-field": {
+   "import": "@zonacards/ui/date-field",
+   "use": "Una fecha (ISO aaaa-mm-dd)",
+   "notFor": "Rango: zc-date-range",
+   "components": [
+    {
+     "selector": "zc-date-field",
+     "class": "DateFieldComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "min",
+       "type": "IsoDate | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "max",
+       "type": "IsoDate | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "unavailable",
+       "type": "((d: IsoDate) => boolean) | null",
+       "required": false,
+       "default": "(d: IsoDate) => boolean",
+       "doc": "Fechas que no se pueden elegir además de las que quedan fuera de [min, max]."
+      },
+      {
+       "name": "ariaLabel",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Nombre accesible si no tiene un zc-field que lo nombre (por ejemplo, dentro de zc-datetime-field)."
+      },
+      {
+       "name": "fieldLink",
+       "type": "",
+       "required": false,
+       "default": "true",
+       "doc": "false: no toma el id ni la ayuda del zc-field que lo contiene."
+      },
+      {
+       "name": "timeZone",
+       "type": "",
+       "required": false,
+       "default": "'America/Lima'",
+       "doc": "Zona horaria del país de la operación (define qué día es \"hoy\")."
+      },
+      {
+       "name": "shortcuts",
+       "type": "DateShortcut[] | null",
+       "required": false,
+       "default": "null",
+       "doc": "Atajos al pie del calendario; vacío para ocultarlos."
+      },
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "invalid",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": "IsoDate | string | null"
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "date-range": {
+   "import": "@zonacards/ui/date-range",
+   "use": "Rango de fechas con atajos",
+   "components": [
+    {
+     "selector": "zc-date-range",
+     "class": "DateRangeComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "placeholder",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "timeZone",
+       "type": "",
+       "required": false,
+       "default": "'America/Lima'"
+      },
+      {
+       "name": "allowFuture",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Por defecto no se eligen fechas futuras (reportes)."
+      },
+      {
+       "name": "maxDays",
+       "type": "number | null",
+       "required": false,
+       "default": "null",
+       "doc": "Largo máximo del periodo en días (estancia o reporte con tope): al elegir el inicio, lo que lo pasaría queda deshabilitado."
+      },
+      {
+       "name": "unavailable",
+       "type": "((d: IsoDate) => boolean) | null",
+       "required": false,
+       "default": "(d: IsoDate) => boolean",
+       "doc": "Fechas que no se pueden elegir; un periodo tampoco puede cruzarlas. Una función nueva cada vez que cambia la regla."
+      },
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "invalid",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": "DateRangeValue | null"
+      }
+     ],
+     "outputs": [],
+     "methods": [
+      {
+       "name": "presetOff",
+       "params": "p: RangePreset",
+       "doc": "Un periodo predefinido más largo que el tope no se puede elegir."
+      }
+     ]
+    }
+   ]
+  },
+  "datetime-field": {
+   "import": "@zonacards/ui/datetime-field",
+   "use": "Fecha y hora juntas en un solo campo (programar envíos, vencimientos con hora)",
+   "notFor": "Solo fecha: usa zc-date-field; solo hora: zc-time-field",
+   "components": [
+    {
+     "selector": "zc-datetime-field",
+     "class": "DateTimeFieldComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "min",
+       "type": "IsoDate | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "max",
+       "type": "IsoDate | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "unavailable",
+       "type": "((d: IsoDate) => boolean) | null",
+       "required": false,
+       "default": "(d: IsoDate) => boolean"
+      },
+      {
+       "name": "timeZone",
+       "type": "",
+       "required": false,
+       "default": "'America/Lima'"
+      },
+      {
+       "name": "timeFrom",
+       "type": "",
+       "required": false,
+       "default": "'00:00'",
+       "doc": "Horas que se ofrecen en la lista (la hora también se puede escribir)."
+      },
+      {
+       "name": "timeTo",
+       "type": "",
+       "required": false,
+       "default": "'23:30'"
+      },
+      {
+       "name": "step",
+       "type": "",
+       "required": false,
+       "default": "30"
+      },
+      {
+       "name": "ariaLabel",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Nombre accesible si no hay un zc-field que lo nombre."
+      },
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "invalid",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": "string | null",
+       "doc": "\"aaaa-mm-ddThh:mm\" o `null` mientras falte una parte."
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "delete-account": {
+   "import": "@zonacards/ui/delete-account",
+   "use": "Eliminar mi cuenta (lo exigen las tiendas de apps): consecuencias, código de 6 dígitos al correo, motivo opcional y solicitud abierta o rechazada. La app envía el código y registra",
+   "notFor": "Cerrar sesión o desactivar una cuenta de otro usuario (eso es una acción de administración)",
+   "components": [
+    {
+     "selector": "zc-delete-account",
+     "class": "DeleteAccountComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "request",
+       "type": "DeletionRequest | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "maskedEmail",
+       "type": "string | null",
+       "required": false,
+       "default": "null",
+       "doc": "Correo enmascarado (\"a•••@empresa.com\") una vez enviado el código; null antes."
+      },
+      {
+       "name": "sending",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "submitting",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "error",
+       "type": "string | null",
+       "required": false,
+       "default": "null",
+       "doc": "Error de la app (código inválido, sin red); se muestra en el campo del código."
+      },
+      {
+       "name": "consequences",
+       "type": "readonly string[] | null",
+       "required": false,
+       "default": "null",
+       "doc": "Consecuencias a mostrar; por defecto, las genéricas de la librería."
+      }
+     ],
+     "models": [],
+     "outputs": [
+      {
+       "name": "sendCode",
+       "type": "void"
+      },
+      {
+       "name": "submit",
+       "type": "DeletionSubmit"
+      },
+      {
+       "name": "back",
+       "type": "void"
+      }
+     ],
+     "methods": []
+    }
+   ]
+  },
+  "description-list": {
+   "import": "@zonacards/ui/description-list",
+   "use": "Pares etiqueta/valor en fichas de detalle",
+   "notFor": "Datos tabulares: zc-data-table",
+   "components": [
+    {
+     "selector": "zc-description-list",
+     "class": "DescriptionListComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "items",
+       "type": "ZcDescription[]",
+       "required": true
+      },
+      {
+       "name": "layout",
+       "type": "'grid' | 'rows'",
+       "required": false,
+       "default": "'grid'"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "email-editor": {
+   "import": "@zonacards/ui/email-editor",
+   "use": "Editor de correos por bloques",
+   "components": [
+    {
+     "selector": "zc-email-editor",
+     "class": "EmailEditorComponent",
+     "kind": "component",
+     "inputs": [],
+     "models": [
+      {
+       "name": "blocks",
+       "type": "ZcEmailBlock[]"
+      },
+      {
+       "name": "selected",
+       "type": "string | null"
+      }
+     ],
+     "outputs": [
+      {
+       "name": "test",
+       "type": "void"
+      }
+     ],
+     "methods": [
+      {
+       "name": "add",
+       "params": "type: ZcEmailBlockType",
+       "doc": "Agrega después del bloque elegido (o al final) y lo deja seleccionado."
+      }
+     ]
+    }
+   ]
+  },
+  "error-page": {
+   "import": "@zonacards/ui/error-page",
+   "use": "404, 403, 500 y errores de página completa",
+   "notFor": "Error de un bloque: zc-state",
+   "components": [
+    {
+     "selector": "zc-error-page",
+     "class": "ErrorPageComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "code",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "icon",
+       "type": "IconName",
+       "required": true
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "text",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "reference",
+       "type": "",
+       "required": false,
+       "default": "''"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "facets": {
+   "import": "@zonacards/ui/facets",
+   "use": "Filtros con conteos (facetas) en paneles",
+   "components": [
+    {
+     "selector": "zc-facets",
+     "class": "FacetsComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "count",
+       "type": "",
+       "required": false,
+       "default": "0"
+      }
+     ],
+     "models": [
+      {
+       "name": "open",
+       "type": ""
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-facet-group",
+     "class": "FacetGroupComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "count",
+       "type": "",
+       "required": false,
+       "default": "0"
+      }
+     ],
+     "models": [
+      {
+       "name": "open",
+       "type": ""
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-facet-options",
+     "class": "FacetOptionsComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "options",
+       "type": "readonly ZcFacetOption[]",
+       "required": true
+      },
+      {
+       "name": "searchable",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "searchLabel",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "visible",
+       "type": "",
+       "required": false,
+       "default": "5"
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": "string[]"
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "field": {
+   "import": "@zonacards/ui/field",
+   "use": "Envoltura de todo campo: label, hint, error, optional, counter. Con input[zcInput] o textarea[zcInput]",
+   "notFor": "Inputs sin etiqueta visible",
+   "components": [
+    {
+     "selector": "zc-field",
+     "class": "FieldComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "label",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "hint",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "error",
+       "type": "string | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "required",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "optional",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "info",
+       "type": "string | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "success",
+       "type": "string | null",
+       "required": false,
+       "default": "null",
+       "doc": "Confirmación en la misma línea del mensaje (\"Código válido (Luhn).\"), en verde con ícono."
+      },
+      {
+       "name": "counter",
+       "type": "string | null",
+       "required": false,
+       "default": "null",
+       "doc": "Contador a la derecha del mensaje (\"0/280\"), lo calcula la página."
+      },
+      {
+       "name": "reserve",
+       "type": "",
+       "required": false,
+       "default": "true",
+       "doc": "false: el mensaje vacío no reserva su línea (formularios de acceso, como .auth-card de index.html)."
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "input[zcInput], textarea[zcInput]",
+     "class": "InputDirective",
+     "kind": "directive",
+     "inputs": [],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "fieldset": {
+   "import": "@zonacards/ui/fieldset",
+   "use": "Agrupar campos relacionados con una leyenda (dirección, datos de contacto)",
+   "notFor": "Separar secciones largas de una página: usa un encabezado de sección",
+   "components": [
+    {
+     "selector": "zc-fieldset",
+     "class": "FieldsetComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "legend",
+       "type": "string",
+       "required": true,
+       "doc": "Título del grupo: obligatorio, porque sin él el grupo no tiene nombre para quien no lo ve."
+      },
+      {
+       "name": "description",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "bordered",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "file-upload": {
+   "import": "@zonacards/ui/file-upload",
+   "use": "Subir archivos con arrastre, progreso y validación",
+   "notFor": "Galería de imágenes: zc-image-gallery",
+   "components": [
+    {
+     "selector": "zc-file-upload",
+     "class": "FileUploadComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "accept",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Tipos aceptados como en <input accept>: \".xlsx,.csv\"."
+      },
+      {
+       "name": "maxMb",
+       "type": "",
+       "required": false,
+       "default": "5"
+      },
+      {
+       "name": "multiple",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "required": true,
+       "doc": "Nombre accesible de la zona: \"Subir archivo XLSX de contactos\"."
+      },
+      {
+       "name": "title",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Texto principal de la zona (desktop)."
+      },
+      {
+       "name": "hint",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Ayuda; por defecto, \"Solo .xlsx, hasta 5 MB.\""
+      }
+     ],
+     "models": [
+      {
+       "name": "items",
+       "type": "UploadItem[]"
+      }
+     ],
+     "outputs": [
+      {
+       "name": "added",
+       "type": "UploadAdded[]"
+      },
+      {
+       "name": "removed",
+       "type": "UploadItem"
+      },
+      {
+       "name": "downloadErrors",
+       "type": "UploadItem"
+      }
+     ],
+     "methods": []
+    }
+   ]
+  },
+  "flag": {
+   "import": "@zonacards/ui/flag",
+   "use": "Bandera de país",
+   "notFor": "Emojis de bandera",
+   "components": [
+    {
+     "selector": "zc-flag",
+     "class": "FlagComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "code",
+       "type": "CountryCode | string",
+       "required": true
+      },
+      {
+       "name": "size",
+       "type": "",
+       "required": false,
+       "default": "18"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "geo-map": {
+   "import": "@zonacards/ui/geo-map",
+   "use": "Mapa de calles con Leaflet: lugares, burbujas con cantidad y pin arrastrable (editable). Requiere leaflet y styles/geo-map.css",
+   "notFor": "Datos por país sin teselas: zc-map de charts",
+   "components": [
+    {
+     "selector": "zc-geo-map",
+     "class": "GeoMapComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "label",
+       "type": "string",
+       "required": true,
+       "doc": "Nombre accesible del mapa: \"Mapa de locales en Perú\"."
+      },
+      {
+       "name": "points",
+       "type": "readonly ZcGeoPoint[]",
+       "required": false,
+       "default": "[]"
+      },
+      {
+       "name": "unit",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Lo que se cuenta en las burbujas: \"locales\"."
+      },
+      {
+       "name": "editable",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Un solo pin (el primer punto) que se mueve; avisa por (picked)."
+      },
+      {
+       "name": "center",
+       "type": "[number, number]",
+       "required": false,
+       "default": "[-12.0464, -77.0428]",
+       "doc": "Centro cuando todavía no hay puntos (por defecto, Lima)."
+      },
+      {
+       "name": "tiles",
+       "type": "",
+       "required": false,
+       "default": "OSM_TILES",
+       "doc": "Servidor de teselas y su atribución (obligatoria). Para tráfico alto usa un proveedor propio o de pago."
+      },
+      {
+       "name": "attribution",
+       "type": "",
+       "required": false,
+       "default": "OSM_ATTRIBUTION"
+      }
+     ],
+     "models": [],
+     "outputs": [
+      {
+       "name": "picked",
+       "type": "{ lat: number; lng: number }"
+      }
+     ],
+     "methods": []
+    }
+   ]
+  },
+  "icon": {
+   "import": "@zonacards/ui/icon",
+   "use": "Íconos: name=\"s:…\" (Solar), \"s:…-bold\" (activo), \"l:…\" (Lucide de respaldo)",
+   "notFor": "@ng-icons, SVG sueltos, emojis",
+   "components": [
+    {
+     "selector": "zc-icon",
+     "class": "IconComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "name",
+       "type": "IconName",
+       "required": true
+      },
+      {
+       "name": "size",
+       "type": "16 | 20 | 24 | 32",
+       "required": false,
+       "default": "20"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "image-gallery": {
+   "import": "@zonacards/ui/image-gallery",
+   "use": "Galería con subida, orden y validación",
+   "components": [
+    {
+     "selector": "zc-image-gallery",
+     "class": "ImageGalleryComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "max",
+       "type": "",
+       "required": false,
+       "default": "8"
+      },
+      {
+       "name": "maxBytes",
+       "type": "",
+       "required": false,
+       "default": "3 * 1024 * 1024"
+      },
+      {
+       "name": "minWidth",
+       "type": "",
+       "required": false,
+       "default": "800"
+      },
+      {
+       "name": "minHeight",
+       "type": "",
+       "required": false,
+       "default": "600"
+      },
+      {
+       "name": "uploader",
+       "type": "ZcUploader",
+       "required": false,
+       "default": "fakeUpload"
+      }
+     ],
+     "models": [
+      {
+       "name": "images",
+       "type": "ZcGalleryImage[]"
+      }
+     ],
+     "outputs": [],
+     "methods": [
+      {
+       "name": "add",
+       "params": "files: FileList | File[]",
+       "doc": "Valida tipo y peso al instante, medidas al leer la imagen, y sube las válidas mostrando el avance."
+      },
+      {
+       "name": "validate",
+       "params": "",
+       "doc": "Antes de guardar: imágenes sin texto alternativo o con error. Enfoca el primer campo vacío."
+      }
+     ]
+    }
+   ]
+  },
+  "input-group": {
+   "import": "@zonacards/ui/input-group",
+   "use": "Input con prefijo/sufijo/botón",
+   "notFor": "Campos con su propio componente (money, phone…)",
+   "components": [
+    {
+     "selector": "zc-input-group",
+     "class": "InputGroupComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "prefixIcon",
+       "type": "IconName | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "prefixText",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "revealable",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "valid",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "intro": {
+   "import": "@zonacards/ui/intro",
+   "use": "Introducción a pantalla completa de la primera vez (diapositivas con Saltar, Continuar y Empezar) y puntos de avance reutilizables",
+   "notFor": "Una lista de tareas de inicio: zc-onboarding",
+   "components": [
+    {
+     "selector": "zc-step-dots",
+     "class": "StepDotsComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "total",
+       "type": "number",
+       "required": true
+      }
+     ],
+     "models": [
+      {
+       "name": "current",
+       "type": "",
+       "doc": "Paso actual desde 0."
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-intro-slides",
+     "class": "IntroSlidesComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "slides",
+       "type": "readonly IntroSlide[]",
+       "required": true
+      }
+     ],
+     "models": [
+      {
+       "name": "index",
+       "type": ""
+      }
+     ],
+     "outputs": [
+      {
+       "name": "finished",
+       "type": "void"
+      },
+      {
+       "name": "skipped",
+       "type": "void"
+      }
+     ],
+     "methods": []
+    }
+   ]
+  },
+  "kanban": {
+   "import": "@zonacards/ui/kanban",
+   "use": "Tablero por columnas (ng-template zcKanbanCard)",
+   "components": [
+    {
+     "selector": "ng-template[zcKanbanCard]",
+     "class": "KanbanCardDirective",
+     "kind": "directive",
+     "inputs": [
+      {
+       "name": "columns",
+       "type": "readonly ZcKanbanColumn[]",
+       "required": true
+      },
+      {
+       "name": "cardId",
+       "type": "(c: T) => string",
+       "required": true
+      },
+      {
+       "name": "cardLabel",
+       "type": "(c: T) => string",
+       "required": true
+      }
+     ],
+     "models": [
+      {
+       "name": "board",
+       "type": "ZcKanbanBoard<T>"
+      }
+     ],
+     "outputs": [],
+     "methods": [
+      {
+       "name": "move",
+       "params": "card: T, col: string, idx?: number",
+       "doc": "Mueve a la columna y posición indicadas (sin posición: al final), avisa si supera el límite y lo anuncia."
+      }
+     ]
+    },
+    {
+     "selector": "zc-kanban",
+     "class": "KanbanComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "columns",
+       "type": "readonly ZcKanbanColumn[]",
+       "required": true
+      },
+      {
+       "name": "cardId",
+       "type": "(c: T) => string",
+       "required": true
+      },
+      {
+       "name": "cardLabel",
+       "type": "(c: T) => string",
+       "required": true
+      }
+     ],
+     "models": [
+      {
+       "name": "board",
+       "type": "ZcKanbanBoard<T>"
+      }
+     ],
+     "outputs": [],
+     "methods": [
+      {
+       "name": "move",
+       "params": "card: T, col: string, idx?: number",
+       "doc": "Mueve a la columna y posición indicadas (sin posición: al final), avisa si supera el límite y lo anuncia."
+      }
+     ]
+    }
+   ]
+  },
+  "kpi": {
+   "import": "@zonacards/ui/kpi",
+   "use": "Métrica con delta y [trend]; [filter] la vuelve filtro clickeable",
+   "components": [
+    {
+     "selector": "zc-kpi",
+     "class": "KpiComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "label",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "value",
+       "type": "string | number",
+       "required": true
+      },
+      {
+       "name": "icon",
+       "type": "IconName | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "delta",
+       "type": "number | null",
+       "required": false,
+       "default": "null",
+       "doc": "Variación porcentual (8.2 = +8,2 %)."
+      },
+      {
+       "name": "deltaLabel",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "trend",
+       "type": "readonly number[] | null",
+       "required": false,
+       "default": "null",
+       "doc": "Serie del sparkline (KPI con tendencia de Cards): la variación pasa a píldora y la línea va a la derecha."
+      },
+      {
+       "name": "invert",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Si subir es malo (por vencer, errores), el color se invierte."
+      },
+      {
+       "name": "filter",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [
+      {
+       "name": "pressed",
+       "type": ""
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "legal": {
+   "import": "@zonacards/ui/legal",
+   "use": "Términos o privacidad en una hoja (versión, esqueleto, error con Reintentar) y la caja de consentimiento con casilla, enlaces y chip \"Términos aceptados\"",
+   "notFor": "Un modal cualquiera: zc-modal",
+   "components": [
+    {
+     "selector": "zc-legal-sheet",
+     "class": "LegalSheetComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "document",
+       "type": "LegalDocument | null",
+       "required": false,
+       "default": "null",
+       "doc": "Documento cargado; null mientras carga o si falló."
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "required": true,
+       "doc": "Título mientras el documento no llega (\"Términos y condiciones\")."
+      },
+      {
+       "name": "loading",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "error",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "confirmLabel",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Texto del botón del pie; por defecto \"Entendido\"."
+      }
+     ],
+     "models": [
+      {
+       "name": "open",
+       "type": ""
+      }
+     ],
+     "outputs": [
+      {
+       "name": "confirm",
+       "type": "void"
+      },
+      {
+       "name": "retry",
+       "type": "void"
+      }
+     ],
+     "methods": []
+    },
+    {
+     "selector": "zc-legal-consent",
+     "class": "LegalConsentComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "error",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [
+      {
+       "name": "checked",
+       "type": ""
+      }
+     ],
+     "outputs": [
+      {
+       "name": "openTerms",
+       "type": "void"
+      },
+      {
+       "name": "openPrivacy",
+       "type": "void"
+      }
+     ],
+     "methods": []
+    }
+   ]
+  },
+  "listbox": {
+   "import": "@zonacards/ui/listbox",
+   "use": "Lista seleccionable siempre visible",
+   "notFor": "Desplegable: zc-select",
+   "components": [
+    {
+     "selector": "zc-listbox",
+     "class": "ListboxComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "options",
+       "type": "readonly ZcOption<T>[]",
+       "required": true
+      },
+      {
+       "name": "listId",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "isSelected",
+       "type": "(o: ZcOption<T>) => boolean",
+       "required": false,
+       "default": "o: ZcOption<T>"
+      },
+      {
+       "name": "multiple",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "query",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Texto buscado, para resaltar la coincidencia."
+      },
+      {
+       "name": "emptyText",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "label",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "focusable",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Sin buscador, la lista recibe el foco y maneja el teclado."
+      },
+      {
+       "name": "fill",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Ocupa el alto disponible (sheet y subpantalla)."
+      }
+     ],
+     "models": [
+      {
+       "name": "active",
+       "type": ""
+      }
+     ],
+     "outputs": [
+      {
+       "name": "pick",
+       "type": "ZcOption<T>"
+      }
+     ],
+     "methods": [
+      {
+       "name": "typeahead",
+       "params": "char: string",
+       "doc": "Escribir para saltar: busca la siguiente opción que empieza con lo tecleado."
+      },
+      {
+       "name": "handleKey",
+       "params": "e: KeyboardEvent, opts: { space?: boolean; typeahead?: boolean } = { space: true, typeahead: true }",
+       "doc": "Teclado compartido por la lista y por el buscador. Devuelve true si lo manejó (no usar directo en un listener de template)."
+      }
+     ]
+    }
+   ]
+  },
+  "location-picker": {
+   "import": "@zonacards/ui/location-picker",
+   "use": "Punto exacto en el mapa (dirección de entrega, local): pin que se arrastra o se coloca con un clic, latitud y longitud escritas y \"Usar mi ubicación\". `[center]` lo centra mientras no hay punto",
+   "notFor": "Mostrar lugares o datos por país: zc-geo-map o zc-map",
+   "components": [
+    {
+     "selector": "zc-location-picker",
+     "class": "LocationPickerComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "label",
+       "type": "string",
+       "required": true,
+       "doc": "Nombre accesible del mapa y título del bloque."
+      },
+      {
+       "name": "center",
+       "type": "[number, number]",
+       "required": false,
+       "default": "[-12.0464, -77.0428]",
+       "doc": "Centro del mapa mientras no hay punto: [latitud, longitud]. Por defecto, Lima."
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": "ZcLatLng | null",
+       "doc": "Punto elegido (latitud y longitud) o null."
+      }
+     ],
+     "outputs": [],
+     "methods": [
+      {
+       "name": "set",
+       "params": "p: ZcLatLng",
+       "doc": "Lo que emite el mapa: se redondea, se valida y se refleja en las cajas."
+      }
+     ]
+    }
+   ]
+  },
+  "logo": {
+   "import": "@zonacards/ui/logo",
+   "use": "Logos de terceros y medios de pago",
+   "components": [
+    {
+     "selector": "zc-logo",
+     "class": "LogoComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "name",
+       "type": "LogoName | string",
+       "required": true
+      },
+      {
+       "name": "size",
+       "type": "",
+       "required": false,
+       "default": "24"
+      },
+      {
+       "name": "mono",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "label",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "menu": {
+   "import": "@zonacards/ui/menu",
+   "use": "Menú de acciones (kebab) u orden: [items]; popover en desktop, sheet en móvil. Menú contextual: trigger=\"none\" + [zcContextMenu]",
+   "notFor": "Navegación principal: zc-sidebar",
+   "components": [
+    {
+     "selector": "[zcContextMenu]",
+     "class": "ContextMenuDirective",
+     "kind": "directive",
+     "inputs": [
+      {
+       "name": "zcContextMenu",
+       "type": "MenuComponent",
+       "required": true
+      },
+      {
+       "name": "zcContextMenuEnabled",
+       "type": "",
+       "required": false,
+       "default": "true",
+       "doc": "false lo desactiva (por ejemplo, sin acciones disponibles)."
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-menu",
+     "class": "MenuComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "items",
+       "type": "readonly ZcMenuItem[]",
+       "required": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "required": true,
+       "doc": "Nombre accesible del botón y título del sheet: \"Acciones del lote #02829\"."
+      },
+      {
+       "name": "triggerText",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Con texto, el disparador es un botón \"Más acciones ⌄\" en vez del kebab."
+      },
+      {
+       "name": "triggerVariant",
+       "type": "'ghost' | 'outline'",
+       "required": false,
+       "default": "'ghost'"
+      },
+      {
+       "name": "dense",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Kebab de 36 px (44 en táctil) para tarjetas y filas densas."
+      },
+      {
+       "name": "triggerIcon",
+       "type": "IconName",
+       "required": false,
+       "default": "'s:menu-dots-vertical-bold'",
+       "doc": "Ícono del disparador sin texto: kebab vertical Bold por defecto; \"Descargar\" en gráficos."
+      },
+      {
+       "name": "tooltip",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Tooltip del disparador de solo ícono (obligatorio si el ícono no es el kebab)."
+      },
+      {
+       "name": "leadIcon",
+       "type": "IconName | null",
+       "required": false,
+       "default": "null",
+       "doc": "Ícono antes del texto del disparador (idioma: globo + \"ES\"); con él no se muestra la flecha."
+      },
+      {
+       "name": "trigger",
+       "type": "'button' | 'none'",
+       "required": false,
+       "default": "'button'",
+       "doc": "'none': sin botón propio; lo abre un área con [zcContextMenu] (clic derecho, tecla Menú o Mayús+F10, presión larga en táctil)."
+      }
+     ],
+     "models": [],
+     "outputs": [
+      {
+       "name": "select",
+       "type": "ZcMenuItem"
+      }
+     ],
+     "methods": [
+      {
+       "name": "openAt",
+       "params": "point: { x: number; y: number }, origin: HTMLElement",
+       "doc": "Abre el menú en un punto de la pantalla (menú contextual); origin recibe el foco al cerrar."
+      }
+     ]
+    }
+   ]
+  },
+  "mfa-setup": {
+   "import": "@zonacards/ui/mfa-setup",
+   "use": "Enrolamiento del segundo factor: QR del servidor, clave manual, verificación del código y códigos de recuperación",
+   "notFor": "Pedir el código al iniciar sesión: zc-auth",
+   "components": [
+    {
+     "selector": "zc-mfa-setup",
+     "class": "MfaSetupComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "qrImage",
+       "type": "string",
+       "required": true,
+       "doc": "QR del servidor como data URI o URL (otpauth://… ya dibujado)."
+      },
+      {
+       "name": "secret",
+       "type": "string",
+       "required": true,
+       "doc": "Clave en Base32 para escribirla a mano."
+      },
+      {
+       "name": "account",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Cuenta que se enrola (\"Zonacards · ana@empresa.com\")."
+      },
+      {
+       "name": "verify",
+       "type": "(code: string) => Promise<boolean>",
+       "required": true,
+       "doc": "Valida el código: true si es correcto. Una promesa rechazada muestra el aviso de error de conexión."
+      },
+      {
+       "name": "recoveryCodes",
+       "type": "readonly string[]",
+       "required": false,
+       "default": "[]",
+       "doc": "Códigos de recuperación (opcional): con ellos se agrega el paso 3."
+      },
+      {
+       "name": "fileName",
+       "type": "",
+       "required": false,
+       "default": "'codigos-recuperacion'",
+       "doc": "Nombre del archivo de códigos (sin extensión)."
+      },
+      {
+       "name": "headingLevel",
+       "type": "1 | 2 | 3 | 4",
+       "required": false,
+       "default": "2"
+      }
+     ],
+     "models": [],
+     "outputs": [
+      {
+       "name": "finished",
+       "type": "void",
+       "doc": "Código verificado (y códigos guardados si los hay)."
+      }
+     ],
+     "methods": [
+      {
+       "name": "go",
+       "params": "s: Step",
+       "doc": "Cambia de paso y lleva el foco al título (se anuncia la pantalla nueva)."
+      }
+     ]
+    }
+   ]
+  },
+  "misc": {
+   "import": "@zonacards/ui/misc",
+   "use": "kbd[zcKbd], zc-separator, [zcButtonGroup], zc-close-button, a[zcLink]",
+   "components": [
+    {
+     "selector": "kbd[zcKbd]",
+     "class": "KbdDirective",
+     "kind": "directive",
+     "inputs": [
+      {
+       "name": "orientation",
+       "type": "'horizontal' | 'vertical'",
+       "required": false,
+       "default": "'horizontal'"
+      },
+      {
+       "name": "decorative",
+       "type": "",
+       "required": false,
+       "default": "true"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-separator",
+     "class": "SeparatorComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "orientation",
+       "type": "'horizontal' | 'vertical'",
+       "required": false,
+       "default": "'horizontal'"
+      },
+      {
+       "name": "decorative",
+       "type": "",
+       "required": false,
+       "default": "true"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "[zcButtonGroup]",
+     "class": "ButtonGroupDirective",
+     "kind": "directive",
+     "inputs": [
+      {
+       "name": "label",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-close-button",
+     "class": "CloseButtonComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "label",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "a[zcLink], button[zcLink]",
+     "class": "LinkComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "external",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Con <a>: abre en otra pestaña y lo anuncia. Con <button>: solo el ícono (la acción la define la página)."
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "mobile": {
+   "import": "@zonacards/ui/mobile",
+   "use": "App móvil: zc-mobile-bar, zc-bottom-nav, zc-system-banner, zc-pull-refresh, zc-swipe-item, zc-pin-pad, zc-permission-prompt, zc-push-preview",
+   "components": [
+    {
+     "selector": "zc-mobile-bar",
+     "class": "MobileBarComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "subtitle",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "back",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [],
+     "outputs": [
+      {
+       "name": "backClick",
+       "type": "void"
+      }
+     ],
+     "methods": []
+    },
+    {
+     "selector": "zc-bottom-nav",
+     "class": "BottomNavComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "items",
+       "type": "readonly ZcBottomNavItem[]",
+       "required": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "models": [
+      {
+       "name": "current",
+       "type": "string | null"
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-system-banner",
+     "class": "SystemBannerComponent",
+     "kind": "component",
+     "inputs": [],
+     "models": [
+      {
+       "name": "busy",
+       "type": ""
+      }
+     ],
+     "outputs": [
+      {
+       "name": "refresh",
+       "type": "void",
+       "doc": "La página actualiza y llama a done() (o pone [busy] en false)."
+      }
+     ],
+     "methods": []
+    },
+    {
+     "selector": "zc-pull-refresh",
+     "class": "PullRefreshComponent",
+     "kind": "component",
+     "inputs": [],
+     "models": [
+      {
+       "name": "busy",
+       "type": ""
+      }
+     ],
+     "outputs": [
+      {
+       "name": "refresh",
+       "type": "void",
+       "doc": "La página actualiza y llama a done() (o pone [busy] en false)."
+      }
+     ],
+     "methods": []
+    },
+    {
+     "selector": "zc-swipe-item",
+     "class": "SwipeItemComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "actions",
+       "type": "readonly ZcSwipeAction[]",
+       "required": true
+      },
+      {
+       "name": "menuLabel",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "models": [],
+     "outputs": [
+      {
+       "name": "action",
+       "type": "string"
+      }
+     ],
+     "methods": []
+    },
+    {
+     "selector": "zc-pin-pad",
+     "class": "PinPadComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "length",
+       "type": "",
+       "required": false,
+       "default": "4"
+      },
+      {
+       "name": "error",
+       "type": "string | null",
+       "required": false,
+       "default": "null"
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": ""
+      }
+     ],
+     "outputs": [
+      {
+       "name": "complete",
+       "type": "string"
+      },
+      {
+       "name": "biometric",
+       "type": "void"
+      }
+     ],
+     "methods": [
+      {
+       "name": "reject",
+       "params": "",
+       "doc": "La página llama a reject() si el PIN es incorrecto: vibra, tiembla y se limpia."
+      }
+     ]
+    },
+    {
+     "selector": "zc-permission-prompt",
+     "class": "PermissionPromptComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "icon",
+       "type": "IconName",
+       "required": true
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "text",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "tone",
+       "type": "'info' | 'warning'",
+       "required": false,
+       "default": "'info'"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-push-preview",
+     "class": "PushPreviewComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "app",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "time",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "text",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "money": {
+   "import": "@zonacards/ui/money",
+   "use": "Mostrar montos (abreviados con tooltip)",
+   "notFor": "Dentro de un botón: usa formatMoney()",
+   "components": [
+    {
+     "selector": "zc-money",
+     "class": "MoneyComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "amount",
+       "type": "number",
+       "required": true
+      },
+      {
+       "name": "country",
+       "type": "CountryCode",
+       "required": true
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "money-field": {
+   "import": "@zonacards/ui/money-field",
+   "use": "Ingresar montos con moneda del país",
+   "notFor": "type=\"number\"",
+   "components": [
+    {
+     "selector": "zc-money-field",
+     "class": "MoneyFieldComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "country",
+       "type": "CountryCode",
+       "required": true
+      },
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "invalid",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "display",
+       "type": "MoneyDisplay",
+       "required": false,
+       "default": "'auto'",
+       "doc": "Prefijo de la moneda: 'auto' escribe el código cuando el símbolo sería \"$\" (\"CLP\"); \"S/\" y \"Bs\" quedan igual."
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": "number | null"
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "notifications": {
+   "import": "@zonacards/ui/notifications",
+   "use": "Centro de notificaciones",
+   "components": [
+    {
+     "selector": "zc-notifications",
+     "class": "NotificationsComponent",
+     "kind": "component",
+     "inputs": [],
+     "models": [
+      {
+       "name": "items",
+       "type": "ZcNotification[]"
+      }
+     ],
+     "outputs": [
+      {
+       "name": "open",
+       "type": "ZcNotification"
+      },
+      {
+       "name": "seeAll",
+       "type": "void"
+      }
+     ],
+     "methods": []
+    }
+   ]
+  },
+  "number-field": {
+   "import": "@zonacards/ui/number-field",
+   "use": "Cantidades con stepper",
+   "notFor": "Montos: zc-money-field",
+   "components": [
+    {
+     "selector": "zc-number-field",
+     "class": "NumberFieldComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "min",
+       "type": "",
+       "required": false,
+       "default": "0"
+      },
+      {
+       "name": "max",
+       "type": "",
+       "required": false,
+       "default": "Number.MAX_SAFE_INTEGER"
+      },
+      {
+       "name": "step",
+       "type": "",
+       "required": false,
+       "default": "1"
+      },
+      {
+       "name": "decimals",
+       "type": "",
+       "required": false,
+       "default": "0",
+       "doc": "Decimales permitidos (0 = enteros)."
+      },
+      {
+       "name": "suffix",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Unidad después del número (\"%\", \"días\"); se anuncia con el valor."
+      },
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "invalid",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "ariaLabel",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Nombre sin zc-field (celda de una tabla editable: \"Cantidad de la fila 2\")."
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": "number | null"
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "offline-banner": {
+   "import": "@zonacards/ui/offline-banner",
+   "use": "Aviso sin conexión",
+   "components": [
+    {
+     "selector": "zc-offline-banner",
+     "class": "OfflineBannerComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "pending",
+       "type": "",
+       "required": false,
+       "default": "0"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "otp": {
+   "import": "@zonacards/ui/otp",
+   "use": "Código de verificación por dígitos",
+   "components": [
+    {
+     "selector": "zc-otp",
+     "class": "OtpComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "length",
+       "type": "",
+       "required": false,
+       "default": "6"
+      },
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "state",
+       "type": "'valid' | 'invalid' | null",
+       "required": false,
+       "default": "null"
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": ""
+      }
+     ],
+     "outputs": [
+      {
+       "name": "complete",
+       "type": "string",
+       "doc": "Emite el código al completar todos los dígitos."
+      }
+     ],
+     "methods": []
+    }
+   ]
+  },
+  "overlay": {
+   "import": "@zonacards/ui/overlay",
+   "use": "zc-modal (formulario corto, confirmación), zc-drawer (detalle lateral, filtros; sheet en móvil), zc-alert-dialog (destructivo, con confirmWord). Pie en <div zcOverlayFooter>",
+   "notFor": "Sheet sobre sheet, <dialog> propio",
+   "components": [
+    {
+     "selector": "zc-alert-dialog",
+     "class": "AlertDialogComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "text",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Consecuencia en una frase: qué pasa y qué no se puede deshacer."
+      },
+      {
+       "name": "reasonLabel",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Etiqueta del motivo (\"Motivo\"); vacío = sin motivo."
+      },
+      {
+       "name": "reasonPlaceholder",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "reasonMin",
+       "type": "",
+       "required": false,
+       "default": "5"
+      },
+      {
+       "name": "confirmWord",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Palabra a escribir para confirmar (acciones masivas): \"ANULAR\"."
+      },
+      {
+       "name": "confirmLabel",
+       "type": "string",
+       "required": true,
+       "doc": "Verbo + objeto: \"Solicitar anulación\"."
+      },
+      {
+       "name": "cancelLabel",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "confirmVariant",
+       "type": "'danger' | 'primary'",
+       "required": false,
+       "default": "'danger'",
+       "doc": "danger (por defecto) para destruir o anular; primary para confirmaciones irreversibles que no destruyen (aprobar, enviar, cerrar el periodo)."
+      },
+      {
+       "name": "busy",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [
+      {
+       "name": "open",
+       "type": ""
+      }
+     ],
+     "outputs": [
+      {
+       "name": "confirm",
+       "type": "AlertDialogResult"
+      }
+     ],
+     "methods": []
+    },
+    {
+     "selector": "zc-modal, zc-drawer",
+     "class": "OverlayComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "subtitle",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "size",
+       "type": "'md' | 'lg'",
+       "required": false,
+       "default": "'md'",
+       "doc": "Ancho del modal en desktop: md 520 px (por defecto), lg 760 px (imagen, vista previa)."
+      },
+      {
+       "name": "dialogRole",
+       "type": "'dialog' | 'alertdialog'",
+       "required": false,
+       "default": "'dialog'",
+       "doc": "alertdialog para confirmaciones (zc-alert-dialog). No se llama role: un atributo estático quedaría también en el host oculto."
+      },
+      {
+       "name": "closable",
+       "type": "",
+       "required": false,
+       "default": "true",
+       "doc": "Botón X en el encabezado."
+      },
+      {
+       "name": "dismissible",
+       "type": "",
+       "required": false,
+       "default": "true",
+       "doc": "Tocar el scrim cierra (en un alert dialog no: la decisión se toma con sus botones)."
+      },
+      {
+       "name": "busy",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Mientras hay una acción en curso no se cierra (evita perder el resultado o enviar dos veces)."
+      }
+     ],
+     "models": [
+      {
+       "name": "open",
+       "type": ""
+      }
+     ],
+     "outputs": [
+      {
+       "name": "closed",
+       "type": "void"
+      }
+     ],
+     "methods": [
+      {
+       "name": "dragStart",
+       "params": "e: PointerEvent",
+       "doc": "Bottom sheet: deslizar hacia abajo desde el asa o el encabezado cierra (más de 80 px)."
+      }
+     ]
+    }
+   ]
+  },
+  "page-header": {
+   "import": "@zonacards/ui/page-header",
+   "use": "Encabezado de página: title, subtitle, [crumbs], acciones proyectadas",
+   "components": [
+    {
+     "selector": "zc-page-header",
+     "class": "PageHeaderComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "subtitle",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Conteo o descripción breve: \"144 de 1.240 lotes\"."
+      },
+      {
+       "name": "crumbs",
+       "type": "readonly Crumb[]",
+       "required": false,
+       "default": "[]"
+      },
+      {
+       "name": "level",
+       "type": "1 | 2",
+       "required": false,
+       "default": "1",
+       "doc": "h1 en páginas; h2 solo para demostrarlo dentro del catálogo."
+      },
+      {
+       "name": "live",
+       "type": "",
+       "required": false,
+       "default": "true",
+       "doc": "Anuncia el subtítulo al cambiar (conteos que dependen de filtros)."
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "pagination": {
+   "import": "@zonacards/ui/pagination",
+   "use": "Paginador (solo si hay más de una página)",
+   "notFor": "Listas cortas",
+   "components": [
+    {
+     "selector": "zc-pagination",
+     "class": "PaginationComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "variant",
+       "type": "'compact' | 'numeric' | 'more'",
+       "required": false,
+       "default": "'compact'"
+      },
+      {
+       "name": "total",
+       "type": "number",
+       "required": true
+      },
+      {
+       "name": "pageSizes",
+       "type": "readonly number[]",
+       "required": false,
+       "default": "[10, 25, 50, 100]"
+      },
+      {
+       "name": "loaded",
+       "type": "",
+       "required": false,
+       "default": "0",
+       "doc": "Variante more: cuántos se muestran ya y si está cargando."
+      },
+      {
+       "name": "loading",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "itemLabel",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Nombre en plural de lo que se lista (\"lotes\"), para \"Mostrando 12 de 48 lotes\"."
+      }
+     ],
+     "models": [
+      {
+       "name": "page",
+       "type": "",
+       "doc": "Página actual, desde 1."
+      },
+      {
+       "name": "pageSize",
+       "type": ""
+      }
+     ],
+     "outputs": [
+      {
+       "name": "loadMore",
+       "type": "void"
+      }
+     ],
+     "methods": [
+      {
+       "name": "go",
+       "params": "p: number, e: Event | null",
+       "doc": "Va a la página (limitada a 1..N). Si el botón usado queda deshabilitado, el foco pasa al campo \"Página\"."
+      }
+     ]
+    }
+   ]
+  },
+  "panel": {
+   "import": "@zonacards/ui/panel",
+   "use": "Base de paneles flotantes propios (popover desktop / sheet móvil / subpantalla)",
+   "notFor": "Filtros: zc-drawer",
+   "components": [
+    {
+     "selector": "zc-panel",
+     "class": "PanelComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "subData",
+       "type": "PanelData | null",
+       "required": false,
+       "default": "null",
+       "doc": "Datos cuando este panel es una subpantalla dentro de otro."
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "pay-badge": {
+   "import": "@zonacards/ui/pay-badge",
+   "use": "Medio de pago con su color de marca",
+   "components": [
+    {
+     "selector": "zc-pay-badge",
+     "class": "PayBadgeComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "name",
+       "type": "PayBadge",
+       "required": true
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "permission-group": {
+   "import": "@zonacards/ui/permission-group",
+   "use": "Matriz de permisos por rol",
+   "components": [
+    {
+     "selector": "zc-permission-group",
+     "class": "PermissionGroupComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "models": [
+      {
+       "name": "enabled",
+       "type": ""
+      },
+      {
+       "name": "permissions",
+       "type": "ZcPermission[]"
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "phone-field": {
+   "import": "@zonacards/ui/phone-field",
+   "use": "Teléfono con país y formato",
+   "components": [
+    {
+     "selector": "zc-phone-field",
+     "class": "PhoneFieldComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "invalid",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": "PhoneValue"
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "pipeline": {
+   "import": "@zonacards/ui/pipeline",
+   "use": "Etapas de un proceso con conteos",
+   "components": [
+    {
+     "selector": "zc-pipeline",
+     "class": "PipelineComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "stages",
+       "type": "readonly ZcPipelineStage[]",
+       "required": true
+      },
+      {
+       "name": "country",
+       "type": "CountryCode",
+       "required": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "unit",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Qué se cuenta (\"liquidaciones\"), para el nombre accesible."
+      }
+     ],
+     "models": [
+      {
+       "name": "selected",
+       "type": "string | null"
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "popover": {
+   "import": "@zonacards/ui/popover",
+   "use": "zc-info-popover: ayuda con contenido rico",
+   "notFor": "Ayuda de una línea: zcTooltip",
+   "components": [
+    {
+     "selector": "zc-info-popover",
+     "class": "InfoPopoverComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "heading",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "triggerText",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "width",
+       "type": "",
+       "required": false,
+       "default": "320"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "progress": {
+   "import": "@zonacards/ui/progress",
+   "use": "Progreso determinado o indeterminado",
+   "notFor": "Cargas de página: zc-skeleton",
+   "components": [
+    {
+     "selector": "zc-progress",
+     "class": "ProgressComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "label",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "value",
+       "type": "number | null",
+       "required": false,
+       "default": "0"
+      },
+      {
+       "name": "max",
+       "type": "",
+       "required": false,
+       "default": "100"
+      },
+      {
+       "name": "variant",
+       "type": "'bar' | 'circular' | 'meter'",
+       "required": false,
+       "default": "'bar'"
+      },
+      {
+       "name": "valueText",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Texto visible a la derecha (ej. \"332/500\"); por defecto, el porcentaje."
+      },
+      {
+       "name": "showLabel",
+       "type": "",
+       "required": false,
+       "default": "true"
+      },
+      {
+       "name": "tone",
+       "type": "ProgressTone | null",
+       "required": false,
+       "default": "null",
+       "doc": "Fuerza un color; si no, neutral en bar/circular y por umbral en meter."
+      },
+      {
+       "name": "warnAt",
+       "type": "",
+       "required": false,
+       "default": "75"
+      },
+      {
+       "name": "dangerAt",
+       "type": "",
+       "required": false,
+       "default": "90"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "qr": {
+   "import": "@zonacards/ui/qr",
+   "use": "Código QR",
+   "components": [
+    {
+     "selector": "zc-qr",
+     "class": "QrComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "seed",
+       "type": "",
+       "required": false,
+       "default": "7"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "radio": {
+   "import": "@zonacards/ui/radio",
+   "use": "Opción única visible (2–5); variant=\"card\" con [icon] para elegir con tarjetas",
+   "notFor": "Muchas opciones: zc-select",
+   "components": [
+    {
+     "selector": "zc-radio-group",
+     "class": "RadioGroupComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "label",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "variant",
+       "type": "'list' | 'card'",
+       "required": false,
+       "default": "'list'"
+      },
+      {
+       "name": "orientation",
+       "type": "'vertical' | 'horizontal'",
+       "required": false,
+       "default": "'vertical'"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-radio",
+     "class": "RadioComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "value",
+       "type": "unknown",
+       "required": true
+      },
+      {
+       "name": "description",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "icon",
+       "type": "IconName | null",
+       "required": false,
+       "default": "null",
+       "doc": "Solo en tarjeta: ícono en un recuadro a la izquierda."
+      },
+      {
+       "name": "subtitle",
+       "type": "",
+       "required": false,
+       "default": "''"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "rating": {
+   "import": "@zonacards/ui/rating",
+   "use": "Calificación con estrellas, de solo lectura (con cantidad de opiniones) o editable con teclado",
+   "notFor": "Medir avance o nivel: usa zc-progress o zc-bullet",
+   "components": [
+    {
+     "selector": "zc-rating",
+     "class": "RatingComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "label",
+       "type": "string",
+       "required": true,
+       "doc": "Nombre del control o de lo que se califica (\"Calificación del producto\")."
+      },
+      {
+       "name": "max",
+       "type": "",
+       "required": false,
+       "default": "5"
+      },
+      {
+       "name": "readonly",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "allowHalf",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Medias estrellas con el puntero y con el teclado."
+      },
+      {
+       "name": "size",
+       "type": "keyof typeof SIZE",
+       "required": false,
+       "default": "'md'"
+      },
+      {
+       "name": "count",
+       "type": "number | null",
+       "required": false,
+       "default": "null",
+       "doc": "Número de opiniones, al lado de las estrellas y en el texto accesible."
+      },
+      {
+       "name": "showValue",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": "number | null",
+       "doc": "De 0 a `max`; 0 o vacío es \"sin calificar\". Con `readonly` puede tener decimales."
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "recipients-editor": {
+   "import": "@zonacards/ui/recipients-editor",
+   "use": "Lista de destinatarios (correo/teléfono) con validación",
+   "components": [
+    {
+     "selector": "zc-recipients-editor",
+     "class": "RecipientsEditorComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "available",
+       "type": "number",
+       "required": true
+      },
+      {
+       "name": "contact",
+       "type": "ZcRecipientContact",
+       "required": false,
+       "default": "'email'",
+       "doc": "Canal de entrega: 'email' (por defecto), 'phone' (WhatsApp), 'both' o 'any' (al menos uno)."
+      },
+      {
+       "name": "country",
+       "type": "",
+       "required": false,
+       "default": "'pe'",
+       "doc": "País del WhatsApp: largo del número y código de país."
+      }
+     ],
+     "models": [
+      {
+       "name": "rows",
+       "type": "ZcRecipient[]"
+      }
+     ],
+     "outputs": [
+      {
+       "name": "importExcel",
+       "type": "void"
+      }
+     ],
+     "methods": [
+      {
+       "name": "shownError",
+       "params": "r: ZcRecipient, k: Key",
+       "doc": "El error se muestra recién al salir del campo (o al validar todo)."
+      },
+      {
+       "name": "validate",
+       "params": "",
+       "doc": "Marca todo y enfoca el primer error. Devuelve cuántas filas tienen datos por corregir y cuántas no tienen cantidad."
+      }
+     ]
+    }
+   ]
+  },
+  "recurrence": {
+   "import": "@zonacards/ui/recurrence",
+   "use": "Regla de repetición (diaria, semanal, mensual)",
+   "components": [
+    {
+     "selector": "zc-recurrence",
+     "class": "RecurrenceComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "timeZone",
+       "type": "",
+       "required": false,
+       "default": "'America/Lima'"
+      },
+      {
+       "name": "timeZoneLabel",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "from",
+       "type": "IsoDate | null",
+       "required": false,
+       "default": "null",
+       "doc": "Primer día posible (por defecto, hoy en la zona horaria)."
+      },
+      {
+       "name": "preview",
+       "type": "",
+       "required": false,
+       "default": "4",
+       "doc": "Cuántas próximas fechas mostrar."
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": "RecurRule"
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "rich-text": {
+   "import": "@zonacards/ui/rich-text",
+   "use": "Texto con formato",
+   "notFor": "Texto plano: textarea[zcInput]",
+   "components": [
+    {
+     "selector": "zc-rich-text",
+     "class": "RichTextComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "maxLength",
+       "type": "",
+       "required": false,
+       "default": "1000"
+      },
+      {
+       "name": "placeholder",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "previewable",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Suma el botón \"Vista previa\" a la barra (el contenido como lo verá quien lo lee)."
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": ""
+      },
+      {
+       "name": "previewOn",
+       "type": "",
+       "doc": "La vista previa está abierta."
+      }
+     ],
+     "outputs": [],
+     "methods": [
+      {
+       "name": "state",
+       "params": "",
+       "doc": "Estado de los botones y contador."
+      },
+      {
+       "name": "keepSelection",
+       "params": "e: MouseEvent",
+       "doc": "Los botones no roban la selección del texto."
+      }
+     ]
+    }
+   ]
+  },
+  "rule-builder": {
+   "import": "@zonacards/ui/rule-builder",
+   "use": "Constructor de condiciones (si … entonces …)",
+   "components": [
+    {
+     "selector": "zc-rule-builder",
+     "class": "RuleBuilderComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "fields",
+       "type": "readonly ZcRuleField[]",
+       "required": true
+      },
+      {
+       "name": "country",
+       "type": "CountryCode",
+       "required": false,
+       "default": "'pe'"
+      }
+     ],
+     "models": [
+      {
+       "name": "rule",
+       "type": "ZcRuleGroup"
+      }
+     ],
+     "outputs": [],
+     "methods": [
+      {
+       "name": "decimals",
+       "params": "f: ZcRuleField",
+       "doc": "Decimales del campo: los indicados, o los de la moneda del país (S/ 2, CLP 0) en money."
+      }
+     ]
+    }
+   ]
+  },
+  "scanner": {
+   "import": "@zonacards/ui/scanner",
+   "use": "Escanear QR/código con cámara",
+   "components": [
+    {
+     "selector": "zc-scanner",
+     "class": "ScannerComponent",
+     "kind": "component",
+     "inputs": [],
+     "models": [],
+     "outputs": [
+      {
+       "name": "scanned",
+       "type": "string"
+      },
+      {
+       "name": "manual",
+       "type": "void"
+      }
+     ],
+     "methods": [
+      {
+       "name": "start",
+       "params": "",
+       "doc": "Abre la cámara (trasera por defecto) y busca códigos cada 350 ms."
+      }
+     ]
+    }
+   ]
+  },
+  "secret-field": {
+   "import": "@zonacards/ui/secret-field",
+   "use": "Mostrar/copiar claves y tokens enmascarados",
+   "notFor": "Contraseñas de login: zc-password-field",
+   "components": [
+    {
+     "selector": "zc-secret-field",
+     "class": "SecretFieldComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "value",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "canReveal",
+       "type": "",
+       "required": false,
+       "default": "true",
+       "doc": "Solo los roles autorizados ven el valor completo; copiar siempre copia el valor real."
+      },
+      {
+       "name": "keepPrefix",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Prefijo que se deja visible (\"zc_live_\")."
+      }
+     ],
+     "models": [],
+     "outputs": [
+      {
+       "name": "revealed",
+       "type": "void",
+       "doc": "Se mostró el valor completo (para registrarlo en la auditoría)."
+      }
+     ],
+     "methods": []
+    }
+   ]
+  },
+  "segmented": {
+   "import": "@zonacards/ui/segmented",
+   "use": "2–4 vistas, periodos o métricas",
+   "notFor": "Más opciones: zc-select o zc-tabs",
+   "components": [
+    {
+     "selector": "zc-segmented",
+     "class": "SegmentedComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "options",
+       "type": "readonly ZcSegment<T>[]",
+       "required": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "size",
+       "type": "'md' | 'sm'",
+       "required": false,
+       "default": "'md'"
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": "T | null"
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "select": {
+   "import": "@zonacards/ui/select",
+   "use": "zc-select (lista cerrada, multiple, searchable) y zc-combobox (con escritura)",
+   "notFor": "<select> nativo",
+   "components": [
+    {
+     "selector": "zc-select, zc-combobox",
+     "class": "SelectComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "options",
+       "type": "readonly ZcOption<T>[]",
+       "required": true
+      },
+      {
+       "name": "multiple",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "searchable",
+       "type": "boolean | 'auto'",
+       "required": false,
+       "default": "'auto'",
+       "doc": "'auto': búsqueda solo si hay más de 8 opciones."
+      },
+      {
+       "name": "placeholder",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "searchPlaceholder",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "invalid",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "icon",
+       "type": "IconName | null",
+       "required": false,
+       "default": "null",
+       "doc": "Ícono decorativo al inicio del disparador."
+      },
+      {
+       "name": "compact",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "El disparador muestra el dato corto (meta) en vez del nombre: \"+51\" en el teléfono."
+      },
+      {
+       "name": "appearance",
+       "type": "'default' | 'inline'",
+       "required": false,
+       "default": "'default'",
+       "doc": "'inline': sin borde, dentro de otro control (prefijo del teléfono)."
+      },
+      {
+       "name": "size",
+       "type": "'md' | 'sm'",
+       "required": false,
+       "default": "'md'",
+       "doc": "'sm': altura --target-sm, para barras densas (filas por página del paginador)."
+      },
+      {
+       "name": "ariaLabel",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Nombre accesible cuando no está dentro de un zc-field, y título del sheet."
+      },
+      {
+       "name": "fieldLink",
+       "type": "",
+       "required": false,
+       "default": "true",
+       "doc": "false: no toma el id ni la etiqueta del zc-field que lo contiene (es parte de otro control)."
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": "T | T[] | null"
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "session-timeout": {
+   "import": "@zonacards/ui/session-timeout",
+   "use": "Aviso de cierre por inactividad",
+   "components": [
+    {
+     "selector": "zc-session-timeout",
+     "class": "SessionTimeoutComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "seconds",
+       "type": "",
+       "required": false,
+       "default": "60",
+       "doc": "Segundos de aviso antes de cerrar la sesión."
+      }
+     ],
+     "models": [
+      {
+       "name": "open",
+       "type": ""
+      }
+     ],
+     "outputs": [
+      {
+       "name": "extend",
+       "type": "void"
+      },
+      {
+       "name": "logout",
+       "type": "void"
+      }
+     ],
+     "methods": []
+    }
+   ]
+  },
+  "sidebar": {
+   "import": "@zonacards/ui/sidebar",
+   "use": "Navegación principal de la app",
+   "components": [
+    {
+     "selector": "zc-sidebar",
+     "class": "SidebarComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "groups",
+       "type": "readonly ZcNavGroup[]",
+       "required": true
+      },
+      {
+       "name": "label",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Nombre accesible de la navegación."
+      },
+      {
+       "name": "brandTitle",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Título del encabezado (marca o producto). Sin título, el encabezado solo aparece en el drawer."
+      },
+      {
+       "name": "appearance",
+       "type": "'surface' | 'tint' | 'brand'",
+       "required": false,
+       "default": "'surface'"
+      },
+      {
+       "name": "storageKey",
+       "type": "",
+       "required": false,
+       "default": "'zc-sb-mode'",
+       "doc": "Clave para guardar expandido/riel."
+      },
+      {
+       "name": "shortcut",
+       "type": "",
+       "required": false,
+       "default": "true",
+       "doc": "Ctrl+B alterna el menú."
+      },
+      {
+       "name": "contained",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Dentro de un marco (catálogo): el drawer y el scrim se posicionan respecto del contenedor, no de la ventana."
+      },
+      {
+       "name": "tablet",
+       "type": "'rail' | 'drawer'",
+       "required": false,
+       "default": "'rail'",
+       "doc": "Tablet: riel de íconos (por defecto) o el mismo cajón que en móvil."
+      }
+     ],
+     "models": [
+      {
+       "name": "current",
+       "type": "string | null",
+       "doc": "Ítem actual cuando los ítems no tienen ruta."
+      }
+     ],
+     "outputs": [
+      {
+       "name": "navigate",
+       "type": "string"
+      }
+     ],
+     "methods": [
+      {
+       "name": "open",
+       "params": "",
+       "doc": "Abre el drawer (móvil) o el menú completo sobre el contenido (tablet). El foco vuelve al disparador al cerrar."
+      },
+      {
+       "name": "setPref",
+       "params": "next: 'full' | 'rail'",
+       "doc": "Expandido o riel en desktop (se recuerda por usuario)."
+      }
+     ]
+    }
+   ]
+  },
+  "signature": {
+   "import": "@zonacards/ui/signature",
+   "use": "Firma manuscrita",
+   "components": [
+    {
+     "selector": "zc-signature",
+     "class": "SignatureComponent",
+     "kind": "component",
+     "inputs": [],
+     "models": [],
+     "outputs": [
+      {
+       "name": "signed",
+       "type": "SignatureResult"
+      }
+     ],
+     "methods": []
+    }
+   ]
+  },
+  "skeleton": {
+   "import": "@zonacards/ui/skeleton",
+   "use": "Estado de carga con la forma del contenido",
+   "components": [
+    {
+     "selector": "zc-skeleton",
+     "class": "SkeletonComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "variant",
+       "type": "'line' | 'block' | 'card' | 'table-row'",
+       "required": false,
+       "default": "'line'"
+      },
+      {
+       "name": "lines",
+       "type": "",
+       "required": false,
+       "default": "3"
+      },
+      {
+       "name": "columns",
+       "type": "",
+       "required": false,
+       "default": "4"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "slider": {
+   "import": "@zonacards/ui/slider",
+   "use": "zc-slider y zc-range-slider",
+   "notFor": "Valores exactos: zc-number-field",
+   "components": [
+    {
+     "selector": "zc-slider",
+     "class": "SliderComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "min",
+       "type": "",
+       "required": false,
+       "default": "0"
+      },
+      {
+       "name": "max",
+       "type": "",
+       "required": false,
+       "default": "100"
+      },
+      {
+       "name": "step",
+       "type": "",
+       "required": false,
+       "default": "1"
+      },
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "ariaLabel",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "format",
+       "type": "(v: number) => string",
+       "required": false,
+       "default": "v: number",
+       "doc": "Texto del valor (\"4,5 %\"); por defecto, el número."
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": ""
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-range-slider",
+     "class": "RangeSliderComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "min",
+       "type": "",
+       "required": false,
+       "default": "0"
+      },
+      {
+       "name": "max",
+       "type": "",
+       "required": false,
+       "default": "100"
+      },
+      {
+       "name": "step",
+       "type": "",
+       "required": false,
+       "default": "1"
+      },
+      {
+       "name": "minGap",
+       "type": "",
+       "required": false,
+       "default": "0",
+       "doc": "Separación mínima entre los dos valores."
+      },
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "minLabel",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "maxLabel",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "format",
+       "type": "(v: number) => string",
+       "required": false,
+       "default": "v: number"
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": "[number, number]"
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "sortable": {
+   "import": "@zonacards/ui/sortable",
+   "use": "Reordenar con puntero y teclado (zcSortable, zcSortableItem, zcSortableHandle)",
+   "components": [
+    {
+     "selector": "[zcSortable]",
+     "class": "SortableDirective",
+     "kind": "directive",
+     "inputs": [
+      {
+       "name": "grid",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "labelOf",
+       "type": "(it: T) => string",
+       "required": false,
+       "default": "it: T"
+      }
+     ],
+     "models": [
+      {
+       "name": "items",
+       "type": "T[]"
+      }
+     ],
+     "outputs": [],
+     "methods": [
+      {
+       "name": "move",
+       "params": "it: T, to: number, verb: 'movido' | 'soltado' = 'movido'",
+       "doc": "Mueve a la posición `to` (0 = inicio) y lo anuncia."
+      },
+      {
+       "name": "blur",
+       "params": "it: T",
+       "doc": "Mover el nodo también dispara blur: mientras se reubica el foco, ese blur no suelta."
+      },
+      {
+       "name": "refocus",
+       "params": "it: T",
+       "doc": "Angular mueve el nodo al reordenar y el foco se pierde: se devuelve al asa después del render."
+      }
+     ]
+    },
+    {
+     "selector": "[zcSortableItem]",
+     "class": "SortableItemDirective",
+     "kind": "directive",
+     "inputs": [
+      {
+       "name": "item",
+       "type": "T",
+       "required": true
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "[zcSortableHandle]",
+     "class": "SortableHandleDirective",
+     "kind": "directive",
+     "inputs": [
+      {
+       "name": "item",
+       "type": "T",
+       "required": true
+      },
+      {
+       "name": "label",
+       "type": "",
+       "required": false,
+       "default": "''"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "sparkline": {
+   "import": "@zonacards/ui/sparkline",
+   "use": "Mini tendencia sin ejes",
+   "notFor": "Análisis: zc-chart",
+   "components": [
+    {
+     "selector": "zc-sparkline",
+     "class": "SparklineComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "values",
+       "type": "readonly number[]",
+       "required": true
+      },
+      {
+       "name": "tone",
+       "type": "'success' | 'danger' | 'neutral'",
+       "required": false,
+       "default": "'success'"
+      },
+      {
+       "name": "w",
+       "type": "",
+       "required": false,
+       "default": "88"
+      },
+      {
+       "name": "h",
+       "type": "",
+       "required": false,
+       "default": "28"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "spinner": {
+   "import": "@zonacards/ui/spinner",
+   "use": "Espera breve dentro de botones o acciones",
+   "notFor": "Cargas de página",
+   "components": [
+    {
+     "selector": "zc-spinner",
+     "class": "SpinnerComponent",
+     "kind": "component",
+     "inputs": [],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "split": {
+   "import": "@zonacards/ui/split",
+   "use": "Dos paneles redimensionables (lista y detalle); se apilan en móvil",
+   "notFor": "Layout de página fijo",
+   "components": [
+    {
+     "selector": "zc-split",
+     "class": "SplitComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "orientation",
+       "type": "'horizontal' | 'vertical'",
+       "required": false,
+       "default": "'horizontal'"
+      },
+      {
+       "name": "initial",
+       "type": "",
+       "required": false,
+       "default": "40",
+       "doc": "Porcentaje inicial del primer panel."
+      },
+      {
+       "name": "min",
+       "type": "",
+       "required": false,
+       "default": "20"
+      },
+      {
+       "name": "max",
+       "type": "",
+       "required": false,
+       "default": "80"
+      },
+      {
+       "name": "storageKey",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "stackBelow",
+       "type": "",
+       "required": false,
+       "default": "768",
+       "doc": "Ancho del contenedor (px) por debajo del cual los paneles se apilan sin separador."
+      },
+      {
+       "name": "label",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Nombre accesible del separador (\"Ancho de la lista\")."
+      }
+     ],
+     "models": [
+      {
+       "name": "size",
+       "type": "number"
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "sso-button": {
+   "import": "@zonacards/ui/sso-button",
+   "use": "Botones de acceso con Google, Microsoft, Apple",
+   "components": [
+    {
+     "selector": "button[zcSso]",
+     "class": "SsoButtonComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "provider",
+       "type": "SsoProvider",
+       "required": true
+      },
+      {
+       "name": "theme",
+       "type": "SsoTheme",
+       "required": false,
+       "default": "'light'"
+      },
+      {
+       "name": "text",
+       "type": "SsoText | null",
+       "required": false,
+       "default": "'continue'"
+      },
+      {
+       "name": "shape",
+       "type": "'pill' | 'rect' | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "block",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "loading",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "state": {
+   "import": "@zonacards/ui/state",
+   "use": "Vacío o error de un bloque: kind, title, text, [reference], acción proyectada",
+   "components": [
+    {
+     "selector": "zc-state",
+     "class": "StateComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "kind",
+       "type": "'empty' | 'error'",
+       "required": false,
+       "default": "'empty'"
+      },
+      {
+       "name": "icon",
+       "type": "IconName",
+       "required": false,
+       "default": "'s:box'"
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "text",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "reference",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "details",
+       "type": "TechDetails | null",
+       "required": false,
+       "default": "null"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "stepper": {
+   "import": "@zonacards/ui/stepper",
+   "use": "zc-stepper (pasos) y zc-form-summary (revisión antes de enviar)",
+   "components": [
+    {
+     "selector": "zc-stepper",
+     "class": "StepperComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "steps",
+       "type": "readonly string[]",
+       "required": true
+      },
+      {
+       "name": "current",
+       "type": "",
+       "required": false,
+       "default": "0",
+       "doc": "Índice del paso actual (desde 0)."
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-form-summary",
+     "class": "FormSummaryComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "errors",
+       "type": "readonly ZcFormError[]",
+       "required": false,
+       "default": "[]"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "subnav": {
+   "import": "@zonacards/ui/subnav",
+   "use": "Menú secundario de configuración",
+   "components": [
+    {
+     "selector": "zc-subnav",
+     "class": "SubnavComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "items",
+       "type": "ZcSubnavItem[]",
+       "required": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "required": true
+      }
+     ],
+     "models": [
+      {
+       "name": "current",
+       "type": "string | null"
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "support": {
+   "import": "@zonacards/ui/support",
+   "use": "Ayuda y soporte: horario y una fila-enlace por canal (llamar, WhatsApp, correo, centro de ayuda) en una hoja",
+   "notFor": "Preguntas frecuentes largas o un chat: zc-chat",
+   "components": [
+    {
+     "selector": "zc-support-sheet",
+     "class": "SupportSheetComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "info",
+       "type": "SupportInfo",
+       "required": true
+      }
+     ],
+     "models": [
+      {
+       "name": "open",
+       "type": ""
+      }
+     ],
+     "outputs": [],
+     "methods": [
+      {
+       "name": "waLink",
+       "params": "n: string",
+       "doc": "WhatsApp abre el chat con solo los dígitos del número."
+      }
+     ]
+    }
+   ]
+  },
+  "switch": {
+   "import": "@zonacards/ui/switch",
+   "use": "Activar/desactivar con efecto inmediato",
+   "notFor": "Aceptar términos: zc-checkbox",
+   "components": [
+    {
+     "selector": "zc-switch",
+     "class": "SwitchComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "description",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "size",
+       "type": "'md' | 'sm'",
+       "required": false,
+       "default": "'md'"
+      }
+     ],
+     "models": [
+      {
+       "name": "checked",
+       "type": ""
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "table": {
+   "import": "@zonacards/ui/table",
+   "use": "zc-data-view (tarjetas/tabla), zc-data-table (TanStack, orden, selección, densidad) y zc-filter-bar (búsqueda, chips, filtros en drawer)",
+   "notFor": "<table> HTML",
+   "components": [
+    {
+     "selector": "ng-template[zcCell]",
+     "class": "CellDefDirective",
+     "kind": "directive",
+     "inputs": [
+      {
+       "name": "zcCell",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "zcCellOf",
+       "type": "readonly T[]",
+       "required": false,
+       "doc": "Solo para tipar la plantilla: [zcCellOf]=\"filas\"."
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "ng-template[zcRowDetail]",
+     "class": "RowDetailDirective",
+     "kind": "directive",
+     "inputs": [],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "ng-template[zcRowActions]",
+     "class": "RowActionsDirective",
+     "kind": "directive",
+     "inputs": [],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "ng-template[zcRowCard]",
+     "class": "RowCardDirective",
+     "kind": "directive",
+     "inputs": [],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "ng-template[zcBulkActions]",
+     "class": "BulkActionsDirective",
+     "kind": "directive",
+     "inputs": [],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-data-table",
+     "class": "DataTableComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "data",
+       "type": "readonly T[]",
+       "required": false,
+       "default": "[]"
+      },
+      {
+       "name": "columns",
+       "type": "readonly ZcColumn<T>[]",
+       "required": false,
+       "default": "[]"
+      },
+      {
+       "name": "rowId",
+       "type": "(row: T) => string",
+       "required": false,
+       "default": "row: T"
+      },
+      {
+       "name": "rowLabel",
+       "type": "(row: T) => string",
+       "required": false,
+       "default": "row: T",
+       "doc": "Nombre de la fila para lectores de pantalla: \"lote #02829\"."
+      },
+      {
+       "name": "caption",
+       "type": "string",
+       "required": true,
+       "doc": "Nombre de la tabla (caption); se completa con el orden actual."
+      },
+      {
+       "name": "selectable",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "loading",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "manualSort",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Orden en el servidor: la tabla solo emite [(sort)] y muestra las filas tal como llegan."
+      },
+      {
+       "name": "maxHeight",
+       "type": "string | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "toolbar",
+       "type": "",
+       "required": false,
+       "default": "true",
+       "doc": "Barra con Columnas y Densidad. Sin ella para tablas cortas de detalle (resultado parcial, guías): sin columna fija y con texto en varias líneas."
+      },
+      {
+       "name": "resizable",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Columnas con asa para cambiar el ancho (arrastrar, flechas ±16 px, doble clic restablece). Anchos en [(widths)] (px por id)."
+      },
+      {
+       "name": "virtual",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Filas virtuales: solo se dibujan las visibles (miles de filas sin perder fluidez). Requiere [maxHeight]. Las filas tienen alto fijo (densidad), así que no hay fila expandible (zcRowDetail) en este modo. Lectores de pantalla: aria-rowcount y aria-rowindex."
+      }
+     ],
+     "models": [
+      {
+       "name": "sort",
+       "type": "ZcSort"
+      },
+      {
+       "name": "selection",
+       "type": "string[]"
+      },
+      {
+       "name": "density",
+       "type": "ZcDensity"
+      },
+      {
+       "name": "widths",
+       "type": "Record<string, number>"
+      }
+     ],
+     "outputs": [],
+     "methods": [
+      {
+       "name": "toggleSort",
+       "params": "id: string",
+       "doc": "Primer clic ascendente; el siguiente alterna."
+      }
+     ]
+    },
+    {
+     "selector": "ng-template[zcCardsView]",
+     "class": "CardsViewDirective",
+     "kind": "directive",
+     "inputs": [
+      {
+       "name": "selectable",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "ids",
+       "type": "readonly string[]",
+       "required": false,
+       "default": "[]",
+       "doc": "Ids de la página visible, para \"Seleccionar todas\"."
+      }
+     ],
+     "models": [
+      {
+       "name": "view",
+       "type": "DataViewMode"
+      },
+      {
+       "name": "selection",
+       "type": "string[]",
+       "doc": "Ids seleccionados (en tarjetas, cada zc-card con su checkbox los actualiza)."
+      }
+     ],
+     "outputs": [],
+     "methods": [
+      {
+       "name": "toggle",
+       "params": "id: string, v: boolean",
+       "doc": "Agrega o quita un id (checkbox de una tarjeta)."
+      }
+     ]
+    },
+    {
+     "selector": "ng-template[zcTableView]",
+     "class": "TableViewDirective",
+     "kind": "directive",
+     "inputs": [
+      {
+       "name": "selectable",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "ids",
+       "type": "readonly string[]",
+       "required": false,
+       "default": "[]",
+       "doc": "Ids de la página visible, para \"Seleccionar todas\"."
+      }
+     ],
+     "models": [
+      {
+       "name": "view",
+       "type": "DataViewMode"
+      },
+      {
+       "name": "selection",
+       "type": "string[]",
+       "doc": "Ids seleccionados (en tarjetas, cada zc-card con su checkbox los actualiza)."
+      }
+     ],
+     "outputs": [],
+     "methods": [
+      {
+       "name": "toggle",
+       "params": "id: string, v: boolean",
+       "doc": "Agrega o quita un id (checkbox de una tarjeta)."
+      }
+     ]
+    },
+    {
+     "selector": "zc-data-view",
+     "class": "DataViewComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "selectable",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "ids",
+       "type": "readonly string[]",
+       "required": false,
+       "default": "[]",
+       "doc": "Ids de la página visible, para \"Seleccionar todas\"."
+      }
+     ],
+     "models": [
+      {
+       "name": "view",
+       "type": "DataViewMode"
+      },
+      {
+       "name": "selection",
+       "type": "string[]",
+       "doc": "Ids seleccionados (en tarjetas, cada zc-card con su checkbox los actualiza)."
+      }
+     ],
+     "outputs": [],
+     "methods": [
+      {
+       "name": "toggle",
+       "params": "id: string, v: boolean",
+       "doc": "Agrega o quita un id (checkbox de una tarjeta)."
+      }
+     ]
+    },
+    {
+     "selector": "ng-template[zcFilterMain]",
+     "class": "FilterMainDirective",
+     "kind": "directive",
+     "inputs": [
+      {
+       "name": "searchLabel",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "searchPlaceholder",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "chips",
+       "type": "readonly ZcFilterChip[]",
+       "required": false,
+       "default": "[]"
+      },
+      {
+       "name": "resultText",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Resultado con la unidad: \"144 lotes\" (subtítulo y botón del panel)."
+      },
+      {
+       "name": "moreCount",
+       "type": "number | null",
+       "required": false,
+       "default": "null",
+       "doc": "Desde 1024 px la insignia de \"Más filtros\" cuenta solo los filtros del panel; sin valor, cuenta todos los chips."
+      }
+     ],
+     "models": [
+      {
+       "name": "query",
+       "type": ""
+      },
+      {
+       "name": "panelOpen",
+       "type": ""
+      }
+     ],
+     "outputs": [
+      {
+       "name": "removeChip",
+       "type": "ZcFilterChip"
+      },
+      {
+       "name": "clearAll",
+       "type": "void"
+      }
+     ],
+     "methods": [
+      {
+       "name": "remove",
+       "params": "c: ZcFilterChip, i: number",
+       "doc": "Al quitar un chip el foco pasa al siguiente (o al botón de filtros): nunca se pierde en la página."
+      }
+     ]
+    },
+    {
+     "selector": "ng-template[zcFilterMore]",
+     "class": "FilterMoreDirective",
+     "kind": "directive",
+     "inputs": [
+      {
+       "name": "searchLabel",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "searchPlaceholder",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "chips",
+       "type": "readonly ZcFilterChip[]",
+       "required": false,
+       "default": "[]"
+      },
+      {
+       "name": "resultText",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Resultado con la unidad: \"144 lotes\" (subtítulo y botón del panel)."
+      },
+      {
+       "name": "moreCount",
+       "type": "number | null",
+       "required": false,
+       "default": "null",
+       "doc": "Desde 1024 px la insignia de \"Más filtros\" cuenta solo los filtros del panel; sin valor, cuenta todos los chips."
+      }
+     ],
+     "models": [
+      {
+       "name": "query",
+       "type": ""
+      },
+      {
+       "name": "panelOpen",
+       "type": ""
+      }
+     ],
+     "outputs": [
+      {
+       "name": "removeChip",
+       "type": "ZcFilterChip"
+      },
+      {
+       "name": "clearAll",
+       "type": "void"
+      }
+     ],
+     "methods": [
+      {
+       "name": "remove",
+       "params": "c: ZcFilterChip, i: number",
+       "doc": "Al quitar un chip el foco pasa al siguiente (o al botón de filtros): nunca se pierde en la página."
+      }
+     ]
+    },
+    {
+     "selector": "zc-filter-bar",
+     "class": "FilterBarComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "searchLabel",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "searchPlaceholder",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "chips",
+       "type": "readonly ZcFilterChip[]",
+       "required": false,
+       "default": "[]"
+      },
+      {
+       "name": "resultText",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Resultado con la unidad: \"144 lotes\" (subtítulo y botón del panel)."
+      },
+      {
+       "name": "moreCount",
+       "type": "number | null",
+       "required": false,
+       "default": "null",
+       "doc": "Desde 1024 px la insignia de \"Más filtros\" cuenta solo los filtros del panel; sin valor, cuenta todos los chips."
+      }
+     ],
+     "models": [
+      {
+       "name": "query",
+       "type": ""
+      },
+      {
+       "name": "panelOpen",
+       "type": ""
+      }
+     ],
+     "outputs": [
+      {
+       "name": "removeChip",
+       "type": "ZcFilterChip"
+      },
+      {
+       "name": "clearAll",
+       "type": "void"
+      }
+     ],
+     "methods": [
+      {
+       "name": "remove",
+       "params": "c: ZcFilterChip, i: number",
+       "doc": "Al quitar un chip el foco pasa al siguiente (o al botón de filtros): nunca se pierde en la página."
+      }
+     ]
+    }
+   ]
+  },
+  "tabs": {
+   "import": "@zonacards/ui/tabs",
+   "use": "Pestañas (importa también TabPanelDirective)",
+   "notFor": "Pasos secuenciales: zc-stepper",
+   "components": [
+    {
+     "selector": "zc-tabs",
+     "class": "TabsComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "tabs",
+       "type": "readonly ZcTab[]",
+       "required": true
+      },
+      {
+       "name": "variant",
+       "type": "'line' | 'segmented'",
+       "required": false,
+       "default": "'line'"
+      },
+      {
+       "name": "label",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Nombre accesible del grupo de pestañas."
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "[zcTabPanel]",
+     "class": "TabPanelDirective",
+     "kind": "directive",
+     "inputs": [],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "tags-field": {
+   "import": "@zonacards/ui/tags-field",
+   "use": "Lista de etiquetas libres",
+   "components": [
+    {
+     "selector": "zc-tags-field",
+     "class": "TagsFieldComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "max",
+       "type": "number | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "kind",
+       "type": "'email' | 'text'",
+       "required": false,
+       "default": "'email'"
+      },
+      {
+       "name": "placeholder",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "invalid",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": "string[]"
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "tax-id-field": {
+   "import": "@zonacards/ui/tax-id-field",
+   "use": "RUC, NIT, RUT, RFC con validación por país",
+   "components": [
+    {
+     "selector": "zc-tax-id-field",
+     "class": "TaxIdFieldComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "country",
+       "type": "CountryCode",
+       "required": true
+      },
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "invalid",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": ""
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "templates": {
+   "import": "@zonacards/ui/templates",
+   "use": "Plantillas de página: zc-list-page, zc-detail-page, zc-form-page, zc-dashboard-page y slots zcPage*",
+   "components": [
+    {
+     "selector": "[zcPageHeader]",
+     "class": "PageHeaderSlot",
+     "kind": "directive",
+     "inputs": [],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "[zcPageKpis]",
+     "class": "PageKpisSlot",
+     "kind": "directive",
+     "inputs": [],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "[zcPageFilters]",
+     "class": "PageFiltersSlot",
+     "kind": "directive",
+     "inputs": [],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "[zcPageFooter]",
+     "class": "PageFooterSlot",
+     "kind": "directive",
+     "inputs": [],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "[zcPageTabs]",
+     "class": "PageTabsSlot",
+     "kind": "directive",
+     "inputs": [],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "[zcPageAside]",
+     "class": "PageAsideSlot",
+     "kind": "directive",
+     "inputs": [],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "[zcPageSteps]",
+     "class": "PageStepsSlot",
+     "kind": "directive",
+     "inputs": [],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "[zcPageActions]",
+     "class": "PageActionsSlot",
+     "kind": "directive",
+     "inputs": [],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-list-page",
+     "class": "ListPageComponent",
+     "kind": "component",
+     "inputs": [],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-detail-page",
+     "class": "DetailPageComponent",
+     "kind": "component",
+     "inputs": [],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-form-page",
+     "class": "FormPageComponent",
+     "kind": "component",
+     "inputs": [],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-dashboard-page",
+     "class": "DashboardPageComponent",
+     "kind": "component",
+     "inputs": [],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "time-field": {
+   "import": "@zonacards/ui/time-field",
+   "use": "Hora (hh:mm) con sugerencias",
+   "components": [
+    {
+     "selector": "zc-time-field",
+     "class": "TimeFieldComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "from",
+       "type": "",
+       "required": false,
+       "default": "'00:00'"
+      },
+      {
+       "name": "to",
+       "type": "",
+       "required": false,
+       "default": "'23:30'"
+      },
+      {
+       "name": "step",
+       "type": "",
+       "required": false,
+       "default": "30"
+      },
+      {
+       "name": "ariaLabel",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Nombre accesible si comparte la etiqueta con otro campo (rango desde–hasta)."
+      },
+      {
+       "name": "fieldLink",
+       "type": "",
+       "required": false,
+       "default": "true",
+       "doc": "false: no toma el id del zc-field (segundo campo de un rango)."
+      },
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "invalid",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": "string | null"
+      }
+     ],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "timeline": {
+   "import": "@zonacards/ui/timeline",
+   "use": "Historial de actividad",
+   "components": [
+    {
+     "selector": "zc-timeline",
+     "class": "TimelineComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "items",
+       "type": "readonly ZcTimelineItem[]",
+       "required": true
+      },
+      {
+       "name": "label",
+       "type": "",
+       "required": false,
+       "default": "''"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "toast": {
+   "import": "@zonacards/ui/toast",
+   "use": "ToastService para avisos breves; <zc-toaster /> una vez en el layout",
+   "notFor": "Errores que bloquean: zc-alert",
+   "components": [
+    {
+     "selector": "zc-toast",
+     "class": "ToastComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "toast",
+       "type": "Toast",
+       "required": true
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-toaster",
+     "class": "ToasterComponent",
+     "kind": "component",
+     "inputs": [],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "tooltip": {
+   "import": "@zonacards/ui/tooltip",
+   "use": "[zcTooltip] para ayudas breves con mouse y foco",
+   "notFor": "title=\"\"",
+   "components": [
+    {
+     "selector": "[zcTooltip]",
+     "class": "TooltipDirective",
+     "kind": "directive",
+     "inputs": [],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "tour": {
+   "import": "@zonacards/ui/tour",
+   "use": "Recorrido guiado",
+   "components": [
+    {
+     "selector": "zc-tour",
+     "class": "TourComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "steps",
+       "type": "TourStep[]",
+       "required": true
+      }
+     ],
+     "models": [],
+     "outputs": [
+      {
+       "name": "finished",
+       "type": "boolean",
+       "doc": "Terminó (con Terminar) o se cerró antes (Saltar, Escape, X)."
+      }
+     ],
+     "methods": [
+      {
+       "name": "trap",
+       "params": "e: KeyboardEvent",
+       "doc": "El foco no sale de la tarjeta."
+      }
+     ]
+    }
+   ]
+  },
+  "tree": {
+   "import": "@zonacards/ui/tree",
+   "use": "Jerarquías con teclado y selección simple o con casillas (estado mixto)",
+   "notFor": "Navegación principal: zc-sidebar",
+   "components": [
+    {
+     "selector": "zc-tree",
+     "class": "TreeComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "nodes",
+       "type": "readonly ZcTreeNode[]",
+       "required": true
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "required": true,
+       "doc": "Nombre accesible del árbol."
+      },
+      {
+       "name": "selection",
+       "type": "ZcTreeSelection",
+       "required": false,
+       "default": "'single'"
+      }
+     ],
+     "models": [
+      {
+       "name": "expanded",
+       "type": "string[]"
+      },
+      {
+       "name": "selected",
+       "type": "string[]"
+      }
+     ],
+     "outputs": [
+      {
+       "name": "activate",
+       "type": "ZcTreeNode",
+       "doc": "Nodo activado con Enter o clic (navegar a su detalle)."
+      }
+     ],
+     "methods": []
+    }
+   ]
+  },
+  "ubigeo": {
+   "import": "@zonacards/ui/ubigeo",
+   "use": "Departamento › provincia › distrito del Perú (INEI) en cascada; el valor es el código de distrito de 6 dígitos y `(located)` entrega sus coordenadas. Datos en `geo/ubigeo-pe.json` (MIT)",
+   "notFor": "Países sin ubigeo cargado: usa zc-select con sus propias listas",
+   "components": [
+    {
+     "selector": "zc-ubigeo-select",
+     "class": "UbigeoSelectComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "required",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "disabled",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "error",
+       "type": "string | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "data",
+       "type": "Ubigeo | null",
+       "required": false,
+       "default": "null",
+       "doc": "Datos ya cargados; si se omite, se descargan de `url`."
+      },
+      {
+       "name": "url",
+       "type": "",
+       "required": false,
+       "default": "'geo/ubigeo-pe.json'"
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": "string | null",
+       "doc": "Código del distrito (INEI, 6 dígitos)."
+      }
+     ],
+     "outputs": [
+      {
+       "name": "located",
+       "type": "UbigeoDistrict",
+       "doc": "Distrito elegido, con sus coordenadas, para centrar un mapa."
+      }
+     ],
+     "methods": []
+    }
+   ]
+  },
+  "unsaved": {
+   "import": "@zonacards/ui/unsaved",
+   "use": "Aviso de cambios sin guardar al salir de un formulario (`unsavedChangesGuard` + `<zc-confirm-host />` en el shell) y confirmaciones por código con `ConfirmService.ask()`",
+   "notFor": "`window.confirm()` o `zc-alert-dialog` armado a mano para una pregunta de sí o no",
+   "components": [
+    {
+     "selector": "zc-confirm-host",
+     "class": "ConfirmHostComponent",
+     "kind": "component",
+     "inputs": [],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  },
+  "wallet": {
+   "import": "@zonacards/ui/wallet",
+   "use": "zc-giftcard-pass (giftcard en Google y Apple Wallet: saldo, número enmascarado, PIN, vencimiento, CODE 128, CODE 39 o QR, hero o strip) y zc-wallet-pass (lealtad: puntos y nivel)",
+   "components": [
+    {
+     "selector": "zc-giftcard-pass",
+     "class": "GiftcardPassComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "pass",
+       "type": "ZcGiftcardPass",
+       "required": true
+      },
+      {
+       "name": "os",
+       "type": "'apple' | 'google'",
+       "required": false,
+       "default": "'google'"
+      },
+      {
+       "name": "side",
+       "type": "'front' | 'back'",
+       "required": false,
+       "default": "'front'"
+      },
+      {
+       "name": "country",
+       "type": "CountryCode",
+       "required": false,
+       "default": "'pe'"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    },
+    {
+     "selector": "zc-wallet-pass",
+     "class": "WalletPassComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "pass",
+       "type": "ZcWalletPass",
+       "required": true
+      },
+      {
+       "name": "os",
+       "type": "'apple' | 'google'",
+       "required": false,
+       "default": "'apple'"
+      },
+      {
+       "name": "side",
+       "type": "'front' | 'back'",
+       "required": false,
+       "default": "'front'"
+      },
+      {
+       "name": "country",
+       "type": "CountryCode",
+       "required": false,
+       "default": "'pe'"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": []
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,415 @@
+{
+    "accordion":  {
+                      "para":  "Secciones plegables (FAQ, detalle secundario)",
+                      "noPara":  "Navegar entre vistas: usa zc-tabs"
+                  },
+    "alert":  {
+                  "para":  "Mensaje persistente en la página o formulario (error, aviso, info)",
+                  "noPara":  "Confirmación de una acción puntual: usa toast"
+              },
+    "announcement":  {
+                         "para":  "Novedades del producto (zc-announcement) y primeros pasos (zc-onboarding)",
+                         "noPara":  "Errores"
+                     },
+    "art":  {
+                "para":  "Ilustración de reemplazo por categoría cuando falta imagen",
+                "noPara":  "Íconos de UI"
+            },
+    "auth":  {
+                 "para":  "Pantallas de acceso: login, recuperación, MFA",
+                 "noPara":  "Formularios generales"
+             },
+    "autocomplete":  {
+                         "para":  "Texto libre con sugerencias (búsqueda remota)",
+                         "noPara":  "Lista cerrada: usa zc-select/zc-combobox"
+                     },
+    "avatar":  {
+                   "para":  "Persona o empresa; zc-avatar-group para varios"
+               },
+    "badge":  {
+                  "para":  "Estado o etiqueta corta con tono e ícono",
+                  "noPara":  "Acciones (no es clickeable): usa zc-chip o botón"
+              },
+    "brand-logo":  {
+                       "para":  "Logo de la marca activa (Zonacards, Giftealo, Enjoy, Motiva)",
+                       "noPara":  "Logos de terceros: zc-logo"
+                   },
+    "breadcrumbs":  {
+                        "para":  "Ruta jerárquica (normalmente vía [crumbs] de zc-page-header)"
+                    },
+    "bulk-import":  {
+                        "para":  "Importación masiva desde Excel o CSV: plantilla descargable con ejemplo e instrucciones, validación fila por fila en el navegador, tabla de errores con descarga y entrega de las filas válidas ya convertidas. El núcleo puro está en `core`: `readXlsx`, `parseCsv`, `processMatrix`, `bulkTemplate`, `toXlsxSheets`",
+                        "noPara":  "Subir un archivo sin validar (zc-file-upload) o importar sin revisión del servidor"
+                    },
+    "bullet":  {
+                   "para":  "Avance contra meta o stock",
+                   "noPara":  "Series en el tiempo: zc-sparkline"
+               },
+    "button":  {
+                   "para":  "Toda acción. Variantes primary, secondary, outline, ghost, danger, danger-soft, link; tamaños md, sm, icon, icon-sm",
+                   "noPara":  "Navegar a otra página dentro de texto: a[zcLink]"
+               },
+    "calendar":  {
+                     "para":  "Calendario inline (agenda, disponibilidad)",
+                     "noPara":  "Campo de fecha: zc-date-field"
+                 },
+    "captcha":  {
+                    "para":  "Verificación anti-bot en formularios públicos (Turnstile, hCaptcha o reCAPTCHA); el token se valida en el servidor",
+                    "noPara":  "Formularios con sesión iniciada"
+                },
+    "card":  {
+                 "para":  "Tarjeta de registro en listados; [link] hace clickeable toda la tarjeta",
+                 "noPara":  "Contenedores genéricos de layout"
+             },
+    "carousel":  {
+                     "para":  "Carrusel de imágenes o tarjetas",
+                     "noPara":  "Contenido crítico (queda oculto)"
+                 },
+    "charts":  {
+                   "para":  "zc-chart (line, bar, area, pie, funnel, waterfall, heatmap, treemap, calendar, sankey, gauge) y zc-map (LatAm). Siempre en @defer (on viewport)",
+                   "noPara":  "Números sueltos: zc-kpi"
+               },
+    "chat":  {
+                 "para":  "Conversación / soporte"
+             },
+    "checkbox":  {
+                     "para":  "Selección múltiple o aceptación que se confirma al guardar",
+                     "noPara":  "Efecto inmediato: zc-switch"
+                 },
+    "checkout":  {
+                     "para":  "Flujo de compra: zc-checkout-steps (ng-template zcCheckoutStep) y zc-cart"
+                 },
+    "chip":  {
+                 "para":  "Filtros activos, selección removible",
+                 "noPara":  "Estados: zc-badge"
+             },
+    "code-block":  {
+                       "para":  "Código y JSON de solo lectura con resaltado, números de línea y copiar",
+                       "noPara":  "Edición de código"
+                   },
+    "color":  {
+                  "para":  "Elegir color (zc-color-field, zc-color-picker) con contraste"
+              },
+    "command-palette":  {
+                            "para":  "Búsqueda global Ctrl + K"
+                        },
+    "commerce":  {
+                     "para":  "zc-product-card, zc-cta-card, zc-help-card, zc-amount-picker, zc-coupon-field, zc-password-field, zc-password-rules"
+                 },
+    "copy-button":  {
+                        "para":  "Copiar un ID, código o URL con confirmación",
+                        "noPara":  "Claves secretas: zc-secret-field"
+                    },
+    "core":  {
+                 "para":  "Helpers sin UI: formatMoney, formatDate, formatRelative, formatPhone, zcValidators, fieldError, injectTranslate, injectMedia, COUNTRIES, toCsv/toXlsx/toPdf, máquinas de estado (canTransition, *_LOOK), validadores de RUC/NIT/RUT/RFC, zcScrollArea, ZcTranslocoLoader"
+             },
+    "count":  {
+                  "para":  "Contador numérico pequeño (notificaciones, pestañas)"
+              },
+    "country-switcher":  {
+                             "para":  "Cambiar país de operación",
+                             "noPara":  "Campo de país en formulario: zc-select"
+                         },
+    "dashboard":  {
+                      "para":  "Grilla de widgets reordenable (ng-template zcWidgetBody)",
+                      "noPara":  "Dashboard fijo simple: zc-dashboard-page"
+                  },
+    "date-field":  {
+                       "para":  "Una fecha (ISO aaaa-mm-dd)",
+                       "noPara":  "Rango: zc-date-range"
+                   },
+    "date-range":  {
+                       "para":  "Rango de fechas con atajos"
+                   },
+    "delete-account":  {
+                           "para":  "Eliminar mi cuenta (lo exigen las tiendas de apps): consecuencias, código de 6 dígitos al correo, motivo opcional y solicitud abierta o rechazada. La app envía el código y registra",
+                           "noPara":  "Cerrar sesión o desactivar una cuenta de otro usuario (eso es una acción de administración)"
+                       },
+    "description-list":  {
+                             "para":  "Pares etiqueta/valor en fichas de detalle",
+                             "noPara":  "Datos tabulares: zc-data-table"
+                         },
+    "email-editor":  {
+                         "para":  "Editor de correos por bloques"
+                     },
+    "error-page":  {
+                       "para":  "404, 403, 500 y errores de página completa",
+                       "noPara":  "Error de un bloque: zc-state"
+                   },
+    "facets":  {
+                   "para":  "Filtros con conteos (facetas) en paneles"
+               },
+    "field":  {
+                  "para":  "Envoltura de todo campo: label, hint, error, optional, counter. Con input[zcInput] o textarea[zcInput]",
+                  "noPara":  "Inputs sin etiqueta visible"
+              },
+    "file-upload":  {
+                        "para":  "Subir archivos con arrastre, progreso y validación",
+                        "noPara":  "Galería de imágenes: zc-image-gallery"
+                    },
+    "flag":  {
+                 "para":  "Bandera de país",
+                 "noPara":  "Emojis de bandera"
+             },
+    "geo-map":  {
+                    "para":  "Mapa de calles con Leaflet: lugares, burbujas con cantidad y pin arrastrable (editable). Requiere leaflet y styles/geo-map.css",
+                    "noPara":  "Datos por país sin teselas: zc-map de charts"
+                },
+    "icon":  {
+                 "para":  "Íconos: name=\"s:…\" (Solar), \"s:…-bold\" (activo), \"l:…\" (Lucide de respaldo)",
+                 "noPara":  "@ng-icons, SVG sueltos, emojis"
+             },
+    "image-gallery":  {
+                          "para":  "Galería con subida, orden y validación"
+                      },
+    "input-group":  {
+                        "para":  "Input con prefijo/sufijo/botón",
+                        "noPara":  "Campos con su propio componente (money, phone…)"
+                    },
+    "intro":  {
+                  "para":  "Introducción a pantalla completa de la primera vez (diapositivas con Saltar, Continuar y Empezar) y puntos de avance reutilizables",
+                  "noPara":  "Una lista de tareas de inicio: zc-onboarding"
+              },
+    "kanban":  {
+                   "para":  "Tablero por columnas (ng-template zcKanbanCard)"
+               },
+    "kpi":  {
+                "para":  "Métrica con delta y [trend]; [filter] la vuelve filtro clickeable"
+            },
+    "legal":  {
+                  "para":  "Términos o privacidad en una hoja (versión, esqueleto, error con Reintentar) y la caja de consentimiento con casilla, enlaces y chip \"Términos aceptados\"",
+                  "noPara":  "Un modal cualquiera: zc-modal"
+              },
+    "listbox":  {
+                    "para":  "Lista seleccionable siempre visible",
+                    "noPara":  "Desplegable: zc-select"
+                },
+    "location-picker":  {
+                            "para":  "Punto exacto en el mapa (dirección de entrega, local): pin que se arrastra o se coloca con un clic, latitud y longitud escritas y \"Usar mi ubicación\". `[center]` lo centra mientras no hay punto",
+                            "noPara":  "Mostrar lugares o datos por país: zc-geo-map o zc-map"
+                        },
+    "logo":  {
+                 "para":  "Logos de terceros y medios de pago"
+             },
+    "menu":  {
+                 "para":  "Menú de acciones (kebab) u orden: [items]; popover en desktop, sheet en móvil. Menú contextual: trigger=\"none\" + [zcContextMenu]",
+                 "noPara":  "Navegación principal: zc-sidebar"
+             },
+    "mfa-setup":  {
+                      "para":  "Enrolamiento del segundo factor: QR del servidor, clave manual, verificación del código y códigos de recuperación",
+                      "noPara":  "Pedir el código al iniciar sesión: zc-auth"
+                  },
+    "misc":  {
+                 "para":  "kbd[zcKbd], zc-separator, [zcButtonGroup], zc-close-button, a[zcLink]"
+             },
+    "mobile":  {
+                   "para":  "App móvil: zc-mobile-bar, zc-bottom-nav, zc-system-banner, zc-pull-refresh, zc-swipe-item, zc-pin-pad, zc-permission-prompt, zc-push-preview"
+               },
+    "money":  {
+                  "para":  "Mostrar montos (abreviados con tooltip)",
+                  "noPara":  "Dentro de un botón: usa formatMoney()"
+              },
+    "money-field":  {
+                        "para":  "Ingresar montos con moneda del país",
+                        "noPara":  "type=\"number\""
+                    },
+    "notifications":  {
+                          "para":  "Centro de notificaciones"
+                      },
+    "number-field":  {
+                         "para":  "Cantidades con stepper",
+                         "noPara":  "Montos: zc-money-field"
+                     },
+    "offline-banner":  {
+                           "para":  "Aviso sin conexión"
+                       },
+    "otp":  {
+                "para":  "Código de verificación por dígitos"
+            },
+    "overlay":  {
+                    "para":  "zc-modal (formulario corto, confirmación), zc-drawer (detalle lateral, filtros; sheet en móvil), zc-alert-dialog (destructivo, con confirmWord). Pie en \u003cdiv zcOverlayFooter\u003e",
+                    "noPara":  "Sheet sobre sheet, \u003cdialog\u003e propio"
+                },
+    "page-header":  {
+                        "para":  "Encabezado de página: title, subtitle, [crumbs], acciones proyectadas"
+                    },
+    "pagination":  {
+                       "para":  "Paginador (solo si hay más de una página)",
+                       "noPara":  "Listas cortas"
+                   },
+    "panel":  {
+                  "para":  "Base de paneles flotantes propios (popover desktop / sheet móvil / subpantalla)",
+                  "noPara":  "Filtros: zc-drawer"
+              },
+    "pay-badge":  {
+                      "para":  "Medio de pago con su color de marca"
+                  },
+    "permission-group":  {
+                             "para":  "Matriz de permisos por rol"
+                         },
+    "phone-field":  {
+                        "para":  "Teléfono con país y formato"
+                    },
+    "pipeline":  {
+                     "para":  "Etapas de un proceso con conteos"
+                 },
+    "popover":  {
+                    "para":  "zc-info-popover: ayuda con contenido rico",
+                    "noPara":  "Ayuda de una línea: zcTooltip"
+                },
+    "progress":  {
+                     "para":  "Progreso determinado o indeterminado",
+                     "noPara":  "Cargas de página: zc-skeleton"
+                 },
+    "qr":  {
+               "para":  "Código QR"
+           },
+    "radio":  {
+                  "para":  "Opción única visible (2–5); variant=\"card\" con [icon] para elegir con tarjetas",
+                  "noPara":  "Muchas opciones: zc-select"
+              },
+    "recipients-editor":  {
+                              "para":  "Lista de destinatarios (correo/teléfono) con validación"
+                          },
+    "recurrence":  {
+                       "para":  "Regla de repetición (diaria, semanal, mensual)"
+                   },
+    "rich-text":  {
+                      "para":  "Texto con formato",
+                      "noPara":  "Texto plano: textarea[zcInput]"
+                  },
+    "rule-builder":  {
+                         "para":  "Constructor de condiciones (si … entonces …)"
+                     },
+    "scanner":  {
+                    "para":  "Escanear QR/código con cámara"
+                },
+    "secret-field":  {
+                         "para":  "Mostrar/copiar claves y tokens enmascarados",
+                         "noPara":  "Contraseñas de login: zc-password-field"
+                     },
+    "segmented":  {
+                      "para":  "2–4 vistas, periodos o métricas",
+                      "noPara":  "Más opciones: zc-select o zc-tabs"
+                  },
+    "select":  {
+                   "para":  "zc-select (lista cerrada, multiple, searchable) y zc-combobox (con escritura)",
+                   "noPara":  "\u003cselect\u003e nativo"
+               },
+    "session-timeout":  {
+                            "para":  "Aviso de cierre por inactividad"
+                        },
+    "sidebar":  {
+                    "para":  "Navegación principal de la app"
+                },
+    "signature":  {
+                      "para":  "Firma manuscrita"
+                  },
+    "skeleton":  {
+                     "para":  "Estado de carga con la forma del contenido"
+                 },
+    "slider":  {
+                   "para":  "zc-slider y zc-range-slider",
+                   "noPara":  "Valores exactos: zc-number-field"
+               },
+    "sortable":  {
+                     "para":  "Reordenar con puntero y teclado (zcSortable, zcSortableItem, zcSortableHandle)"
+                 },
+    "sparkline":  {
+                      "para":  "Mini tendencia sin ejes",
+                      "noPara":  "Análisis: zc-chart"
+                  },
+    "spinner":  {
+                    "para":  "Espera breve dentro de botones o acciones",
+                    "noPara":  "Cargas de página"
+                },
+    "split":  {
+                  "para":  "Dos paneles redimensionables (lista y detalle); se apilan en móvil",
+                  "noPara":  "Layout de página fijo"
+              },
+    "sso-button":  {
+                       "para":  "Botones de acceso con Google, Microsoft, Apple"
+                   },
+    "state":  {
+                  "para":  "Vacío o error de un bloque: kind, title, text, [reference], acción proyectada"
+              },
+    "stepper":  {
+                    "para":  "zc-stepper (pasos) y zc-form-summary (revisión antes de enviar)"
+                },
+    "subnav":  {
+                   "para":  "Menú secundario de configuración"
+               },
+    "support":  {
+                    "para":  "Ayuda y soporte: horario y una fila-enlace por canal (llamar, WhatsApp, correo, centro de ayuda) en una hoja",
+                    "noPara":  "Preguntas frecuentes largas o un chat: zc-chat"
+                },
+    "switch":  {
+                   "para":  "Activar/desactivar con efecto inmediato",
+                   "noPara":  "Aceptar términos: zc-checkbox"
+               },
+    "table":  {
+                  "para":  "zc-data-view (tarjetas/tabla), zc-data-table (TanStack, orden, selección, densidad) y zc-filter-bar (búsqueda, chips, filtros en drawer)",
+                  "noPara":  "\u003ctable\u003e HTML"
+              },
+    "tabs":  {
+                 "para":  "Pestañas (importa también TabPanelDirective)",
+                 "noPara":  "Pasos secuenciales: zc-stepper"
+             },
+    "tags-field":  {
+                       "para":  "Lista de etiquetas libres"
+                   },
+    "tax-id-field":  {
+                         "para":  "RUC, NIT, RUT, RFC con validación por país"
+                     },
+    "templates":  {
+                      "para":  "Plantillas de página: zc-list-page, zc-detail-page, zc-form-page, zc-dashboard-page y slots zcPage*"
+                  },
+    "time-field":  {
+                       "para":  "Hora (hh:mm) con sugerencias"
+                   },
+    "timeline":  {
+                     "para":  "Historial de actividad"
+                 },
+    "toast":  {
+                  "para":  "ToastService para avisos breves; \u003czc-toaster /\u003e una vez en el layout",
+                  "noPara":  "Errores que bloquean: zc-alert"
+              },
+    "tooltip":  {
+                    "para":  "[zcTooltip] para ayudas breves con mouse y foco",
+                    "noPara":  "title=\"\""
+                },
+    "tour":  {
+                 "para":  "Recorrido guiado"
+             },
+    "tree":  {
+                 "para":  "Jerarquías con teclado y selección simple o con casillas (estado mixto)",
+                 "noPara":  "Navegación principal: zc-sidebar"
+             },
+    "ubigeo":  {
+                   "para":  "Departamento › provincia › distrito del Perú (INEI) en cascada; el valor es el código de distrito de 6 dígitos y `(located)` entrega sus coordenadas. Datos en `geo/ubigeo-pe.json` (MIT)",
+                   "noPara":  "Países sin ubigeo cargado: usa zc-select con sus propias listas"
+               },
+    "unsaved":  {
+                    "para":  "Aviso de cambios sin guardar al salir de un formulario (`unsavedChangesGuard` + `\u003czc-confirm-host /\u003e` en el shell) y confirmaciones por código con `ConfirmService.ask()`",
+                    "noPara":  "`window.confirm()` o `zc-alert-dialog` armado a mano para una pregunta de sí o no"
+                },
+    "wallet":  {
+                   "para":  "zc-giftcard-pass (giftcard en Google y Apple Wallet: saldo, número enmascarado, PIN, vencimiento, CODE 128, CODE 39 o QR, hero o strip) y zc-wallet-pass (lealtad: puntos y nivel)"
+               },
+    "action-bar":  {
+                       "para":  "Barra flotante de acciones sobre una selección (aprobar, exportar, eliminar N elementos)",
+                       "noPara":  "Acciones de una sola fila: usa el menú ⋮ o los botones de la tarjeta"
+                   },
+    "datetime-field":  {
+                           "para":  "Fecha y hora juntas en un solo campo (programar envíos, vencimientos con hora)",
+                           "noPara":  "Solo fecha: usa zc-date-field; solo hora: zc-time-field"
+                       },
+    "fieldset":  {
+                     "para":  "Agrupar campos relacionados con una leyenda (dirección, datos de contacto)",
+                     "noPara":  "Separar secciones largas de una página: usa un encabezado de sección"
+                 },
+    "rating":  {
+                   "para":  "Calificación con estrellas, de solo lectura (con cantidad de opiniones) o editable con teclado",
+                   "noPara":  "Medir avance o nivel: usa zc-progress o zc-bullet"
+               }
+}

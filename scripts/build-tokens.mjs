@@ -38,8 +38,9 @@ const groupOf = (name, value) => {
   if (/^scale-/.test(name)) return ['scale', name.slice(6)];
   if (/^(space|margin|content)-/.test(name)) return ['spacing', name.replace(/^space-/, '')];
   if (/^s\d+$/.test(name)) return ['space', name.slice(1)];
-  if (/^(elev-|shadow-)/.test(name)) return ['shadow', name.replace(/^(elev|shadow)-/, '')];
-  if (/^neutral-\d+$/.test(name)) return ['color', 'neutral', name.slice(8)];
+  if (/^shadow-/.test(name)) return ['shadow', name.slice(7)];
+  const ramp = name.match(/^(neutral|navy|sky|amber|green|red|blue|purple|teal)-(\d+)$/);
+  if (ramp) return ['color', ramp[1], ramp[2]];
   if (isColor(value)) return ['color', name];
   return ['size', name];
 };
@@ -73,17 +74,29 @@ function token(name, value, scope, desc) {
   const g = groupOf(name, resolve(value, scope));
   let $value = value;
   const alias = value.match(/^var\(--([\w-]+)\)$/);
-  if (alias) $value = '{' + pathOf(alias[1]).join('.') + '}';
+  // Una duración alias (--dur: var(--dur-exit)) se resuelve: los generadores nativos esperan el valor ("160ms"), no la referencia.
+  if (alias && g[0] === 'duration') $value = resolve(value, scope);
+  else if (alias) $value = '{' + pathOf(alias[1]).join('.') + '}';
   else if (value.startsWith('color-mix')) $value = mix(value, scope) ?? value;
   else if (g[0] === 'easing') $value = (value.match(/cubic-bezier\(([^)]+)\)/)?.[1] ?? '').split(',').map(Number);
   else if (g[0] === 'z' || g[0] === 'opacity' || g[0] === 'scale' || (g[0] === 'font' && g[1] === 'weight')) $value = Number(value);
   else if (g[0] === 'shadow') $value = value;
   return [g, { $type: typeOf(g, value), $value, ...(desc ? { $description: desc } : {}) }];
 }
+// $description de cada token: projects/zonacards-tokens/styles/token-descriptions.json (clave exacta o prefijo con '*'; gana la más larga).
+const DESCRIPTIONS = Object.entries(JSON.parse(fs.readFileSync(path.resolve('projects/zonacards-tokens/styles/token-descriptions.json'), 'utf8'))).filter(([k]) => k !== '_nota');
+const missingDesc = new Set();
+function describe(name) {
+  const exact = DESCRIPTIONS.find(([k]) => k === name);
+  if (exact) return exact[1];
+  const prefixes = DESCRIPTIONS.filter(([k]) => k.endsWith('*') && name.startsWith(k.slice(0, -1))).sort((a, b) => b[0].length - a[0].length);
+  if (prefixes[0] && !(prefixes[0][0] === 's*' && !/^s\d+$/.test(name))) return prefixes[0][1];
+  missingDesc.add(name); return undefined;
+}
 function build(entries, scope = root) {
   const out = {};
   for (const [name, value] of Object.entries(entries)) {
-    const [g, t] = token(name, value, scope);
+    const [g, t] = token(name, value, scope, describe(name));
     let o = out; for (const k of g.slice(0, -1)) o = o[k] ??= {};
     o[g.at(-1)] = t;
   }
@@ -131,5 +144,9 @@ for (const [brand, modes] of Object.entries(brands)) {
 }
 write('$themes.json', themes);
 write('$metadata.json', { tokenSetOrder: ['primitives', 'semantic.light', 'semantic.dark', ...Object.keys(brands).flatMap(b => [`brand.${b}.light`, `brand.${b}.dark`])] });
-const count = o => Object.values(o).reduce((n, v) => n + (v && typeof v === 'object' && '$value' in v ? 1 : v && typeof v === 'object' ? count(v) : 0), 0);
+if (missingDesc.size) {
+  console.error(`Tokens sin descripción en styles/token-descriptions.json: ${[...missingDesc].join(', ')}`);
+  process.exit(1);
+}
+const count = o =>Object.values(o).reduce((n, v) => n + (v && typeof v === 'object' && '$value' in v ? 1 : v && typeof v === 'object' ? count(v) : 0), 0);
 console.log(`tokens: ${count(build(primitives))} primitivos, ${count(build(light))} semánticos (claro), ${count(build(dark, darkScope))} (oscuro), ${Object.keys(brands).length} marcas`);

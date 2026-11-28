@@ -87,6 +87,9 @@ Importa siempre desde la subruta: \`import { X } from '@zonacards/ui/<entrada>'\
 
 `;
 let count = 0;
+// Manifiesto legible por máquina (lo usan validadores y servidores MCP): el mismo análisis que api.md, en JSON, con la guía de uso.
+const GUIDE = JSON.parse(fs.readFileSync('scripts/components-guidance.json', 'utf8'));
+const manifest = {};
 for (const entry of entries) {
   let files = walk(path.join(ROOT, entry)).filter(f => f.endsWith('.ts') && !/\.spec\.ts$|index\.ts$|generated/.test(f));
   // El dominio vive en @zonacards/tokens y se reexporta desde core: sus funciones se documentan aquí.
@@ -94,7 +97,7 @@ for (const entry of entries) {
   const blocks = [];
   for (const f of files) {
     const src = fs.readFileSync(f, 'utf8');
-    const re = /@(Component|Directive)\(\{([^]*?)\n\}\)\s*export class (\w+)/g;
+    const re = /@(Component|Directive)\(\{([^]*?)\}\)\s*export class (\w+)/g;
     let m;
     while ((m = re.exec(src))) {
       const sel = m[2].match(/selector:\s*'([^']+)'/)?.[1];
@@ -120,7 +123,20 @@ for (const entry of entries) {
     }
   }
   if (!blocks.length && !fns.length) continue;
-  md += `## \`@zonacards/ui/${entry}\`\n\n` + (entry === 'core' ? 'Incluye las reglas de dominio de `@zonacards/tokens/domain` (reexportadas): montos, fechas, teléfonos, claves, estados, color, exportación e importación.\n\n' : '');
+  manifest[entry] = {
+    import: `@zonacards/ui/${entry}`,
+    use: GUIDE[entry]?.para ?? '',
+    ...(GUIDE[entry]?.noPara ? { notFor: GUIDE[entry].noPara } : {}),
+    components: blocks.map(b => ({
+      selector: b.sel, class: b.cls, kind: b.kind.toLowerCase(),
+      inputs: b.members.filter(x => x.kind === 'input').map(x => ({ name: x.name, type: x.type, required: x.required, default: x.required ? undefined : x.def || undefined, doc: x.doc || undefined })),
+      models: b.members.filter(x => x.kind === 'model').map(x => ({ name: x.name, type: x.type, doc: x.doc || undefined })),
+      outputs: b.members.filter(x => x.kind === 'output').map(x => ({ name: x.name, type: x.type, doc: x.doc || undefined })),
+      methods: b.methods.map(x => ({ name: x.name, params: x.params, doc: x.doc })),
+    })),
+    ...(fns.length ? { functions: fns.map(x => ({ name: x.name, signature: x.sig.replace(/\s+/g, ' '), doc: x.doc || undefined })) } : {}),
+  };
+  md +=`## \`@zonacards/ui/${entry}\`\n\n` + (entry === 'core' ? 'Incluye las reglas de dominio de `@zonacards/tokens/domain` (reexportadas): montos, fechas, teléfonos, claves, estados, color, exportación e importación.\n\n' : '');
   for (const b of blocks) {
     md += `### \`${b.sel}\` · ${b.cls}\n\n`;
     if (b.doc) md += `${b.doc}\n\n`;
@@ -142,4 +158,5 @@ for (const entry of entries) {
   }
 }
 fs.writeFileSync(OUT, md);
+fs.writeFileSync(path.join(path.dirname(OUT), 'manifest.json'), JSON.stringify({ package: '@zonacards/ui', generatedBy: 'node scripts/build-api-docs.mjs', entries: manifest }, null, 1) + '\n');
 console.log(`api.md: ${entries.length} entradas, ${count} componentes y directivas, ${(md.length / 1024).toFixed(0)} KB`);

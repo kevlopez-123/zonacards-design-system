@@ -30,7 +30,7 @@ function cssName(p: string[]): string {
   if (g === 'easing') return a === 'default' ? 'ease' : 'motion-ease-' + a;
   if (g === 'radius') return 'r-' + a;
   if (g === 'space') return 's' + a;
-  if (g === 'shadow') return ['xs', 'hairline'].includes(a) ? 'elev-' + a : 'shadow-' + a;
+  if (g === 'shadow') return 'shadow-' + a;
   return a;
 }
 

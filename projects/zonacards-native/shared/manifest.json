@@ -4,53 +4,53 @@
     {
       "id": "zonacardsLight",
       "font": "Figtree",
-      "colors": 136,
+      "colors": 224,
       "skipped": []
     },
     {
       "id": "zonacardsDark",
       "font": "Figtree",
-      "colors": 136,
+      "colors": 224,
       "skipped": []
     },
     {
       "id": "giftealoLight",
       "font": "Lato",
-      "colors": 136,
+      "colors": 224,
       "skipped": []
     },
     {
       "id": "giftealoDark",
       "font": "Lato",
-      "colors": 136,
+      "colors": 224,
       "skipped": []
     },
     {
       "id": "enjoyLight",
       "font": "Outfit",
-      "colors": 136,
+      "colors": 224,
       "skipped": []
     },
     {
       "id": "enjoyDark",
       "font": "Outfit",
-      "colors": 136,
+      "colors": 224,
       "skipped": []
     },
     {
       "id": "motivaLight",
       "font": "Geist",
-      "colors": 136,
+      "colors": 224,
       "skipped": []
     },
     {
       "id": "motivaDark",
       "font": "Geist",
-      "colors": 136,
+      "colors": 224,
       "skipped": []
     }
   ],
-  "colors": 136,
+  "colors": 224,
   "icons": 162,
   "strings": 935,
   "appIcons": [

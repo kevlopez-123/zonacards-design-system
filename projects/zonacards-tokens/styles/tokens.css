@@ -32,6 +32,25 @@
   --neutral-400: #a3a3a3; --neutral-450: #8e8e8e; --neutral-500: #737373; --neutral-550: #666666; --neutral-600: #525252; --neutral-700: #404040;
   --neutral-800: #262626; --neutral-900: #171717; --neutral-950: #0a0a0a;
 
+  /* Rampas de color (11 pasos). Son la fuente de los colores de estado y de la paleta del catálogo; scripts/check-palette.mjs
+     comprueba que el catálogo muestre estos mismos valores. Los semánticos (--success-*, --danger-*…) apuntan a ellas. */
+  --navy-50: #eef3fa; --navy-100: #d9e3f3; --navy-200: #b6c8e6; --navy-300: #8aa6d4; --navy-400: #5d7fbd; --navy-500: #3f61a3;
+  --navy-600: #2f4b85; --navy-700: #253c6b; --navy-800: #1e3157; --navy-900: #172948; --navy-950: #0e1a30;
+  --sky-50: #ecfaff; --sky-100: #d4f2ff; --sky-200: #b0e8ff; --sky-300: #78dcff; --sky-400: #38c6ff; --sky-500: #009ede;
+  --sky-600: #0084bd; --sky-700: #0077a8; --sky-800: #005f86; --sky-900: #064f6e; --sky-950: #04324a;
+  --amber-50: #fffbeb; --amber-100: #fef3c7; --amber-200: #fde68a; --amber-300: #fcd34d; --amber-400: #fbbf24; --amber-500: #f59e0b;
+  --amber-600: #d97706; --amber-700: #b45309; --amber-800: #92400e; --amber-900: #78350f; --amber-950: #451a03;
+  --green-50: #f0fdf4; --green-100: #dcfce7; --green-200: #bbf7d0; --green-300: #86efac; --green-400: #4ade80; --green-500: #22c55e;
+  --green-600: #16a34a; --green-700: #15803d; --green-800: #166534; --green-900: #14532d; --green-950: #052e16;
+  --red-50: #fef2f2; --red-100: #fee2e2; --red-200: #fecaca; --red-300: #fca5a5; --red-400: #f87171; --red-500: #ef4444;
+  --red-600: #dc2626; --red-700: #b91c1c; --red-800: #991b1b; --red-900: #7f1d1d; --red-950: #450a0a;
+  --blue-50: #eff6ff; --blue-100: #dbeafe; --blue-200: #bfdbfe; --blue-300: #93c5fd; --blue-400: #60a5fa; --blue-500: #3b82f6;
+  --blue-600: #2563eb; --blue-700: #1d4ed8; --blue-800: #1e40af; --blue-900: #1e3a8a; --blue-950: #172554;
+  --purple-50: #faf5ff; --purple-100: #f3e8ff; --purple-200: #e9d5ff; --purple-300: #d8b4fe; --purple-400: #c084fc; --purple-500: #a855f7;
+  --purple-600: #9333ea; --purple-700: #7e22ce; --purple-800: #6b21a8; --purple-900: #581c87; --purple-950: #3b0764;
+  --teal-50: #f0fdfa; --teal-100: #ccfbf1; --teal-200: #99f6e4; --teal-300: #5eead4; --teal-400: #2dd4bf; --teal-500: #14b8a6;
+  --teal-600: #0d9488; --teal-700: #0f766e; --teal-800: #115e59; --teal-900: #134e4a; --teal-950: #042f2e;
+
   /* Peso e interletraje: font-medium, font-semibold, tracking-wide… leen estos tokens (puente en @theme), así que una marca los ajusta aquí. */
   --fw-light: 300; --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700; --fw-extrabold: 800;
   --ls-snug: 0.02em;               /* códigos y etiquetas pequeñas (cupón, clave, sello de pago) */
@@ -84,7 +103,7 @@
   --target: 48px; --target-sm: 36px; --icon-btn: 40px;
   --line: 20px;
   --field-bg: var(--surface); --field-bd: var(--border-strong);
-  --ease: cubic-bezier(.2, .7, .2, 1); --dur: 160ms;
+  --ease: cubic-bezier(.2, .7, .2, 1); --dur: var(--dur-exit);
   /*
    * Movimiento (Material 3 / HeroUI): solo transform y opacidad, de un solo bloque. Entradas que frenan, salidas que aceleran y más
    * cortas (≈ 60–70 % de la entrada). fast: presión, check, switch · base: menús, popovers, pestañas, acordeón · slow: sheets, drawers.
@@ -113,8 +132,8 @@
   --z-raised: 1; --z-sticky: 2; --z-sticky-top: 3; --z-floating: 10; --z-drawer-scrim: 40; --z-drawer: 50;
   --z-tour: 140; --z-tour-card: 141; --z-toast: 1100;
   /* Elevación mínima: sombra de un control elegido (segmentado, pestaña) y borde fino sobre imágenes (banderas, logos). */
-  --elev-xs: 0 1px 2px rgb(0 0 0 / .1);
-  --elev-hairline: 0 0 0 1px rgb(0 0 0 / .08);
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / .1);
+  --shadow-hairline: 0 0 0 1px rgb(0 0 0 / .08);
   /* Fondo que oscurece la página alrededor de un elemento resaltado (tour). */
   --scrim-strong: rgb(10 14 22 / .62);
   --dur-fast: 120ms; --dur-base: 200ms; --dur-slow: 280ms; --dur-exit: 160ms;
@@ -147,15 +166,15 @@
   --border: var(--neutral-200); --border-strong: var(--neutral-450);
   --text: #000000; --text-muted: var(--neutral-600); --text-subtle: var(--neutral-550);
   /* Código y JSON (zc-code-block): contraste AA sobre --code-bg. */
-  --code-bg: var(--surface-2); --code-fg: var(--text); --code-muted: var(--neutral-600); --code-key: #1d4ed8; --code-string: #047857; --code-number: #a16207; --code-literal: #7c3aed;
+  --code-bg: var(--surface-2); --code-fg: var(--text); --code-muted: var(--neutral-600); --code-key: var(--blue-700); --code-string: #047857; --code-number: #a16207; --code-literal: #7c3aed;
   --primary: var(--brand-primary); --on-primary: #ffffff;
   --secondary: var(--brand-secondary); --on-secondary: #ffffff;
-  --focus: #2563eb;
-  --success-bg: #f0fdf4; --success-fg: #15803d; --success-bd: #86efac;
-  --warning-bg: #fffbeb; --warning-fg: #b45309; --warning-bd: #fcd34d;
-  --danger-bg: #fef2f2;  --danger-fg: #b91c1c;  --danger-bd: #fca5a5;
-  --info-bg: #eff6ff;    --info-fg: #1d4ed8;    --info-bd: #93c5fd;
-  --accent-bg: #faf5ff;  --accent-fg: #7e22ce;  --accent-bd: #d8b4fe;
+  --focus: var(--blue-600);
+  --success-bg: var(--green-50);  --success-fg: var(--green-700);  --success-bd: var(--green-300);
+  --warning-bg: var(--amber-50);  --warning-fg: var(--amber-700);  --warning-bd: var(--amber-300);
+  --danger-bg: var(--red-50);     --danger-fg: var(--red-700);     --danger-bd: var(--red-300);
+  --info-bg: var(--blue-50);      --info-fg: var(--blue-700);      --info-bd: var(--blue-300);
+  --accent-bg: var(--purple-50);  --accent-fg: var(--purple-700);  --accent-bd: var(--purple-300);
   --neutral-bg: var(--neutral-100); --neutral-fg: var(--neutral-700); --neutral-bd: var(--neutral-300);
   --chart-1: #172948; --chart-2: #f59e0b; --chart-3: #0d9488; --chart-4: #7c3aed; --chart-5: #e11d48; --chart-6: #64748b;
   /* Mapa (o-media): tierra, países del alcance, límites y agua. */
@@ -188,11 +207,12 @@
   --row-selected-bg: color-mix(in srgb, var(--info-bg) 70%, var(--surface));
   --code-bg: var(--neutral-950); --code-fg: var(--neutral-100); --code-muted: var(--neutral-400); --code-key: #93c5fd; --code-string: #6ee7b7; --code-number: #fcd34d; --code-literal: #c4b5fd;
   --primary: #ffffff; --on-primary: #000000; --secondary: #c7d4ec; --on-secondary: #0b1220; --focus: #60a5fa;
-  --success-bg: rgb(34 197 94 / .15); --success-fg: #4ade80; --success-bd: rgb(74 222 128 / .4);
-  --warning-bg: rgb(245 158 11 / .15); --warning-fg: #fbbf24; --warning-bd: rgb(251 191 36 / .4);
-  --danger-bg: rgb(239 68 68 / .15);  --danger-fg: #f87171;  --danger-bd: rgb(248 113 113 / .4);
-  --info-bg: rgb(59 130 246 / .15);   --info-fg: #60a5fa;    --info-bd: rgb(96 165 250 / .4);
-  --accent-bg: rgb(168 85 247 / .15); --accent-fg: #c084fc;  --accent-bd: rgb(192 132 252 / .4);
+  /* En oscuro el texto es el paso 400 de la rampa; fondo y borde son el paso 500/400 con transparencia (rgb() literal: DTCG y nativo no leen color-mix con transparent). */
+  --success-bg: rgb(34 197 94 / .15); --success-fg: var(--green-400);  --success-bd: rgb(74 222 128 / .4);
+  --warning-bg: rgb(245 158 11 / .15); --warning-fg: var(--amber-400); --warning-bd: rgb(251 191 36 / .4);
+  --danger-bg: rgb(239 68 68 / .15);  --danger-fg: var(--red-400);     --danger-bd: rgb(248 113 113 / .4);
+  --info-bg: rgb(59 130 246 / .15);   --info-fg: var(--blue-400);      --info-bd: rgb(96 165 250 / .4);
+  --accent-bg: rgb(168 85 247 / .15); --accent-fg: var(--purple-400);  --accent-bd: rgb(192 132 252 / .4);
   --neutral-bg: var(--neutral-800); --neutral-fg: var(--neutral-300); --neutral-bd: var(--neutral-600);
   --chart-1: #93b4ec; --chart-2: #fbbf24; --chart-3: #2dd4bf; --chart-4: #a78bfa; --chart-5: #fb7185; --chart-6: #94a3b8;
   --map-land: #2b2b2b; --map-scope: #2d4066; --map-line: #0a0a0a; --map-water: #141414;

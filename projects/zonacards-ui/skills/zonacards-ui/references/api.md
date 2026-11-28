@@ -68,6 +68,10 @@ Métodos: `toggleAll()` Expandir o contraer todo: solo los ítems habilitados.
 <zc-alert tone="warning" title="Antes de pagar">{{ n }}</zc-alert>
 ```
 
+### `[zcAlertAction]` · AlertActionDirective
+
+Marca los botones de acción de un zc-alert (outline, sm).
+
 ## `@zonacards/ui/announcement`
 
 ### `zc-announcement` · AnnouncementComponent
@@ -340,11 +344,15 @@ Métodos: `downloadErrors(it: UploadItem)` Informe de errores: CSV con Fila, Col
 | `[(token)]` |  | `''` | Token resuelto; vacío mientras no se verifica o cuando vence. |
 | `(expired)` | `void` |  |  |
 
+```html
+<zc-captcha provider="turnstile" siteKey="1x00000000000000000000AA" action="demo" [(token)]="captchaToken" />
+```
+
 Métodos: `reset()` Nuevo desafío: después de un envío (el token es de un solo uso) o si el servidor lo rechazó.
 
 ## `@zonacards/ui/card`
 
-### `[zcCardMedia]` · CardComponent
+### `[zcCardMedia]` · CardMediaDirective
 
 Slots de <zc-card>: imagen arriba a sangre, inicio del encabezado (avatar), extremo del encabezado (menú o estado) y pie.
 
@@ -357,9 +365,59 @@ Slots de <zc-card>: imagen arriba a sangre, inicio del encabezado (avatar), extr
 | `[link]` | `string \| unknown[] \| null` | `null` |  |
 | `[selected]` |  | `false` | Tarjeta elegida (selección múltiple): borde del color primario. |
 
+### `[zcCardLead]` · CardLeadDirective
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[title]` | `string` | **obligatorio** |  |
+| `[subtitle]` |  | `''` |  |
+| `[eyebrow]` |  | `''` | Línea pequeña sobre el título (tipo · número). |
+| `[icon]` | `IconName \| null` | `null` |  |
+| `[link]` | `string \| unknown[] \| null` | `null` |  |
+| `[selected]` |  | `false` | Tarjeta elegida (selección múltiple): borde del color primario. |
+
+### `[zcCardAside]` · CardAsideDirective
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[title]` | `string` | **obligatorio** |  |
+| `[subtitle]` |  | `''` |  |
+| `[eyebrow]` |  | `''` | Línea pequeña sobre el título (tipo · número). |
+| `[icon]` | `IconName \| null` | `null` |  |
+| `[link]` | `string \| unknown[] \| null` | `null` |  |
+| `[selected]` |  | `false` | Tarjeta elegida (selección múltiple): borde del color primario. |
+
+### `[zcCardFooter]` · CardFooterDirective
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[title]` | `string` | **obligatorio** |  |
+| `[subtitle]` |  | `''` |  |
+| `[eyebrow]` |  | `''` | Línea pequeña sobre el título (tipo · número). |
+| `[icon]` | `IconName \| null` | `null` |  |
+| `[link]` | `string \| unknown[] \| null` | `null` |  |
+| `[selected]` |  | `false` | Tarjeta elegida (selección múltiple): borde del color primario. |
+
+### `zc-card` · CardComponent
+
+<zc-card title="Navidad 2026" subtitle="#02829 · Interbank" icon="s:box" link="/lotes/02829">
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[title]` | `string` | **obligatorio** |  |
+| `[subtitle]` |  | `''` |  |
+| `[eyebrow]` |  | `''` | Línea pequeña sobre el título (tipo · número). |
+| `[icon]` | `IconName \| null` | `null` |  |
+| `[link]` | `string \| unknown[] \| null` | `null` |  |
+| `[selected]` |  | `false` | Tarjeta elegida (selección múltiple): borde del color primario. |
+
+```html
+<zc-card title="Navidad 2026" subtitle="#02829 · Interbank" icon="s:box" link="/lotes">
+```
+
 ## `@zonacards/ui/carousel`
 
-### `ng-template[zcSlide]` · CarouselComponent
+### `ng-template[zcSlide]` · SlideDirective
 
 Contenido de cada diapositiva: <ng-template zcSlide let-item let-i="index">…</ng-template>.
 
@@ -371,6 +429,25 @@ Contenido de cada diapositiva: <ng-template zcSlide let-item let-i="index">…</
 
 ```html
 <ng-template zcSlide let-p>
+```
+
+### `zc-carousel` · CarouselComponent
+
+<zc-carousel label="Plantillas" [items]="plantillas" [itemLabel]="nombre"> <ng-template zcSlide let-p>…</ng-template> </zc-carousel> Carrusel (o-media de index.html): desliza con el dedo o la rueda (scroll-snap), botones Anterior/Siguiente y puntos. 1 diapositiva y media en móvil, 2 en tablet y 3 en desktop. Sin avance automático. Cada diapositiva es un grupo "N de M".
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[label]` | `string` | **obligatorio** |  |
+| `[items]` | `readonly T[]` | **obligatorio** |  |
+| `[itemLabel]` | `(it: T) => string` | `it: T` |  |
+
+```html
+<zc-carousel label="Plantillas" [items]="templates" [itemLabel]="tplName">
+  <ng-template zcSlide let-p>
+  <div class="aspect-video"><zc-art [category]="p[1]" /></div>
+  <div class="grid gap-0.5 px-4 py-3"><strong>{{ p[0] }}</strong><span class="text-caption text-muted">Correo + PDF + pase Wallet</span></div>
+  </ng-template>
+  </zc-carousel>
 ```
 
 ## `@zonacards/ui/charts`
@@ -495,7 +572,7 @@ Centro de ayuda y chat (o-chat de index.html): burbujas con estado de envío y l
 <zc-cart class="lg:sticky lg:top-22 lg:order-2" [(lines)]="cart" country="pe" [discount]="cpn.total()" [fees]="fees()">
 ```
 
-### `ng-template[zcCheckoutStep]` · CheckoutStepsComponent
+### `ng-template[zcCheckoutStep]` · CheckoutStepDirective
 
 Cuerpo de un paso: <ng-template zcCheckoutStep>…</ng-template>, en el mismo orden que [steps].
 
@@ -506,6 +583,21 @@ Cuerpo de un paso: <ng-template zcCheckoutStep>…</ng-template>, en el mismo or
 
 ```html
 <ng-template zcCheckoutStep>
+```
+
+Métodos: `go(i: number)` Cambia de paso y lleva el foco a su título (lectores de pantalla oyen el paso nuevo).
+
+### `zc-checkout-steps` · CheckoutStepsComponent
+
+<zc-checkout-steps [steps]="pasos" [(current)]="paso"> <ng-template zcCheckoutStep>…</ng-template> … </zc-checkout-steps> Pasos en acordeón progresivo (o-checkout de index.html): solo el actual está abierto, los completados muestran su resumen y "Editar", los siguientes quedan bloqueados. Al cambiar de paso el foco va a su título. El botón "Guardar y continuar" de cada paso lo pone la página (vali
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[steps]` | `readonly ZcCheckoutStep[]` | **obligatorio** |  |
+| `[(current)]` |  | `0` |  |
+
+```html
+<zc-checkout-steps #co [steps]="steps()" [(current)]="step">
 ```
 
 Métodos: `go(i: number)` Cambia de paso y lleva el foco a su título (lectores de pantalla oyen el paso nuevo).
@@ -732,6 +824,14 @@ Contraseña nueva con medidor de seguridad y requisitos. <zc-field label="Crea u
 
 Incluye las reglas de dominio de `@zonacards/tokens/domain` (reexportadas): montos, fechas, teléfonos, claves, estados, color, exportación e importación.
 
+### `[zcScrollArea]` · ScrollAreaDirective
+
+[zcScrollArea] · área con desplazamiento (pestañas, tablas, carruseles, listas, cuerpos de overlays).
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[zcScrollAreaFocusable]` |  | `true` |  |
+
 Funciones: 
 
 - `minWidth(bp: keyof typeof BREAKPOINT)` · `(min-width: …px)` para un punto de quiebre.
@@ -859,7 +959,7 @@ País de operación en la barra superior (index.html: bandera + moneda). Abre la
 
 ## `@zonacards/ui/dashboard`
 
-### `ng-template[zcWidgetBody]` · DashboardGridComponent
+### `ng-template[zcWidgetBody]` · WidgetBodyDirective
 
 Cuerpo de los widgets: <ng-template zcWidgetBody let-id let-width="width">…</ng-template>.
 
@@ -874,6 +974,40 @@ Cuerpo de los widgets: <ng-template zcWidgetBody let-id let-width="width">…</n
 
 ```html
 <ng-template zcWidgetBody let-id let-width="width">
+```
+
+Métodos: `flexOf(w: ZcWidget)` Base de cada widget según las columnas (gap de 12 px); flex-grow con su proporción llena la fila. · `resizeStart(e: PointerEvent, w: ZcWidget)` Esquina: arrastrar en horizontal cambia el ancho a 1, 2 o 4 columnas.
+
+### `ng-template[zcWidgetAction]` · WidgetActionDirective
+
+Acción en la fila del título, fuera de la edición ("Ver detalle"): <ng-template zcWidgetAction let-id>…</ng-template>.
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[catalog]` | `readonly ZcWidgetDef[]` | **obligatorio** |  |
+| `[defaults]` | `readonly string[]` | **obligatorio** |  |
+| `[(layout)]` | `ZcWidget[]` | **obligatorio** |  |
+| `(saved)` | `ZcWidget[]` |  |  |
+| `[viewActions]` | `((w: ZcWidget) => ZcMenuItem[]) \| null` | `(w: ZcWidget) => ZcMenuItem[]` | Menú del widget fuera de la edición (acciones de la app); null o [] = sin menú. |
+| `(widgetAction)` | `{ widget: ZcWidget; item: ZcMenuItem }` |  |  |
+
+Métodos: `flexOf(w: ZcWidget)` Base de cada widget según las columnas (gap de 12 px); flex-grow con su proporción llena la fila. · `resizeStart(e: PointerEvent, w: ZcWidget)` Esquina: arrastrar en horizontal cambia el ancho a 1, 2 o 4 columnas.
+
+### `zc-dashboard-grid` · DashboardGridComponent
+
+<zc-dashboard-grid [catalog]="widgets" [(layout)]="miDashboard" [defaults]="delRol" (saved)="…"> <ng-template zcWidgetBody let-id>…</ng-template> </zc-dashboard-grid> Dashboard configurable (o-dash de index.html). En modo edición: reordenar arrastrando el asa (o con teclado), cambiar el ancho (1, 2 o 4 columnas) desde la esquina o con el menú del widget, agregar desde el catálogo, quitar y restabl
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[catalog]` | `readonly ZcWidgetDef[]` | **obligatorio** |  |
+| `[defaults]` | `readonly string[]` | **obligatorio** |  |
+| `[(layout)]` | `ZcWidget[]` | **obligatorio** |  |
+| `(saved)` | `ZcWidget[]` |  |  |
+| `[viewActions]` | `((w: ZcWidget) => ZcMenuItem[]) \| null` | `(w: ZcWidget) => ZcMenuItem[]` | Menú del widget fuera de la edición (acciones de la app); null o [] = sin menú. |
+| `(widgetAction)` | `{ widget: ZcWidget; item: ZcMenuItem }` |  |  |
+
+```html
+<zc-dashboard-grid [catalog]="widgets" [defaults]="defaults" [(layout)]="layout">
 ```
 
 Métodos: `flexOf(w: ZcWidget)` Base de cada widget según las columnas (gap de 12 px); flex-grow con su proporción llena la fila. · `resizeStart(e: PointerEvent, w: ZcWidget)` Esquina: arrastrar en horizontal cambia el ancho a 1, 2 o 4 columnas.
@@ -1262,7 +1396,7 @@ Métodos: `add(files: FileList | File[])` Valida tipo y peso al instante, medida
 
 ## `@zonacards/ui/kanban`
 
-### `ng-template[zcKanbanCard]` · KanbanComponent
+### `ng-template[zcKanbanCard]` · KanbanCardDirective
 
 Contenido de cada tarjeta: <ng-template zcKanbanCard let-card>…</ng-template>.
 
@@ -1275,6 +1409,23 @@ Contenido de cada tarjeta: <ng-template zcKanbanCard let-card>…</ng-template>.
 
 ```html
 <ng-template zcKanbanCard let-p>
+```
+
+Métodos: `move(card: T, col: string, idx?: number)` Mueve a la columna y posición indicadas (sin posición: al final), avisa si supera el límite y lo anuncia.
+
+### `zc-kanban` · KanbanComponent
+
+<zc-kanban [columns]="cols" [(board)]="pedidos" [cardId]="id" [cardLabel]="label"> <ng-template zcKanbanCard let-p>…</ng-template> </zc-kanban> Kanban (o-kanban de index.html): columnas por estado con conteo y límite de trabajo en curso. · Arrastrar con puntero entre columnas (desde 6 px para no confundir con un clic).
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[columns]` | `readonly ZcKanbanColumn[]` | **obligatorio** |  |
+| `[(board)]` | `ZcKanbanBoard<T>` | **obligatorio** |  |
+| `[cardId]` | `(c: T) => string` | **obligatorio** |  |
+| `[cardLabel]` | `(c: T) => string` | **obligatorio** |  |
+
+```html
+<zc-kanban [columns]="cols" [(board)]="board" [cardId]="orderId" [cardLabel]="orderLabel">
 ```
 
 Métodos: `move(card: T, col: string, idx?: number)` Mueve a la columna y posición indicadas (sin posición: al final), avisa si supera el límite y lo anuncia.
@@ -1445,6 +1596,11 @@ Métodos: `openAt(point: { x: number; y: number }, origin: HTMLElement)` Abre el
 | `[fileName]` |  | `'codigos-recuperacion'` | Nombre del archivo de códigos (sin extensión). |
 | `[headingLevel]` | `1 \| 2 \| 3 \| 4` | `2` |  |
 | `(finished)` | `void` |  | Código verificado (y códigos guardados si los hay). |
+
+```html
+<zc-mfa-setup #mfa qrImage="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M0 0h3v3H0zM5 0h3v3H5zM0 5h3v3H0zM4 4h1v1H4zM6 5h2v1H6zM5 7h1v1H5zM7 7h1v1H7z'/%3E%3C/svg%3E"
+  secret="JBSWY3DPEHPK3PXP" account="Zonacards · ana@promotick.com" [verify]="demoOtp" [recoveryCodes]="recoveryCodes" (finished)="toastMfa()" />
+```
 
 Métodos: `go(s: Step)` Cambia de paso y lleva el foco al título (se anuncia la pantalla nueva).
 
@@ -2270,9 +2426,21 @@ Estado de carga con la forma del contenido final (nunca un spinner a pantalla co
 
 ## `@zonacards/ui/sortable`
 
-### `[zcSortable]` · SortableItemDirective
+### `[zcSortable]` · SortableDirective
 
 Reordenar con drag & drop (o-sortable de index.html), sobre signals y sin librerías: <ol [(zcSortable)]="cats" [zcSortableLabel]="labelOf" #s="zcSortable"> @for (c of cats(); track c.id) { <li [zcSortableItem]="c"><button zcSortableHandle [item]="c">…grip…</button> …</li> } </ol> · Mouse y táctil: se arrastra desde el asa (copia flotante que sigue al puntero; el original queda punteado).
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[(items)]` | `T[]` | **obligatorio** |  |
+| `[grid]` |  | `false` |  |
+| `[labelOf]` | `(it: T) => string` | `it: T` |  |
+
+Métodos: `move(it: T, to: number, verb: 'movido' | 'soltado' = 'movido')` Mueve a la posición `to` (0 = inicio) y lo anuncia. · `blur(it: T)` Mover el nodo también dispara blur: mientras se reubica el foco, ese blur no suelta. · `refocus(it: T)` Angular mueve el nodo al reordenar y el foco se pierde: se devuelve al asa después del render.
+
+### `[zcSortableItem]` · SortableItemDirective
+
+Elemento reordenable: queda punteado mientras se arrastra y con anillo de foco cuando está tomado con teclado.
 
 | Nombre | Tipo | Defecto | Descripción |
 | --- | --- | --- | --- |
@@ -2449,7 +2617,44 @@ Métodos: `waLink(n: string)` WhatsApp abre el chat con solo los dígitos del n�
 
 ## `@zonacards/ui/table`
 
-### `ng-template[zcCell]` · DataTableComponent
+### `ng-template[zcCell]` · CellDefDirective
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[zcCell]` | `string` | **obligatorio** |  |
+| `[zcCellOf]` | `readonly T[]` |  | Solo para tipar la plantilla: [zcCellOf]="filas". |
+
+```html
+<ng-template zcCell="name" [zcCellOf]="tableRows()" let-l>
+```
+
+### `ng-template[zcRowDetail]` · RowDetailDirective
+
+```html
+<ng-template zcRowDetail let-l>
+```
+
+### `ng-template[zcRowActions]` · RowActionsDirective
+
+```html
+<ng-template zcRowActions let-l>
+```
+
+### `ng-template[zcRowCard]` · RowCardDirective
+
+```html
+<ng-template zcRowCard let-l>
+```
+
+### `ng-template[zcBulkActions]` · BulkActionsDirective
+
+```html
+<ng-template zcBulkActions let-ids>
+```
+
+### `zc-data-table` · DataTableComponent
+
+<zc-data-table> · vista tabla de un listado (sobre TanStack Table; solo en desktop, sección 1 de las reglas).
 
 | Nombre | Tipo | Defecto | Descripción |
 | --- | --- | --- | --- |
@@ -2471,12 +2676,13 @@ Métodos: `waLink(n: string)` WhatsApp abre el chat con solo los dígitos del n�
 | `[virtual]` |  | `false` | Filas virtuales: solo se dibujan las visibles (miles de filas sin perder fluidez). Requiere [maxHeight]. Las filas tienen alto fijo (densidad), así que no hay fila expandible (zcRowDetail) en este mod |
 
 ```html
-<ng-template zcCell="name" [zcCellOf]="tableRows()" let-l>
+<zc-data-table caption="Lotes" [data]="tableRows()" [columns]="columns" [rowId]="rowId" [rowLabel]="rowLabel" [selectable]="true" [manualSort]="true"
+  [loading]="tableState() === 'loading'" [(sort)]="sort" [(selection)]="selection" maxHeight="560px">
 ```
 
 Métodos: `toggleSort(id: string)` Primer clic ascendente; el siguiente alterna.
 
-### `ng-template[zcCardsView]` · DataViewComponent
+### `ng-template[zcCardsView]` · CardsViewDirective
 
 | Nombre | Tipo | Defecto | Descripción |
 | --- | --- | --- | --- |
@@ -2491,7 +2697,39 @@ Métodos: `toggleSort(id: string)` Primer clic ascendente; el siguiente alterna.
 
 Métodos: `toggle(id: string, v: boolean)` Agrega o quita un id (checkbox de una tarjeta).
 
-### `ng-template[zcFilterMain]` · FilterBarComponent
+### `ng-template[zcTableView]` · TableViewDirective
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[(view)]` | `DataViewMode` | `'cards'` |  |
+| `[selectable]` |  | `false` |  |
+| `[(selection)]` | `string[]` | `[]` | Ids seleccionados (en tarjetas, cada zc-card con su checkbox los actualiza). |
+| `[ids]` | `readonly string[]` | `[]` | Ids de la página visible, para "Seleccionar todas". |
+
+```html
+<ng-template zcTableView>
+```
+
+Métodos: `toggle(id: string, v: boolean)` Agrega o quita un id (checkbox de una tarjeta).
+
+### `zc-data-view` · DataViewComponent
+
+<zc-data-view [(view)]="vista"> · listado en tarjetas por defecto; tabla como alternativa desde 1024 px. Por debajo de 1024 px no existe el selector y siempre se ven tarjetas. [zcDataViewBar]: conteo y orden a la izquierda del selector. Plantillas: ng-template zcCardsView y zcTableView. Selección en tarjetas: [selectable] + [(selection)] (ids) + [ids] (los de la página, para "Seleccionar todas") y
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[(view)]` | `DataViewMode` | `'cards'` |  |
+| `[selectable]` |  | `false` |  |
+| `[(selection)]` | `string[]` | `[]` | Ids seleccionados (en tarjetas, cada zc-card con su checkbox los actualiza). |
+| `[ids]` | `readonly string[]` | `[]` | Ids de la página visible, para "Seleccionar todas". |
+
+```html
+<zc-data-view [(view)]="view">
+```
+
+Métodos: `toggle(id: string, v: boolean)` Agrega o quita un id (checkbox de una tarjeta).
+
+### `ng-template[zcFilterMain]` · FilterMainDirective
 
 Hasta 3 filtros principales: en línea desde 1024 px; dentro del panel de filtros por debajo.
 
@@ -2509,6 +2747,51 @@ Hasta 3 filtros principales: en línea desde 1024 px; dentro del panel de filtro
 
 ```html
 <ng-template zcFilterMain>
+```
+
+Métodos: `remove(c: ZcFilterChip, i: number)` Al quitar un chip el foco pasa al siguiente (o al botón de filtros): nunca se pierde en la página.
+
+### `ng-template[zcFilterMore]` · FilterMoreDirective
+
+Filtros avanzados: siempre dentro del panel ("Más filtros").
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[(query)]` |  | `''` |  |
+| `[searchLabel]` | `string` | **obligatorio** |  |
+| `[searchPlaceholder]` |  | `''` |  |
+| `[chips]` | `readonly ZcFilterChip[]` | `[]` |  |
+| `[resultText]` |  | `''` | Resultado con la unidad: "144 lotes" (subtítulo y botón del panel). |
+| `[(panelOpen)]` |  | `false` |  |
+| `[moreCount]` | `number \| null` | `null` | Desde 1024 px la insignia de "Más filtros" cuenta solo los filtros del panel; sin valor, cuenta todos los chips. |
+| `(removeChip)` | `ZcFilterChip` |  |  |
+| `(clearAll)` | `void` |  |  |
+
+```html
+<ng-template zcFilterMore>
+```
+
+Métodos: `remove(c: ZcFilterChip, i: number)` Al quitar un chip el foco pasa al siguiente (o al botón de filtros): nunca se pierde en la página.
+
+### `zc-filter-bar` · FilterBarComponent
+
+<zc-filter-bar> · buscador + 3 filtros visibles + "Más filtros" (drawer) + chips removibles con "Limpiar todo".
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[(query)]` |  | `''` |  |
+| `[searchLabel]` | `string` | **obligatorio** |  |
+| `[searchPlaceholder]` |  | `''` |  |
+| `[chips]` | `readonly ZcFilterChip[]` | `[]` |  |
+| `[resultText]` |  | `''` | Resultado con la unidad: "144 lotes" (subtítulo y botón del panel). |
+| `[(panelOpen)]` |  | `false` |  |
+| `[moreCount]` | `number \| null` | `null` | Desde 1024 px la insignia de "Más filtros" cuenta solo los filtros del panel; sin valor, cuenta todos los chips. |
+| `(removeChip)` | `ZcFilterChip` |  |  |
+| `(clearAll)` | `void` |  |  |
+
+```html
+<zc-filter-bar searchLabel="Buscar lotes" searchPlaceholder="Buscar lote o cliente" [(query)]="query" [chips]="chips()" [resultText]="resultText()"
+  (removeChip)="removeChip($event)" (clearAll)="clearFilters()">
 ```
 
 Métodos: `remove(c: ZcFilterChip, i: number)` Al quitar un chip el foco pasa al siguiente (o al botón de filtros): nunca se pierde en la página.
@@ -2574,9 +2857,23 @@ Panel de una pestaña: <div zcTabPanel="datos">…</div>. Solo se muestra el act
 
 ## `@zonacards/ui/templates`
 
-### `[zcPageHeader]` · PageActionsSlot
+### `[zcPageHeader]` · PageHeaderSlot
 
 Plantillas de página (t-templates de index.html): solo distribuyen organismos, no traen datos ni textos. Cada slot es un atributo sobre el elemento proyectado. Todas son de una columna en móvil. Listado <zc-list-page> zcPageHeader · zcPageKpis
+
+### `[zcPageKpis]` · PageKpisSlot
+
+### `[zcPageFilters]` · PageFiltersSlot
+
+### `[zcPageFooter]` · PageFooterSlot
+
+### `[zcPageTabs]` · PageTabsSlot
+
+### `[zcPageAside]` · PageAsideSlot
+
+### `[zcPageSteps]` · PageStepsSlot
+
+### `[zcPageActions]` · PageActionsSlot
 
 ### `zc-list-page` · ListPageComponent
 

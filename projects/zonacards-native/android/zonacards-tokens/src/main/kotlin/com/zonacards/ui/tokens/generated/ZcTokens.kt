@@ -21,139 +21,227 @@ class ZcColors internal constructor(private val argb: LongArray) {
     val accentBd: Color get() = Color(argb[0])
     val accentBg: Color get() = Color(argb[1])
     val accentFg: Color get() = Color(argb[2])
-    val bg: Color get() = Color(argb[3])
-    val border: Color get() = Color(argb[4])
-    val borderStrong: Color get() = Color(argb[5])
-    val brandAccent: Color get() = Color(argb[6])
-    val brandPrimary: Color get() = Color(argb[7])
-    val brandSecondary: Color get() = Color(argb[8])
-    val brandWhatsapp: Color get() = Color(argb[9])
-    val cameraBg: Color get() = Color(argb[10])
-    val cameraBtn: Color get() = Color(argb[11])
-    val cameraFg: Color get() = Color(argb[12])
-    val cameraMask: Color get() = Color(argb[13])
-    val chart1: Color get() = Color(argb[14])
-    val chart2: Color get() = Color(argb[15])
-    val chart3: Color get() = Color(argb[16])
-    val chart4: Color get() = Color(argb[17])
-    val chart5: Color get() = Color(argb[18])
-    val chart6: Color get() = Color(argb[19])
-    val codeBg: Color get() = Color(argb[20])
-    val codeFg: Color get() = Color(argb[21])
-    val codeKey: Color get() = Color(argb[22])
-    val codeLiteral: Color get() = Color(argb[23])
-    val codeMuted: Color get() = Color(argb[24])
-    val codeNumber: Color get() = Color(argb[25])
-    val codeString: Color get() = Color(argb[26])
-    val dangerBd: Color get() = Color(argb[27])
-    val dangerBg: Color get() = Color(argb[28])
-    val dangerFg: Color get() = Color(argb[29])
-    val deviceFrame: Color get() = Color(argb[30])
-    val emailHover: Color get() = Color(argb[31])
-    val emailInk: Color get() = Color(argb[32])
-    val emailMuted: Color get() = Color(argb[33])
-    val emailPaper: Color get() = Color(argb[34])
-    val emailRule: Color get() = Color(argb[35])
-    val emailSelected: Color get() = Color(argb[36])
-    val emailText: Color get() = Color(argb[37])
-    val fieldBd: Color get() = Color(argb[38])
-    val fieldBg: Color get() = Color(argb[39])
-    val focus: Color get() = Color(argb[40])
-    val infoBd: Color get() = Color(argb[41])
-    val infoBg: Color get() = Color(argb[42])
-    val infoFg: Color get() = Color(argb[43])
-    val lockFg: Color get() = Color(argb[44])
-    val lockFrom: Color get() = Color(argb[45])
-    val lockTo: Color get() = Color(argb[46])
-    val mapLand: Color get() = Color(argb[47])
-    val mapLine: Color get() = Color(argb[48])
-    val mapScope: Color get() = Color(argb[49])
-    val mapWater: Color get() = Color(argb[50])
-    val mediaControlBg: Color get() = Color(argb[51])
-    val mediaControlFg: Color get() = Color(argb[52])
-    val mediaOverlayBg: Color get() = Color(argb[53])
-    val mediaOverlayFg: Color get() = Color(argb[54])
-    val neutral100: Color get() = Color(argb[55])
-    val neutral200: Color get() = Color(argb[56])
-    val neutral300: Color get() = Color(argb[57])
-    val neutral400: Color get() = Color(argb[58])
-    val neutral450: Color get() = Color(argb[59])
-    val neutral50: Color get() = Color(argb[60])
-    val neutral500: Color get() = Color(argb[61])
-    val neutral550: Color get() = Color(argb[62])
-    val neutral600: Color get() = Color(argb[63])
-    val neutral700: Color get() = Color(argb[64])
-    val neutral800: Color get() = Color(argb[65])
-    val neutral900: Color get() = Color(argb[66])
-    val neutral950: Color get() = Color(argb[67])
-    val neutralBd: Color get() = Color(argb[68])
-    val neutralBg: Color get() = Color(argb[69])
-    val neutralFg: Color get() = Color(argb[70])
-    val onBrandAccent: Color get() = Color(argb[71])
-    val onBrandWhatsapp: Color get() = Color(argb[72])
-    val onPayPagoefectivo: Color get() = Color(argb[73])
-    val onPayPlin: Color get() = Color(argb[74])
-    val onPayPuntos: Color get() = Color(argb[75])
-    val onPayYape: Color get() = Color(argb[76])
-    val onPrimary: Color get() = Color(argb[77])
-    val onSecondary: Color get() = Color(argb[78])
-    val overlay: Color get() = Color(argb[79])
-    val payPagoefectivo: Color get() = Color(argb[80])
-    val payPlin: Color get() = Color(argb[81])
-    val payPuntos: Color get() = Color(argb[82])
-    val payYape: Color get() = Color(argb[83])
-    val primary: Color get() = Color(argb[84])
-    val pushBg: Color get() = Color(argb[85])
-    val pushFg: Color get() = Color(argb[86])
-    val pushMuted: Color get() = Color(argb[87])
-    val qrBg: Color get() = Color(argb[88])
-    val qrFg: Color get() = Color(argb[89])
-    val rowSelectedBg: Color get() = Color(argb[90])
-    val scrimStrong: Color get() = Color(argb[91])
-    val secondary: Color get() = Color(argb[92])
-    val sidebarActiveBg: Color get() = Color(argb[93])
-    val sidebarBg: Color get() = Color(argb[94])
-    val sidebarBorder: Color get() = Color(argb[95])
-    val sidebarBrandActiveBg: Color get() = Color(argb[96])
-    val sidebarBrandBg: Color get() = Color(argb[97])
-    val sidebarBrandBorder: Color get() = Color(argb[98])
-    val sidebarBrandFg: Color get() = Color(argb[99])
-    val sidebarBrandFgActive: Color get() = Color(argb[100])
-    val sidebarBrandHoverBg: Color get() = Color(argb[101])
-    val sidebarFg: Color get() = Color(argb[102])
-    val sidebarFgActive: Color get() = Color(argb[103])
-    val sidebarHoverBg: Color get() = Color(argb[104])
-    val sidebarTintBg: Color get() = Color(argb[105])
-    val ssoAppleBlack: Color get() = Color(argb[106])
-    val ssoAppleWhite: Color get() = Color(argb[107])
-    val ssoGoogleDarkBd: Color get() = Color(argb[108])
-    val ssoGoogleDarkBg: Color get() = Color(argb[109])
-    val ssoGoogleDarkFg: Color get() = Color(argb[110])
-    val ssoGoogleLightBd: Color get() = Color(argb[111])
-    val ssoGoogleLightBg: Color get() = Color(argb[112])
-    val ssoGoogleLightFg: Color get() = Color(argb[113])
-    val ssoGoogleLightHover: Color get() = Color(argb[114])
-    val ssoGoogleNeutralBg: Color get() = Color(argb[115])
-    val ssoGoogleNeutralFg: Color get() = Color(argb[116])
-    val ssoMsDarkBg: Color get() = Color(argb[117])
-    val ssoMsLightBd: Color get() = Color(argb[118])
-    val ssoMsLightFg: Color get() = Color(argb[119])
-    val stateActiveBg: Color get() = Color(argb[120])
-    val stateHoverBg: Color get() = Color(argb[121])
-    val stateSelectedBg: Color get() = Color(argb[122])
-    val successBd: Color get() = Color(argb[123])
-    val successBg: Color get() = Color(argb[124])
-    val successFg: Color get() = Color(argb[125])
-    val surface: Color get() = Color(argb[126])
-    val surface2: Color get() = Color(argb[127])
-    val surface3: Color get() = Color(argb[128])
-    val text: Color get() = Color(argb[129])
-    val textMuted: Color get() = Color(argb[130])
-    val textSubtle: Color get() = Color(argb[131])
-    val thumb: Color get() = Color(argb[132])
-    val warningBd: Color get() = Color(argb[133])
-    val warningBg: Color get() = Color(argb[134])
-    val warningFg: Color get() = Color(argb[135])
+    val amber100: Color get() = Color(argb[3])
+    val amber200: Color get() = Color(argb[4])
+    val amber300: Color get() = Color(argb[5])
+    val amber400: Color get() = Color(argb[6])
+    val amber50: Color get() = Color(argb[7])
+    val amber500: Color get() = Color(argb[8])
+    val amber600: Color get() = Color(argb[9])
+    val amber700: Color get() = Color(argb[10])
+    val amber800: Color get() = Color(argb[11])
+    val amber900: Color get() = Color(argb[12])
+    val amber950: Color get() = Color(argb[13])
+    val bg: Color get() = Color(argb[14])
+    val blue100: Color get() = Color(argb[15])
+    val blue200: Color get() = Color(argb[16])
+    val blue300: Color get() = Color(argb[17])
+    val blue400: Color get() = Color(argb[18])
+    val blue50: Color get() = Color(argb[19])
+    val blue500: Color get() = Color(argb[20])
+    val blue600: Color get() = Color(argb[21])
+    val blue700: Color get() = Color(argb[22])
+    val blue800: Color get() = Color(argb[23])
+    val blue900: Color get() = Color(argb[24])
+    val blue950: Color get() = Color(argb[25])
+    val border: Color get() = Color(argb[26])
+    val borderStrong: Color get() = Color(argb[27])
+    val brandAccent: Color get() = Color(argb[28])
+    val brandPrimary: Color get() = Color(argb[29])
+    val brandSecondary: Color get() = Color(argb[30])
+    val brandWhatsapp: Color get() = Color(argb[31])
+    val cameraBg: Color get() = Color(argb[32])
+    val cameraBtn: Color get() = Color(argb[33])
+    val cameraFg: Color get() = Color(argb[34])
+    val cameraMask: Color get() = Color(argb[35])
+    val chart1: Color get() = Color(argb[36])
+    val chart2: Color get() = Color(argb[37])
+    val chart3: Color get() = Color(argb[38])
+    val chart4: Color get() = Color(argb[39])
+    val chart5: Color get() = Color(argb[40])
+    val chart6: Color get() = Color(argb[41])
+    val codeBg: Color get() = Color(argb[42])
+    val codeFg: Color get() = Color(argb[43])
+    val codeKey: Color get() = Color(argb[44])
+    val codeLiteral: Color get() = Color(argb[45])
+    val codeMuted: Color get() = Color(argb[46])
+    val codeNumber: Color get() = Color(argb[47])
+    val codeString: Color get() = Color(argb[48])
+    val dangerBd: Color get() = Color(argb[49])
+    val dangerBg: Color get() = Color(argb[50])
+    val dangerFg: Color get() = Color(argb[51])
+    val deviceFrame: Color get() = Color(argb[52])
+    val emailHover: Color get() = Color(argb[53])
+    val emailInk: Color get() = Color(argb[54])
+    val emailMuted: Color get() = Color(argb[55])
+    val emailPaper: Color get() = Color(argb[56])
+    val emailRule: Color get() = Color(argb[57])
+    val emailSelected: Color get() = Color(argb[58])
+    val emailText: Color get() = Color(argb[59])
+    val fieldBd: Color get() = Color(argb[60])
+    val fieldBg: Color get() = Color(argb[61])
+    val focus: Color get() = Color(argb[62])
+    val green100: Color get() = Color(argb[63])
+    val green200: Color get() = Color(argb[64])
+    val green300: Color get() = Color(argb[65])
+    val green400: Color get() = Color(argb[66])
+    val green50: Color get() = Color(argb[67])
+    val green500: Color get() = Color(argb[68])
+    val green600: Color get() = Color(argb[69])
+    val green700: Color get() = Color(argb[70])
+    val green800: Color get() = Color(argb[71])
+    val green900: Color get() = Color(argb[72])
+    val green950: Color get() = Color(argb[73])
+    val infoBd: Color get() = Color(argb[74])
+    val infoBg: Color get() = Color(argb[75])
+    val infoFg: Color get() = Color(argb[76])
+    val lockFg: Color get() = Color(argb[77])
+    val lockFrom: Color get() = Color(argb[78])
+    val lockTo: Color get() = Color(argb[79])
+    val mapLand: Color get() = Color(argb[80])
+    val mapLine: Color get() = Color(argb[81])
+    val mapScope: Color get() = Color(argb[82])
+    val mapWater: Color get() = Color(argb[83])
+    val mediaControlBg: Color get() = Color(argb[84])
+    val mediaControlFg: Color get() = Color(argb[85])
+    val mediaOverlayBg: Color get() = Color(argb[86])
+    val mediaOverlayFg: Color get() = Color(argb[87])
+    val navy100: Color get() = Color(argb[88])
+    val navy200: Color get() = Color(argb[89])
+    val navy300: Color get() = Color(argb[90])
+    val navy400: Color get() = Color(argb[91])
+    val navy50: Color get() = Color(argb[92])
+    val navy500: Color get() = Color(argb[93])
+    val navy600: Color get() = Color(argb[94])
+    val navy700: Color get() = Color(argb[95])
+    val navy800: Color get() = Color(argb[96])
+    val navy900: Color get() = Color(argb[97])
+    val navy950: Color get() = Color(argb[98])
+    val neutral100: Color get() = Color(argb[99])
+    val neutral200: Color get() = Color(argb[100])
+    val neutral300: Color get() = Color(argb[101])
+    val neutral400: Color get() = Color(argb[102])
+    val neutral450: Color get() = Color(argb[103])
+    val neutral50: Color get() = Color(argb[104])
+    val neutral500: Color get() = Color(argb[105])
+    val neutral550: Color get() = Color(argb[106])
+    val neutral600: Color get() = Color(argb[107])
+    val neutral700: Color get() = Color(argb[108])
+    val neutral800: Color get() = Color(argb[109])
+    val neutral900: Color get() = Color(argb[110])
+    val neutral950: Color get() = Color(argb[111])
+    val neutralBd: Color get() = Color(argb[112])
+    val neutralBg: Color get() = Color(argb[113])
+    val neutralFg: Color get() = Color(argb[114])
+    val onBrandAccent: Color get() = Color(argb[115])
+    val onBrandWhatsapp: Color get() = Color(argb[116])
+    val onPayPagoefectivo: Color get() = Color(argb[117])
+    val onPayPlin: Color get() = Color(argb[118])
+    val onPayPuntos: Color get() = Color(argb[119])
+    val onPayYape: Color get() = Color(argb[120])
+    val onPrimary: Color get() = Color(argb[121])
+    val onSecondary: Color get() = Color(argb[122])
+    val overlay: Color get() = Color(argb[123])
+    val payPagoefectivo: Color get() = Color(argb[124])
+    val payPlin: Color get() = Color(argb[125])
+    val payPuntos: Color get() = Color(argb[126])
+    val payYape: Color get() = Color(argb[127])
+    val primary: Color get() = Color(argb[128])
+    val purple100: Color get() = Color(argb[129])
+    val purple200: Color get() = Color(argb[130])
+    val purple300: Color get() = Color(argb[131])
+    val purple400: Color get() = Color(argb[132])
+    val purple50: Color get() = Color(argb[133])
+    val purple500: Color get() = Color(argb[134])
+    val purple600: Color get() = Color(argb[135])
+    val purple700: Color get() = Color(argb[136])
+    val purple800: Color get() = Color(argb[137])
+    val purple900: Color get() = Color(argb[138])
+    val purple950: Color get() = Color(argb[139])
+    val pushBg: Color get() = Color(argb[140])
+    val pushFg: Color get() = Color(argb[141])
+    val pushMuted: Color get() = Color(argb[142])
+    val qrBg: Color get() = Color(argb[143])
+    val qrFg: Color get() = Color(argb[144])
+    val red100: Color get() = Color(argb[145])
+    val red200: Color get() = Color(argb[146])
+    val red300: Color get() = Color(argb[147])
+    val red400: Color get() = Color(argb[148])
+    val red50: Color get() = Color(argb[149])
+    val red500: Color get() = Color(argb[150])
+    val red600: Color get() = Color(argb[151])
+    val red700: Color get() = Color(argb[152])
+    val red800: Color get() = Color(argb[153])
+    val red900: Color get() = Color(argb[154])
+    val red950: Color get() = Color(argb[155])
+    val rowSelectedBg: Color get() = Color(argb[156])
+    val scrimStrong: Color get() = Color(argb[157])
+    val secondary: Color get() = Color(argb[158])
+    val sidebarActiveBg: Color get() = Color(argb[159])
+    val sidebarBg: Color get() = Color(argb[160])
+    val sidebarBorder: Color get() = Color(argb[161])
+    val sidebarBrandActiveBg: Color get() = Color(argb[162])
+    val sidebarBrandBg: Color get() = Color(argb[163])
+    val sidebarBrandBorder: Color get() = Color(argb[164])
+    val sidebarBrandFg: Color get() = Color(argb[165])
+    val sidebarBrandFgActive: Color get() = Color(argb[166])
+    val sidebarBrandHoverBg: Color get() = Color(argb[167])
+    val sidebarFg: Color get() = Color(argb[168])
+    val sidebarFgActive: Color get() = Color(argb[169])
+    val sidebarHoverBg: Color get() = Color(argb[170])
+    val sidebarTintBg: Color get() = Color(argb[171])
+    val sky100: Color get() = Color(argb[172])
+    val sky200: Color get() = Color(argb[173])
+    val sky300: Color get() = Color(argb[174])
+    val sky400: Color get() = Color(argb[175])
+    val sky50: Color get() = Color(argb[176])
+    val sky500: Color get() = Color(argb[177])
+    val sky600: Color get() = Color(argb[178])
+    val sky700: Color get() = Color(argb[179])
+    val sky800: Color get() = Color(argb[180])
+    val sky900: Color get() = Color(argb[181])
+    val sky950: Color get() = Color(argb[182])
+    val ssoAppleBlack: Color get() = Color(argb[183])
+    val ssoAppleWhite: Color get() = Color(argb[184])
+    val ssoGoogleDarkBd: Color get() = Color(argb[185])
+    val ssoGoogleDarkBg: Color get() = Color(argb[186])
+    val ssoGoogleDarkFg: Color get() = Color(argb[187])
+    val ssoGoogleLightBd: Color get() = Color(argb[188])
+    val ssoGoogleLightBg: Color get() = Color(argb[189])
+    val ssoGoogleLightFg: Color get() = Color(argb[190])
+    val ssoGoogleLightHover: Color get() = Color(argb[191])
+    val ssoGoogleNeutralBg: Color get() = Color(argb[192])
+    val ssoGoogleNeutralFg: Color get() = Color(argb[193])
+    val ssoMsDarkBg: Color get() = Color(argb[194])
+    val ssoMsLightBd: Color get() = Color(argb[195])
+    val ssoMsLightFg: Color get() = Color(argb[196])
+    val stateActiveBg: Color get() = Color(argb[197])
+    val stateHoverBg: Color get() = Color(argb[198])
+    val stateSelectedBg: Color get() = Color(argb[199])
+    val successBd: Color get() = Color(argb[200])
+    val successBg: Color get() = Color(argb[201])
+    val successFg: Color get() = Color(argb[202])
+    val surface: Color get() = Color(argb[203])
+    val surface2: Color get() = Color(argb[204])
+    val surface3: Color get() = Color(argb[205])
+    val teal100: Color get() = Color(argb[206])
+    val teal200: Color get() = Color(argb[207])
+    val teal300: Color get() = Color(argb[208])
+    val teal400: Color get() = Color(argb[209])
+    val teal50: Color get() = Color(argb[210])
+    val teal500: Color get() = Color(argb[211])
+    val teal600: Color get() = Color(argb[212])
+    val teal700: Color get() = Color(argb[213])
+    val teal800: Color get() = Color(argb[214])
+    val teal900: Color get() = Color(argb[215])
+    val teal950: Color get() = Color(argb[216])
+    val text: Color get() = Color(argb[217])
+    val textMuted: Color get() = Color(argb[218])
+    val textSubtle: Color get() = Color(argb[219])
+    val thumb: Color get() = Color(argb[220])
+    val warningBd: Color get() = Color(argb[221])
+    val warningBg: Color get() = Color(argb[222])
+    val warningFg: Color get() = Color(argb[223])
 }
 
 @Immutable
@@ -185,7 +273,29 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFFD8B4FE, // accentBd
                 0xFFFAF5FF, // accentBg
                 0xFF7E22CE, // accentFg
+                0xFFFEF3C7, // amber100
+                0xFFFDE68A, // amber200
+                0xFFFCD34D, // amber300
+                0xFFFBBF24, // amber400
+                0xFFFFFBEB, // amber50
+                0xFFF59E0B, // amber500
+                0xFFD97706, // amber600
+                0xFFB45309, // amber700
+                0xFF92400E, // amber800
+                0xFF78350F, // amber900
+                0xFF451A03, // amber950
                 0xFFFAFAFA, // bg
+                0xFFDBEAFE, // blue100
+                0xFFBFDBFE, // blue200
+                0xFF93C5FD, // blue300
+                0xFF60A5FA, // blue400
+                0xFFEFF6FF, // blue50
+                0xFF3B82F6, // blue500
+                0xFF2563EB, // blue600
+                0xFF1D4ED8, // blue700
+                0xFF1E40AF, // blue800
+                0xFF1E3A8A, // blue900
+                0xFF172554, // blue950
                 0xFFE5E5E5, // border
                 0xFF8E8E8E, // borderStrong
                 0xFFF8AE23, // brandAccent
@@ -223,6 +333,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFF8E8E8E, // fieldBd
                 0xFFFFFFFF, // fieldBg
                 0xFF2563EB, // focus
+                0xFFDCFCE7, // green100
+                0xFFBBF7D0, // green200
+                0xFF86EFAC, // green300
+                0xFF4ADE80, // green400
+                0xFFF0FDF4, // green50
+                0xFF22C55E, // green500
+                0xFF16A34A, // green600
+                0xFF15803D, // green700
+                0xFF166534, // green800
+                0xFF14532D, // green900
+                0xFF052E16, // green950
                 0xFF93C5FD, // infoBd
                 0xFFEFF6FF, // infoBg
                 0xFF1D4ED8, // infoFg
@@ -237,6 +358,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFF111111, // mediaControlFg
                 0x8C000000, // mediaOverlayBg
                 0xFFFFFFFF, // mediaOverlayFg
+                0xFFD9E3F3, // navy100
+                0xFFB6C8E6, // navy200
+                0xFF8AA6D4, // navy300
+                0xFF5D7FBD, // navy400
+                0xFFEEF3FA, // navy50
+                0xFF3F61A3, // navy500
+                0xFF2F4B85, // navy600
+                0xFF253C6B, // navy700
+                0xFF1E3157, // navy800
+                0xFF172948, // navy900
+                0xFF0E1A30, // navy950
                 0xFFF5F5F5, // neutral100
                 0xFFE5E5E5, // neutral200
                 0xFFD4D4D4, // neutral300
@@ -267,11 +399,33 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFFC41230, // payPuntos
                 0xFF742284, // payYape
                 0xFF000000, // primary
+                0xFFF3E8FF, // purple100
+                0xFFE9D5FF, // purple200
+                0xFFD8B4FE, // purple300
+                0xFFC084FC, // purple400
+                0xFFFAF5FF, // purple50
+                0xFFA855F7, // purple500
+                0xFF9333EA, // purple600
+                0xFF7E22CE, // purple700
+                0xFF6B21A8, // purple800
+                0xFF581C87, // purple900
+                0xFF3B0764, // purple950
                 0xD1FFFFFF, // pushBg
                 0xFF111111, // pushFg
                 0xFF555555, // pushMuted
                 0xFFFFFFFF, // qrBg
                 0xFF000000, // qrFg
+                0xFFFEE2E2, // red100
+                0xFFFECACA, // red200
+                0xFFFCA5A5, // red300
+                0xFFF87171, // red400
+                0xFFFEF2F2, // red50
+                0xFFEF4444, // red500
+                0xFFDC2626, // red600
+                0xFFB91C1C, // red700
+                0xFF991B1B, // red800
+                0xFF7F1D1D, // red900
+                0xFF450A0A, // red950
                 0xFFF4F9FF, // rowSelectedBg
                 0x9E0A0E16, // scrimStrong
                 0xFF172948, // secondary
@@ -288,6 +442,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFF000000, // sidebarFgActive
                 0xFFF5F5F5, // sidebarHoverBg
                 0xFFECEDEF, // sidebarTintBg
+                0xFFD4F2FF, // sky100
+                0xFFB0E8FF, // sky200
+                0xFF78DCFF, // sky300
+                0xFF38C6FF, // sky400
+                0xFFECFAFF, // sky50
+                0xFF009EDE, // sky500
+                0xFF0084BD, // sky600
+                0xFF0077A8, // sky700
+                0xFF005F86, // sky800
+                0xFF064F6E, // sky900
+                0xFF04324A, // sky950
                 0xFF000000, // ssoAppleBlack
                 0xFFFFFFFF, // ssoAppleWhite
                 0xFF8E918F, // ssoGoogleDarkBd
@@ -311,6 +476,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFFFFFFFF, // surface
                 0xFFF5F5F5, // surface2
                 0xFFE5E5E5, // surface3
+                0xFFCCFBF1, // teal100
+                0xFF99F6E4, // teal200
+                0xFF5EEAD4, // teal300
+                0xFF2DD4BF, // teal400
+                0xFFF0FDFA, // teal50
+                0xFF14B8A6, // teal500
+                0xFF0D9488, // teal600
+                0xFF0F766E, // teal700
+                0xFF115E59, // teal800
+                0xFF134E4A, // teal900
+                0xFF042F2E, // teal950
                 0xFF000000, // text
                 0xFF525252, // textMuted
                 0xFF666666, // textSubtle
@@ -332,7 +508,29 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0x66C084FC, // accentBd
                 0x26A855F7, // accentBg
                 0xFFC084FC, // accentFg
+                0xFFFEF3C7, // amber100
+                0xFFFDE68A, // amber200
+                0xFFFCD34D, // amber300
+                0xFFFBBF24, // amber400
+                0xFFFFFBEB, // amber50
+                0xFFF59E0B, // amber500
+                0xFFD97706, // amber600
+                0xFFB45309, // amber700
+                0xFF92400E, // amber800
+                0xFF78350F, // amber900
+                0xFF451A03, // amber950
                 0xFF0A0A0A, // bg
+                0xFFDBEAFE, // blue100
+                0xFFBFDBFE, // blue200
+                0xFF93C5FD, // blue300
+                0xFF60A5FA, // blue400
+                0xFFEFF6FF, // blue50
+                0xFF3B82F6, // blue500
+                0xFF2563EB, // blue600
+                0xFF1D4ED8, // blue700
+                0xFF1E40AF, // blue800
+                0xFF1E3A8A, // blue900
+                0xFF172554, // blue950
                 0xFF404040, // border
                 0xFF737373, // borderStrong
                 0xFFF8AE23, // brandAccent
@@ -370,6 +568,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFF737373, // fieldBd
                 0xFF171717, // fieldBg
                 0xFF60A5FA, // focus
+                0xFFDCFCE7, // green100
+                0xFFBBF7D0, // green200
+                0xFF86EFAC, // green300
+                0xFF4ADE80, // green400
+                0xFFF0FDF4, // green50
+                0xFF22C55E, // green500
+                0xFF16A34A, // green600
+                0xFF15803D, // green700
+                0xFF166534, // green800
+                0xFF14532D, // green900
+                0xFF052E16, // green950
                 0x6660A5FA, // infoBd
                 0x263B82F6, // infoBg
                 0xFF60A5FA, // infoFg
@@ -384,6 +593,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFF111111, // mediaControlFg
                 0x8C000000, // mediaOverlayBg
                 0xFFFFFFFF, // mediaOverlayFg
+                0xFFD9E3F3, // navy100
+                0xFFB6C8E6, // navy200
+                0xFF8AA6D4, // navy300
+                0xFF5D7FBD, // navy400
+                0xFFEEF3FA, // navy50
+                0xFF3F61A3, // navy500
+                0xFF2F4B85, // navy600
+                0xFF253C6B, // navy700
+                0xFF1E3157, // navy800
+                0xFF172948, // navy900
+                0xFF0E1A30, // navy950
                 0xFFF5F5F5, // neutral100
                 0xFFE5E5E5, // neutral200
                 0xFFD4D4D4, // neutral300
@@ -414,11 +634,33 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFFC41230, // payPuntos
                 0xFF742284, // payYape
                 0xFFFFFFFF, // primary
+                0xFFF3E8FF, // purple100
+                0xFFE9D5FF, // purple200
+                0xFFD8B4FE, // purple300
+                0xFFC084FC, // purple400
+                0xFFFAF5FF, // purple50
+                0xFFA855F7, // purple500
+                0xFF9333EA, // purple600
+                0xFF7E22CE, // purple700
+                0xFF6B21A8, // purple800
+                0xFF581C87, // purple900
+                0xFF3B0764, // purple950
                 0xD1FFFFFF, // pushBg
                 0xFF111111, // pushFg
                 0xFF555555, // pushMuted
                 0xFFFFFFFF, // qrBg
                 0xFF000000, // qrFg
+                0xFFFEE2E2, // red100
+                0xFFFECACA, // red200
+                0xFFFCA5A5, // red300
+                0xFFF87171, // red400
+                0xFFFEF2F2, // red50
+                0xFFEF4444, // red500
+                0xFFDC2626, // red600
+                0xFFB91C1C, // red700
+                0xFF991B1B, // red800
+                0xFF7F1D1D, // red900
+                0xFF450A0A, // red950
                 0x673062B3, // rowSelectedBg
                 0x9E0A0E16, // scrimStrong
                 0xFFC7D4EC, // secondary
@@ -435,6 +677,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFFFAFAFA, // sidebarFgActive
                 0xFF262626, // sidebarHoverBg
                 0xFFECEDEF, // sidebarTintBg
+                0xFFD4F2FF, // sky100
+                0xFFB0E8FF, // sky200
+                0xFF78DCFF, // sky300
+                0xFF38C6FF, // sky400
+                0xFFECFAFF, // sky50
+                0xFF009EDE, // sky500
+                0xFF0084BD, // sky600
+                0xFF0077A8, // sky700
+                0xFF005F86, // sky800
+                0xFF064F6E, // sky900
+                0xFF04324A, // sky950
                 0xFF000000, // ssoAppleBlack
                 0xFFFFFFFF, // ssoAppleWhite
                 0xFF8E918F, // ssoGoogleDarkBd
@@ -458,6 +711,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFF171717, // surface
                 0xFF262626, // surface2
                 0xFF404040, // surface3
+                0xFFCCFBF1, // teal100
+                0xFF99F6E4, // teal200
+                0xFF5EEAD4, // teal300
+                0xFF2DD4BF, // teal400
+                0xFFF0FDFA, // teal50
+                0xFF14B8A6, // teal500
+                0xFF0D9488, // teal600
+                0xFF0F766E, // teal700
+                0xFF115E59, // teal800
+                0xFF134E4A, // teal900
+                0xFF042F2E, // teal950
                 0xFFFAFAFA, // text
                 0xFFA3A3A3, // textMuted
                 0xFF959595, // textSubtle
@@ -479,7 +743,29 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFFD8B4FE, // accentBd
                 0xFFFAF5FF, // accentBg
                 0xFF7E22CE, // accentFg
+                0xFFFEF3C7, // amber100
+                0xFFFDE68A, // amber200
+                0xFFFCD34D, // amber300
+                0xFFFBBF24, // amber400
+                0xFFFFFBEB, // amber50
+                0xFFF59E0B, // amber500
+                0xFFD97706, // amber600
+                0xFFB45309, // amber700
+                0xFF92400E, // amber800
+                0xFF78350F, // amber900
+                0xFF451A03, // amber950
                 0xFFF5F8FC, // bg
+                0xFFDBEAFE, // blue100
+                0xFFBFDBFE, // blue200
+                0xFF93C5FD, // blue300
+                0xFF60A5FA, // blue400
+                0xFFEFF6FF, // blue50
+                0xFF3B82F6, // blue500
+                0xFF2563EB, // blue600
+                0xFF1D4ED8, // blue700
+                0xFF1E40AF, // blue800
+                0xFF1E3A8A, // blue900
+                0xFF172554, // blue950
                 0xFFE5E5E5, // border
                 0xFF8E8E8E, // borderStrong
                 0xFF009EDE, // brandAccent
@@ -517,6 +803,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFF8E8E8E, // fieldBd
                 0xFFFFFFFF, // fieldBg
                 0xFF0077A8, // focus
+                0xFFDCFCE7, // green100
+                0xFFBBF7D0, // green200
+                0xFF86EFAC, // green300
+                0xFF4ADE80, // green400
+                0xFFF0FDF4, // green50
+                0xFF22C55E, // green500
+                0xFF16A34A, // green600
+                0xFF15803D, // green700
+                0xFF166534, // green800
+                0xFF14532D, // green900
+                0xFF052E16, // green950
                 0xFF93C5FD, // infoBd
                 0xFFEFF6FF, // infoBg
                 0xFF1D4ED8, // infoFg
@@ -531,6 +828,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFF111111, // mediaControlFg
                 0x8C000000, // mediaOverlayBg
                 0xFFFFFFFF, // mediaOverlayFg
+                0xFFD9E3F3, // navy100
+                0xFFB6C8E6, // navy200
+                0xFF8AA6D4, // navy300
+                0xFF5D7FBD, // navy400
+                0xFFEEF3FA, // navy50
+                0xFF3F61A3, // navy500
+                0xFF2F4B85, // navy600
+                0xFF253C6B, // navy700
+                0xFF1E3157, // navy800
+                0xFF172948, // navy900
+                0xFF0E1A30, // navy950
                 0xFFF5F5F5, // neutral100
                 0xFFE5E5E5, // neutral200
                 0xFFD4D4D4, // neutral300
@@ -561,11 +869,33 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFFC41230, // payPuntos
                 0xFF742284, // payYape
                 0xFF0077A8, // primary
+                0xFFF3E8FF, // purple100
+                0xFFE9D5FF, // purple200
+                0xFFD8B4FE, // purple300
+                0xFFC084FC, // purple400
+                0xFFFAF5FF, // purple50
+                0xFFA855F7, // purple500
+                0xFF9333EA, // purple600
+                0xFF7E22CE, // purple700
+                0xFF6B21A8, // purple800
+                0xFF581C87, // purple900
+                0xFF3B0764, // purple950
                 0xD1FFFFFF, // pushBg
                 0xFF111111, // pushFg
                 0xFF555555, // pushMuted
                 0xFFFFFFFF, // qrBg
                 0xFF000000, // qrFg
+                0xFFFEE2E2, // red100
+                0xFFFECACA, // red200
+                0xFFFCA5A5, // red300
+                0xFFF87171, // red400
+                0xFFFEF2F2, // red50
+                0xFFEF4444, // red500
+                0xFFDC2626, // red600
+                0xFFB91C1C, // red700
+                0xFF991B1B, // red800
+                0xFF7F1D1D, // red900
+                0xFF450A0A, // red950
                 0xFFF4F9FF, // rowSelectedBg
                 0x9E0A0E16, // scrimStrong
                 0xFF172948, // secondary
@@ -582,6 +912,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFF000000, // sidebarFgActive
                 0xFFF5F5F5, // sidebarHoverBg
                 0xFFECEDEF, // sidebarTintBg
+                0xFFD4F2FF, // sky100
+                0xFFB0E8FF, // sky200
+                0xFF78DCFF, // sky300
+                0xFF38C6FF, // sky400
+                0xFFECFAFF, // sky50
+                0xFF009EDE, // sky500
+                0xFF0084BD, // sky600
+                0xFF0077A8, // sky700
+                0xFF005F86, // sky800
+                0xFF064F6E, // sky900
+                0xFF04324A, // sky950
                 0xFF000000, // ssoAppleBlack
                 0xFFFFFFFF, // ssoAppleWhite
                 0xFF8E918F, // ssoGoogleDarkBd
@@ -605,6 +946,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFFFFFFFF, // surface
                 0xFFF5F5F5, // surface2
                 0xFFE5E5E5, // surface3
+                0xFFCCFBF1, // teal100
+                0xFF99F6E4, // teal200
+                0xFF5EEAD4, // teal300
+                0xFF2DD4BF, // teal400
+                0xFFF0FDFA, // teal50
+                0xFF14B8A6, // teal500
+                0xFF0D9488, // teal600
+                0xFF0F766E, // teal700
+                0xFF115E59, // teal800
+                0xFF134E4A, // teal900
+                0xFF042F2E, // teal950
                 0xFF000000, // text
                 0xFF525252, // textMuted
                 0xFF666666, // textSubtle
@@ -626,7 +978,29 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0x66C084FC, // accentBd
                 0x26A855F7, // accentBg
                 0xFFC084FC, // accentFg
+                0xFFFEF3C7, // amber100
+                0xFFFDE68A, // amber200
+                0xFFFCD34D, // amber300
+                0xFFFBBF24, // amber400
+                0xFFFFFBEB, // amber50
+                0xFFF59E0B, // amber500
+                0xFFD97706, // amber600
+                0xFFB45309, // amber700
+                0xFF92400E, // amber800
+                0xFF78350F, // amber900
+                0xFF451A03, // amber950
                 0xFF0A0A0A, // bg
+                0xFFDBEAFE, // blue100
+                0xFFBFDBFE, // blue200
+                0xFF93C5FD, // blue300
+                0xFF60A5FA, // blue400
+                0xFFEFF6FF, // blue50
+                0xFF3B82F6, // blue500
+                0xFF2563EB, // blue600
+                0xFF1D4ED8, // blue700
+                0xFF1E40AF, // blue800
+                0xFF1E3A8A, // blue900
+                0xFF172554, // blue950
                 0xFF404040, // border
                 0xFF737373, // borderStrong
                 0xFF009EDE, // brandAccent
@@ -664,6 +1038,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFF737373, // fieldBd
                 0xFF171717, // fieldBg
                 0xFF60A5FA, // focus
+                0xFFDCFCE7, // green100
+                0xFFBBF7D0, // green200
+                0xFF86EFAC, // green300
+                0xFF4ADE80, // green400
+                0xFFF0FDF4, // green50
+                0xFF22C55E, // green500
+                0xFF16A34A, // green600
+                0xFF15803D, // green700
+                0xFF166534, // green800
+                0xFF14532D, // green900
+                0xFF052E16, // green950
                 0x6660A5FA, // infoBd
                 0x263B82F6, // infoBg
                 0xFF60A5FA, // infoFg
@@ -678,6 +1063,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFF111111, // mediaControlFg
                 0x8C000000, // mediaOverlayBg
                 0xFFFFFFFF, // mediaOverlayFg
+                0xFFD9E3F3, // navy100
+                0xFFB6C8E6, // navy200
+                0xFF8AA6D4, // navy300
+                0xFF5D7FBD, // navy400
+                0xFFEEF3FA, // navy50
+                0xFF3F61A3, // navy500
+                0xFF2F4B85, // navy600
+                0xFF253C6B, // navy700
+                0xFF1E3157, // navy800
+                0xFF172948, // navy900
+                0xFF0E1A30, // navy950
                 0xFFF5F5F5, // neutral100
                 0xFFE5E5E5, // neutral200
                 0xFFD4D4D4, // neutral300
@@ -708,11 +1104,33 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFFC41230, // payPuntos
                 0xFF742284, // payYape
                 0xFF4CC3F0, // primary
+                0xFFF3E8FF, // purple100
+                0xFFE9D5FF, // purple200
+                0xFFD8B4FE, // purple300
+                0xFFC084FC, // purple400
+                0xFFFAF5FF, // purple50
+                0xFFA855F7, // purple500
+                0xFF9333EA, // purple600
+                0xFF7E22CE, // purple700
+                0xFF6B21A8, // purple800
+                0xFF581C87, // purple900
+                0xFF3B0764, // purple950
                 0xD1FFFFFF, // pushBg
                 0xFF111111, // pushFg
                 0xFF555555, // pushMuted
                 0xFFFFFFFF, // qrBg
                 0xFF000000, // qrFg
+                0xFFFEE2E2, // red100
+                0xFFFECACA, // red200
+                0xFFFCA5A5, // red300
+                0xFFF87171, // red400
+                0xFFFEF2F2, // red50
+                0xFFEF4444, // red500
+                0xFFDC2626, // red600
+                0xFFB91C1C, // red700
+                0xFF991B1B, // red800
+                0xFF7F1D1D, // red900
+                0xFF450A0A, // red950
                 0x673062B3, // rowSelectedBg
                 0x9E0A0E16, // scrimStrong
                 0xFFBAE7FF, // secondary
@@ -729,6 +1147,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFFFAFAFA, // sidebarFgActive
                 0xFF262626, // sidebarHoverBg
                 0xFFECEDEF, // sidebarTintBg
+                0xFFD4F2FF, // sky100
+                0xFFB0E8FF, // sky200
+                0xFF78DCFF, // sky300
+                0xFF38C6FF, // sky400
+                0xFFECFAFF, // sky50
+                0xFF009EDE, // sky500
+                0xFF0084BD, // sky600
+                0xFF0077A8, // sky700
+                0xFF005F86, // sky800
+                0xFF064F6E, // sky900
+                0xFF04324A, // sky950
                 0xFF000000, // ssoAppleBlack
                 0xFFFFFFFF, // ssoAppleWhite
                 0xFF8E918F, // ssoGoogleDarkBd
@@ -752,6 +1181,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFF171717, // surface
                 0xFF262626, // surface2
                 0xFF404040, // surface3
+                0xFFCCFBF1, // teal100
+                0xFF99F6E4, // teal200
+                0xFF5EEAD4, // teal300
+                0xFF2DD4BF, // teal400
+                0xFFF0FDFA, // teal50
+                0xFF14B8A6, // teal500
+                0xFF0D9488, // teal600
+                0xFF0F766E, // teal700
+                0xFF115E59, // teal800
+                0xFF134E4A, // teal900
+                0xFF042F2E, // teal950
                 0xFFFAFAFA, // text
                 0xFFA3A3A3, // textMuted
                 0xFF959595, // textSubtle
@@ -773,7 +1213,29 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFFD8B4FE, // accentBd
                 0xFFFAF5FF, // accentBg
                 0xFF7E22CE, // accentFg
+                0xFFFEF3C7, // amber100
+                0xFFFDE68A, // amber200
+                0xFFFCD34D, // amber300
+                0xFFFBBF24, // amber400
+                0xFFFFFBEB, // amber50
+                0xFFF59E0B, // amber500
+                0xFFD97706, // amber600
+                0xFFB45309, // amber700
+                0xFF92400E, // amber800
+                0xFF78350F, // amber900
+                0xFF451A03, // amber950
                 0xFFFAFAFA, // bg
+                0xFFDBEAFE, // blue100
+                0xFFBFDBFE, // blue200
+                0xFF93C5FD, // blue300
+                0xFF60A5FA, // blue400
+                0xFFEFF6FF, // blue50
+                0xFF3B82F6, // blue500
+                0xFF2563EB, // blue600
+                0xFF1D4ED8, // blue700
+                0xFF1E40AF, // blue800
+                0xFF1E3A8A, // blue900
+                0xFF172554, // blue950
                 0xFFE5E5E5, // border
                 0xFF8E8E8E, // borderStrong
                 0xFFF8AE23, // brandAccent
@@ -811,6 +1273,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFF737373, // fieldBd
                 0xFFF5F5F5, // fieldBg
                 0xFF2563EB, // focus
+                0xFFDCFCE7, // green100
+                0xFFBBF7D0, // green200
+                0xFF86EFAC, // green300
+                0xFF4ADE80, // green400
+                0xFFF0FDF4, // green50
+                0xFF22C55E, // green500
+                0xFF16A34A, // green600
+                0xFF15803D, // green700
+                0xFF166534, // green800
+                0xFF14532D, // green900
+                0xFF052E16, // green950
                 0xFF93C5FD, // infoBd
                 0xFFEFF6FF, // infoBg
                 0xFF1D4ED8, // infoFg
@@ -825,6 +1298,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFF111111, // mediaControlFg
                 0x8C000000, // mediaOverlayBg
                 0xFFFFFFFF, // mediaOverlayFg
+                0xFFD9E3F3, // navy100
+                0xFFB6C8E6, // navy200
+                0xFF8AA6D4, // navy300
+                0xFF5D7FBD, // navy400
+                0xFFEEF3FA, // navy50
+                0xFF3F61A3, // navy500
+                0xFF2F4B85, // navy600
+                0xFF253C6B, // navy700
+                0xFF1E3157, // navy800
+                0xFF172948, // navy900
+                0xFF0E1A30, // navy950
                 0xFFF5F5F5, // neutral100
                 0xFFE5E5E5, // neutral200
                 0xFFD4D4D4, // neutral300
@@ -855,11 +1339,33 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFFC41230, // payPuntos
                 0xFF742284, // payYape
                 0xFF000000, // primary
+                0xFFF3E8FF, // purple100
+                0xFFE9D5FF, // purple200
+                0xFFD8B4FE, // purple300
+                0xFFC084FC, // purple400
+                0xFFFAF5FF, // purple50
+                0xFFA855F7, // purple500
+                0xFF9333EA, // purple600
+                0xFF7E22CE, // purple700
+                0xFF6B21A8, // purple800
+                0xFF581C87, // purple900
+                0xFF3B0764, // purple950
                 0xD1FFFFFF, // pushBg
                 0xFF111111, // pushFg
                 0xFF555555, // pushMuted
                 0xFFFFFFFF, // qrBg
                 0xFF000000, // qrFg
+                0xFFFEE2E2, // red100
+                0xFFFECACA, // red200
+                0xFFFCA5A5, // red300
+                0xFFF87171, // red400
+                0xFFFEF2F2, // red50
+                0xFFEF4444, // red500
+                0xFFDC2626, // red600
+                0xFFB91C1C, // red700
+                0xFF991B1B, // red800
+                0xFF7F1D1D, // red900
+                0xFF450A0A, // red950
                 0xFFF4F9FF, // rowSelectedBg
                 0x9E0A0E16, // scrimStrong
                 0xFF172948, // secondary
@@ -876,6 +1382,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFF000000, // sidebarFgActive
                 0xFFF5F5F5, // sidebarHoverBg
                 0xFFECEDEF, // sidebarTintBg
+                0xFFD4F2FF, // sky100
+                0xFFB0E8FF, // sky200
+                0xFF78DCFF, // sky300
+                0xFF38C6FF, // sky400
+                0xFFECFAFF, // sky50
+                0xFF009EDE, // sky500
+                0xFF0084BD, // sky600
+                0xFF0077A8, // sky700
+                0xFF005F86, // sky800
+                0xFF064F6E, // sky900
+                0xFF04324A, // sky950
                 0xFF000000, // ssoAppleBlack
                 0xFFFFFFFF, // ssoAppleWhite
                 0xFF8E918F, // ssoGoogleDarkBd
@@ -899,6 +1416,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFFFFFFFF, // surface
                 0xFFF5F5F5, // surface2
                 0xFFE5E5E5, // surface3
+                0xFFCCFBF1, // teal100
+                0xFF99F6E4, // teal200
+                0xFF5EEAD4, // teal300
+                0xFF2DD4BF, // teal400
+                0xFFF0FDFA, // teal50
+                0xFF14B8A6, // teal500
+                0xFF0D9488, // teal600
+                0xFF0F766E, // teal700
+                0xFF115E59, // teal800
+                0xFF134E4A, // teal900
+                0xFF042F2E, // teal950
                 0xFF000000, // text
                 0xFF525252, // textMuted
                 0xFF666666, // textSubtle
@@ -920,7 +1448,29 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0x66C084FC, // accentBd
                 0x26A855F7, // accentBg
                 0xFFC084FC, // accentFg
+                0xFFFEF3C7, // amber100
+                0xFFFDE68A, // amber200
+                0xFFFCD34D, // amber300
+                0xFFFBBF24, // amber400
+                0xFFFFFBEB, // amber50
+                0xFFF59E0B, // amber500
+                0xFFD97706, // amber600
+                0xFFB45309, // amber700
+                0xFF92400E, // amber800
+                0xFF78350F, // amber900
+                0xFF451A03, // amber950
                 0xFF0A0A0A, // bg
+                0xFFDBEAFE, // blue100
+                0xFFBFDBFE, // blue200
+                0xFF93C5FD, // blue300
+                0xFF60A5FA, // blue400
+                0xFFEFF6FF, // blue50
+                0xFF3B82F6, // blue500
+                0xFF2563EB, // blue600
+                0xFF1D4ED8, // blue700
+                0xFF1E40AF, // blue800
+                0xFF1E3A8A, // blue900
+                0xFF172554, // blue950
                 0xFF404040, // border
                 0xFF737373, // borderStrong
                 0xFFF8AE23, // brandAccent
@@ -958,6 +1508,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFF737373, // fieldBd
                 0xFF171717, // fieldBg
                 0xFF60A5FA, // focus
+                0xFFDCFCE7, // green100
+                0xFFBBF7D0, // green200
+                0xFF86EFAC, // green300
+                0xFF4ADE80, // green400
+                0xFFF0FDF4, // green50
+                0xFF22C55E, // green500
+                0xFF16A34A, // green600
+                0xFF15803D, // green700
+                0xFF166534, // green800
+                0xFF14532D, // green900
+                0xFF052E16, // green950
                 0x6660A5FA, // infoBd
                 0x263B82F6, // infoBg
                 0xFF60A5FA, // infoFg
@@ -972,6 +1533,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFF111111, // mediaControlFg
                 0x8C000000, // mediaOverlayBg
                 0xFFFFFFFF, // mediaOverlayFg
+                0xFFD9E3F3, // navy100
+                0xFFB6C8E6, // navy200
+                0xFF8AA6D4, // navy300
+                0xFF5D7FBD, // navy400
+                0xFFEEF3FA, // navy50
+                0xFF3F61A3, // navy500
+                0xFF2F4B85, // navy600
+                0xFF253C6B, // navy700
+                0xFF1E3157, // navy800
+                0xFF172948, // navy900
+                0xFF0E1A30, // navy950
                 0xFFF5F5F5, // neutral100
                 0xFFE5E5E5, // neutral200
                 0xFFD4D4D4, // neutral300
@@ -1002,11 +1574,33 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFFC41230, // payPuntos
                 0xFF742284, // payYape
                 0xFFFFFFFF, // primary
+                0xFFF3E8FF, // purple100
+                0xFFE9D5FF, // purple200
+                0xFFD8B4FE, // purple300
+                0xFFC084FC, // purple400
+                0xFFFAF5FF, // purple50
+                0xFFA855F7, // purple500
+                0xFF9333EA, // purple600
+                0xFF7E22CE, // purple700
+                0xFF6B21A8, // purple800
+                0xFF581C87, // purple900
+                0xFF3B0764, // purple950
                 0xD1FFFFFF, // pushBg
                 0xFF111111, // pushFg
                 0xFF555555, // pushMuted
                 0xFFFFFFFF, // qrBg
                 0xFF000000, // qrFg
+                0xFFFEE2E2, // red100
+                0xFFFECACA, // red200
+                0xFFFCA5A5, // red300
+                0xFFF87171, // red400
+                0xFFFEF2F2, // red50
+                0xFFEF4444, // red500
+                0xFFDC2626, // red600
+                0xFFB91C1C, // red700
+                0xFF991B1B, // red800
+                0xFF7F1D1D, // red900
+                0xFF450A0A, // red950
                 0x673062B3, // rowSelectedBg
                 0x9E0A0E16, // scrimStrong
                 0xFFC7D4EC, // secondary
@@ -1023,6 +1617,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFFFAFAFA, // sidebarFgActive
                 0xFF262626, // sidebarHoverBg
                 0xFFECEDEF, // sidebarTintBg
+                0xFFD4F2FF, // sky100
+                0xFFB0E8FF, // sky200
+                0xFF78DCFF, // sky300
+                0xFF38C6FF, // sky400
+                0xFFECFAFF, // sky50
+                0xFF009EDE, // sky500
+                0xFF0084BD, // sky600
+                0xFF0077A8, // sky700
+                0xFF005F86, // sky800
+                0xFF064F6E, // sky900
+                0xFF04324A, // sky950
                 0xFF000000, // ssoAppleBlack
                 0xFFFFFFFF, // ssoAppleWhite
                 0xFF8E918F, // ssoGoogleDarkBd
@@ -1046,6 +1651,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFF171717, // surface
                 0xFF262626, // surface2
                 0xFF404040, // surface3
+                0xFFCCFBF1, // teal100
+                0xFF99F6E4, // teal200
+                0xFF5EEAD4, // teal300
+                0xFF2DD4BF, // teal400
+                0xFFF0FDFA, // teal50
+                0xFF14B8A6, // teal500
+                0xFF0D9488, // teal600
+                0xFF0F766E, // teal700
+                0xFF115E59, // teal800
+                0xFF134E4A, // teal900
+                0xFF042F2E, // teal950
                 0xFFFAFAFA, // text
                 0xFFA3A3A3, // textMuted
                 0xFF959595, // textSubtle
@@ -1067,7 +1683,29 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFFD8B4FE, // accentBd
                 0xFFFAF5FF, // accentBg
                 0xFF7E22CE, // accentFg
+                0xFFFEF3C7, // amber100
+                0xFFFDE68A, // amber200
+                0xFFFCD34D, // amber300
+                0xFFFBBF24, // amber400
+                0xFFFFFBEB, // amber50
+                0xFFF59E0B, // amber500
+                0xFFD97706, // amber600
+                0xFFB45309, // amber700
+                0xFF92400E, // amber800
+                0xFF78350F, // amber900
+                0xFF451A03, // amber950
                 0xFFFAFAFA, // bg
+                0xFFDBEAFE, // blue100
+                0xFFBFDBFE, // blue200
+                0xFF93C5FD, // blue300
+                0xFF60A5FA, // blue400
+                0xFFEFF6FF, // blue50
+                0xFF3B82F6, // blue500
+                0xFF2563EB, // blue600
+                0xFF1D4ED8, // blue700
+                0xFF1E40AF, // blue800
+                0xFF1E3A8A, // blue900
+                0xFF172554, // blue950
                 0xFFE5E5E5, // border
                 0xFF8E8E8E, // borderStrong
                 0xFF14B8A6, // brandAccent
@@ -1105,6 +1743,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFF8E8E8E, // fieldBd
                 0xFFFFFFFF, // fieldBg
                 0xFF2563EB, // focus
+                0xFFDCFCE7, // green100
+                0xFFBBF7D0, // green200
+                0xFF86EFAC, // green300
+                0xFF4ADE80, // green400
+                0xFFF0FDF4, // green50
+                0xFF22C55E, // green500
+                0xFF16A34A, // green600
+                0xFF15803D, // green700
+                0xFF166534, // green800
+                0xFF14532D, // green900
+                0xFF052E16, // green950
                 0xFF93C5FD, // infoBd
                 0xFFEFF6FF, // infoBg
                 0xFF1D4ED8, // infoFg
@@ -1119,6 +1768,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFF111111, // mediaControlFg
                 0x8C000000, // mediaOverlayBg
                 0xFFFFFFFF, // mediaOverlayFg
+                0xFFD9E3F3, // navy100
+                0xFFB6C8E6, // navy200
+                0xFF8AA6D4, // navy300
+                0xFF5D7FBD, // navy400
+                0xFFEEF3FA, // navy50
+                0xFF3F61A3, // navy500
+                0xFF2F4B85, // navy600
+                0xFF253C6B, // navy700
+                0xFF1E3157, // navy800
+                0xFF172948, // navy900
+                0xFF0E1A30, // navy950
                 0xFFF5F5F5, // neutral100
                 0xFFE5E5E5, // neutral200
                 0xFFD4D4D4, // neutral300
@@ -1149,11 +1809,33 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFFC41230, // payPuntos
                 0xFF742284, // payYape
                 0xFF171717, // primary
+                0xFFF3E8FF, // purple100
+                0xFFE9D5FF, // purple200
+                0xFFD8B4FE, // purple300
+                0xFFC084FC, // purple400
+                0xFFFAF5FF, // purple50
+                0xFFA855F7, // purple500
+                0xFF9333EA, // purple600
+                0xFF7E22CE, // purple700
+                0xFF6B21A8, // purple800
+                0xFF581C87, // purple900
+                0xFF3B0764, // purple950
                 0xD1FFFFFF, // pushBg
                 0xFF111111, // pushFg
                 0xFF555555, // pushMuted
                 0xFFFFFFFF, // qrBg
                 0xFF000000, // qrFg
+                0xFFFEE2E2, // red100
+                0xFFFECACA, // red200
+                0xFFFCA5A5, // red300
+                0xFFF87171, // red400
+                0xFFFEF2F2, // red50
+                0xFFEF4444, // red500
+                0xFFDC2626, // red600
+                0xFFB91C1C, // red700
+                0xFF991B1B, // red800
+                0xFF7F1D1D, // red900
+                0xFF450A0A, // red950
                 0xFFF4F9FF, // rowSelectedBg
                 0x9E0A0E16, // scrimStrong
                 0xFF0F3D3A, // secondary
@@ -1170,6 +1852,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFF000000, // sidebarFgActive
                 0xFFF5F5F5, // sidebarHoverBg
                 0xFFECEDEF, // sidebarTintBg
+                0xFFD4F2FF, // sky100
+                0xFFB0E8FF, // sky200
+                0xFF78DCFF, // sky300
+                0xFF38C6FF, // sky400
+                0xFFECFAFF, // sky50
+                0xFF009EDE, // sky500
+                0xFF0084BD, // sky600
+                0xFF0077A8, // sky700
+                0xFF005F86, // sky800
+                0xFF064F6E, // sky900
+                0xFF04324A, // sky950
                 0xFF000000, // ssoAppleBlack
                 0xFFFFFFFF, // ssoAppleWhite
                 0xFF8E918F, // ssoGoogleDarkBd
@@ -1193,6 +1886,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFFFFFFFF, // surface
                 0xFFF5F5F5, // surface2
                 0xFFE5E5E5, // surface3
+                0xFFCCFBF1, // teal100
+                0xFF99F6E4, // teal200
+                0xFF5EEAD4, // teal300
+                0xFF2DD4BF, // teal400
+                0xFFF0FDFA, // teal50
+                0xFF14B8A6, // teal500
+                0xFF0D9488, // teal600
+                0xFF0F766E, // teal700
+                0xFF115E59, // teal800
+                0xFF134E4A, // teal900
+                0xFF042F2E, // teal950
                 0xFF000000, // text
                 0xFF525252, // textMuted
                 0xFF666666, // textSubtle
@@ -1214,7 +1918,29 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0x66C084FC, // accentBd
                 0x26A855F7, // accentBg
                 0xFFC084FC, // accentFg
+                0xFFFEF3C7, // amber100
+                0xFFFDE68A, // amber200
+                0xFFFCD34D, // amber300
+                0xFFFBBF24, // amber400
+                0xFFFFFBEB, // amber50
+                0xFFF59E0B, // amber500
+                0xFFD97706, // amber600
+                0xFFB45309, // amber700
+                0xFF92400E, // amber800
+                0xFF78350F, // amber900
+                0xFF451A03, // amber950
                 0xFF0A0A0A, // bg
+                0xFFDBEAFE, // blue100
+                0xFFBFDBFE, // blue200
+                0xFF93C5FD, // blue300
+                0xFF60A5FA, // blue400
+                0xFFEFF6FF, // blue50
+                0xFF3B82F6, // blue500
+                0xFF2563EB, // blue600
+                0xFF1D4ED8, // blue700
+                0xFF1E40AF, // blue800
+                0xFF1E3A8A, // blue900
+                0xFF172554, // blue950
                 0xFF404040, // border
                 0xFF737373, // borderStrong
                 0xFF14B8A6, // brandAccent
@@ -1252,6 +1978,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFF737373, // fieldBd
                 0xFF171717, // fieldBg
                 0xFF60A5FA, // focus
+                0xFFDCFCE7, // green100
+                0xFFBBF7D0, // green200
+                0xFF86EFAC, // green300
+                0xFF4ADE80, // green400
+                0xFFF0FDF4, // green50
+                0xFF22C55E, // green500
+                0xFF16A34A, // green600
+                0xFF15803D, // green700
+                0xFF166534, // green800
+                0xFF14532D, // green900
+                0xFF052E16, // green950
                 0x6660A5FA, // infoBd
                 0x263B82F6, // infoBg
                 0xFF60A5FA, // infoFg
@@ -1266,6 +2003,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFF111111, // mediaControlFg
                 0x8C000000, // mediaOverlayBg
                 0xFFFFFFFF, // mediaOverlayFg
+                0xFFD9E3F3, // navy100
+                0xFFB6C8E6, // navy200
+                0xFF8AA6D4, // navy300
+                0xFF5D7FBD, // navy400
+                0xFFEEF3FA, // navy50
+                0xFF3F61A3, // navy500
+                0xFF2F4B85, // navy600
+                0xFF253C6B, // navy700
+                0xFF1E3157, // navy800
+                0xFF172948, // navy900
+                0xFF0E1A30, // navy950
                 0xFFF5F5F5, // neutral100
                 0xFFE5E5E5, // neutral200
                 0xFFD4D4D4, // neutral300
@@ -1296,11 +2044,33 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFFC41230, // payPuntos
                 0xFF742284, // payYape
                 0xFFFFFFFF, // primary
+                0xFFF3E8FF, // purple100
+                0xFFE9D5FF, // purple200
+                0xFFD8B4FE, // purple300
+                0xFFC084FC, // purple400
+                0xFFFAF5FF, // purple50
+                0xFFA855F7, // purple500
+                0xFF9333EA, // purple600
+                0xFF7E22CE, // purple700
+                0xFF6B21A8, // purple800
+                0xFF581C87, // purple900
+                0xFF3B0764, // purple950
                 0xD1FFFFFF, // pushBg
                 0xFF111111, // pushFg
                 0xFF555555, // pushMuted
                 0xFFFFFFFF, // qrBg
                 0xFF000000, // qrFg
+                0xFFFEE2E2, // red100
+                0xFFFECACA, // red200
+                0xFFFCA5A5, // red300
+                0xFFF87171, // red400
+                0xFFFEF2F2, // red50
+                0xFFEF4444, // red500
+                0xFFDC2626, // red600
+                0xFFB91C1C, // red700
+                0xFF991B1B, // red800
+                0xFF7F1D1D, // red900
+                0xFF450A0A, // red950
                 0x673062B3, // rowSelectedBg
                 0x9E0A0E16, // scrimStrong
                 0xFFC7D4EC, // secondary
@@ -1317,6 +2087,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFFFAFAFA, // sidebarFgActive
                 0xFF262626, // sidebarHoverBg
                 0xFFECEDEF, // sidebarTintBg
+                0xFFD4F2FF, // sky100
+                0xFFB0E8FF, // sky200
+                0xFF78DCFF, // sky300
+                0xFF38C6FF, // sky400
+                0xFFECFAFF, // sky50
+                0xFF009EDE, // sky500
+                0xFF0084BD, // sky600
+                0xFF0077A8, // sky700
+                0xFF005F86, // sky800
+                0xFF064F6E, // sky900
+                0xFF04324A, // sky950
                 0xFF000000, // ssoAppleBlack
                 0xFFFFFFFF, // ssoAppleWhite
                 0xFF8E918F, // ssoGoogleDarkBd
@@ -1340,6 +2121,17 @@ data class ZcTheme(val brand: ZcBrand, val isDark: Boolean, val fontFamily: Stri
                 0xFF171717, // surface
                 0xFF262626, // surface2
                 0xFF404040, // surface3
+                0xFFCCFBF1, // teal100
+                0xFF99F6E4, // teal200
+                0xFF5EEAD4, // teal300
+                0xFF2DD4BF, // teal400
+                0xFFF0FDFA, // teal50
+                0xFF14B8A6, // teal500
+                0xFF0D9488, // teal600
+                0xFF0F766E, // teal700
+                0xFF115E59, // teal800
+                0xFF134E4A, // teal900
+                0xFF042F2E, // teal950
                 0xFFFAFAFA, // text
                 0xFFA3A3A3, // textMuted
                 0xFF959595, // textSubtle

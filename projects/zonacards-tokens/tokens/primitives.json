@@ -3,688 +3,1308 @@
     "family": {
       "sans": {
         "$type": "fontFamily",
-        "$value": "\"Figtree Variable\", \"Figtree\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        "$value": "\"Figtree Variable\", \"Figtree\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "$description": "Familia tipográfica del sistema; cada marca puede cambiarla."
       }
     },
     "weight": {
       "light": {
         "$type": "fontWeight",
-        "$value": 300
+        "$value": 300,
+        "$description": "Peso tipográfico (light 300 a extrabold 800)."
       },
       "regular": {
         "$type": "fontWeight",
-        "$value": 400
+        "$value": 400,
+        "$description": "Peso tipográfico (light 300 a extrabold 800)."
       },
       "medium": {
         "$type": "fontWeight",
-        "$value": 500
+        "$value": 500,
+        "$description": "Peso tipográfico (light 300 a extrabold 800)."
       },
       "semibold": {
         "$type": "fontWeight",
-        "$value": 600
+        "$value": 600,
+        "$description": "Peso tipográfico (light 300 a extrabold 800)."
       },
       "bold": {
         "$type": "fontWeight",
-        "$value": 700
+        "$value": 700,
+        "$description": "Peso tipográfico (light 300 a extrabold 800)."
       },
       "extrabold": {
         "$type": "fontWeight",
-        "$value": 800
+        "$value": 800,
+        "$description": "Peso tipográfico (light 300 a extrabold 800)."
       }
     },
     "letterSpacing": {
       "snug": {
         "$type": "dimension",
-        "$value": "0.02em"
+        "$value": "0.02em",
+        "$description": "Interletraje (espacio entre letras): snug, tight, wide, wider, widest."
       },
       "tight": {
         "$type": "dimension",
-        "$value": "-0.01em"
+        "$value": "-0.01em",
+        "$description": "Interletraje (espacio entre letras): snug, tight, wide, wider, widest."
       },
       "wide": {
         "$type": "dimension",
-        "$value": "0.04em"
+        "$value": "0.04em",
+        "$description": "Interletraje (espacio entre letras): snug, tight, wide, wider, widest."
       },
       "wider": {
         "$type": "dimension",
-        "$value": "0.06em"
+        "$value": "0.06em",
+        "$description": "Interletraje (espacio entre letras): snug, tight, wide, wider, widest."
       },
       "widest": {
         "$type": "dimension",
-        "$value": "0.08em"
+        "$value": "0.08em",
+        "$description": "Interletraje (espacio entre letras): snug, tight, wide, wider, widest."
       }
     },
     "size": {
       "2xs": {
         "$type": "dimension",
-        "$value": "10px"
+        "$value": "10px",
+        "$description": "Tamaño de texto de la escala única (2xs a display-lg); cada uno trae su interlineado lh-*."
       },
       "tiny": {
         "$type": "dimension",
-        "$value": "11px"
+        "$value": "11px",
+        "$description": "Tamaño de texto de la escala única (2xs a display-lg); cada uno trae su interlineado lh-*."
       },
       "caption": {
         "$type": "dimension",
-        "$value": "13px"
+        "$value": "13px",
+        "$description": "Tamaño de texto de la escala única (2xs a display-lg); cada uno trae su interlineado lh-*."
       },
       "body-sm": {
         "$type": "dimension",
-        "$value": "14.5px"
+        "$value": "14.5px",
+        "$description": "Tamaño de texto de la escala única (2xs a display-lg); cada uno trae su interlineado lh-*."
       },
       "body": {
         "$type": "dimension",
-        "$value": "15px"
+        "$value": "15px",
+        "$description": "Tamaño de texto de la escala única (2xs a display-lg); cada uno trae su interlineado lh-*."
       },
       "title-sm": {
         "$type": "dimension",
-        "$value": "17px"
+        "$value": "17px",
+        "$description": "Tamaño de texto de la escala única (2xs a display-lg); cada uno trae su interlineado lh-*."
       },
       "title": {
         "$type": "dimension",
-        "$value": "19px"
+        "$value": "19px",
+        "$description": "Tamaño de texto de la escala única (2xs a display-lg); cada uno trae su interlineado lh-*."
       },
       "heading": {
         "$type": "dimension",
-        "$value": "22px"
+        "$value": "22px",
+        "$description": "Tamaño de texto de la escala única (2xs a display-lg); cada uno trae su interlineado lh-*."
       },
       "display-sm": {
         "$type": "dimension",
-        "$value": "26px"
+        "$value": "26px",
+        "$description": "Tamaño de texto de la escala única (2xs a display-lg); cada uno trae su interlineado lh-*."
       },
       "display": {
         "$type": "dimension",
-        "$value": "30px"
+        "$value": "30px",
+        "$description": "Tamaño de texto de la escala única (2xs a display-lg); cada uno trae su interlineado lh-*."
       },
       "display-lg": {
         "$type": "dimension",
-        "$value": "34px"
+        "$value": "34px",
+        "$description": "Tamaño de texto de la escala única (2xs a display-lg); cada uno trae su interlineado lh-*."
       }
     },
     "lineHeight": {
       "2xs": {
         "$type": "dimension",
-        "$value": "14px"
+        "$value": "14px",
+        "$description": "Interlineado que acompaña a su tamaño de texto fs-*."
       },
       "tiny": {
         "$type": "dimension",
-        "$value": "16px"
+        "$value": "16px",
+        "$description": "Interlineado que acompaña a su tamaño de texto fs-*."
       },
       "caption": {
         "$type": "dimension",
-        "$value": "18px"
+        "$value": "18px",
+        "$description": "Interlineado que acompaña a su tamaño de texto fs-*."
       },
       "body-sm": {
         "$type": "dimension",
-        "$value": "21px"
+        "$value": "21px",
+        "$description": "Interlineado que acompaña a su tamaño de texto fs-*."
       },
       "body": {
         "$type": "dimension",
-        "$value": "22px"
+        "$value": "22px",
+        "$description": "Interlineado que acompaña a su tamaño de texto fs-*."
       },
       "title-sm": {
         "$type": "dimension",
-        "$value": "24px"
+        "$value": "24px",
+        "$description": "Interlineado que acompaña a su tamaño de texto fs-*."
       },
       "title": {
         "$type": "dimension",
-        "$value": "26px"
+        "$value": "26px",
+        "$description": "Interlineado que acompaña a su tamaño de texto fs-*."
       },
       "heading": {
         "$type": "dimension",
-        "$value": "28px"
+        "$value": "28px",
+        "$description": "Interlineado que acompaña a su tamaño de texto fs-*."
       },
       "display-sm": {
         "$type": "dimension",
-        "$value": "34px"
+        "$value": "34px",
+        "$description": "Interlineado que acompaña a su tamaño de texto fs-*."
       },
       "display": {
         "$type": "dimension",
-        "$value": "36px"
+        "$value": "36px",
+        "$description": "Interlineado que acompaña a su tamaño de texto fs-*."
       },
       "display-lg": {
         "$type": "dimension",
-        "$value": "40px"
+        "$value": "40px",
+        "$description": "Interlineado que acompaña a su tamaño de texto fs-*."
       }
     }
   },
   "color": {
     "brand-primary": {
       "$type": "color",
-      "$value": "#000000"
+      "$value": "#000000",
+      "$description": "Color de acción principal de la marca (botones primarios, enlaces, selección)."
     },
     "brand-secondary": {
       "$type": "color",
-      "$value": "#172948"
+      "$value": "#172948",
+      "$description": "Color secundario de la marca (identidad: sidebar de marca, anuncios, botones secundarios)."
     },
     "brand-accent": {
       "$type": "color",
-      "$value": "#f8ae23"
+      "$value": "#f8ae23",
+      "$description": "Color de acento de la marca para destacar sin competir con la acción principal."
     },
     "on-brand-accent": {
       "$type": "color",
-      "$value": "#000000"
+      "$value": "#000000",
+      "$description": "Texto sobre el acento de la marca."
     },
     "media-control-bg": {
       "$type": "color",
-      "$value": "rgb(255 255 255 / .92)"
+      "$value": "rgb(255 255 255 / .92)",
+      "$description": "Controles y capas sobre imagen o video (siempre oscuros, legibles sobre cualquier foto)."
     },
     "media-control-fg": {
       "$type": "color",
-      "$value": "#111111"
+      "$value": "#111111",
+      "$description": "Controles y capas sobre imagen o video (siempre oscuros, legibles sobre cualquier foto)."
     },
     "media-overlay-bg": {
       "$type": "color",
-      "$value": "rgb(0 0 0 / .55)"
+      "$value": "rgb(0 0 0 / .55)",
+      "$description": "Controles y capas sobre imagen o video (siempre oscuros, legibles sobre cualquier foto)."
     },
     "media-overlay-fg": {
       "$type": "color",
-      "$value": "#ffffff"
+      "$value": "#ffffff",
+      "$description": "Controles y capas sobre imagen o video (siempre oscuros, legibles sobre cualquier foto)."
     },
     "pay-yape": {
       "$type": "color",
-      "$value": "#742284"
+      "$value": "#742284",
+      "$description": "Color de un medio de pago (tercero, no cambia con el tema)."
     },
     "on-pay-yape": {
       "$type": "color",
-      "$value": "#ffffff"
+      "$value": "#ffffff",
+      "$description": "Texto sobre el color de un medio de pago."
     },
     "pay-plin": {
       "$type": "color",
-      "$value": "#00b5e2"
+      "$value": "#00b5e2",
+      "$description": "Color de un medio de pago (tercero, no cambia con el tema)."
     },
     "on-pay-plin": {
       "$type": "color",
-      "$value": "#0b1626"
+      "$value": "#0b1626",
+      "$description": "Texto sobre el color de un medio de pago."
     },
     "pay-pagoefectivo": {
       "$type": "color",
-      "$value": "#ffcc00"
+      "$value": "#ffcc00",
+      "$description": "Color de un medio de pago (tercero, no cambia con el tema)."
     },
     "on-pay-pagoefectivo": {
       "$type": "color",
-      "$value": "#111111"
+      "$value": "#111111",
+      "$description": "Texto sobre el color de un medio de pago."
     },
     "pay-puntos": {
       "$type": "color",
-      "$value": "#c41230"
+      "$value": "#c41230",
+      "$description": "Color de un medio de pago (tercero, no cambia con el tema)."
     },
     "on-pay-puntos": {
       "$type": "color",
-      "$value": "#ffffff"
+      "$value": "#ffffff",
+      "$description": "Texto sobre el color de un medio de pago."
     },
     "email-paper": {
       "$type": "color",
-      "$value": "#ffffff"
+      "$value": "#ffffff",
+      "$description": "Lienzo del editor de correos: siempre claro, igual que el correo que recibe la persona."
     },
     "email-ink": {
       "$type": "color",
-      "$value": "#111111"
+      "$value": "#111111",
+      "$description": "Lienzo del editor de correos: siempre claro, igual que el correo que recibe la persona."
     },
     "email-text": {
       "$type": "color",
-      "$value": "#333333"
+      "$value": "#333333",
+      "$description": "Lienzo del editor de correos: siempre claro, igual que el correo que recibe la persona."
     },
     "email-muted": {
       "$type": "color",
-      "$value": "#666666"
+      "$value": "#666666",
+      "$description": "Lienzo del editor de correos: siempre claro, igual que el correo que recibe la persona."
     },
     "email-rule": {
       "$type": "color",
-      "$value": "#e5e5e5"
+      "$value": "#e5e5e5",
+      "$description": "Lienzo del editor de correos: siempre claro, igual que el correo que recibe la persona."
     },
     "email-hover": {
       "$type": "color",
-      "$value": "#b6c8e6"
+      "$value": "#b6c8e6",
+      "$description": "Lienzo del editor de correos: siempre claro, igual que el correo que recibe la persona."
     },
     "email-selected": {
       "$type": "color",
-      "$value": "#2563eb"
+      "$value": "#2563eb",
+      "$description": "Lienzo del editor de correos: siempre claro, igual que el correo que recibe la persona."
     },
     "camera-bg": {
       "$type": "color",
-      "$value": "#0b0f17"
+      "$value": "#0b0f17",
+      "$description": "Vista de cámara y escáner: fondo, texto, máscara y botones sobre la imagen."
     },
     "camera-fg": {
       "$type": "color",
-      "$value": "#ffffff"
+      "$value": "#ffffff",
+      "$description": "Vista de cámara y escáner: fondo, texto, máscara y botones sobre la imagen."
     },
     "camera-mask": {
       "$type": "color",
-      "$value": "rgb(0 0 0 / .55)"
+      "$value": "rgb(0 0 0 / .55)",
+      "$description": "Vista de cámara y escáner: fondo, texto, máscara y botones sobre la imagen."
     },
     "camera-btn": {
       "$type": "color",
-      "$value": "rgb(255 255 255 / .08)"
+      "$value": "rgb(255 255 255 / .08)",
+      "$description": "Vista de cámara y escáner: fondo, texto, máscara y botones sobre la imagen."
     },
     "device-frame": {
       "$type": "color",
-      "$value": "#111111"
+      "$value": "#111111",
+      "$description": "Marco del dispositivo en las vistas previas móviles."
     },
     "lock-from": {
       "$type": "color",
-      "$value": "#1e3a8a"
+      "$value": "#1e3a8a",
+      "$description": "Pantalla de bloqueo de las vistas previas (degradado y texto)."
     },
     "lock-to": {
       "$type": "color",
-      "$value": "#0e1a30"
+      "$value": "#0e1a30",
+      "$description": "Pantalla de bloqueo de las vistas previas (degradado y texto)."
     },
     "lock-fg": {
       "$type": "color",
-      "$value": "#ffffff"
+      "$value": "#ffffff",
+      "$description": "Pantalla de bloqueo de las vistas previas (degradado y texto)."
     },
     "push-bg": {
       "$type": "color",
-      "$value": "rgb(255 255 255 / .82)"
+      "$value": "rgb(255 255 255 / .82)",
+      "$description": "Notificación push de las vistas previas."
     },
     "push-fg": {
       "$type": "color",
-      "$value": "#111111"
+      "$value": "#111111",
+      "$description": "Notificación push de las vistas previas."
     },
     "push-muted": {
       "$type": "color",
-      "$value": "#555555"
+      "$value": "#555555",
+      "$description": "Notificación push de las vistas previas."
     },
     "qr-bg": {
       "$type": "color",
-      "$value": "#ffffff"
+      "$value": "#ffffff",
+      "$description": "Código QR: siempre oscuro sobre claro, las apps no leen un QR invertido."
     },
     "qr-fg": {
       "$type": "color",
-      "$value": "#000000"
+      "$value": "#000000",
+      "$description": "Código QR: siempre oscuro sobre claro, las apps no leen un QR invertido."
     },
     "neutral": {
       "50": {
         "$type": "color",
-        "$value": "#fafafa"
+        "$value": "#fafafa",
+        "$description": "Rampa de grises: base de superficies, bordes y texto. No se usa directo en pantallas; se usa por los tokens semánticos."
       },
       "100": {
         "$type": "color",
-        "$value": "#f5f5f5"
+        "$value": "#f5f5f5",
+        "$description": "Rampa de grises: base de superficies, bordes y texto. No se usa directo en pantallas; se usa por los tokens semánticos."
       },
       "200": {
         "$type": "color",
-        "$value": "#e5e5e5"
+        "$value": "#e5e5e5",
+        "$description": "Rampa de grises: base de superficies, bordes y texto. No se usa directo en pantallas; se usa por los tokens semánticos."
       },
       "300": {
         "$type": "color",
-        "$value": "#d4d4d4"
+        "$value": "#d4d4d4",
+        "$description": "Rampa de grises: base de superficies, bordes y texto. No se usa directo en pantallas; se usa por los tokens semánticos."
       },
       "400": {
         "$type": "color",
-        "$value": "#a3a3a3"
+        "$value": "#a3a3a3",
+        "$description": "Rampa de grises: base de superficies, bordes y texto. No se usa directo en pantallas; se usa por los tokens semánticos."
       },
       "450": {
         "$type": "color",
-        "$value": "#8e8e8e"
+        "$value": "#8e8e8e",
+        "$description": "Rampa de grises: base de superficies, bordes y texto. No se usa directo en pantallas; se usa por los tokens semánticos."
       },
       "500": {
         "$type": "color",
-        "$value": "#737373"
+        "$value": "#737373",
+        "$description": "Rampa de grises: base de superficies, bordes y texto. No se usa directo en pantallas; se usa por los tokens semánticos."
       },
       "550": {
         "$type": "color",
-        "$value": "#666666"
+        "$value": "#666666",
+        "$description": "Rampa de grises: base de superficies, bordes y texto. No se usa directo en pantallas; se usa por los tokens semánticos."
       },
       "600": {
         "$type": "color",
-        "$value": "#525252"
+        "$value": "#525252",
+        "$description": "Rampa de grises: base de superficies, bordes y texto. No se usa directo en pantallas; se usa por los tokens semánticos."
       },
       "700": {
         "$type": "color",
-        "$value": "#404040"
+        "$value": "#404040",
+        "$description": "Rampa de grises: base de superficies, bordes y texto. No se usa directo en pantallas; se usa por los tokens semánticos."
       },
       "800": {
         "$type": "color",
-        "$value": "#262626"
+        "$value": "#262626",
+        "$description": "Rampa de grises: base de superficies, bordes y texto. No se usa directo en pantallas; se usa por los tokens semánticos."
       },
       "900": {
         "$type": "color",
-        "$value": "#171717"
+        "$value": "#171717",
+        "$description": "Rampa de grises: base de superficies, bordes y texto. No se usa directo en pantallas; se usa por los tokens semánticos."
       },
       "950": {
         "$type": "color",
-        "$value": "#0a0a0a"
+        "$value": "#0a0a0a",
+        "$description": "Rampa de grises: base de superficies, bordes y texto. No se usa directo en pantallas; se usa por los tokens semánticos."
+      }
+    },
+    "navy": {
+      "50": {
+        "$type": "color",
+        "$value": "#eef3fa",
+        "$description": "Rampa azul marino de la marca (50 a 950): identidad de Zonacards y Giftealo. Los semánticos apuntan a ella."
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#d9e3f3",
+        "$description": "Rampa azul marino de la marca (50 a 950): identidad de Zonacards y Giftealo. Los semánticos apuntan a ella."
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#b6c8e6",
+        "$description": "Rampa azul marino de la marca (50 a 950): identidad de Zonacards y Giftealo. Los semánticos apuntan a ella."
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#8aa6d4",
+        "$description": "Rampa azul marino de la marca (50 a 950): identidad de Zonacards y Giftealo. Los semánticos apuntan a ella."
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#5d7fbd",
+        "$description": "Rampa azul marino de la marca (50 a 950): identidad de Zonacards y Giftealo. Los semánticos apuntan a ella."
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#3f61a3",
+        "$description": "Rampa azul marino de la marca (50 a 950): identidad de Zonacards y Giftealo. Los semánticos apuntan a ella."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#2f4b85",
+        "$description": "Rampa azul marino de la marca (50 a 950): identidad de Zonacards y Giftealo. Los semánticos apuntan a ella."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#253c6b",
+        "$description": "Rampa azul marino de la marca (50 a 950): identidad de Zonacards y Giftealo. Los semánticos apuntan a ella."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#1e3157",
+        "$description": "Rampa azul marino de la marca (50 a 950): identidad de Zonacards y Giftealo. Los semánticos apuntan a ella."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#172948",
+        "$description": "Rampa azul marino de la marca (50 a 950): identidad de Zonacards y Giftealo. Los semánticos apuntan a ella."
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#0e1a30",
+        "$description": "Rampa azul marino de la marca (50 a 950): identidad de Zonacards y Giftealo. Los semánticos apuntan a ella."
+      }
+    },
+    "sky": {
+      "50": {
+        "$type": "color",
+        "$value": "#ecfaff",
+        "$description": "Rampa celeste (50 a 950): acento y primario de Giftealo."
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#d4f2ff",
+        "$description": "Rampa celeste (50 a 950): acento y primario de Giftealo."
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#b0e8ff",
+        "$description": "Rampa celeste (50 a 950): acento y primario de Giftealo."
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#78dcff",
+        "$description": "Rampa celeste (50 a 950): acento y primario de Giftealo."
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#38c6ff",
+        "$description": "Rampa celeste (50 a 950): acento y primario de Giftealo."
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#009ede",
+        "$description": "Rampa celeste (50 a 950): acento y primario de Giftealo."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#0084bd",
+        "$description": "Rampa celeste (50 a 950): acento y primario de Giftealo."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#0077a8",
+        "$description": "Rampa celeste (50 a 950): acento y primario de Giftealo."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#005f86",
+        "$description": "Rampa celeste (50 a 950): acento y primario de Giftealo."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#064f6e",
+        "$description": "Rampa celeste (50 a 950): acento y primario de Giftealo."
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#04324a",
+        "$description": "Rampa celeste (50 a 950): acento y primario de Giftealo."
+      }
+    },
+    "amber": {
+      "50": {
+        "$type": "color",
+        "$value": "#fffbeb",
+        "$description": "Rampa ámbar (50 a 950): advertencia y acento de Enjoy."
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#fef3c7",
+        "$description": "Rampa ámbar (50 a 950): advertencia y acento de Enjoy."
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#fde68a",
+        "$description": "Rampa ámbar (50 a 950): advertencia y acento de Enjoy."
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#fcd34d",
+        "$description": "Rampa ámbar (50 a 950): advertencia y acento de Enjoy."
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#fbbf24",
+        "$description": "Rampa ámbar (50 a 950): advertencia y acento de Enjoy."
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#f59e0b",
+        "$description": "Rampa ámbar (50 a 950): advertencia y acento de Enjoy."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#d97706",
+        "$description": "Rampa ámbar (50 a 950): advertencia y acento de Enjoy."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#b45309",
+        "$description": "Rampa ámbar (50 a 950): advertencia y acento de Enjoy."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#92400e",
+        "$description": "Rampa ámbar (50 a 950): advertencia y acento de Enjoy."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#78350f",
+        "$description": "Rampa ámbar (50 a 950): advertencia y acento de Enjoy."
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#451a03",
+        "$description": "Rampa ámbar (50 a 950): advertencia y acento de Enjoy."
+      }
+    },
+    "green": {
+      "50": {
+        "$type": "color",
+        "$value": "#f0fdf4",
+        "$description": "Rampa verde (50 a 950): éxito."
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#dcfce7",
+        "$description": "Rampa verde (50 a 950): éxito."
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#bbf7d0",
+        "$description": "Rampa verde (50 a 950): éxito."
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#86efac",
+        "$description": "Rampa verde (50 a 950): éxito."
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#4ade80",
+        "$description": "Rampa verde (50 a 950): éxito."
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#22c55e",
+        "$description": "Rampa verde (50 a 950): éxito."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#16a34a",
+        "$description": "Rampa verde (50 a 950): éxito."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#15803d",
+        "$description": "Rampa verde (50 a 950): éxito."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#166534",
+        "$description": "Rampa verde (50 a 950): éxito."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#14532d",
+        "$description": "Rampa verde (50 a 950): éxito."
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#052e16",
+        "$description": "Rampa verde (50 a 950): éxito."
+      }
+    },
+    "red": {
+      "50": {
+        "$type": "color",
+        "$value": "#fef2f2",
+        "$description": "Rampa roja (50 a 950): error y acciones destructivas."
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#fee2e2",
+        "$description": "Rampa roja (50 a 950): error y acciones destructivas."
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#fecaca",
+        "$description": "Rampa roja (50 a 950): error y acciones destructivas."
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#fca5a5",
+        "$description": "Rampa roja (50 a 950): error y acciones destructivas."
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#f87171",
+        "$description": "Rampa roja (50 a 950): error y acciones destructivas."
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#ef4444",
+        "$description": "Rampa roja (50 a 950): error y acciones destructivas."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#dc2626",
+        "$description": "Rampa roja (50 a 950): error y acciones destructivas."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#b91c1c",
+        "$description": "Rampa roja (50 a 950): error y acciones destructivas."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#991b1b",
+        "$description": "Rampa roja (50 a 950): error y acciones destructivas."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#7f1d1d",
+        "$description": "Rampa roja (50 a 950): error y acciones destructivas."
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#450a0a",
+        "$description": "Rampa roja (50 a 950): error y acciones destructivas."
+      }
+    },
+    "blue": {
+      "50": {
+        "$type": "color",
+        "$value": "#eff6ff",
+        "$description": "Rampa azul (50 a 950): información y foco."
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#dbeafe",
+        "$description": "Rampa azul (50 a 950): información y foco."
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#bfdbfe",
+        "$description": "Rampa azul (50 a 950): información y foco."
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#93c5fd",
+        "$description": "Rampa azul (50 a 950): información y foco."
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#60a5fa",
+        "$description": "Rampa azul (50 a 950): información y foco."
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#3b82f6",
+        "$description": "Rampa azul (50 a 950): información y foco."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#2563eb",
+        "$description": "Rampa azul (50 a 950): información y foco."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#1d4ed8",
+        "$description": "Rampa azul (50 a 950): información y foco."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#1e40af",
+        "$description": "Rampa azul (50 a 950): información y foco."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#1e3a8a",
+        "$description": "Rampa azul (50 a 950): información y foco."
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#172554",
+        "$description": "Rampa azul (50 a 950): información y foco."
+      }
+    },
+    "purple": {
+      "50": {
+        "$type": "color",
+        "$value": "#faf5ff",
+        "$description": "Rampa violeta (50 a 950): acento."
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#f3e8ff",
+        "$description": "Rampa violeta (50 a 950): acento."
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#e9d5ff",
+        "$description": "Rampa violeta (50 a 950): acento."
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#d8b4fe",
+        "$description": "Rampa violeta (50 a 950): acento."
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#c084fc",
+        "$description": "Rampa violeta (50 a 950): acento."
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#a855f7",
+        "$description": "Rampa violeta (50 a 950): acento."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#9333ea",
+        "$description": "Rampa violeta (50 a 950): acento."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#7e22ce",
+        "$description": "Rampa violeta (50 a 950): acento."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#6b21a8",
+        "$description": "Rampa violeta (50 a 950): acento."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#581c87",
+        "$description": "Rampa violeta (50 a 950): acento."
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#3b0764",
+        "$description": "Rampa violeta (50 a 950): acento."
+      }
+    },
+    "teal": {
+      "50": {
+        "$type": "color",
+        "$value": "#f0fdfa",
+        "$description": "Rampa turquesa (50 a 950): marca Motiva y gráficos."
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#ccfbf1",
+        "$description": "Rampa turquesa (50 a 950): marca Motiva y gráficos."
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#99f6e4",
+        "$description": "Rampa turquesa (50 a 950): marca Motiva y gráficos."
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#5eead4",
+        "$description": "Rampa turquesa (50 a 950): marca Motiva y gráficos."
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#2dd4bf",
+        "$description": "Rampa turquesa (50 a 950): marca Motiva y gráficos."
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#14b8a6",
+        "$description": "Rampa turquesa (50 a 950): marca Motiva y gráficos."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#0d9488",
+        "$description": "Rampa turquesa (50 a 950): marca Motiva y gráficos."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#0f766e",
+        "$description": "Rampa turquesa (50 a 950): marca Motiva y gráficos."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#115e59",
+        "$description": "Rampa turquesa (50 a 950): marca Motiva y gráficos."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#134e4a",
+        "$description": "Rampa turquesa (50 a 950): marca Motiva y gráficos."
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#042f2e",
+        "$description": "Rampa turquesa (50 a 950): marca Motiva y gráficos."
       }
     },
     "scrim-strong": {
       "$type": "color",
-      "$value": "rgb(10 14 22 / .62)"
+      "$value": "rgb(10 14 22 / .62)",
+      "$description": "Velo oscuro detrás de modales y drawers."
     },
     "brand-whatsapp": {
       "$type": "color",
-      "$value": "#25d366"
+      "$value": "#25d366",
+      "$description": "Verde de WhatsApp (tercero: no cambia con el tema ni la marca)."
     },
     "on-brand-whatsapp": {
       "$type": "color",
-      "$value": "#003b1b"
+      "$value": "#003b1b",
+      "$description": "Texto sobre el verde de WhatsApp."
     },
     "sso-google-light-bg": {
       "$type": "color",
-      "$value": "#ffffff"
+      "$value": "#ffffff",
+      "$description": "Color de un botón de acceso de un tercero (Google, Apple, Microsoft), según su guía de marca."
     },
     "sso-google-light-bd": {
       "$type": "color",
-      "$value": "#747775"
+      "$value": "#747775",
+      "$description": "Color de un botón de acceso de un tercero (Google, Apple, Microsoft), según su guía de marca."
     },
     "sso-google-light-fg": {
       "$type": "color",
-      "$value": "#1f1f1f"
+      "$value": "#1f1f1f",
+      "$description": "Color de un botón de acceso de un tercero (Google, Apple, Microsoft), según su guía de marca."
     },
     "sso-google-light-hover": {
       "$type": "color",
-      "$value": "#f8faff"
+      "$value": "#f8faff",
+      "$description": "Color de un botón de acceso de un tercero (Google, Apple, Microsoft), según su guía de marca."
     },
     "sso-google-dark-bg": {
       "$type": "color",
-      "$value": "#131314"
+      "$value": "#131314",
+      "$description": "Color de un botón de acceso de un tercero (Google, Apple, Microsoft), según su guía de marca."
     },
     "sso-google-dark-bd": {
       "$type": "color",
-      "$value": "#8e918f"
+      "$value": "#8e918f",
+      "$description": "Color de un botón de acceso de un tercero (Google, Apple, Microsoft), según su guía de marca."
     },
     "sso-google-dark-fg": {
       "$type": "color",
-      "$value": "#e3e3e3"
+      "$value": "#e3e3e3",
+      "$description": "Color de un botón de acceso de un tercero (Google, Apple, Microsoft), según su guía de marca."
     },
     "sso-google-neutral-bg": {
       "$type": "color",
-      "$value": "#f2f2f2"
+      "$value": "#f2f2f2",
+      "$description": "Color de un botón de acceso de un tercero (Google, Apple, Microsoft), según su guía de marca."
     },
     "sso-google-neutral-fg": {
       "$type": "color",
-      "$value": "#1f1f1f"
+      "$value": "#1f1f1f",
+      "$description": "Color de un botón de acceso de un tercero (Google, Apple, Microsoft), según su guía de marca."
     },
     "sso-apple-black": {
       "$type": "color",
-      "$value": "#000000"
+      "$value": "#000000",
+      "$description": "Color de un botón de acceso de un tercero (Google, Apple, Microsoft), según su guía de marca."
     },
     "sso-apple-white": {
       "$type": "color",
-      "$value": "#ffffff"
+      "$value": "#ffffff",
+      "$description": "Color de un botón de acceso de un tercero (Google, Apple, Microsoft), según su guía de marca."
     },
     "sso-ms-light-bd": {
       "$type": "color",
-      "$value": "#8c8c8c"
+      "$value": "#8c8c8c",
+      "$description": "Color de un botón de acceso de un tercero (Google, Apple, Microsoft), según su guía de marca."
     },
     "sso-ms-light-fg": {
       "$type": "color",
-      "$value": "#5e5e5e"
+      "$value": "#5e5e5e",
+      "$description": "Color de un botón de acceso de un tercero (Google, Apple, Microsoft), según su guía de marca."
     },
     "sso-ms-dark-bg": {
       "$type": "color",
-      "$value": "#2f2f2f"
+      "$value": "#2f2f2f",
+      "$description": "Color de un botón de acceso de un tercero (Google, Apple, Microsoft), según su guía de marca."
     },
     "state-hover-bg": {
       "$type": "color",
-      "$value": "{color.surface-2}"
+      "$value": "{color.surface-2}",
+      "$description": "Capa de hover sobre una superficie."
     },
     "state-active-bg": {
       "$type": "color",
-      "$value": "{color.surface-2}"
+      "$value": "{color.surface-2}",
+      "$description": "Capa de la opción activa en listas y menús."
     },
     "state-selected-bg": {
       "$type": "color",
-      "$value": "{color.row-selected-bg}"
+      "$value": "{color.row-selected-bg}",
+      "$description": "Capa de un elemento seleccionado."
     }
   },
   "space": {
     "1": {
       "$type": "dimension",
-      "$value": "4px"
+      "$value": "4px",
+      "$description": "Escala suelta de espacio de 4 px (s1 = 4 px). Para el micro-diseño interno de un componente; las relaciones entre elementos usan los tokens space-*."
     },
     "2": {
       "$type": "dimension",
-      "$value": "8px"
+      "$value": "8px",
+      "$description": "Escala suelta de espacio de 4 px (s1 = 4 px). Para el micro-diseño interno de un componente; las relaciones entre elementos usan los tokens space-*."
     },
     "3": {
       "$type": "dimension",
-      "$value": "12px"
+      "$value": "12px",
+      "$description": "Escala suelta de espacio de 4 px (s1 = 4 px). Para el micro-diseño interno de un componente; las relaciones entre elementos usan los tokens space-*."
     },
     "4": {
       "$type": "dimension",
-      "$value": "16px"
+      "$value": "16px",
+      "$description": "Escala suelta de espacio de 4 px (s1 = 4 px). Para el micro-diseño interno de un componente; las relaciones entre elementos usan los tokens space-*."
     },
     "5": {
       "$type": "dimension",
-      "$value": "20px"
+      "$value": "20px",
+      "$description": "Escala suelta de espacio de 4 px (s1 = 4 px). Para el micro-diseño interno de un componente; las relaciones entre elementos usan los tokens space-*."
     },
     "6": {
       "$type": "dimension",
-      "$value": "24px"
+      "$value": "24px",
+      "$description": "Escala suelta de espacio de 4 px (s1 = 4 px). Para el micro-diseño interno de un componente; las relaciones entre elementos usan los tokens space-*."
     },
     "8": {
       "$type": "dimension",
-      "$value": "32px"
+      "$value": "32px",
+      "$description": "Escala suelta de espacio de 4 px (s1 = 4 px). Para el micro-diseño interno de un componente; las relaciones entre elementos usan los tokens space-*."
     },
     "10": {
       "$type": "dimension",
-      "$value": "40px"
+      "$value": "40px",
+      "$description": "Escala suelta de espacio de 4 px (s1 = 4 px). Para el micro-diseño interno de un componente; las relaciones entre elementos usan los tokens space-*."
     },
     "12": {
       "$type": "dimension",
-      "$value": "48px"
+      "$value": "48px",
+      "$description": "Escala suelta de espacio de 4 px (s1 = 4 px). Para el micro-diseño interno de un componente; las relaciones entre elementos usan los tokens space-*."
     }
   },
   "spacing": {
     "inline": {
       "$type": "dimension",
-      "$value": "{space.2}"
+      "$value": "{space.2}",
+      "$description": "Separación entre elementos en una fila (ícono y texto, chips): 8."
     },
     "group": {
       "$type": "dimension",
-      "$value": "{space.3}"
+      "$value": "{space.3}",
+      "$description": "Separación entre elementos relacionados de un mismo grupo: 12."
     },
     "field": {
       "$type": "dimension",
-      "$value": "{space.4}"
+      "$value": "{space.4}",
+      "$description": "Separación entre campos de un formulario y dentro de overlays: 16."
     },
     "field-x": {
       "$type": "dimension",
-      "$value": "{space.5}"
+      "$value": "{space.5}",
+      "$description": "Separación horizontal entre campos en una misma fila: 20."
     },
     "block": {
       "$type": "dimension",
-      "$value": "{space.4}"
+      "$value": "{space.4}",
+      "$description": "Separación entre bloques de una página: 16."
     },
     "page-block": {
       "$type": "dimension",
-      "$value": "{space.4}"
+      "$value": "{space.4}",
+      "$description": "Separación entre bloques de la página (crece de 16 a 24 desde 768 px)."
     },
     "card": {
       "$type": "dimension",
-      "$value": "{space.4}"
+      "$value": "{space.4}",
+      "$description": "Separación entre el contenido de una tarjeta: 16."
     },
     "card-inset": {
       "$type": "dimension",
-      "$value": "{space.4}"
+      "$value": "{space.4}",
+      "$description": "Relleno interno de una tarjeta (16, y 20 en pantallas anchas)."
     },
     "section": {
       "$type": "dimension",
-      "$value": "{space.10}"
+      "$value": "{space.10}",
+      "$description": "Separación entre secciones grandes de una página: 40."
     },
     "margin-page": {
       "$type": "dimension",
-      "$value": "{space.4}"
+      "$value": "{space.4}",
+      "$description": "Margen lateral de la página (16 y 32 en pantallas anchas)."
     },
     "margin-page-y": {
       "$type": "dimension",
-      "$value": "{space.6}"
+      "$value": "{space.6}",
+      "$description": "Margen vertical de la página: 24."
     },
     "content-max": {
       "$type": "dimension",
-      "$value": "1200px"
+      "$value": "1200px",
+      "$description": "Ancho máximo del contenido: 1200."
     },
     "content-narrow": {
       "$type": "dimension",
-      "$value": "880px"
+      "$value": "880px",
+      "$description": "Ancho máximo del contenido de lectura o formularios: 880."
     }
   },
   "breakpoint": {
     "sm": {
       "$type": "dimension",
-      "$value": "640px"
+      "$value": "640px",
+      "$description": "Punto de quiebre sm (640): prefijo sm: de Tailwind."
     },
     "md": {
       "$type": "dimension",
-      "$value": "768px"
+      "$value": "768px",
+      "$description": "Punto de quiebre md (768): prefijo md: de Tailwind."
     },
     "lg": {
       "$type": "dimension",
-      "$value": "1024px"
+      "$value": "1024px",
+      "$description": "Punto de quiebre lg (1024): prefijo lg: de Tailwind."
     },
     "xl": {
       "$type": "dimension",
-      "$value": "1280px"
+      "$value": "1280px",
+      "$description": "Punto de quiebre xl (1280): prefijo xl: de Tailwind."
     },
     "phone": {
       "$type": "dimension",
-      "$value": "600px"
+      "$value": "600px",
+      "$description": "Ancho desde el que Android e iOS dejan de ser teléfono (600). Propio de nativo; hoy difiere de la web."
     },
     "wide": {
       "$type": "dimension",
-      "$value": "900px"
+      "$value": "900px",
+      "$description": "Ancho desde el que Android e iOS usan la distribución amplia (900). Propio de nativo; hoy difiere de la web."
     }
   },
   "size": {
     "icon-sm": {
       "$type": "dimension",
-      "$value": "16px"
+      "$value": "16px",
+      "$description": "Tamaño de ícono: sm 16, md 20, lg 24, xl 32."
     },
     "icon-md": {
       "$type": "dimension",
-      "$value": "20px"
+      "$value": "20px",
+      "$description": "Tamaño de ícono: sm 16, md 20, lg 24, xl 32."
     },
     "icon-lg": {
       "$type": "dimension",
-      "$value": "24px"
+      "$value": "24px",
+      "$description": "Tamaño de ícono: sm 16, md 20, lg 24, xl 32."
     },
     "icon-xl": {
       "$type": "dimension",
-      "$value": "32px"
+      "$value": "32px",
+      "$description": "Tamaño de ícono: sm 16, md 20, lg 24, xl 32."
     },
     "focus-ring-width": {
       "$type": "dimension",
-      "$value": "2px"
+      "$value": "2px",
+      "$description": "Grosor del contorno de foco de teclado: 2."
     },
     "focus-ring-offset": {
       "$type": "dimension",
-      "$value": "2px"
+      "$value": "2px",
+      "$description": "Separación del contorno de foco respecto del elemento: 2."
     },
     "target": {
       "$type": "dimension",
-      "$value": "48px"
+      "$value": "48px",
+      "$description": "Alto mínimo de un control táctil con mouse (48) y con toque (56)."
     },
     "target-sm": {
       "$type": "dimension",
-      "$value": "36px"
+      "$value": "36px",
+      "$description": "Alto de un control pequeño (botón sm)."
     },
     "icon-btn": {
       "$type": "dimension",
-      "$value": "40px"
+      "$value": "40px",
+      "$description": "Lado de un botón de solo ícono."
     },
     "line": {
       "$type": "dimension",
-      "$value": "20px"
+      "$value": "20px",
+      "$description": "Grosor de una línea o borde fino."
     },
     "topbar-h": {
       "$type": "dimension",
-      "$value": "68px"
+      "$value": "68px",
+      "$description": "Alto de la barra superior."
     },
     "drawer-w": {
       "$type": "dimension",
-      "$value": "460px"
+      "$value": "460px",
+      "$description": "Ancho de un drawer lateral."
     },
     "modal-w": {
       "$type": "dimension",
-      "$value": "520px"
+      "$value": "520px",
+      "$description": "Ancho de un modal estándar."
     },
     "modal-w-lg": {
       "$type": "dimension",
-      "$value": "760px"
+      "$value": "760px",
+      "$description": "Ancho de un modal grande."
     },
     "sheet-w": {
       "$type": "dimension",
-      "$value": "560px"
+      "$value": "560px",
+      "$description": "Ancho máximo de un bottom sheet en pantallas anchas."
     },
     "table-row": {
       "$type": "dimension",
-      "$value": "56px"
+      "$value": "56px",
+      "$description": "Alto de una fila de tabla."
     },
     "table-row-compact": {
       "$type": "dimension",
-      "$value": "44px"
+      "$value": "44px",
+      "$description": "Alto de una fila de tabla compacta."
     },
     "card-w-sm": {
       "$type": "dimension",
-      "$value": "12rem"
+      "$value": "12rem",
+      "$description": "Ancho mínimo de una tarjeta pequeña en una grilla."
     },
     "card-w": {
       "$type": "dimension",
-      "$value": "18rem"
+      "$value": "18rem",
+      "$description": "Ancho mínimo de una tarjeta en una grilla."
     },
     "card-w-lg": {
       "$type": "dimension",
-      "$value": "20rem"
+      "$value": "20rem",
+      "$description": "Ancho mínimo de una tarjeta grande en una grilla."
     }
   },
   "opacity": {
     "disabled": {
       "$type": "number",
-      "$value": 0.45
+      "$value": 0.45,
+      "$description": "Opacidad de todo control deshabilitado: 0,45."
     }
   },
   "scale": {
     "pressed": {
       "$type": "number",
-      "$value": 0.97
+      "$value": 0.97,
+      "$description": "Escala de un control mientras se pulsa: 0,97."
     }
   },
   "radius": {
     "xs": {
       "$type": "dimension",
-      "$value": "6px"
+      "$value": "6px",
+      "$description": "Radio de la escala suelta (xs a full). Los componentes usan los radios por rol (shape-*)."
     },
     "ms": {
       "$type": "dimension",
-      "$value": "12px"
+      "$value": "12px",
+      "$description": "Radio de la escala suelta (xs a full). Los componentes usan los radios por rol (shape-*)."
     },
     "sm": {
       "$type": "dimension",
-      "$value": "8px"
+      "$value": "8px",
+      "$description": "Radio de la escala suelta (xs a full). Los componentes usan los radios por rol (shape-*)."
     },
     "md": {
       "$type": "dimension",
-      "$value": "16px"
+      "$value": "16px",
+      "$description": "Radio de la escala suelta (xs a full). Los componentes usan los radios por rol (shape-*)."
     },
     "lg": {
       "$type": "dimension",
-      "$value": "24px"
+      "$value": "24px",
+      "$description": "Radio de la escala suelta (xs a full). Los componentes usan los radios por rol (shape-*)."
     },
     "full": {
       "$type": "dimension",
-      "$value": "9999px"
+      "$value": "9999px",
+      "$description": "Radio de la escala suelta (xs a full). Los componentes usan los radios por rol (shape-*)."
     }
   },
   "shape": {
     "control": {
       "$type": "dimension",
-      "$value": "{radius.sm}"
+      "$value": "{radius.sm}",
+      "$description": "Radio de campos y selects; cada marca lo cambia."
     },
     "card": {
       "$type": "dimension",
-      "$value": "{radius.md}"
+      "$value": "{radius.md}",
+      "$description": "Radio de tarjetas; cada marca lo cambia."
     },
     "sheet": {
       "$type": "dimension",
-      "$value": "{radius.lg}"
+      "$value": "{radius.lg}",
+      "$description": "Radio de modales, drawers, sheets y paneles flotantes; cada marca lo cambia."
     },
     "button": {
       "$type": "dimension",
-      "$value": "{radius.full}"
+      "$value": "{radius.full}",
+      "$description": "Radio de los botones; cada marca lo cambia."
     },
     "field-h": {
       "$type": "dimension",
-      "$value": "{size.target}"
+      "$value": "{size.target}",
+      "$description": "Alto de los campos; cada marca lo cambia."
     }
   },
   "easing": {
@@ -695,7 +1315,8 @@
         0.7,
         0.2,
         1
-      ]
+      ],
+      "$description": "Curva de movimiento por defecto."
     },
     "standard": {
       "$type": "cubicBezier",
@@ -704,7 +1325,8 @@
         0,
         0,
         1
-      ]
+      ],
+      "$description": "Curva de movimiento: standard, enter (entrada) y exit (salida)."
     },
     "enter": {
       "$type": "cubicBezier",
@@ -713,7 +1335,8 @@
         0.72,
         0,
         1
-      ]
+      ],
+      "$description": "Curva de movimiento: standard, enter (entrada) y exit (salida)."
     },
     "exit": {
       "$type": "cubicBezier",
@@ -722,77 +1345,94 @@
         0,
         0.8,
         0.15
-      ]
+      ],
+      "$description": "Curva de movimiento: standard, enter (entrada) y exit (salida)."
     }
   },
   "duration": {
     "default": {
       "$type": "duration",
-      "$value": "160ms"
+      "$value": "160ms",
+      "$description": "Duración de movimiento por defecto: alias de dur-exit (160 ms), la de los cambios de estado (hover, foco, pulsado)."
     },
     "fast": {
       "$type": "duration",
-      "$value": "120ms"
+      "$value": "120ms",
+      "$description": "Duración corta (cambios de color y estado)."
     },
     "base": {
       "$type": "duration",
-      "$value": "200ms"
+      "$value": "200ms",
+      "$description": "Duración base (apertura de popovers y sheets)."
     },
     "slow": {
       "$type": "duration",
-      "$value": "280ms"
+      "$value": "280ms",
+      "$description": "Duración larga (transiciones de página o paneles grandes)."
     },
     "exit": {
       "$type": "duration",
-      "$value": "160ms"
+      "$value": "160ms",
+      "$description": "Duración de una salida (más corta que la entrada)."
     }
   },
   "z": {
     "raised": {
       "$type": "number",
-      "$value": 1
+      "$value": 1,
+      "$description": "Capa de apilamiento (raised, sticky, floating, drawer, tour, toast…). Nunca un z-index suelto."
     },
     "sticky": {
       "$type": "number",
-      "$value": 2
+      "$value": 2,
+      "$description": "Capa de apilamiento (raised, sticky, floating, drawer, tour, toast…). Nunca un z-index suelto."
     },
     "sticky-top": {
       "$type": "number",
-      "$value": 3
+      "$value": 3,
+      "$description": "Capa de apilamiento (raised, sticky, floating, drawer, tour, toast…). Nunca un z-index suelto."
     },
     "floating": {
       "$type": "number",
-      "$value": 10
+      "$value": 10,
+      "$description": "Capa de apilamiento (raised, sticky, floating, drawer, tour, toast…). Nunca un z-index suelto."
     },
     "drawer-scrim": {
       "$type": "number",
-      "$value": 40
+      "$value": 40,
+      "$description": "Capa de apilamiento (raised, sticky, floating, drawer, tour, toast…). Nunca un z-index suelto."
     },
     "drawer": {
       "$type": "number",
-      "$value": 50
+      "$value": 50,
+      "$description": "Capa de apilamiento (raised, sticky, floating, drawer, tour, toast…). Nunca un z-index suelto."
     },
     "tour": {
       "$type": "number",
-      "$value": 140
+      "$value": 140,
+      "$description": "Capa de apilamiento (raised, sticky, floating, drawer, tour, toast…). Nunca un z-index suelto."
     },
     "tour-card": {
       "$type": "number",
-      "$value": 141
+      "$value": 141,
+      "$description": "Capa de apilamiento (raised, sticky, floating, drawer, tour, toast…). Nunca un z-index suelto."
     },
     "toast": {
       "$type": "number",
-      "$value": 1100
+      "$value": 1100,
+      "$description": "Capa de apilamiento (raised, sticky, floating, drawer, tour, toast…). Nunca un z-index suelto."
     }
   },
   "shadow": {
     "xs": {
       "$type": "shadow",
-      "$value": "0 1px 2px rgb(0 0 0 / .1)"
+      "$value": "0 1px 2px rgb(0 0 0 / .1)",
+      "$description": "Sombra de relieve mínimo (controles pequeños, chips)."
     },
     "hairline": {
       "$type": "shadow",
-      "$value": "0 0 0 1px rgb(0 0 0 / .08)"
+      "$value": "0 0 0 1px rgb(0 0 0 / .08)",
+      "$description": "Sombra de línea fina de 1 px (borde sin ocupar espacio)."
     }
   }
 }

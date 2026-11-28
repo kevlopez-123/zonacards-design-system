@@ -3,14 +3,16 @@
     "family": {
       "sans": {
         "$type": "fontFamily",
-        "$value": "\"Geist\", ui-sans-serif, system-ui, sans-serif"
+        "$value": "\"Geist\", ui-sans-serif, system-ui, sans-serif",
+        "$description": "Familia tipográfica del sistema; cada marca puede cambiarla."
       }
     }
   },
   "color": {
     "brand-accent": {
       "$type": "color",
-      "$value": "#14b8a6"
+      "$value": "#14b8a6",
+      "$description": "Color de acento de la marca para destacar sin competir con la acción principal."
     }
   }
 }

@@ -3,30 +3,36 @@
     "family": {
       "sans": {
         "$type": "fontFamily",
-        "$value": "\"Lato\", ui-sans-serif, system-ui, sans-serif"
+        "$value": "\"Lato\", ui-sans-serif, system-ui, sans-serif",
+        "$description": "Familia tipográfica del sistema; cada marca puede cambiarla."
       }
     }
   },
   "color": {
     "brand-accent": {
       "$type": "color",
-      "$value": "#009ede"
+      "$value": "#009ede",
+      "$description": "Color de acento de la marca para destacar sin competir con la acción principal."
     },
     "on-brand-accent": {
       "$type": "color",
-      "$value": "#0b1626"
+      "$value": "#0b1626",
+      "$description": "Texto sobre el acento de la marca."
     },
     "primary": {
       "$type": "color",
-      "$value": "#4cc3f0"
+      "$value": "#4cc3f0",
+      "$description": "Color de la acción principal."
     },
     "on-primary": {
       "$type": "color",
-      "$value": "#0b1626"
+      "$value": "#0b1626",
+      "$description": "Texto sobre el color primario (4,5:1)."
     },
     "secondary": {
       "$type": "color",
-      "$value": "#bae7ff"
+      "$value": "#bae7ff",
+      "$description": "Color secundario de la marca."
     }
   }
 }

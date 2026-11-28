@@ -78,7 +78,7 @@ test('stepper: el resumen de errores recibe el foco y enlaza con el campo', asyn
   await summary.getByRole('link', { name: 'Ingresa la razón social.' }).click();
   await expect(page.getByRole('textbox', { name: 'Razón social (obligatorio)' })).toBeFocused();
   await page.getByRole('textbox', { name: 'Razón social (obligatorio)' }).fill('Interbank S.A.A.');
-  await expect(page.locator('[aria-current="step"]')).toContainText('Empresa');
+  await expect(page.getByRole('region', { name: 'Stepper (wizard) y formulario completo' }).locator('[aria-current="step"]')).toContainText('Empresa');
 });
 
 test('filtros: quitar un chip mueve el foco y "Más filtros" abre el drawer con el conteo', async ({ page }) => {

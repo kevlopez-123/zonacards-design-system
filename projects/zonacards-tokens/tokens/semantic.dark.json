@@ -2,225 +2,280 @@
   "color": {
     "bg": {
       "$type": "color",
-      "$value": "{color.neutral.950}"
+      "$value": "{color.neutral.950}",
+      "$description": "Fondo de la página."
     },
     "surface": {
       "$type": "color",
-      "$value": "{color.neutral.900}"
+      "$value": "{color.neutral.900}",
+      "$description": "Superficie de tarjetas, paneles y campos sobre el fondo."
     },
     "surface-2": {
       "$type": "color",
-      "$value": "{color.neutral.800}"
+      "$value": "{color.neutral.800}",
+      "$description": "Superficie secundaria: opción activa, zonas hundidas, chips."
     },
     "surface-3": {
       "$type": "color",
-      "$value": "{color.neutral.700}"
+      "$value": "{color.neutral.700}",
+      "$description": "Superficie terciaria: el nivel más marcado (pistas, separadores gruesos)."
     },
     "border": {
       "$type": "color",
-      "$value": "{color.neutral.700}"
+      "$value": "{color.neutral.700}",
+      "$description": "Borde decorativo (tarjetas, separadores)."
     },
     "border-strong": {
       "$type": "color",
-      "$value": "{color.neutral.500}"
+      "$value": "{color.neutral.500}",
+      "$description": "Borde que identifica un control (3:1 contra la superficie)."
     },
     "text": {
       "$type": "color",
-      "$value": "{color.neutral.50}"
+      "$value": "{color.neutral.50}",
+      "$description": "Texto principal."
     },
     "text-muted": {
       "$type": "color",
-      "$value": "{color.neutral.400}"
+      "$value": "{color.neutral.400}",
+      "$description": "Texto secundario (4,5:1 sobre fondo y superficies)."
     },
     "text-subtle": {
       "$type": "color",
-      "$value": "#959595"
+      "$value": "#959595",
+      "$description": "Texto de apoyo, el más tenue permitido (4,5:1 sobre fondo y superficies)."
     },
     "row-selected-bg": {
       "$type": "color",
-      "$value": "#3062b367"
+      "$value": "#3062b367",
+      "$description": "Fondo de una fila de tabla seleccionada."
     },
     "code-bg": {
       "$type": "color",
-      "$value": "{color.neutral.950}"
+      "$value": "{color.neutral.950}",
+      "$description": "Colores de bloques de código (fondo, texto, claves, cadenas, números)."
     },
     "code-fg": {
       "$type": "color",
-      "$value": "{color.neutral.100}"
+      "$value": "{color.neutral.100}",
+      "$description": "Colores de bloques de código (fondo, texto, claves, cadenas, números)."
     },
     "code-muted": {
       "$type": "color",
-      "$value": "{color.neutral.400}"
+      "$value": "{color.neutral.400}",
+      "$description": "Colores de bloques de código (fondo, texto, claves, cadenas, números)."
     },
     "code-key": {
       "$type": "color",
-      "$value": "#93c5fd"
+      "$value": "#93c5fd",
+      "$description": "Colores de bloques de código (fondo, texto, claves, cadenas, números)."
     },
     "code-string": {
       "$type": "color",
-      "$value": "#6ee7b7"
+      "$value": "#6ee7b7",
+      "$description": "Colores de bloques de código (fondo, texto, claves, cadenas, números)."
     },
     "code-number": {
       "$type": "color",
-      "$value": "#fcd34d"
+      "$value": "#fcd34d",
+      "$description": "Colores de bloques de código (fondo, texto, claves, cadenas, números)."
     },
     "code-literal": {
       "$type": "color",
-      "$value": "#c4b5fd"
+      "$value": "#c4b5fd",
+      "$description": "Colores de bloques de código (fondo, texto, claves, cadenas, números)."
     },
     "primary": {
       "$type": "color",
-      "$value": "#ffffff"
+      "$value": "#ffffff",
+      "$description": "Color de la acción principal."
     },
     "on-primary": {
       "$type": "color",
-      "$value": "#000000"
+      "$value": "#000000",
+      "$description": "Texto sobre el color primario (4,5:1)."
     },
     "secondary": {
       "$type": "color",
-      "$value": "#c7d4ec"
+      "$value": "#c7d4ec",
+      "$description": "Color secundario de la marca."
     },
     "on-secondary": {
       "$type": "color",
-      "$value": "#0b1220"
+      "$value": "#0b1220",
+      "$description": "Texto sobre el color secundario (4,5:1)."
     },
     "focus": {
       "$type": "color",
-      "$value": "#60a5fa"
+      "$value": "#60a5fa",
+      "$description": "Color del foco de teclado y del borde de un campo enfocado (3:1 contra el fondo)."
     },
     "success-bg": {
       "$type": "color",
-      "$value": "rgb(34 197 94 / .15)"
+      "$value": "rgb(34 197 94 / .15)",
+      "$description": "Estado de éxito: bg (fondo), fg (texto e ícono, 4,5:1 sobre el fondo) y bd (borde)."
     },
     "success-fg": {
       "$type": "color",
-      "$value": "#4ade80"
+      "$value": "{color.green.400}",
+      "$description": "Estado de éxito: bg (fondo), fg (texto e ícono, 4,5:1 sobre el fondo) y bd (borde)."
     },
     "success-bd": {
       "$type": "color",
-      "$value": "rgb(74 222 128 / .4)"
+      "$value": "rgb(74 222 128 / .4)",
+      "$description": "Estado de éxito: bg (fondo), fg (texto e ícono, 4,5:1 sobre el fondo) y bd (borde)."
     },
     "warning-bg": {
       "$type": "color",
-      "$value": "rgb(245 158 11 / .15)"
+      "$value": "rgb(245 158 11 / .15)",
+      "$description": "Estado de advertencia: bg (fondo), fg (texto e ícono) y bd (borde)."
     },
     "warning-fg": {
       "$type": "color",
-      "$value": "#fbbf24"
+      "$value": "{color.amber.400}",
+      "$description": "Estado de advertencia: bg (fondo), fg (texto e ícono) y bd (borde)."
     },
     "warning-bd": {
       "$type": "color",
-      "$value": "rgb(251 191 36 / .4)"
+      "$value": "rgb(251 191 36 / .4)",
+      "$description": "Estado de advertencia: bg (fondo), fg (texto e ícono) y bd (borde)."
     },
     "danger-bg": {
       "$type": "color",
-      "$value": "rgb(239 68 68 / .15)"
+      "$value": "rgb(239 68 68 / .15)",
+      "$description": "Estado de error o acción destructiva: bg (fondo), fg (texto e ícono) y bd (borde)."
     },
     "danger-fg": {
       "$type": "color",
-      "$value": "#f87171"
+      "$value": "{color.red.400}",
+      "$description": "Estado de error o acción destructiva: bg (fondo), fg (texto e ícono) y bd (borde)."
     },
     "danger-bd": {
       "$type": "color",
-      "$value": "rgb(248 113 113 / .4)"
+      "$value": "rgb(248 113 113 / .4)",
+      "$description": "Estado de error o acción destructiva: bg (fondo), fg (texto e ícono) y bd (borde)."
     },
     "info-bg": {
       "$type": "color",
-      "$value": "rgb(59 130 246 / .15)"
+      "$value": "rgb(59 130 246 / .15)",
+      "$description": "Estado informativo: bg (fondo), fg (texto e ícono) y bd (borde)."
     },
     "info-fg": {
       "$type": "color",
-      "$value": "#60a5fa"
+      "$value": "{color.blue.400}",
+      "$description": "Estado informativo: bg (fondo), fg (texto e ícono) y bd (borde)."
     },
     "info-bd": {
       "$type": "color",
-      "$value": "rgb(96 165 250 / .4)"
+      "$value": "rgb(96 165 250 / .4)",
+      "$description": "Estado informativo: bg (fondo), fg (texto e ícono) y bd (borde)."
     },
     "accent-bg": {
       "$type": "color",
-      "$value": "rgb(168 85 247 / .15)"
+      "$value": "rgb(168 85 247 / .15)",
+      "$description": "Acento de la marca como estado: bg (fondo), fg (texto) y bd (borde)."
     },
     "accent-fg": {
       "$type": "color",
-      "$value": "#c084fc"
+      "$value": "{color.purple.400}",
+      "$description": "Acento de la marca como estado: bg (fondo), fg (texto) y bd (borde)."
     },
     "accent-bd": {
       "$type": "color",
-      "$value": "rgb(192 132 252 / .4)"
+      "$value": "rgb(192 132 252 / .4)",
+      "$description": "Acento de la marca como estado: bg (fondo), fg (texto) y bd (borde)."
     },
     "neutral-bg": {
       "$type": "color",
-      "$value": "{color.neutral.800}"
+      "$value": "{color.neutral.800}",
+      "$description": "Estado neutro: fondo."
     },
     "neutral-fg": {
       "$type": "color",
-      "$value": "{color.neutral.300}"
+      "$value": "{color.neutral.300}",
+      "$description": "Estado neutro: texto e ícono."
     },
     "neutral-bd": {
       "$type": "color",
-      "$value": "{color.neutral.600}"
+      "$value": "{color.neutral.600}",
+      "$description": "Estado neutro: borde."
     },
     "chart-1": {
       "$type": "color",
-      "$value": "#93b4ec"
+      "$value": "#93b4ec",
+      "$description": "Serie de color de los gráficos (1 a 6): paleta de datos, no de marca."
     },
     "chart-2": {
       "$type": "color",
-      "$value": "#fbbf24"
+      "$value": "#fbbf24",
+      "$description": "Serie de color de los gráficos (1 a 6): paleta de datos, no de marca."
     },
     "chart-3": {
       "$type": "color",
-      "$value": "#2dd4bf"
+      "$value": "#2dd4bf",
+      "$description": "Serie de color de los gráficos (1 a 6): paleta de datos, no de marca."
     },
     "chart-4": {
       "$type": "color",
-      "$value": "#a78bfa"
+      "$value": "#a78bfa",
+      "$description": "Serie de color de los gráficos (1 a 6): paleta de datos, no de marca."
     },
     "chart-5": {
       "$type": "color",
-      "$value": "#fb7185"
+      "$value": "#fb7185",
+      "$description": "Serie de color de los gráficos (1 a 6): paleta de datos, no de marca."
     },
     "chart-6": {
       "$type": "color",
-      "$value": "#94a3b8"
+      "$value": "#94a3b8",
+      "$description": "Serie de color de los gráficos (1 a 6): paleta de datos, no de marca."
     },
     "map-land": {
       "$type": "color",
-      "$value": "#2b2b2b"
+      "$value": "#2b2b2b",
+      "$description": "Colores de los mapas (tierra, país de alcance, líneas, agua)."
     },
     "map-scope": {
       "$type": "color",
-      "$value": "#2d4066"
+      "$value": "#2d4066",
+      "$description": "Colores de los mapas (tierra, país de alcance, líneas, agua)."
     },
     "map-line": {
       "$type": "color",
-      "$value": "#0a0a0a"
+      "$value": "#0a0a0a",
+      "$description": "Colores de los mapas (tierra, país de alcance, líneas, agua)."
     },
     "map-water": {
       "$type": "color",
-      "$value": "#141414"
+      "$value": "#141414",
+      "$description": "Colores de los mapas (tierra, país de alcance, líneas, agua)."
     },
     "sidebar-bg": {
       "$type": "color",
-      "$value": "{color.neutral.900}"
+      "$value": "{color.neutral.900}",
+      "$description": "Colores del sidebar estándar: fondo, borde, texto, hover y elemento activo."
     },
     "sidebar-border": {
       "$type": "color",
-      "$value": "{color.neutral.800}"
+      "$value": "{color.neutral.800}",
+      "$description": "Colores del sidebar estándar: fondo, borde, texto, hover y elemento activo."
     },
     "overlay": {
       "$type": "color",
-      "$value": "rgb(0 0 0 / .6)"
+      "$value": "rgb(0 0 0 / .6)",
+      "$description": "Velo detrás de overlays."
     }
   },
   "shadow": {
     "1": {
       "$type": "shadow",
-      "$value": "none"
+      "$value": "none",
+      "$description": "Sombra de tarjetas y superficies dentro del flujo."
     },
     "2": {
       "$type": "shadow",
-      "$value": "0 24px 48px rgb(0 0 0 / .5)"
+      "$value": "0 24px 48px rgb(0 0 0 / .5)",
+      "$description": "Sombra de lo flotante: menús, hojas, barra de acciones."
     }
   }
 }

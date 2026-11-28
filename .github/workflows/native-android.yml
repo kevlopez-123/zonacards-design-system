@@ -4,10 +4,10 @@ name: Nativo Android
 
 on:
   pull_request:
-    paths: ['projects/zonacards-ui/**', 'projects/zonacards-native/**', 'scripts/build-native*.mjs', '.github/workflows/native-android.yml']
+    paths: ['projects/zonacards-tokens/**', 'projects/zonacards-ui/**', 'projects/zonacards-native/**', 'scripts/build-native*.mjs', '.github/workflows/native-android.yml']
   push:
     branches: [main]
-    paths: ['projects/zonacards-ui/**', 'projects/zonacards-native/**', 'scripts/build-native*.mjs']
+    paths: ['projects/zonacards-tokens/**', 'projects/zonacards-ui/**', 'projects/zonacards-native/**', 'scripts/build-native*.mjs']
   workflow_dispatch:
     inputs:
       record:

@@ -5,10 +5,10 @@ name: Web
 
 on:
   pull_request:
-    paths-ignore: ['projects/zonacards-native/**', 'docs/**', '**/*.md', '.github/workflows/native-*.yml']
+    paths-ignore: ['projects/zonacards-native/**', 'docs/**', '*.md', '.github/workflows/native-*.yml']
   push:
     branches: [main]
-    paths-ignore: ['projects/zonacards-native/**', 'docs/**', '**/*.md', '.github/workflows/native-*.yml']
+    paths-ignore: ['projects/zonacards-native/**', 'docs/**', '*.md', '.github/workflows/native-*.yml']
   workflow_dispatch:
 
 concurrency:
@@ -29,10 +29,18 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 25.4.0, cache: npm }
       - run: npm ci
+      # components.md sale del código y de scripts/components-guidance.json: un punto de entrada nuevo sin guía falla aquí.
+      - run: node scripts/build-components-doc.mjs --check
       # Los llms.txt (índice, guías y API para asistentes de código) salen de las skills: deben estar al día.
       - run: node scripts/build-llms.mjs --check
+      # Los JSON de tokens/ (DTCG) salen de tokens.css: si alguien editó uno a mano o cambió el CSS sin regenerar, falla.
+      - run: npm run tokens
+      - name: tokens/ está al día con tokens.css
+        run: git diff --exit-code -- projects/zonacards-tokens/tokens
       # Los puntos de quiebre son los mismos en los tokens, en TypeScript y en Tailwind.
       - run: node scripts/check-breakpoints.mjs
+      # La paleta del catálogo muestra los mismos valores que las rampas de tokens.css.
+      - run: node scripts/check-palette.mjs
       # Nada de valores sueltos donde hay token (tamaños de texto, opacidad de estados, sombras, forma de tarjetas, quiebres…).
       - run: node scripts/check-token-usage.mjs --self-test
       - run: node scripts/check-token-usage.mjs --scope=web

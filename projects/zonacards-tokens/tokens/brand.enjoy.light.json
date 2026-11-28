@@ -3,40 +3,48 @@
     "family": {
       "sans": {
         "$type": "fontFamily",
-        "$value": "\"Outfit Variable\", \"Outfit\", ui-sans-serif, system-ui, sans-serif"
+        "$value": "\"Outfit Variable\", \"Outfit\", ui-sans-serif, system-ui, sans-serif",
+        "$description": "Familia tipográfica del sistema; cada marca puede cambiarla."
       }
     }
   },
   "color": {
     "brand-accent": {
       "$type": "color",
-      "$value": "#f8ae23"
+      "$value": "#f8ae23",
+      "$description": "Color de acento de la marca para destacar sin competir con la acción principal."
     },
     "field-bg": {
       "$type": "color",
-      "$value": "{color.neutral.100}"
+      "$value": "{color.neutral.100}",
+      "$description": "Relleno de los campos de entrada."
     },
     "field-bd": {
       "$type": "color",
-      "$value": "{color.neutral.500}"
+      "$value": "{color.neutral.500}",
+      "$description": "Borde de los campos de entrada (3:1 contra lo que los rodea, WCAG 1.4.11)."
     }
   },
   "shape": {
     "control": {
       "$type": "dimension",
-      "$value": "{radius.lg}"
+      "$value": "{radius.lg}",
+      "$description": "Radio de campos y selects; cada marca lo cambia."
     },
     "card": {
       "$type": "dimension",
-      "$value": "28px"
+      "$value": "28px",
+      "$description": "Radio de tarjetas; cada marca lo cambia."
     },
     "sheet": {
       "$type": "dimension",
-      "$value": "28px"
+      "$value": "28px",
+      "$description": "Radio de modales, drawers, sheets y paneles flotantes; cada marca lo cambia."
     },
     "field-h": {
       "$type": "dimension",
-      "$value": "56px"
+      "$value": "56px",
+      "$description": "Alto de los campos; cada marca lo cambia."
     }
   }
 }
