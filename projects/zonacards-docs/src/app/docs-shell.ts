@@ -1,5 +1,8 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { filter, map } from 'rxjs';
+import { CATALOG } from '../../../../src/app/features/catalogo/ds/catalog-index';
 import { ButtonDirective } from '@zonacards/ui/button';
 import { IconComponent, IconName } from '@zonacards/ui/icon';
 import { SegmentedComponent, ZcSegment } from '@zonacards/ui/segmented';
@@ -21,9 +24,12 @@ interface NavLink { link: string; label: string; icon: IconName; exact?: boolean
       @if (narrow()) {
         <button zcButton variant="ghost" size="icon" [attr.aria-expanded]="menu()" aria-controls="docs-nav" aria-label="Menú" (click)="menu.set(!menu())"><zc-icon name="s:hamburger-menu" /></button>
       }
-      <a routerLink="/" class="flex items-center gap-2 text-fg no-underline">
-        <span class="grid size-8 place-items-center rounded-sm bg-primary text-body font-bold text-on-primary" aria-hidden="true">Z</span>
-        <strong class="text-body">Zonacards UI</strong>
+      <a routerLink="/" class="flex items-center gap-2 text-fg no-underline" aria-label="Zonacards UI, inicio">
+        <!-- Logo oficial (assets/brand/zonacards): isotipo en pantallas angostas y logotipo completo desde sm, en su versión clara u oscura. -->
+        <img src="brand/zonacards/zonacards-isotype.svg" alt="" width="32" height="32" class="size-8 sm:hidden" />
+        <img src="brand/zonacards/zonacards-logo-light.svg" alt="" width="139" height="32" class="hidden h-6 w-auto sm:block dark:sm:hidden" />
+        <img src="brand/zonacards/zonacards-logo-dark.svg" alt="" width="139" height="32" class="hidden h-6 w-auto dark:sm:block" />
+        <strong class="text-body whitespace-nowrap">UI</strong>
         <span class="rounded-full bg-surface-2 px-2 py-0.5 text-tiny text-muted num max-sm:hidden">v{{ version }}</span>
       </a>
       <span class="flex-1"></span>
@@ -40,6 +46,20 @@ interface NavLink { link: string; label: string; icon: IconName; exact?: boolean
               class="flex min-h-10 items-center gap-3 rounded-sm px-3 text-body-sm text-muted no-underline hover:bg-surface-2 hover:text-fg" (click)="menu.set(false)">
               <zc-icon [name]="l.icon" [size]="16" />{{ l.label }}
             </a>
+            <!-- El nivel abierto se despliega con todas sus secciones: cada una es la página de un componente. -->
+            @if (activeLevel(); as lv) {
+              @if (l.link === '/componentes/' + lv.route) {
+                <div class="mb-1 ml-5 grid gap-0.5 border-l border-border pl-2" [attr.aria-label]="'Secciones de ' + lv.title" role="group">
+                  @for (gr of lv.groups; track gr.title) {
+                    <p class="m-0 px-2 pt-2 pb-0.5 text-tiny font-semibold tracking-wide text-subtle uppercase">{{ gr.title }}</p>
+                    @for (s of gr.sections; track s.id) {
+                      <a [routerLink]="['/componentes', lv.route, s.id]" routerLinkActive="bg-surface-2 font-medium text-fg" ariaCurrentWhenActive="page"
+                        class="flex min-h-9 items-center rounded-sm px-2 text-body-sm text-muted no-underline hover:bg-surface-2 hover:text-fg" (click)="menu.set(false)">{{ s.title }}</a>
+                    }
+                  }
+                </div>
+              }
+            }
           }
         }
       </nav>
@@ -48,6 +68,10 @@ interface NavLink { link: string; label: string; icon: IconName; exact?: boolean
 })
 export class DocsShell {
   readonly theme = inject(ThemeService);
+  private readonly router = inject(Router);
+  private readonly url = toSignal(this.router.events.pipe(filter(e => e instanceof NavigationEnd), map(() => this.router.url)), { initialValue: this.router.url });
+  /** Nivel del catálogo que se está viendo (su índice o la página de una de sus secciones): el menú lo despliega. */
+  readonly activeLevel = computed(() => CATALOG.find(l => this.url().split(/[?#]/)[0].startsWith('/componentes/' + l.route)) ?? null);
   readonly narrow = injectMedia(NARROW_QUERY);
   readonly menu = signal(false);
   readonly version = pkg.version;
@@ -59,6 +83,7 @@ export class DocsShell {
     ] },
     { title: 'Sistema', links: [
       { link: '/tokens', label: 'Tokens', icon: 's:pallete-2' },
+      { link: '/componentes', label: 'Componentes', icon: 's:widget-5', exact: true },
       { link: '/componentes/fundamentos', label: 'Fundamentos', icon: 's:ruler-pen' },
       { link: '/componentes/atomos', label: 'Átomos', icon: 's:atom' },
       { link: '/componentes/moleculas', label: 'Moléculas', icon: 's:widget-2' },
@@ -66,6 +91,7 @@ export class DocsShell {
       { link: '/componentes/plantillas', label: 'Plantillas', icon: 's:document' },
     ] },
     { title: 'Referencia', links: [
+      { link: '/recetas', label: 'Recetas de pantalla', icon: 's:layers' },
       { link: '/api', label: 'API de componentes', icon: 's:code' },
       { link: '/guia-ia', label: 'Guía para IA', icon: 's:magic-stick-3' },
       { link: '/revision', label: 'Revisión', icon: 's:checklist-minimalistic' },

@@ -9,6 +9,7 @@ const DOCS: Record<string, () => Promise<{ default: string }>> = {
   api: () => import('../../../zonacards-ui/skills/zonacards-ui/references/api.md'),
   skill: () => import('../../../zonacards-ui/skills/zonacards-ui/SKILL.md'),
   checklist: () => import('../../../zonacards-ui/skills/zonacards-ui/references/checklist.md'),
+  recipes: () => import('../../../zonacards-ui/skills/zonacards-ui/references/recipes.md'),
   changelog: () => import('../../../zonacards-ui/CHANGELOG.md'),
 };
 
@@ -39,8 +40,8 @@ export class MarkdownPage {
     params: () => this.doc(),
     loader: async ({ params }) => {
       const [{ default: src }, { marked }] = await Promise.all([DOCS[params](), import('marked')]);
-      const linked = src.replace(/\]\((?:\.\.\/)*(?:references\/)?(api|setup|checklist|components)\.md\)/g, (_, n: string) =>
-        `](/${({ api: 'api', setup: 'empezar', checklist: 'revision', components: 'componentes' } as Record<string, string>)[n]})`);
+      const linked = src.replace(/\]\((?:\.\.\/)*(?:references\/)?(api|setup|checklist|components|recipes)\.md\)/g, (_, n: string) =>
+        `](/${({ api: 'api', setup: 'empezar', checklist: 'revision', components: 'componentes', recipes: 'recetas' } as Record<string, string>)[n]})`);
       // Contenido propio del repositorio, no de usuarios.
       return this.sanitizer.bypassSecurityTrustHtml(await marked.parse(linked, { gfm: true }));
     },

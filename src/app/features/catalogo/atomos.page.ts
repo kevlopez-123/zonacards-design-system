@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal, input } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { CountryCode } from '@zonacards/ui/core';
@@ -55,6 +55,9 @@ const EXTRA_BADGES: [string, IconName, 'accent' | 'warning' | 'info' | 'success'
   templateUrl: './atomos.page.html',
 })
 export class AtomosPage {
+  /** Solo esta sección (la página de un componente del sitio de docs); sin valor, se dibuja el nivel completo. */
+  readonly only = input<string | null>(null);
+  show(id: string) { const o = this.only(); return !o || o === id; }
   readonly level = CATALOG[1];
   private readonly toast = inject(ToastService);
   // Rating

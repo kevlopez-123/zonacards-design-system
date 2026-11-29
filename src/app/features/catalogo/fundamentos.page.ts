@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, computed, inject, signal, input } from '@angular/core';
 import { ThemeService } from '../../core/theme/theme.service';
 import { COUNTRIES } from '@zonacards/ui/core';
 import { formatDate, formatRange, formatRelative } from '@zonacards/ui/core';
@@ -84,6 +84,9 @@ const hexRgb = (h: string) => { const n = parseInt(h.slice(1), 16); return { r: 
   templateUrl: './fundamentos.page.html',
 })
 export class FundamentosPage {
+  /** Solo esta sección (la página de un componente del sitio de docs); sin valor, se dibuja el nivel completo. */
+  readonly only = input<string | null>(null);
+  show(id: string) { const o = this.only(); return !o || o === id; }
   readonly level = CATALOG[0];
   readonly theme = inject(ThemeService);
   private readonly toast = inject(ToastService);

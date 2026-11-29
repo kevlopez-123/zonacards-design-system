@@ -45,6 +45,8 @@ jobs:
       # Las recetas de pantalla usan solo componentes, inputs y slots que existen (manifest.json) y pasan zc-check.
       - run: node scripts/check-recipes.mjs --self-test
       - run: node scripts/check-recipes.mjs
+      # Cada sección del catálogo tiene sus componentes protagonistas en el sitio de docs, y todos existen en el manifiesto.
+      - run: node scripts/check-docs-foco.mjs
       # El servidor MCP local (API, recetas, validador y captura para agentes) responde el protocolo y sus herramientas.
       - run: node scripts/mcp/zc-mcp.mjs --self-test
       # La paleta del catálogo muestra los mismos valores que las rampas de tokens.css.

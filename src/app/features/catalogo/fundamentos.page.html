@@ -1,7 +1,8 @@
 <div class="grid grid-cols-[minmax(0,1fr)] gap-12">
-  <zc-ds-level [title]="level.title" [subtitle]="level.subtitle" />
+  @if (!only()) { <zc-ds-level [title]="level.title" [subtitle]="level.subtitle" /> }
 
-  <zc-ds-group title="Marca y color" [count]="2" />
+  @if (!only()) { <zc-ds-group title="Marca y color" [count]="2" /> }
+  @if (show('color')) {
   <zc-ds-section dsId="color" title="Color" description="Semánticos del tema activo con su contraste real. Los colores de estado siempre van con ícono y texto.">
     <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
       @for (s of swatches(); track s.name) {
@@ -12,7 +13,9 @@
       }
     </div>
   </zc-ds-section>
+  }
 
+  @if (show('f-palette')) {
   <zc-ds-section dsId="f-palette" title="Paleta extendida"
     description="Escalas de 11 pasos (50 a 950) para marca, neutros y estados, más paletas para visualización de datos aptas para daltonismo. Los componentes no usan estas escalas directamente: usan tokens semánticos que apuntan a ellas. El punto indica que el paso cumple AA con texto blanco; el anillo, con texto negro. Clic para copiar el hexadecimal.">
     <div class="grid grid-cols-[minmax(0,1fr)] gap-3">
@@ -45,8 +48,10 @@
     </div>
     <p class="flex items-start gap-2 text-caption leading-5 text-muted"><zc-icon name="s:info-circle" [size]="16" class="mt-0.5 shrink-0" />Regla: los componentes usan tokens semánticos (--primary, --danger-fg, --chart-1). Las escalas solo se usan para definir esos tokens y para ilustraciones o gráficos.</p>
   </zc-ds-section>
+  }
 
-  <zc-ds-group title="Tipografía y formatos" [count]="2" />
+  @if (!only()) { <zc-ds-group title="Tipografía y formatos" [count]="2" /> }
+  @if (show('tipo')) {
   <zc-ds-section dsId="tipo" title="Tipografía" description="Una sola variable de familia (--zc-font-sans) y una sola escala (tokens --fs-* y --lh-*): se usan los nombres (text-body, text-caption…), nunca un tamaño suelto ni las clases text-sm o text-xs de Tailwind. Pesos con font-medium, font-semibold y font-bold (--fw-*); cifras tabulares en montos.">
     <div class="flex flex-wrap items-center gap-3">
       <span class="text-body-sm font-medium" aria-hidden="true">Tipografía de Zonacards</span>
@@ -61,7 +66,9 @@
       <div class="flex flex-wrap items-baseline gap-4"><span class="w-[190px] shrink-0 text-caption text-muted num">Cifras tabulares</span><span class="text-title font-semibold num">S/ 35,541.00 · $ 1.250.000 · Bs 980,50</span></div>
     </div>
   </zc-ds-section>
+  }
 
+  @if (show('f-dates')) {
   <zc-ds-section dsId="f-dates" title="Formatos de fecha y hora"
     description="Cuatro formatos estándar (short, medium, long, full) y variaciones para hora, rangos, tiempo relativo y exportación. Todos se generan con Intl según el idioma y la zona horaria del país; nunca se arman a mano.">
     <div class="flex flex-wrap items-center gap-3">
@@ -98,8 +105,10 @@
       <zc-chip [label]="'Vigencia: ' + validity" icon="s:calendar" />
     </div>
   </zc-ds-section>
+  }
 
-  <zc-ds-group title="Espacio e interacción" [count]="2" />
+  @if (!only()) { <zc-ds-group title="Espacio e interacción" [count]="2" /> }
+  @if (show('espacio')) {
   <zc-ds-section dsId="espacio" title="Espacio, radios y targets"
     description="Escala en base 4. Radios 8 (campos), 16 (tarjetas), 24 (paneles) y completo (botones, insignias). Target adaptativo: 48 px con mouse, 56 px táctil; 36/44 px solo en acciones secundarias de barras densas.">
     <div class="flex flex-wrap items-center gap-3">
@@ -133,7 +142,9 @@
       </div>
     </div>
   </zc-ds-section>
+  }
 
+  @if (show('scroll')) {
   <zc-ds-section dsId="scroll" title="Scroll"
     description="Barras finas e invisibles en reposo. Aparecen mientras se desplaza, al pasar el mouse por el área o con foco de teclado dentro, y se ocultan 0,9 s después. Las áreas con desplazamiento horizontal muestran un degradado en el borde para indicar que hay más contenido.">
     <div class="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
@@ -150,8 +161,10 @@
       </div>
     </div>
   </zc-ds-section>
+  }
 
-  <zc-ds-group title="Iconografía y logos" [count]="2" />
+  @if (!only()) { <zc-ds-group title="Iconografía y logos" [count]="2" /> }
+  @if (show('iconos')) {
   <zc-ds-section dsId="iconos" title="Iconografía y banderas"
     description="Solar Linear por defecto, Bold para estado activo, Lucide solo si Solar no lo tiene. Ícono + texto siempre centrados con inline-flex. Banderas SVG de flag-icons.">
     <div class="grid grid-cols-[repeat(auto-fill,minmax(104px,1fr))] gap-2">
@@ -167,7 +180,9 @@
       }
     </div>
   </zc-ds-section>
+  }
 
+  @if (show('f-logos')) {
   <zc-ds-section dsId="f-logos" title="Logos de medios de pago, redes y marcas"
     description="SVG del repositorio open source Simple Icons (CC0), empaquetados igual que los íconos. Color de marca o monocromo para fondos oscuros y listas.">
     <div><zc-segmented size="sm" label="Estilo de logo" [options]="logoModes" [(value)]="logoMode" /></div>
@@ -194,4 +209,5 @@
       <button zcButton size="sm" class="bg-whatsapp font-semibold text-on-whatsapp hover:enabled:bg-whatsapp hover:enabled:brightness-105"><zc-logo name="whatsapp" [size]="18" [mono]="true" />Escríbenos por WhatsApp</button>
     </div>
   </zc-ds-section>
+  }
 </div>

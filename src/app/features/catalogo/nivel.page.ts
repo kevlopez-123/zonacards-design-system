@@ -61,11 +61,13 @@ const PORTED: Record<string, [Host, string[]]> = {
   template: `
     @if (level(); as l) {
       <div class="grid grid-cols-[minmax(0,1fr)] gap-12">
-        <zc-ds-level [title]="l.title" [subtitle]="l.subtitle" />
+        @if (!only()) { <zc-ds-level [title]="l.title" [subtitle]="l.subtitle" /> }
         @for (g of l.groups; track g.title) {
-          <zc-ds-group [title]="g.title" [count]="g.sections.length" />
+          @if (!only()) { <zc-ds-group [title]="g.title" [count]="g.sections.length" /> }
           @for (s of g.sections; track s.id) {
-            @if (ported(s.id); as p) {
+            @if (only() && only() !== s.id) {
+              <!-- La página de un solo componente (sitio de docs) dibuja solo su sección. -->
+            } @else if (ported(s.id); as p) {
               <div class="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-12">
                 @switch (p[0]) {
                   @case ('form') { <zc-catalogo-form-molecules [parts]="p[1]" /> }
@@ -94,6 +96,8 @@ const PORTED: Record<string, [Host, string[]]> = {
 export class NivelPage {
   /** Ruta del nivel (moleculas, organismos, plantillas); llega por los datos de la ruta. */
   readonly nivel = input.required<string>();
+  /** Solo esta sección (la página de un componente del sitio de docs); sin valor, se dibuja el nivel completo. */
+  readonly only = input<string | null>(null);
   readonly level = computed(() => CATALOG.find(l => l.route === this.nivel()) ?? null);
   ported(id: string) { return PORTED[id] ?? null; }
 }

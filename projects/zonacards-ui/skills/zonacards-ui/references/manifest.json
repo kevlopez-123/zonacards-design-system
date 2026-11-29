@@ -955,45 +955,7 @@
      "selector": "[zcCardMedia]",
      "class": "CardMediaDirective",
      "kind": "directive",
-     "inputs": [
-      {
-       "name": "title",
-       "type": "string",
-       "required": true
-      },
-      {
-       "name": "subtitle",
-       "type": "",
-       "required": false,
-       "default": "''"
-      },
-      {
-       "name": "eyebrow",
-       "type": "",
-       "required": false,
-       "default": "''",
-       "doc": "Línea pequeña sobre el título (tipo · número)."
-      },
-      {
-       "name": "icon",
-       "type": "IconName | null",
-       "required": false,
-       "default": "null"
-      },
-      {
-       "name": "link",
-       "type": "string | unknown[] | null",
-       "required": false,
-       "default": "null"
-      },
-      {
-       "name": "selected",
-       "type": "",
-       "required": false,
-       "default": "false",
-       "doc": "Tarjeta elegida (selección múltiple): borde del color primario."
-      }
-     ],
+     "inputs": [],
      "models": [],
      "outputs": [],
      "methods": []
@@ -1002,45 +964,7 @@
      "selector": "[zcCardLead]",
      "class": "CardLeadDirective",
      "kind": "directive",
-     "inputs": [
-      {
-       "name": "title",
-       "type": "string",
-       "required": true
-      },
-      {
-       "name": "subtitle",
-       "type": "",
-       "required": false,
-       "default": "''"
-      },
-      {
-       "name": "eyebrow",
-       "type": "",
-       "required": false,
-       "default": "''",
-       "doc": "Línea pequeña sobre el título (tipo · número)."
-      },
-      {
-       "name": "icon",
-       "type": "IconName | null",
-       "required": false,
-       "default": "null"
-      },
-      {
-       "name": "link",
-       "type": "string | unknown[] | null",
-       "required": false,
-       "default": "null"
-      },
-      {
-       "name": "selected",
-       "type": "",
-       "required": false,
-       "default": "false",
-       "doc": "Tarjeta elegida (selección múltiple): borde del color primario."
-      }
-     ],
+     "inputs": [],
      "models": [],
      "outputs": [],
      "methods": []
@@ -1049,45 +973,7 @@
      "selector": "[zcCardAside]",
      "class": "CardAsideDirective",
      "kind": "directive",
-     "inputs": [
-      {
-       "name": "title",
-       "type": "string",
-       "required": true
-      },
-      {
-       "name": "subtitle",
-       "type": "",
-       "required": false,
-       "default": "''"
-      },
-      {
-       "name": "eyebrow",
-       "type": "",
-       "required": false,
-       "default": "''",
-       "doc": "Línea pequeña sobre el título (tipo · número)."
-      },
-      {
-       "name": "icon",
-       "type": "IconName | null",
-       "required": false,
-       "default": "null"
-      },
-      {
-       "name": "link",
-       "type": "string | unknown[] | null",
-       "required": false,
-       "default": "null"
-      },
-      {
-       "name": "selected",
-       "type": "",
-       "required": false,
-       "default": "false",
-       "doc": "Tarjeta elegida (selección múltiple): borde del color primario."
-      }
-     ],
+     "inputs": [],
      "models": [],
      "outputs": [],
      "methods": []
@@ -1096,45 +982,7 @@
      "selector": "[zcCardFooter]",
      "class": "CardFooterDirective",
      "kind": "directive",
-     "inputs": [
-      {
-       "name": "title",
-       "type": "string",
-       "required": true
-      },
-      {
-       "name": "subtitle",
-       "type": "",
-       "required": false,
-       "default": "''"
-      },
-      {
-       "name": "eyebrow",
-       "type": "",
-       "required": false,
-       "default": "''",
-       "doc": "Línea pequeña sobre el título (tipo · número)."
-      },
-      {
-       "name": "icon",
-       "type": "IconName | null",
-       "required": false,
-       "default": "null"
-      },
-      {
-       "name": "link",
-       "type": "string | unknown[] | null",
-       "required": false,
-       "default": "null"
-      },
-      {
-       "name": "selected",
-       "type": "",
-       "required": false,
-       "default": "false",
-       "doc": "Tarjeta elegida (selección múltiple): borde del color primario."
-      }
-     ],
+     "inputs": [],
      "models": [],
      "outputs": [],
      "methods": []
@@ -3325,25 +3173,8 @@
      "selector": "zc-facets",
      "class": "FacetsComponent",
      "kind": "component",
-     "inputs": [
-      {
-       "name": "title",
-       "type": "string",
-       "required": true
-      },
-      {
-       "name": "count",
-       "type": "",
-       "required": false,
-       "default": "0"
-      }
-     ],
-     "models": [
-      {
-       "name": "open",
-       "type": ""
-      }
-     ],
+     "inputs": [],
+     "models": [],
      "outputs": [],
      "methods": []
     },
@@ -4506,20 +4337,7 @@
      "selector": "kbd[zcKbd]",
      "class": "KbdDirective",
      "kind": "directive",
-     "inputs": [
-      {
-       "name": "orientation",
-       "type": "'horizontal' | 'vertical'",
-       "required": false,
-       "default": "'horizontal'"
-      },
-      {
-       "name": "decorative",
-       "type": "",
-       "required": false,
-       "default": "true"
-      }
-     ],
+     "inputs": [],
      "models": [],
      "outputs": [],
      "methods": []
@@ -4550,19 +4368,7 @@
      "selector": "[zcButtonGroup]",
      "class": "ButtonGroupDirective",
      "kind": "directive",
-     "inputs": [
-      {
-       "name": "label",
-       "type": "string",
-       "required": true
-      },
-      {
-       "name": "disabled",
-       "type": "",
-       "required": false,
-       "default": "false"
-      }
-     ],
+     "inputs": [],
      "models": [],
      "outputs": [],
      "methods": []

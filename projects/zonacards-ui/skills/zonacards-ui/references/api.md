@@ -364,47 +364,11 @@ Métodos: `reset()` Nuevo desafío: después de un envío (el token es de un sol
 
 Slots de <zc-card>: imagen arriba a sangre, inicio del encabezado (avatar), extremo del encabezado (menú o estado) y pie.
 
-| Nombre | Tipo | Defecto | Descripción |
-| --- | --- | --- | --- |
-| `[title]` | `string` | **obligatorio** |  |
-| `[subtitle]` |  | `''` |  |
-| `[eyebrow]` |  | `''` | Línea pequeña sobre el título (tipo · número). |
-| `[icon]` | `IconName \| null` | `null` |  |
-| `[link]` | `string \| unknown[] \| null` | `null` |  |
-| `[selected]` |  | `false` | Tarjeta elegida (selección múltiple): borde del color primario. |
-
 ### `[zcCardLead]` · CardLeadDirective
-
-| Nombre | Tipo | Defecto | Descripción |
-| --- | --- | --- | --- |
-| `[title]` | `string` | **obligatorio** |  |
-| `[subtitle]` |  | `''` |  |
-| `[eyebrow]` |  | `''` | Línea pequeña sobre el título (tipo · número). |
-| `[icon]` | `IconName \| null` | `null` |  |
-| `[link]` | `string \| unknown[] \| null` | `null` |  |
-| `[selected]` |  | `false` | Tarjeta elegida (selección múltiple): borde del color primario. |
 
 ### `[zcCardAside]` · CardAsideDirective
 
-| Nombre | Tipo | Defecto | Descripción |
-| --- | --- | --- | --- |
-| `[title]` | `string` | **obligatorio** |  |
-| `[subtitle]` |  | `''` |  |
-| `[eyebrow]` |  | `''` | Línea pequeña sobre el título (tipo · número). |
-| `[icon]` | `IconName \| null` | `null` |  |
-| `[link]` | `string \| unknown[] \| null` | `null` |  |
-| `[selected]` |  | `false` | Tarjeta elegida (selección múltiple): borde del color primario. |
-
 ### `[zcCardFooter]` · CardFooterDirective
-
-| Nombre | Tipo | Defecto | Descripción |
-| --- | --- | --- | --- |
-| `[title]` | `string` | **obligatorio** |  |
-| `[subtitle]` |  | `''` |  |
-| `[eyebrow]` |  | `''` | Línea pequeña sobre el título (tipo · número). |
-| `[icon]` | `IconName \| null` | `null` |  |
-| `[link]` | `string \| unknown[] \| null` | `null` |  |
-| `[selected]` |  | `false` | Tarjeta elegida (selección múltiple): borde del color primario. |
 
 ### `zc-card` · CardComponent
 
@@ -1179,12 +1143,6 @@ Métodos: `add(type: ZcEmailBlockType)` Agrega después del bloque elegido (o al
 
 Filtros por facetas (o-facets de index.html). Columna lateral en desktop: <zc-facets> <zc-facet-group title="Por categoría" [count]="cats().length"><zc-facet-options [options]="…" [(value)]="cats" [searchable]="true" /></zc-facet-group> <zc-facet-group title="Valor máximo"><zc-slider … /></zc-facet-group> </zc-facets> En móvil la página muestra un botón "Filtrar" que abre un drawer (bottom sheet) 
 
-| Nombre | Tipo | Defecto | Descripción |
-| --- | --- | --- | --- |
-| `[title]` | `string` | **obligatorio** |  |
-| `[count]` |  | `0` |  |
-| `[(open)]` |  | `true` |  |
-
 ```html
 <zc-facets class="max-lg:hidden">
 ```
@@ -1628,11 +1586,6 @@ Métodos: `go(s: Step)` Cambia de paso y lleva el foco al título (se anuncia la
 
 <kbd zcKbd>Ctrl</kbd> · atajo de teclado (Kbd de index.html).
 
-| Nombre | Tipo | Defecto | Descripción |
-| --- | --- | --- | --- |
-| `[orientation]` | `'horizontal' \| 'vertical'` | `'horizontal'` |  |
-| `[decorative]` |  | `true` |  |
-
 ```html
 <kbd zcKbd>
 ```
@@ -1653,11 +1606,6 @@ Métodos: `go(s: Step)` Cambia de paso y lleva el foco al título (se anuncia la
 ### `[zcButtonGroup]` · ButtonGroupDirective
 
 <div zcButtonGroup aria-label="Exportar"> botones outline </div> · acciones relacionadas (ButtonGroup de index.html): bordes compartidos, extremos redondeados.
-
-| Nombre | Tipo | Defecto | Descripción |
-| --- | --- | --- | --- |
-| `[label]` | `string` | **obligatorio** |  |
-| `[disabled]` |  | `false` |  |
 
 ### `zc-close-button` · CloseButtonComponent
 

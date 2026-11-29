@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { CATALOGO_ROUTES } from '../../../../src/app/features/catalogo/catalogo.routes';
 
 /**
  * Sitio de documentación: guías en Markdown (las mismas que viajan en el paquete), tokens, el catálogo vivo de la app de
@@ -15,7 +14,15 @@ export const DOCS_ROUTES: Routes = [
       { path: 'empezar', ...md('Empezar', 'setup') },
       { path: 'paquete', ...md('El paquete', 'readme') },
       { path: 'tokens', title: 'Tokens · Zonacards UI', loadComponent: () => import('./tokens.page').then(m => m.TokensPage) },
-      { path: 'componentes', children: CATALOGO_ROUTES },
+      {
+        // Una página por componente: /componentes (niveles y buscador) → /componentes/<nivel> (índice por grupos) → /componentes/<nivel>/<id>.
+        path: 'componentes', children: [
+          { path: '', title: 'Componentes · Zonacards UI', loadComponent: () => import('./componentes.pages').then(m => m.ComponentesHome) },
+          { path: ':nivel', title: 'Componentes · Zonacards UI', loadComponent: () => import('./componentes.pages').then(m => m.NivelIndicePage) },
+          { path: ':nivel/:id', title: 'Componente · Zonacards UI', loadComponent: () => import('./seccion.page').then(m => m.SeccionPage) },
+        ],
+      },
+      { path: 'recetas', ...md('Recetas de pantalla', 'recipes') },
       { path: 'api', ...md('API de componentes', 'api') },
       { path: 'guia-ia', ...md('Guía para asistentes de código', 'skill') },
       { path: 'revision', ...md('Revisión antes de terminar', 'checklist') },

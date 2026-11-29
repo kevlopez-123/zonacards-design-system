@@ -104,7 +104,9 @@ for (const entry of entries) {
       if (!sel) continue;
       const start = m.index + m[0].length;
       const next = src.indexOf('\n}\n', start);
-      const body = src.slice(start, next < 0 ? undefined : next);
+      // Una directiva de cuerpo vacío en una línea (`export class X {}`) no tiene miembros: sin esto tomaba los de la clase siguiente.
+      const emptyBody = /^\s*\{\s*\}/.test(src.slice(start));
+      const body = emptyBody ? '' : src.slice(start, next < 0 ? undefined : next);
       const classDoc = docBefore(src.slice(0, m.index).split('\n'), src.slice(0, m.index).split('\n').length);
       const { members, methods } = parseClass(body, m[3]);
       // Huecos de proyección: <ng-content select="[zcCardAside]"> → quien arme la pantalla pone ese atributo en el hijo.

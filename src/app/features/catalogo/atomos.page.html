@@ -1,7 +1,8 @@
 <div class="grid grid-cols-[minmax(0,1fr)] gap-12">
-  <zc-ds-level [title]="level.title" [subtitle]="level.subtitle" />
+  @if (!only()) { <zc-ds-level [title]="level.title" [subtitle]="level.subtitle" /> }
 
-  <zc-ds-group title="Acciones" [count]="1" />
+  @if (!only()) { <zc-ds-group title="Acciones" [count]="1" /> }
+  @if (show('a-button')) {
   <zc-ds-section dsId="a-button" title="Button, ButtonGroup, CloseButton, Link" description="Verbo + objeto. Una acción principal por vista.">
     <span class="text-caption font-semibold text-muted">Variantes</span>
     <div class="flex flex-wrap items-center gap-3">
@@ -51,8 +52,10 @@
       <button zcLink>Restaurar filtros</button>
     </div>
   </zc-ds-section>
+  }
 
-  <zc-ds-group title="Entrada de datos" [count]="2" />
+  @if (!only()) { <zc-ds-group title="Entrada de datos" [count]="2" /> }
+  @if (show('a-input')) {
   <zc-ds-section dsId="a-input" title="Input, Textarea, Label y mensajes"
     description="Misma altura para todos los tipos. Etiqueta en una línea de 20 px, control y una línea de mensaje reservada: la ayuda y el error ocupan el mismo espacio, así nada salta.">
     <div class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-(--space-field-x) gap-y-(--space-field) md:grid-cols-2 xl:grid-cols-3">
@@ -84,7 +87,9 @@
       <div><button zcButton type="submit">Guardar y simular error del servidor</button></div>
     </form>
   </zc-ds-section>
+  }
 
+  @if (show('a-choice')) {
   <zc-ds-section dsId="a-choice" title="Checkbox, CheckboxGroup, Radio, Switch" description="Toda la fila es el área táctil.">
     <div class="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2 xl:grid-cols-3">
       <fieldset class="m-0 grid min-w-0 content-start gap-4 border-0 p-0">
@@ -118,8 +123,10 @@
       </zc-radio-group>
     </div>
   </zc-ds-section>
+  }
 
-  <zc-ds-group title="Datos y estado" [count]="4" />
+  @if (!only()) { <zc-ds-group title="Datos y estado" [count]="4" /> }
+  @if (show('a-badge')) {
   <zc-ds-section dsId="a-badge" title="Badge, Chip/Tag y Count" description="Badge = estado (ícono + texto). Chip = dato removible o seleccionable. Count = cantidad.">
     <div class="flex flex-wrap items-center gap-3">
       @for (s of states; track s.labelKey) { <zc-badge [tone]="s.tone" [icon]="$any(s.icon)">{{ s.labelKey | transloco }}</zc-badge> }
@@ -135,7 +142,9 @@
       @if (!paisChip() || !invalidChip()) { <button zcLink (click)="resetChips()">Restaurar chips</button> }
     </div>
   </zc-ds-section>
+  }
 
+  @if (show('a-money')) {
   <zc-ds-section dsId="a-money" title="Montos (zc-money)"
     description="Se muestra la cifra completa si cabe. Si no, se abrevia con K (miles), M (millones) y MM (miles de millones), con un decimal. La cifra completa aparece al pasar el cursor o con foco, y los lectores de pantalla siempre la leen completa. En tablas y documentos financieros nunca se abrevia.">
     <div class="grid grid-cols-[minmax(0,1fr)] gap-3">
@@ -177,7 +186,9 @@
       </div>
     </div>
   </zc-ds-section>
+  }
 
+  @if (show('a-avatar')) {
   <zc-ds-section dsId="a-avatar" title="Avatar, AvatarGroup, Kbd, Separator">
     <div class="flex flex-wrap items-center gap-3">
       <zc-avatar name="Ana Torres" size="sm" />
@@ -196,7 +207,9 @@
       <zc-avatar-group label="2 aprobadores" [people]="aprobadores.slice(0, 2)" size="md" />
     </div>
   </zc-ds-section>
+  }
 
+  @if (show('a-progress')) {
   <zc-ds-section dsId="a-progress" title="Spinner, ProgressBar, ProgressCircle, Meter, Skeleton y Tooltip">
     <div class="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2 xl:grid-cols-3">
       <div class="flex flex-wrap items-center gap-3">
@@ -224,7 +237,9 @@
       <div class="grid content-start gap-2">@for (r of [1, 2, 3]; track r) { <zc-skeleton variant="table-row" [columns]="4" /> }</div>
     </div>
   </zc-ds-section>
+  }
 
+  @if (show('a-rating')) {
   <zc-ds-section dsId="a-rating" title="Rating"
     description="Estrellas para dar o mostrar una calificación. Interactiva es un solo control (una parada de Tab): clic o toque eligen, las flechas suben o bajan (±0,5 con medias estrellas), Inicio la quita y Fin pone el máximo; al pasar el puntero se previsualiza. De solo lectura acepta fracciones y se lee como una imagen con su nota y número de opiniones. El color es el de advertencia del sistema; la nota nunca va solo en color.">
     <div class="grid grid-cols-[minmax(0,1fr)] items-start gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -254,4 +269,5 @@
       </div>
     </div>
   </zc-ds-section>
+  }
 </div>

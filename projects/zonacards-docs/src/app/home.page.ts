@@ -18,7 +18,7 @@ interface Card { title: string; text: string; link: string; icon: IconName }
       <p class="max-w-[64ch] text-title-sm text-muted">Componentes, tokens y guías para construir paneles SaaS consistentes en Angular 21 y 22: accesibles, en español e inglés, con temas claro y oscuro y cuatro marcas.</p>
       <div class="flex flex-wrap gap-3">
         <a zcButton routerLink="/empezar"><zc-icon name="s:download-minimalistic" [size]="16" />Empezar</a>
-        <a zcButton variant="outline" routerLink="/componentes/organismos">Ver componentes</a>
+        <a zcButton variant="outline" routerLink="/componentes">Ver componentes</a>
       </div>
     </section>
     <zc-code-block language="bash" title="Instalación" [code]="install" />
@@ -50,7 +50,8 @@ export class HomePage {
   readonly install = 'npm install @zonacards/ui @angular/cdk @jsverse/transloco @spartan-ng/brain tailwindcss tw-animate-css flag-icons';
   readonly cards: Card[] = [
     { title: 'Tokens', text: 'Color, tipografía, espacio, capas y movimiento. También en JSON para Figma.', link: '/tokens', icon: 's:pallete-2' },
-    { title: 'Componentes', text: 'Más de 100 puntos de entrada con sus variantes, estados y demostraciones.', link: '/componentes/organismos', icon: 's:widget-4' },
+    { title: 'Componentes', text: 'Una página por componente: demostración viva, cuándo usarlo y su API exacta. Con buscador.', link: '/componentes', icon: 's:widget-4' },
+    { title: 'Recetas de pantalla', text: 'Listado, ficha, formulario, flujo de varios pasos y dashboard ya compuestos.', link: '/recetas', icon: 's:layers' },
     { title: 'API', text: 'Inputs, outputs y métodos de cada componente con un ejemplo real.', link: '/api', icon: 's:code' },
     { title: 'Guía para IA', text: 'La skill que enseña a un asistente de código a usar el sistema.', link: '/guia-ia', icon: 's:magic-stick-3' },
     { title: 'Instalación', text: 'Estilos, assets, traducciones y tema en un proyecto nuevo.', link: '/empezar', icon: 's:download-minimalistic' },

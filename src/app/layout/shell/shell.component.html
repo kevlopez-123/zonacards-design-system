@@ -6,8 +6,10 @@
       <zc-icon name="s:hamburger-menu" />
     </button>
     <a routerLink="/inicio" class="flex min-w-0 shrink-0 items-center gap-3 no-underline text-fg" [attr.aria-label]="('app.nombre' | transloco) + ', ' + ('nav.inicio' | transloco)">
-      <span class="grid size-9 place-items-center rounded-[10px] bg-secondary font-bold text-on-secondary" aria-hidden="true">Z</span>
-      <span class="hidden truncate font-semibold sm:inline">{{ 'app.nombre' | transloco }}</span>
+      <!-- Logo oficial (assets/brand/zonacards): isotipo en pantallas angostas; el logotipo completo desde sm, en su versión clara u oscura. -->
+      <img src="brand/zonacards/zonacards-isotype.svg" alt="" width="36" height="36" class="size-9 sm:hidden" />
+      <img src="brand/zonacards/zonacards-logo-light.svg" alt="" width="156" height="36" class="hidden h-7 w-auto sm:block dark:sm:hidden" />
+      <img src="brand/zonacards/zonacards-logo-dark.svg" alt="" width="156" height="36" class="hidden h-7 w-auto dark:sm:block" />
     </a>
     <span class="flex-1"></span>
     <!-- Orden de index.html: país, idioma, buscar, notificaciones, tema; luego aprobaciones y usuario. -->
