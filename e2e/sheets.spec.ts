@@ -21,8 +21,13 @@ const scanSheet = () => {
   return { scrollsX: scrollsX.length, scrollsY: scrollsY.length, dupTitle: dupTitle ? title : null };
 };
 
+// Cada página tiene decenas de disparadores con esperas fijas: un solo test se acercaba a su límite de 6 minutos (y lo pasaba con la carga de
+// la CI) cada vez que el catálogo crecía. Se reparte en partes que corren en paralelo: la parte k revisa los disparadores cuyo índice
+// deja resto k. Entre todas revisan lo mismo que antes.
+const PARTS = 4;
+
 for (const path of PAGES) {
-  test(`sheets de ${path} · 375px`, async ({ page }) => {
+  for (let part = 0; part < PARTS; part++) test(`sheets de ${path} · 375px · parte ${part + 1} de ${PARTS}`, async ({ page }) => {
     test.setTimeout(360_000);
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto(path);
@@ -31,7 +36,7 @@ for (const path of PAGES) {
     const triggers = page.locator('main button[aria-haspopup]:visible, main [role="combobox"]:visible');
     const n = await triggers.count();
     const problems: string[] = [];
-    for (let i = 0; i < n; i++) {
+    for (let i = part; i < n; i += PARTS) {
       const t = triggers.nth(i);
       if (await t.isDisabled()) continue;
       const name = (await t.getAttribute('aria-label')) ?? (await t.innerText()).slice(0, 40);
