@@ -383,7 +383,7 @@ public struct ZCAuth<Logo: View, Captcha: View, MfaSetup: View>: View {
 
     private func legal(_ key: String, _ url: String) -> some View {
         Button { if let u = URL(string: url) { openURL(u) } } label: {
-            Text(ZCString.text(key)).font(.zc(ZCType.caption, theme: theme)).underline().foregroundStyle(theme.colors.text).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+            Text(ZCString.text(key)).font(.zc(ZCType.caption, theme: theme)).underline().foregroundStyle(theme.colors.text).frame(minHeight: 44).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }
