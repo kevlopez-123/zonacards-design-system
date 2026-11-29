@@ -72,7 +72,7 @@
         } @else {
           <ul class="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-4 p-0 md:grid-cols-2 xl:grid-cols-3">
             @for (l of pageRows(); track l.id) {
-              <li class="min-w-0"><ng-container *ngTemplateOutlet="lotCard; context: { $implicit: l }" /></li>
+              <li class="grid min-w-0"><ng-container *ngTemplateOutlet="lotCard; context: { $implicit: l }" /></li>
             }
           </ul>
         }
@@ -129,7 +129,7 @@
 </ng-template>
 
   <ng-template #lotCard let-l>
-    <article class="grid min-w-0 content-start gap-4 rounded-card border border-border bg-surface p-5 max-md:p-4" [attr.aria-label]="'Lote ' + l.id + ', ' + l.name">
+    <article class="grid h-full min-w-0 content-start gap-4 rounded-card border border-border bg-surface p-5 max-md:p-4" [attr.aria-label]="'Lote ' + l.id + ', ' + l.name">
       <div class="flex min-w-0 items-start gap-3">
         <span class="grid size-10 shrink-0 place-items-center rounded-ms bg-surface-2"><zc-icon name="s:box" /></span>
         <div class="grid grid-cols-[minmax(0,1fr)] min-w-0 flex-1"><strong class="break-words text-body">{{ l.name }}</strong><span class="text-caption text-muted num">{{ l.id }} · {{ l.client }}</span></div>

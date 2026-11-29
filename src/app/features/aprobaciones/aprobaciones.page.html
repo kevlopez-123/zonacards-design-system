@@ -66,7 +66,7 @@
           } @else {
             <ul class="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-4 p-0 transition-opacity md:grid-cols-2" [class.opacity-60]="res.isLoading()" [attr.aria-busy]="res.isLoading() || null">
               @for (a of items(); track a.id) {
-                <li class="min-w-0"><ng-container *ngTemplateOutlet="card; context: { $implicit: a }" /></li>
+                <li class="grid min-w-0"><ng-container *ngTemplateOutlet="card; context: { $implicit: a }" /></li>
               }
             </ul>
           }

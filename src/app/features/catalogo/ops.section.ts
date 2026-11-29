@@ -134,10 +134,11 @@ interface Guide { id: string; part: string; rule: string; bad: string; good: str
           }
         </div>
 
-        <div class="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-2">
-          <div class="grid min-w-0 gap-2.5">
+        <!-- Sin items-start: cada columna (título + caja) se estira y la caja llena el resto, así las de una fila miden lo mismo. -->
+        <div class="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-2">
+          <div class="grid min-w-0 grid-rows-[auto_minmax(0,1fr)] gap-2.5">
             <h4 class="text-caption font-semibold uppercase tracking-wide text-muted">Reintento automático con espera creciente</h4>
-            <zc-card title="Ventas del mes" subtitle="Widget del dashboard" icon="s:chart-2">
+            <zc-card class="h-full" title="Ventas del mes" subtitle="Widget del dashboard" icon="s:chart-2">
               <div class="grid min-h-24 content-center" aria-live="polite">
                 @switch (retry().phase) {
                   @case ('idle') { <p class="text-body-sm text-muted">El resto del dashboard sigue funcionando aunque este bloque falle.</p> }
@@ -161,9 +162,9 @@ interface Guide { id: string; part: string; rule: string; bad: string; good: str
             </zc-card>
           </div>
 
-          <div class="grid min-w-0 gap-2.5">
+          <div class="grid min-w-0 grid-rows-[auto_minmax(0,1fr)] gap-2.5">
             <h4 class="text-caption font-semibold uppercase tracking-wide text-muted">Resultado parcial de una acción masiva</h4>
-            <zc-card title="Envío de gift cards" subtitle="Lote #02829 · 50 destinatarios">
+            <zc-card class="h-full" title="Envío de gift cards" subtitle="Lote #02829 · 50 destinatarios">
               @if (!partialFixed()) {
                 <zc-alert tone="warning" title="Enviamos 47 de 50 gift cards">3 no se enviaron. Las 47 enviadas ya están activas; no se volverán a enviar.</zc-alert>
                 <zc-data-table caption="Envíos fallidos" [data]="failed" [columns]="failedCols" [toolbar]="false" density="compact" />
@@ -180,9 +181,9 @@ interface Guide { id: string; part: string; rule: string; bad: string; good: str
             </zc-card>
           </div>
 
-          <div class="grid min-w-0 gap-2.5">
+          <div class="grid min-w-0 grid-rows-[auto_minmax(0,1fr)] gap-2.5">
             <h4 class="text-caption font-semibold uppercase tracking-wide text-muted">Error del servidor en un campo</h4>
-            <form class="grid gap-4 rounded-card border border-border bg-surface p-5 max-md:p-4" novalidate (submit)="saveClient($event)">
+            <form class="grid h-full content-start gap-4 rounded-card border border-border bg-surface p-5 max-md:p-4" novalidate (submit)="saveClient($event)">
               @if (rucError()) { <zc-alert tone="danger" title="No se guardó el cliente">Revisa el campo marcado. Los demás datos siguen en el formulario.</zc-alert> }
               <zc-field label="RUC del cliente" [required]="true" hint="Prueba guardar: el servidor responde que ya existe." [error]="rucError()">
                 <input #ruc zcInput inputmode="numeric" [value]="'20100047218'" />
@@ -191,9 +192,9 @@ interface Guide { id: string; part: string; rule: string; bad: string; good: str
             </form>
           </div>
 
-          <div class="grid min-w-0 gap-2.5">
+          <div class="grid min-w-0 grid-rows-[auto_minmax(0,1fr)] gap-2.5">
             <h4 class="text-caption font-semibold uppercase tracking-wide text-muted">Detalles técnicos para soporte</h4>
-            <div class="grid gap-3 rounded-card border border-border bg-surface p-5 max-md:p-4">
+            <div class="grid h-full content-start gap-3 rounded-card border border-border bg-surface p-5 max-md:p-4">
               <zc-alert tone="danger" title="No se pudo generar el archivo bancario">
                 El banco rechazó el formato de 2 cuentas. Corrige los datos de las franquicias y vuelve a generarlo.
                 <button zcAlertAction zcButton variant="outline" size="sm">Ver franquicias</button>
@@ -207,9 +208,9 @@ interface Guide { id: string; part: string; rule: string; bad: string; good: str
             </div>
           </div>
 
-          <div class="grid min-w-0 gap-2.5">
+          <div class="grid min-w-0 grid-rows-[auto_minmax(0,1fr)] gap-2.5">
             <h4 class="text-caption font-semibold uppercase tracking-wide text-muted">Sin conexión y cola de cambios</h4>
-            <div class="grid gap-3 rounded-card border border-border bg-surface p-5 max-md:p-4">
+            <div class="grid h-full content-start gap-3 rounded-card border border-border bg-surface p-5 max-md:p-4">
               @if (offline()) { <zc-offline-banner [pending]="queue()" /> }
               <p class="text-body-sm text-muted">Simula una caída de red y edita: los cambios quedan en cola y se sincronizan al volver.</p>
               <div class="flex flex-wrap gap-2">
@@ -219,9 +220,9 @@ interface Guide { id: string; part: string; rule: string; bad: string; good: str
             </div>
           </div>
 
-          <div class="grid min-w-0 gap-2.5">
+          <div class="grid min-w-0 grid-rows-[auto_minmax(0,1fr)] gap-2.5">
             <h4 class="text-caption font-semibold uppercase tracking-wide text-muted">Demasiadas solicitudes (429)</h4>
-            <div class="grid gap-3 rounded-card border border-border bg-surface p-5 max-md:p-4">
+            <div class="grid h-full content-start gap-3 rounded-card border border-border bg-surface p-5 max-md:p-4">
               @if (rateWait() > 0) {
                 <zc-alert tone="info" title="Espera un momento">Hiciste varias exportaciones seguidas. Podrás exportar de nuevo en <strong class="num">{{ rateWait() }} s</strong>.</zc-alert>
               }

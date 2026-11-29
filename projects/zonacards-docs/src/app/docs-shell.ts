@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -42,18 +42,21 @@ interface NavLink { link: string; label: string; icon: IconName; exact?: boolean
         @for (g of nav; track g.title) {
           <p class="m-0 px-3 pt-4 pb-1 text-caption font-medium text-muted first:pt-1">{{ g.title }}</p>
           @for (l of g.links; track l.link) {
-            <a [routerLink]="l.link" routerLinkActive="bg-surface-2 font-medium text-fg" [routerLinkActiveOptions]="{ exact: !!l.exact }" ariaCurrentWhenActive="page"
-              class="flex min-h-10 items-center gap-3 rounded-sm px-3 text-body-sm text-muted no-underline hover:bg-surface-2 hover:text-fg" (click)="menu.set(false)">
-              <zc-icon [name]="l.icon" [size]="16" />{{ l.label }}
-              <!-- Los niveles se despliegan con sus secciones: el chevron lo anuncia (abajo si está abierto, a la derecha si no). Decorativo: el estado lo da aria-current. -->
-              @if (isLevel(l.link)) {
-                <zc-icon name="s:alt-arrow-down" [size]="16" class="ml-auto text-subtle transition-transform duration-(--dur) motion-reduce:transition-none" [class.-rotate-90]="!isOpen(l.link)" />
-              }
-            </a>
-            <!-- El nivel abierto se despliega con todas sus secciones: cada una es la página de un componente. -->
-            @if (activeLevel(); as lv) {
-              @if (l.link === '/componentes/' + lv.route) {
-                <div class="mb-1 ml-5 grid gap-0.5 border-l border-border pl-2" [attr.aria-label]="'Secciones de ' + lv.title" role="group">
+            @if (levelOf(l.link); as lv) {
+              <!-- Nivel del catálogo: el nombre lleva a su índice y abre sus secciones; el botón de la derecha las abre o las cierra sin navegar. -->
+              <div class="relative">
+                <a [routerLink]="l.link" routerLinkActive="bg-surface-2 font-medium text-fg" ariaCurrentWhenActive="page"
+                  class="flex min-h-10 items-center gap-3 rounded-sm pr-11 pl-3 text-body-sm text-muted no-underline hover:bg-surface-2 hover:text-fg" (click)="open(lv.route); menu.set(false)">
+                  <zc-icon [name]="l.icon" [size]="16" />{{ l.label }}
+                </a>
+                <button type="button" class="absolute top-1/2 right-1 grid size-8 -translate-y-1/2 cursor-pointer place-items-center rounded-sm text-subtle hover:bg-surface-3 hover:text-fg"
+                  [attr.aria-expanded]="isOpen(lv.route)" [attr.aria-controls]="'nivel-' + lv.route"
+                  [attr.aria-label]="(isOpen(lv.route) ? 'Ocultar' : 'Mostrar') + ' las secciones de ' + lv.title" (click)="toggle(lv.route)">
+                  <zc-icon name="s:alt-arrow-down" [size]="16" class="transition-transform duration-(--dur) motion-reduce:transition-none" [class.-rotate-90]="!isOpen(lv.route)" />
+                </button>
+              </div>
+              @if (isOpen(lv.route)) {
+                <div [id]="'nivel-' + lv.route" class="mb-1 ml-5 grid gap-0.5 border-l border-border pl-2" [attr.aria-label]="'Secciones de ' + lv.title" role="group">
                   @for (gr of lv.groups; track gr.title) {
                     <p class="m-0 px-2 pt-2 pb-0.5 text-tiny font-semibold tracking-wide text-subtle uppercase">{{ gr.title }}</p>
                     @for (s of gr.sections; track s.id) {
@@ -63,6 +66,11 @@ interface NavLink { link: string; label: string; icon: IconName; exact?: boolean
                   }
                 </div>
               }
+            } @else {
+              <a [routerLink]="l.link" routerLinkActive="bg-surface-2 font-medium text-fg" [routerLinkActiveOptions]="{ exact: !!l.exact }" ariaCurrentWhenActive="page"
+                class="flex min-h-10 items-center gap-3 rounded-sm px-3 text-body-sm text-muted no-underline hover:bg-surface-2 hover:text-fg" (click)="menu.set(false)">
+                <zc-icon [name]="l.icon" [size]="16" />{{ l.label }}
+              </a>
             }
           }
         }
@@ -76,9 +84,21 @@ export class DocsShell {
   private readonly url = toSignal(this.router.events.pipe(filter(e => e instanceof NavigationEnd), map(() => this.router.url)), { initialValue: this.router.url });
   /** Nivel del catálogo que se está viendo (su índice o la página de una de sus secciones): el menú lo despliega. */
   readonly activeLevel = computed(() => CATALOG.find(l => this.url().split(/[?#]/)[0].startsWith('/componentes/' + l.route)) ?? null);
-  /** El enlace es el de un nivel del catálogo (se despliega con sus secciones). */
-  isLevel(link: string) { return CATALOG.some(l => link === '/componentes/' + l.route); }
-  isOpen(link: string) { const lv = this.activeLevel(); return !!lv && link === '/componentes/' + lv.route; }
+  /** El nivel del catálogo al que lleva el enlace (se despliega con sus secciones), o null si es otro enlace. */
+  levelOf(link: string) { return CATALOG.find(l => link === '/componentes/' + l.route) ?? null; }
+  /** Lo que la persona abrió o cerró a mano; sin decisión, un nivel está abierto mientras se está viendo. */
+  private readonly manual = signal<Record<string, boolean>>({});
+  isOpen(route: string) { return this.manual()[route] ?? this.activeLevel()?.route === route; }
+  toggle(route: string) { const now = !this.isOpen(route); this.manual.update(m => ({ ...m, [route]: now })); }
+  open(route: string) { this.manual.update(m => ({ ...m, [route]: true })); }
+
+  constructor() {
+    // Al llegar a un nivel (desde otro lugar) se abre solo: se olvida lo que se había cerrado a mano la vez anterior.
+    effect(() => {
+      const r = this.activeLevel()?.route;
+      if (r) untracked(() => this.manual.update(m => { if (!(r in m)) return m; const { [r]: _quitado, ...resto } = m; return resto; }));
+    });
+  }
   readonly narrow = injectMedia(NARROW_QUERY);
   readonly menu = signal(false);
   readonly version = pkg.version;

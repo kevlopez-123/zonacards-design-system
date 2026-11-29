@@ -49,12 +49,34 @@ for (const path of PAGES) {
           const r = el.getBoundingClientRect(), pr = p.getBoundingClientRect();
           if (r.right > pr.right + 1.5 || r.left < pr.left - 1.5) escapes.push(name(el) + ' en ' + name(p));
         });
-        return { scrollWidth: document.documentElement.scrollWidth, width: W, outOfBox: out.slice(0, 10), overlaps: overlaps.slice(0, 10), escapes: escapes.slice(0, 10) };
+        // Tarjetas de una misma fila con alturas distintas (una más baja que su vecina, con hueco debajo). En una grilla, el elemento de la celda
+        // (li) es una grilla y la tarjeta ocupa todo su alto (h-full); y la grilla no lleva items-start. Solo se miran tarjetas (zc-card y article):
+        // en una fila de campos de formulario, o de paneles de demostración distintos, es normal que unos midan más que otros.
+        const uneven: string[] = [];
+        document.querySelectorAll('main *').forEach(g => {
+          const s = getComputedStyle(g);
+          if (!/grid/.test(s.display) || s.gridTemplateColumns.split(' ').length < 2) return;
+          const rows = new Map<number, Element[]>();
+          for (const it of Array.from(g.children)) {
+            if (!visible(it) || ['absolute', 'fixed'].includes(getComputedStyle(it).position)) continue;
+            const card = it.matches('zc-card, article') ? it : it.querySelector(':scope > zc-card, :scope > article');
+            if (!card) continue;
+            const top = Math.round(it.getBoundingClientRect().top);
+            (rows.get(top) ?? rows.set(top, []).get(top)!).push(card);
+          }
+          rows.forEach(cards => {
+            if (cards.length < 2) return;
+            const hs = cards.map(c => c.getBoundingClientRect().height);
+            if (Math.max(...hs) - Math.min(...hs) > 2) uneven.push(`${name(g)}: ` + cards.map((c, i) => `${name(c)} ${Math.round(hs[i])}`).join(' | '));
+          });
+        });
+        return { scrollWidth: document.documentElement.scrollWidth, width: W, outOfBox: out.slice(0, 10), overlaps: overlaps.slice(0, 10), escapes: escapes.slice(0, 10), uneven: uneven.slice(0, 10) };
       });
       expect(report.scrollWidth, 'sin desplazamiento horizontal').toBeLessThanOrEqual(report.width);
       expect(report.outOfBox, 'elementos fuera del borde').toEqual([]);
       expect(report.overlaps, 'elementos solapados').toEqual([]);
       expect(report.escapes, 'elementos fuera de su contenedor').toEqual([]);
+      expect(report.uneven, 'tarjetas de una misma fila con alturas distintas').toEqual([]);
       const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
       const serious = axe.violations.filter(v => v.impact === 'serious' || v.impact === 'critical');
       expect(serious.map(v => `${v.id}: ${v.help}`), 'accesibilidad').toEqual([]);

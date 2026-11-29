@@ -45,7 +45,8 @@ interface Tpl { name: string; desc: string; component: string; rows: Block[][] }
           }
         </div>
         <h4 class="text-caption font-semibold uppercase tracking-wide text-muted">Entidad, medio, stock, usuario y selección</h4>
-        <div class="grid grid-cols-[minmax(0,1fr)] items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <!-- Sin items-start: las tarjetas de una fila miden lo mismo (la rejilla las estira), sin huecos bajo las más cortas. -->
+        <div class="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2 xl:grid-cols-3">
           <zc-card title="Navidad 2026" subtitle="#02829 · Interbank" icon="s:box" link="/lotes">
             <zc-menu zcCardAside label="Acciones del lote #02829" [items]="lotMenu" [dense]="true" (select)="toast.info($event.label, { text: 'Acción simulada.' })" />
             <div><zc-badge tone="success" icon="s:check-circle">Activado</zc-badge></div>
