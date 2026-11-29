@@ -13,7 +13,7 @@ import manifestJson from '../../../zonacards-ui/skills/zonacards-ui/references/m
 import { FOCO } from './seccion-foco';
 
 interface Member { name: string; type?: string; required?: boolean; default?: string; doc?: string }
-interface Comp { selector: string; class: string; kind: string; inputs: Member[]; models: Member[]; outputs: Member[]; methods: { name: string; params: string; doc: string }[]; slots?: string[] }
+interface Comp { selector: string; class: string; kind: string; inputs: Member[]; models: Member[]; outputs: Member[]; methods: { name: string; params: string; doc: string }[]; slots?: string[]; parts?: string[]; tokens?: Record<string, string[]> }
 interface Entry { import: string; use: string; notFor?: string; components: Comp[] }
 interface Used { name: string; entry: Entry; comps: Comp[] }
 
@@ -114,6 +114,13 @@ const STATUS: Record<PortStatus, { tone: 'success' | 'warning' | 'neutral'; icon
           <details class="rounded-sm border border-border">
             <summary class="flex min-h-target cursor-pointer flex-wrap items-center gap-x-3 px-3 text-body-sm font-medium"><code>{{ c.selector }}</code><span class="text-muted">{{ c.class }}</span></summary>
             <div class="grid min-w-0 gap-3 border-t border-border p-3">
+              @if (anatomy(c); as a) {
+                <div class="grid min-w-0 gap-1.5">
+                  <h4 class="m-0 text-caption font-semibold text-fg">Anatomía</h4>
+                  <p class="m-0 text-caption text-muted">Qué lleva dentro, en el orden en que se dibuja: cada hueco es un atributo que se pone en el elemento hijo.</p>
+                  <zc-code-block language="text" [code]="a" />
+                </div>
+              }
               @if (c.inputs.length) {
                 <div class="min-w-0 overflow-x-auto" tabindex="0" role="region" [attr.aria-label]="'Inputs de ' + c.selector">
                   <table class="w-full text-left text-caption">
@@ -136,6 +143,20 @@ const STATUS: Record<PortStatus, { tone: 'success' | 'warning' | 'neutral'; icon
               @if (c.slots?.length) { <p class="m-0 text-caption text-muted"><strong class="text-fg">Slots (atributo en el hijo):</strong> @for (s of c.slots ?? []; track s) { <code>{{ s }}</code>{{ ' ' }} }</p> }
               @if (c.methods.length) { <p class="m-0 text-caption text-muted"><strong class="text-fg">Métodos:</strong> @for (m of c.methods; track m.name) { <code>{{ m.name }}({{ m.params }})</code>{{ ' ' }} }</p> }
               @if (!c.inputs.length && !c.models.length && !c.outputs.length && !c.slots?.length && !c.methods.length) { <p class="m-0 text-caption text-muted">Sin entradas: se usa tal cual.</p> }
+              @if (tokenGroups(c); as groups) {
+                @if (groups.length) {
+                  <div class="grid min-w-0 gap-1.5">
+                    <h4 class="m-0 text-caption font-semibold text-fg">Tokens que usa</h4>
+                    <p class="m-0 text-caption text-muted">Lo que su código toma del sistema (nunca valores sueltos), por familia. Los valores están en <a routerLink="/tokens" class="text-fg">Tokens</a>.</p>
+                    <dl class="m-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-caption">
+                      @for (g of groups; track g[0]) {
+                        <dt class="text-muted">{{ g[0] }}</dt>
+                        <dd class="m-0 flex min-w-0 flex-wrap gap-1">@for (t of g[1]; track t) { <code class="rounded-full border border-border bg-surface-2 px-2 py-0.5">{{ t }}</code> }</dd>
+                      }
+                    </dl>
+                  </div>
+                }
+              }
             </div>
           </details>
         }
@@ -176,6 +197,25 @@ export class SeccionPage {
       destroyRef.onDestroy(() => { observer.disconnect(); clearTimeout(timer); });
     });
   }
+
+  /** Anatomía: el componente con sus huecos en el orden en que se dibujan (los obligatorios como inputs). Sin huecos, no hay anatomía que mostrar. */
+  anatomy(c: Comp): string | null {
+    const parts = c.parts ?? [];
+    if (!parts.length) return null;
+    const m = c.selector.split(',')[0].trim().match(/^([a-z][\w-]*)?(?:\[(\w+)\])?$/i);
+    const tag = m?.[1] || 'div', attr = m?.[2] ? ' ' + m[2] : '';
+    const required = c.inputs.filter(i => i.required).map(i => ` [${i.name}]="…"`).join('');
+    const body = parts.map(p => {
+      if (p === '*') return '  …contenido…';
+      const s = p.match(/^([a-z][\w-]*)?\[(\w+)(?:=["']?([^"'\]]+)["']?)?\]$/i);
+      if (s) { const t = s[1] || 'div'; return `  <${t} ${s[2]}${s[3] ? `="${s[3]}"` : ''}>…</${t}>`; }
+      return `  <!-- ${p} -->`;
+    });
+    return [`<${tag}${attr}${required}>`, ...body, `</${tag}>`].join('\n');
+  }
+
+  /** Los tokens que usa el componente, por familia ([familia, lista]). */
+  tokenGroups(c: Comp): [string, string[]][] { return Object.entries(c.tokens ?? {}); }
 
   importLine(u: Used) { return `import { ${u.comps.map(c => c.class).join(', ')} } from '@zonacards/ui/${u.name}';`; }
 

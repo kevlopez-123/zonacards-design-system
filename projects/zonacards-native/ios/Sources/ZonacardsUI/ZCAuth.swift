@@ -241,7 +241,8 @@ public struct ZCAuth<Logo: View, Captcha: View, MfaSetup: View>: View {
                         text: (state.fails >= 3 ? ZCString.text("auth.error.quedan", zcAuthMaxFails - state.fails) + " " : "") + ZCString.text("auth.error.texto"))
             }
             VStack(alignment: .leading, spacing: ZCSpace.v4) {
-                emailField().disabled(locked)
+                // Los dos campos sin línea de mensaje reservada, como en la web: una sola separación (16) entre ellos y la fila de abajo.
+                emailField(reserve: false).disabled(locked)
                 ZCTextField(ZCString.text("auth.clave"), text: Binding(get: { pw }, set: { pw = $0; pwError = nil }), error: pwError, required: true, password: true,
                             submitLabel: .done, reserve: false, onSubmit: submit).disabled(locked)
                 HStack {

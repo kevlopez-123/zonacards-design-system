@@ -8,16 +8,24 @@ struct ZCFlowLayout: Layout {
 
     private func arrange(_ width: CGFloat, _ subviews: Subviews) -> (frames: [CGRect], size: CGSize) {
         var frames: [CGRect] = []
+        var rows: [Range<Int>] = []
+        var rowStart = 0
         var x: CGFloat = 0, y: CGFloat = 0, rowHeight: CGFloat = 0, maxX: CGFloat = 0
-        for sub in subviews {
+        for (i, sub) in subviews.enumerated() {
             let size = sub.sizeThatFits(.unspecified)
             // 0,5 pt de tolerancia: `sizeThatFits` devuelve el ancho exacto que ocupan los elementos y SwiftUI coloca en ese mismo ancho; sin margen, un redondeo de
             // décimas de punto (visto con la tipografía de Giftealo) mandaba el último elemento a una fila nueva que la altura medida no incluía, y se superponía al siguiente bloque.
-            if x > 0, x + size.width > width + 0.5 { y += rowHeight + lineSpacing; x = 0; rowHeight = 0 }
+            if x > 0, x + size.width > width + 0.5 { rows.append(rowStart..<i); rowStart = i; y += rowHeight + lineSpacing; x = 0; rowHeight = 0 }
             frames.append(CGRect(x: x, y: y, width: size.width, height: size.height))
             x += size.width + spacing
             maxX = max(maxX, x - spacing)
             rowHeight = max(rowHeight, size.height)
+        }
+        rows.append(rowStart..<subviews.count)
+        // Cada elemento queda centrado en la altura de su fila: un enlace con área táctil de 44 pt junto a texto de 18 pt comparten línea (como align-items: center).
+        for row in rows {
+            let h = row.map { frames[$0].height }.max() ?? 0
+            for i in row { frames[i].origin.y += (h - frames[i].height) / 2 }
         }
         return (frames, CGSize(width: maxX, height: y + rowHeight))
     }

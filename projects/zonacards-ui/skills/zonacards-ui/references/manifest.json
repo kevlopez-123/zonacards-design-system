@@ -35,7 +35,43 @@
      "methods": [],
      "slots": [
       "[zcAccordionAside]"
-     ]
+     ],
+     "defaultSlot": true,
+     "parts": [
+      "[zcAccordionAside]",
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "decoration-border-strong",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-ms"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-normal",
+       "text-body",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Estados": [
+       "--opacity-disabled"
+      ],
+      "Tamaño": [
+       "min-h-target"
+      ],
+      "Movimiento": [
+       "--dur-base",
+       "ease-standard"
+      ]
+     }
     },
     {
      "selector": "zc-accordion",
@@ -64,7 +100,42 @@
        "params": "",
        "doc": "Expandir o contraer todo: solo los ítems habilitados."
       }
-     ]
+     ],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "decoration-border-strong",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-ms"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-normal",
+       "text-body",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Estados": [
+       "--opacity-disabled"
+      ],
+      "Tamaño": [
+       "min-h-target"
+      ],
+      "Movimiento": [
+       "--dur-base",
+       "ease-standard"
+      ]
+     }
     }
    ]
   },
@@ -110,7 +181,31 @@
        "doc": "Se pulsó la X: quien la usa vacía su selección."
       }
      ],
-     "methods": []
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-primary",
+       "text-on-primary"
+      ],
+      "Forma": [
+       "rounded-button",
+       "rounded-card"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-body"
+      ],
+      "Sombra": [
+       "shadow-2"
+      ],
+      "Tamaño": [
+       "min-h-target"
+      ]
+     }
     }
    ]
   },
@@ -141,7 +236,36 @@
      "methods": [],
      "slots": [
       "[zcAlertAction]"
-     ]
+     ],
+     "defaultSlot": true,
+     "parts": [
+      "*",
+      "[zcAlertAction]"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-danger-bg",
+       "bg-info-bg",
+       "bg-success-bg",
+       "bg-warning-bg",
+       "border-danger-bd",
+       "border-info-bd",
+       "border-success-bd",
+       "border-warning-bd",
+       "text-danger",
+       "text-fg",
+       "text-info",
+       "text-success",
+       "text-warning"
+      ],
+      "Forma": [
+       "rounded-md"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body-sm"
+      ]
+     }
     },
     {
      "selector": "[zcAlertAction]",
@@ -150,7 +274,31 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-danger-bg",
+       "bg-info-bg",
+       "bg-success-bg",
+       "bg-warning-bg",
+       "border-danger-bd",
+       "border-info-bd",
+       "border-success-bd",
+       "border-warning-bd",
+       "text-danger",
+       "text-fg",
+       "text-info",
+       "text-success",
+       "text-warning"
+      ],
+      "Forma": [
+       "rounded-md"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body-sm"
+      ]
+     }
     }
    ]
   },
@@ -183,7 +331,31 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-secondary",
+       "text-on-secondary"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full",
+       "rounded-md",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-bold",
+       "text-caption",
+       "text-title"
+      ],
+      "Tamaño": [
+       "size-target-sm"
+      ]
+     }
     },
     {
      "selector": "zc-onboarding",
@@ -208,7 +380,27 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-secondary",
+       "text-on-secondary"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full",
+       "rounded-md",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-bold",
+       "text-caption",
+       "text-title"
+      ],
+      "Tamaño": [
+       "size-target-sm"
+      ]
+     }
     }
    ]
   },
@@ -349,7 +541,40 @@
       "[zcAuthLogo]",
       "[zcAuthCaptcha]",
       "[zcAuthMfaSetup]"
-     ]
+     ],
+     "parts": [
+      "[zcAuthLogo]",
+      "[zcAuthCaptcha]",
+      "[zcAuthMfaSetup]"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-bg",
+       "bg-border",
+       "bg-secondary",
+       "bg-success-bg",
+       "bg-surface-2",
+       "border-border",
+       "text-fg",
+       "text-muted",
+       "text-on-secondary",
+       "text-subtle",
+       "text-success"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-md",
+       "rounded-ms"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body",
+       "text-body-sm",
+       "text-caption",
+       "text-display-sm",
+       "text-heading"
+      ]
+     }
     }
    ]
   },
@@ -444,7 +669,16 @@
        "type": "AutocompletePick<T>"
       }
      ],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "border-border",
+       "text-muted"
+      ],
+      "Tipografía": [
+       "text-body-sm"
+      ]
+     }
     }
    ]
   },
@@ -535,7 +769,13 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-secondary",
+       "text-on-secondary"
+      ]
+     }
     }
    ]
   },
@@ -564,7 +804,40 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-accent-bg",
+       "bg-danger-bg",
+       "bg-info-bg",
+       "bg-neutral-bg",
+       "bg-success-bg",
+       "bg-warning-bg",
+       "border-accent-bd",
+       "border-danger-bd",
+       "border-info-bd",
+       "border-neutral-bd",
+       "border-success-bd",
+       "border-warning-bd",
+       "text-accent",
+       "text-danger",
+       "text-info",
+       "text-neutral",
+       "text-success",
+       "text-warning"
+      ],
+      "Forma": [
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-caption"
+      ]
+     }
     }
    ]
   },
@@ -592,7 +865,19 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Forma": [
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "text-2xs",
+       "tracking-tight"
+      ],
+      "Sombra": [
+       "shadow-2"
+      ]
+     }
     }
    ]
   },
@@ -613,7 +898,21 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "text-fg",
+       "text-muted",
+       "text-subtle"
+      ],
+      "Forma": [
+       "rounded-xs"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-body-sm"
+      ]
+     }
     }
    ]
   },
@@ -679,7 +978,23 @@
        "params": "it: UploadItem",
        "doc": "Informe de errores: CSV con Fila, Columna y Error."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-surface-2",
+       "text-danger",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-card"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-semibold",
+       "text-body",
+       "text-body-sm"
+      ]
+     }
     }
    ]
   },
@@ -732,7 +1047,21 @@
      "methods": [],
      "slots": [
       "[zcBulletHead]"
-     ]
+     ],
+     "defaultSlot": true,
+     "parts": [
+      "[zcBulletHead]",
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-fg",
+       "border-border"
+      ],
+      "Forma": [
+       "rounded-xs"
+      ]
+     }
     }
    ]
   },
@@ -785,7 +1114,41 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-danger",
+       "bg-danger-bg",
+       "bg-primary",
+       "bg-secondary",
+       "bg-surface",
+       "border-border-strong",
+       "border-danger-bd",
+       "text-danger",
+       "text-fg",
+       "text-on-primary",
+       "text-on-secondary"
+      ],
+      "Forma": [
+       "rounded-button"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-body",
+       "text-body-sm"
+      ],
+      "Estados": [
+       "--opacity-disabled",
+       "--scale-pressed",
+       "--state-hover-bg"
+      ],
+      "Tamaño": [
+       "h-target",
+       "h-target-sm",
+       "size-target",
+       "size-target-sm"
+      ]
+     }
     }
    ]
   },
@@ -889,7 +1252,31 @@
        "type": "IsoDate"
       }
      ],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-primary",
+       "bg-surface-2",
+       "text-fg",
+       "text-muted",
+       "text-on-primary",
+       "text-subtle"
+      ],
+      "Forma": [
+       "rounded-full",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Estados": [
+       "--opacity-disabled",
+       "--state-hover-bg"
+      ]
+     }
     }
    ]
   },
@@ -958,7 +1345,39 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-border-strong",
+       "border-primary",
+       "outline-focus",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-ms",
+       "rounded-t-card"
+      ],
+      "Espacio": [
+       "--space-card",
+       "--space-card-inset"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body",
+       "text-caption"
+      ],
+      "Sombra": [
+       "shadow-1"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     },
     {
      "selector": "[zcCardLead]",
@@ -967,7 +1386,39 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-border-strong",
+       "border-primary",
+       "outline-focus",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-ms",
+       "rounded-t-card"
+      ],
+      "Espacio": [
+       "--space-card",
+       "--space-card-inset"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body",
+       "text-caption"
+      ],
+      "Sombra": [
+       "shadow-1"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     },
     {
      "selector": "[zcCardAside]",
@@ -976,7 +1427,39 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-border-strong",
+       "border-primary",
+       "outline-focus",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-ms",
+       "rounded-t-card"
+      ],
+      "Espacio": [
+       "--space-card",
+       "--space-card-inset"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body",
+       "text-caption"
+      ],
+      "Sombra": [
+       "shadow-1"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     },
     {
      "selector": "[zcCardFooter]",
@@ -985,7 +1468,39 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-border-strong",
+       "border-primary",
+       "outline-focus",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-ms",
+       "rounded-t-card"
+      ],
+      "Espacio": [
+       "--space-card",
+       "--space-card-inset"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body",
+       "text-caption"
+      ],
+      "Sombra": [
+       "shadow-1"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     },
     {
      "selector": "zc-card",
@@ -1038,7 +1553,47 @@
       "[zcCardLead]",
       "[zcCardAside]",
       "[zcCardFooter]"
-     ]
+     ],
+     "defaultSlot": true,
+     "parts": [
+      "[zcCardMedia]",
+      "[zcCardLead]",
+      "[zcCardAside]",
+      "*",
+      "[zcCardFooter]"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-border-strong",
+       "border-primary",
+       "outline-focus",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-ms",
+       "rounded-t-card"
+      ],
+      "Espacio": [
+       "--space-card",
+       "--space-card-inset"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body",
+       "text-caption"
+      ],
+      "Sombra": [
+       "shadow-1"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     }
    ]
   },
@@ -1071,7 +1626,22 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-border-strong",
+       "bg-fg",
+       "bg-surface",
+       "border-border"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     },
     {
      "selector": "zc-carousel",
@@ -1097,7 +1667,22 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-border-strong",
+       "bg-fg",
+       "bg-surface",
+       "border-border"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     }
    ]
   },
@@ -1198,7 +1783,41 @@
      "methods": [],
      "slots": [
       "[zcChartFilters]"
-     ]
+     ],
+     "parts": [
+      "[zcChartFilters]"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "text-danger",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full",
+       "rounded-sm",
+       "rounded-xs"
+      ],
+      "Espacio": [
+       "--space-card-inset",
+       "--space-group"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-normal",
+       "font-semibold",
+       "text-body",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Sombra": [
+       "shadow-1"
+      ]
+     }
     },
     {
      "selector": "zc-map",
@@ -1231,7 +1850,21 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "border-border",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-full",
+       "rounded-md"
+      ],
+      "Tipografía": [
+       "text-body-sm",
+       "text-caption"
+      ]
+     }
     }
    ]
   },
@@ -1290,7 +1923,47 @@
        "type": "ChatMessage"
       }
      ],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-bg",
+       "bg-border",
+       "bg-primary",
+       "bg-secondary",
+       "bg-subtle",
+       "bg-success",
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-border-strong",
+       "border-focus",
+       "border-primary",
+       "text-fg",
+       "text-info",
+       "text-muted",
+       "text-on-primary",
+       "text-on-secondary",
+       "text-subtle"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body",
+       "text-body-sm",
+       "text-caption",
+       "text-tiny"
+      ],
+      "Estados": [
+       "--focus-halo",
+       "--state-hover-bg"
+      ],
+      "Tamaño": [
+       "size-icon-btn"
+      ]
+     }
     }
    ]
   },
@@ -1360,7 +2033,18 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "text-danger",
+       "text-muted"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-body-sm",
+       "text-caption"
+      ]
+     }
     },
     {
      "selector": "zc-checkbox",
@@ -1410,7 +2094,25 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "text-muted"
+      ],
+      "Tipografía": [
+       "text-caption"
+      ],
+      "Estados": [
+       "--opacity-disabled"
+      ],
+      "Tamaño": [
+       "min-h-target"
+      ]
+     }
     }
    ]
   },
@@ -1458,7 +2160,35 @@
      "slots": [
       "[zcCartCoupon]",
       "[zcCartEmpty]"
-     ]
+     ],
+     "parts": [
+      "[zcCartCoupon]",
+      "[zcCartEmpty]"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "border-border",
+       "text-muted",
+       "text-success"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full"
+      ],
+      "Espacio": [
+       "--space-card",
+       "--space-card-inset"
+      ],
+      "Tipografía": [
+       "font-bold",
+       "font-normal",
+       "text-body",
+       "text-body-sm",
+       "text-caption",
+       "text-title-sm"
+      ]
+     }
     },
     {
      "selector": "ng-template[zcCheckoutStep]",
@@ -1484,7 +2214,29 @@
        "params": "i: number",
        "doc": "Cambia de paso y lleva el foco a su título (lectores de pantalla oyen el paso nuevo)."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-primary",
+       "bg-success",
+       "bg-surface",
+       "border-border",
+       "border-border-strong",
+       "border-primary",
+       "border-success",
+       "text-muted",
+       "text-on-primary",
+       "text-surface"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-caption"
+      ]
+     }
     },
     {
      "selector": "zc-checkout-steps",
@@ -1510,7 +2262,29 @@
        "params": "i: number",
        "doc": "Cambia de paso y lleva el foco a su título (lectores de pantalla oyen el paso nuevo)."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-primary",
+       "bg-success",
+       "bg-surface",
+       "border-border",
+       "border-border-strong",
+       "border-primary",
+       "border-success",
+       "text-muted",
+       "text-on-primary",
+       "text-surface"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-caption"
+      ]
+     }
     }
    ]
   },
@@ -1573,7 +2347,34 @@
        "type": "void"
       }
      ],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-danger-bg",
+       "bg-primary",
+       "bg-surface-2",
+       "bg-surface-3",
+       "border-border",
+       "border-border-strong",
+       "border-danger-bd",
+       "border-primary",
+       "text-danger",
+       "text-fg",
+       "text-on-primary"
+      ],
+      "Forma": [
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "text-caption"
+      ],
+      "Estados": [
+       "--opacity-disabled"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     }
    ]
   },
@@ -1634,7 +2435,22 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "border-border",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-md"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-caption",
+       "text-tiny",
+       "tracking-wide"
+      ]
+     }
     }
    ]
   },
@@ -1668,7 +2484,32 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "border-border-strong",
+       "border-danger",
+       "border-focus",
+       "border-muted",
+       "border-success",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "text-body",
+       "text-body-sm"
+      ],
+      "Estados": [
+       "--focus-halo"
+      ],
+      "Tamaño": [
+       "h-target"
+      ]
+     }
     },
     {
      "selector": "zc-color-picker",
@@ -1710,7 +2551,38 @@
        "params": "",
        "doc": "Guarda el color en recientes (máximo 8) y lo confirma."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-field-bg",
+       "bg-surface",
+       "border-border",
+       "border-border-strong",
+       "border-danger",
+       "border-field-bd",
+       "border-focus",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-control",
+       "rounded-full",
+       "rounded-sm",
+       "rounded-xs"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Estados": [
+       "--focus-halo",
+       "--state-hover-bg"
+      ],
+      "Tamaño": [
+       "h-target-sm"
+      ]
+     }
     }
    ]
   },
@@ -1742,7 +2614,31 @@
        "type": "ZcCommand"
       }
      ],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "border-border",
+       "text-fg",
+       "text-muted",
+       "text-subtle"
+      ],
+      "Forma": [
+       "rounded-sheet",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "text-body",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Sombra": [
+       "shadow-2"
+      ],
+      "Estados": [
+       "--state-active-bg"
+      ]
+     }
     }
    ]
   },
@@ -1773,7 +2669,27 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-secondary",
+       "text-on-secondary"
+      ],
+      "Forma": [
+       "rounded-card"
+      ],
+      "Espacio": [
+       "--space-card-inset",
+       "--space-group"
+      ],
+      "Tipografía": [
+       "text-body-sm"
+      ]
+     }
     },
     {
      "selector": "zc-help-card",
@@ -1799,7 +2715,30 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-info-bg",
+       "bg-surface",
+       "border-info-bd",
+       "text-info"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full"
+      ],
+      "Espacio": [
+       "--space-card",
+       "--space-card-inset"
+      ],
+      "Tipografía": [
+       "text-body-sm"
+      ]
+     }
     },
     {
      "selector": "zc-amount-picker",
@@ -1850,7 +2789,29 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-field-bg",
+       "border-field-bd",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-control",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "text-body"
+      ],
+      "Estados": [
+       "--opacity-disabled",
+       "--state-hover-bg"
+      ],
+      "Tamaño": [
+       "h-field"
+      ]
+     }
     },
     {
      "selector": "zc-coupon-field",
@@ -1895,7 +2856,27 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-success-bg",
+       "bg-surface",
+       "border-success-bd",
+       "text-fg",
+       "text-muted",
+       "text-success"
+      ],
+      "Forma": [
+       "rounded-full",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body-sm",
+       "text-caption",
+       "tracking-snug"
+      ]
+     }
     },
     {
      "selector": "zc-password-field",
@@ -1909,7 +2890,27 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-danger",
+       "bg-info",
+       "bg-success",
+       "bg-surface-3",
+       "bg-warning",
+       "text-muted",
+       "text-success"
+      ],
+      "Forma": [
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "text-caption"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     },
     {
      "selector": "zc-password-rules",
@@ -1930,7 +2931,27 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-danger",
+       "bg-info",
+       "bg-success",
+       "bg-surface-3",
+       "bg-warning",
+       "text-muted",
+       "text-success"
+      ],
+      "Forma": [
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "text-caption"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     },
     {
      "selector": "zc-product-card",
@@ -2000,7 +3021,33 @@
        "type": "void"
       }
      ],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "border-border",
+       "border-border-strong",
+       "text-danger",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full",
+       "rounded-r-full"
+      ],
+      "Tipografía": [
+       "font-bold",
+       "font-semibold",
+       "text-caption",
+       "text-title-sm"
+      ],
+      "Sombra": [
+       "shadow-1"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     }
    ]
   },
@@ -2555,7 +3602,21 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-danger",
+       "bg-primary",
+       "text-on-primary"
+      ],
+      "Forma": [
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-caption"
+      ]
+     }
     }
    ]
   },
@@ -2584,7 +3645,31 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-primary",
+       "border-border-strong",
+       "border-primary",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-full",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "text-body",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Estados": [
+       "--state-active-bg",
+       "--state-hover-bg"
+      ],
+      "Tamaño": [
+       "h-target-sm"
+      ]
+     }
     }
    ]
   },
@@ -2643,7 +3728,26 @@
        "params": "e: PointerEvent, w: ZcWidget",
        "doc": "Esquina: arrastrar en horizontal cambia el ancho a 1, 2 o 4 columnas."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-border-strong",
+       "text-muted",
+       "text-subtle"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "text-body-sm",
+       "text-caption",
+       "text-tiny"
+      ]
+     }
     },
     {
      "selector": "ng-template[zcWidgetAction]",
@@ -2695,7 +3799,26 @@
        "params": "e: PointerEvent, w: ZcWidget",
        "doc": "Esquina: arrastrar en horizontal cambia el ancho a 1, 2 o 4 columnas."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-border-strong",
+       "text-muted",
+       "text-subtle"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "text-body-sm",
+       "text-caption",
+       "text-tiny"
+      ]
+     }
     },
     {
      "selector": "zc-dashboard-grid",
@@ -2747,7 +3870,26 @@
        "params": "e: PointerEvent, w: ZcWidget",
        "doc": "Esquina: arrastrar en horizontal cambia el ancho a 1, 2 o 4 columnas."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-border-strong",
+       "text-muted",
+       "text-subtle"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "text-body-sm",
+       "text-caption",
+       "text-tiny"
+      ]
+     }
     }
    ]
   },
@@ -2828,7 +3970,12 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "border-border"
+      ]
+     }
     }
    ]
   },
@@ -2900,7 +4047,41 @@
        "params": "p: RangePreset",
        "doc": "Un periodo predefinido más largo que el tope no se puede elegir."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-field-bg",
+       "bg-primary",
+       "bg-surface-2",
+       "border-border",
+       "border-danger",
+       "border-field-bd",
+       "border-focus",
+       "border-muted",
+       "border-primary",
+       "text-fg",
+       "text-muted",
+       "text-on-primary",
+       "text-subtle"
+      ],
+      "Forma": [
+       "rounded-control",
+       "rounded-full",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body",
+       "text-caption"
+      ],
+      "Estados": [
+       "--focus-halo",
+       "--state-hover-bg"
+      ],
+      "Tamaño": [
+       "h-field"
+      ]
+     }
     }
    ]
   },
@@ -3054,7 +4235,23 @@
        "type": "void"
       }
      ],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-heading"
+      ]
+     }
     }
    ]
   },
@@ -3082,7 +4279,17 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "border-border",
+       "text-muted"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-caption"
+      ]
+     }
     }
    ]
   },
@@ -3117,7 +4324,39 @@
        "params": "type: ZcEmailBlockType",
        "doc": "Agrega después del bloque elegido (o al final) y lo deja seleccionado."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-border-strong",
+       "text-danger",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full",
+       "rounded-md",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-semibold",
+       "text-body",
+       "text-body-sm",
+       "text-caption",
+       "text-heading",
+       "tracking-wide"
+      ],
+      "Sombra": [
+       "shadow-1"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     }
    ]
   },
@@ -3161,7 +4400,28 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-bg",
+       "bg-surface-2",
+       "border-border",
+       "text-muted",
+       "text-subtle"
+      ],
+      "Forma": [
+       "rounded-md"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body",
+       "text-caption"
+      ]
+     }
     }
    ]
   },
@@ -3176,7 +4436,34 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "border-border",
+       "text-fg",
+       "text-subtle"
+      ],
+      "Forma": [
+       "rounded-card"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Tamaño": [
+       "min-h-target"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     },
     {
      "selector": "zc-facet-group",
@@ -3202,7 +4489,34 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "border-border",
+       "text-fg",
+       "text-subtle"
+      ],
+      "Forma": [
+       "rounded-card"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Tamaño": [
+       "min-h-target"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     },
     {
      "selector": "zc-facet-options",
@@ -3240,7 +4554,30 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "border-border",
+       "text-fg",
+       "text-subtle"
+      ],
+      "Forma": [
+       "rounded-card"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Tamaño": [
+       "min-h-target"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     }
    ]
   },
@@ -3313,7 +4650,45 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-field-bg",
+       "bg-surface-2",
+       "border-danger",
+       "border-field-bd",
+       "border-focus",
+       "border-muted",
+       "text-danger",
+       "text-fg",
+       "text-muted",
+       "text-subtle",
+       "text-success"
+      ],
+      "Forma": [
+       "rounded-control",
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-normal",
+       "text-body",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Estados": [
+       "--focus-halo",
+       "--focus-halo-danger",
+       "--state-hover-bg"
+      ],
+      "Tamaño": [
+       "h-field"
+      ]
+     }
     },
     {
      "selector": "input[zcInput], textarea[zcInput]",
@@ -3322,7 +4697,41 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-field-bg",
+       "bg-surface-2",
+       "border-danger",
+       "border-field-bd",
+       "border-focus",
+       "border-muted",
+       "text-danger",
+       "text-fg",
+       "text-muted",
+       "text-subtle",
+       "text-success"
+      ],
+      "Forma": [
+       "rounded-control",
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-normal",
+       "text-body",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Estados": [
+       "--focus-halo",
+       "--focus-halo-danger",
+       "--state-hover-bg"
+      ],
+      "Tamaño": [
+       "h-field"
+      ]
+     }
     }
    ]
   },
@@ -3363,7 +4772,25 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "border-border",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-card"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-body-sm",
+       "text-caption"
+      ]
+     }
     }
    ]
   },
@@ -3437,7 +4864,46 @@
        "type": "UploadItem"
       }
      ],
-     "methods": []
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-border-strong",
+       "border-danger-bd",
+       "border-fg",
+       "text-danger",
+       "text-fg",
+       "text-muted",
+       "text-success"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full",
+       "rounded-md",
+       "rounded-ms"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-semibold",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Estados": [
+       "--state-hover-bg"
+      ],
+      "Tamaño": [
+       "size-icon-btn"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     }
    ]
   },
@@ -3465,7 +4931,12 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Sombra": [
+       "shadow-hairline"
+      ]
+     }
     }
    ]
   },
@@ -3533,7 +5004,19 @@
        "type": "{ lat: number; lng: number }"
       }
      ],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "border-border",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-md"
+      ],
+      "Tipografía": [
+       "text-body-sm"
+      ]
+     }
     }
    ]
   },
@@ -3623,7 +5106,40 @@
        "params": "",
        "doc": "Antes de guardar: imágenes sin texto alternativo o con error. Enfoca el primer campo vacío."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-danger-bg",
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-border-strong",
+       "border-danger",
+       "border-danger-bd",
+       "border-fg",
+       "text-danger",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-full",
+       "rounded-md",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Sombra": [
+       "shadow-1"
+      ],
+      "Estados": [
+       "--state-hover-bg"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     }
    ]
   },
@@ -3667,7 +5183,37 @@
      "methods": [],
      "slots": [
       "[zcSuffix]"
-     ]
+     ],
+     "defaultSlot": true,
+     "parts": [
+      "*",
+      "[zcSuffix]"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "bg-surface-2",
+       "border-border-strong",
+       "border-danger",
+       "border-focus",
+       "border-muted",
+       "border-success",
+       "text-fg",
+       "text-muted",
+       "text-success"
+      ],
+      "Forma": [
+       "rounded-sm"
+      ],
+      "Estados": [
+       "--focus-halo",
+       "--focus-halo-danger",
+       "--state-hover-bg"
+      ],
+      "Tamaño": [
+       "h-target"
+      ]
+     }
     }
    ]
   },
@@ -3695,7 +5241,20 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-primary"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "text-body",
+       "text-display-sm"
+      ]
+     }
     },
     {
      "selector": "zc-intro-slides",
@@ -3724,7 +5283,20 @@
        "type": "void"
       }
      ],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-primary"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "text-body",
+       "text-display-sm"
+      ]
+     }
     }
    ]
   },
@@ -3766,7 +5338,28 @@
        "params": "card: T, col: string, idx?: number",
        "doc": "Mueve a la columna y posición indicadas (sin posición: al final), avisa si supera el límite y lo anuncia."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-border-strong",
+       "outline-focus",
+       "text-muted",
+       "text-subtle"
+      ],
+      "Forma": [
+       "rounded-md"
+      ],
+      "Tipografía": [
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Estados": [
+       "--focus-ring-width"
+      ]
+     }
     },
     {
      "selector": "zc-kanban",
@@ -3802,7 +5395,28 @@
        "params": "card: T, col: string, idx?: number",
        "doc": "Mueve a la columna y posición indicadas (sin posición: al final), avisa si supera el límite y lo anuncia."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-border-strong",
+       "outline-focus",
+       "text-muted",
+       "text-subtle"
+      ],
+      "Forma": [
+       "rounded-md"
+      ],
+      "Tipografía": [
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Estados": [
+       "--focus-ring-width"
+      ]
+     }
     }
    ]
   },
@@ -3872,7 +5486,37 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-danger-bg",
+       "bg-success-bg",
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-border-strong",
+       "border-primary",
+       "text-danger",
+       "text-fg",
+       "text-muted",
+       "text-success"
+      ],
+      "Forma": [
+       "rounded-full",
+       "rounded-md",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-semibold",
+       "text-body-sm",
+       "text-caption",
+       "text-heading"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     }
    ]
   },
@@ -3935,7 +5579,22 @@
        "type": "void"
       }
      ],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-surface-2",
+       "text-danger",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-card"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body",
+       "text-body-sm"
+      ]
+     }
     },
     {
      "selector": "zc-legal-consent",
@@ -3965,7 +5624,22 @@
        "type": "void"
       }
      ],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-surface-2",
+       "text-danger",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-card"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body",
+       "text-body-sm"
+      ]
+     }
     }
    ]
   },
@@ -4058,7 +5732,30 @@
        "params": "e: KeyboardEvent, opts: { space?: boolean; typeahead?: boolean } = { space: true, typeahead: true }",
        "doc": "Teclado compartido por la lista y por el buscador. Devuelve true si lo manejó (no usar directo en un listener de template)."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-border",
+       "bg-primary",
+       "border-border-strong",
+       "border-primary",
+       "text-muted",
+       "text-on-primary"
+      ],
+      "Forma": [
+       "rounded-sm",
+       "rounded-xs"
+      ],
+      "Tipografía": [
+       "text-body",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Estados": [
+       "--opacity-disabled",
+       "--state-active-bg"
+      ]
+     }
     }
    ]
   },
@@ -4100,7 +5797,17 @@
        "params": "p: ZcLatLng",
        "doc": "Lo que emite el mapa: se redondea, se valida y se refleja en las cajas."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "text-muted"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body",
+       "text-body-sm"
+      ]
+     }
     }
    ]
   },
@@ -4139,7 +5846,19 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-surface-3"
+      ],
+      "Forma": [
+       "rounded-xs"
+      ],
+      "Tipografía": [
+       "font-bold",
+       "text-2xs"
+      ]
+     }
     }
    ]
   },
@@ -4248,7 +5967,32 @@
        "params": "point: { x: number; y: number }, origin: HTMLElement",
        "doc": "Abre el menú en un punto de la pantalla (menú contextual); origin recibe el foco al cerrar."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-border",
+       "bg-surface-2",
+       "border-border-strong",
+       "text-danger",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-sm",
+       "rounded-xs"
+      ],
+      "Tipografía": [
+       "text-body",
+       "text-caption"
+      ],
+      "Estados": [
+       "--opacity-disabled",
+       "--state-active-bg",
+       "--state-hover-bg"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     }
    ]
   },
@@ -4325,7 +6069,45 @@
      ],
      "slots": [
       "[zcMfaCancel]"
-     ]
+     ],
+     "parts": [
+      "[zcMfaCancel]"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-primary",
+       "bg-success-bg",
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "text-fg",
+       "text-muted",
+       "text-on-primary",
+       "text-success"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full",
+       "rounded-ms",
+       "rounded-sm"
+      ],
+      "Espacio": [
+       "--space-card",
+       "--space-card-inset"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-semibold",
+       "text-body",
+       "text-body-sm",
+       "text-caption",
+       "text-title",
+       "tracking-wider"
+      ],
+      "Tamaño": [
+       "min-h-target"
+      ]
+     }
     }
    ]
   },
@@ -4340,7 +6122,36 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-border",
+       "bg-surface-2",
+       "border-border-strong",
+       "decoration-border-strong",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-full",
+       "rounded-l-full",
+       "rounded-r-full",
+       "rounded-xs"
+      ],
+      "Tipografía": [
+       "text-caption"
+      ],
+      "Estados": [
+       "--opacity-disabled",
+       "--state-hover-bg"
+      ],
+      "Tamaño": [
+       "size-icon-btn"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     },
     {
      "selector": "zc-separator",
@@ -4362,7 +6173,36 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-border",
+       "bg-surface-2",
+       "border-border-strong",
+       "decoration-border-strong",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-full",
+       "rounded-l-full",
+       "rounded-r-full",
+       "rounded-xs"
+      ],
+      "Tipografía": [
+       "text-caption"
+      ],
+      "Estados": [
+       "--opacity-disabled",
+       "--state-hover-bg"
+      ],
+      "Tamaño": [
+       "size-icon-btn"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     },
     {
      "selector": "[zcButtonGroup]",
@@ -4371,7 +6211,36 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-border",
+       "bg-surface-2",
+       "border-border-strong",
+       "decoration-border-strong",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-full",
+       "rounded-l-full",
+       "rounded-r-full",
+       "rounded-xs"
+      ],
+      "Tipografía": [
+       "text-caption"
+      ],
+      "Estados": [
+       "--opacity-disabled",
+       "--state-hover-bg"
+      ],
+      "Tamaño": [
+       "size-icon-btn"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     },
     {
      "selector": "zc-close-button",
@@ -4392,7 +6261,36 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-border",
+       "bg-surface-2",
+       "border-border-strong",
+       "decoration-border-strong",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-full",
+       "rounded-l-full",
+       "rounded-r-full",
+       "rounded-xs"
+      ],
+      "Tipografía": [
+       "text-caption"
+      ],
+      "Estados": [
+       "--opacity-disabled",
+       "--state-hover-bg"
+      ],
+      "Tamaño": [
+       "size-icon-btn"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     },
     {
      "selector": "a[zcLink], button[zcLink]",
@@ -4409,7 +6307,40 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-border",
+       "bg-surface-2",
+       "border-border-strong",
+       "decoration-border-strong",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-full",
+       "rounded-l-full",
+       "rounded-r-full",
+       "rounded-xs"
+      ],
+      "Tipografía": [
+       "text-caption"
+      ],
+      "Estados": [
+       "--opacity-disabled",
+       "--state-hover-bg"
+      ],
+      "Tamaño": [
+       "size-icon-btn"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     }
    ]
   },
@@ -4450,7 +6381,45 @@
      "methods": [],
      "slots": [
       "[zcMobileAction]"
-     ]
+     ],
+     "parts": [
+      "[zcMobileAction]"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-danger",
+       "bg-fg",
+       "bg-info",
+       "bg-info-bg",
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-fg",
+       "border-muted",
+       "text-danger",
+       "text-info",
+       "text-muted",
+       "text-primary",
+       "text-surface"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full",
+       "rounded-md",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-semibold",
+       "text-caption",
+       "text-heading",
+       "text-tiny",
+       "text-title-sm"
+      ],
+      "Estados": [
+       "--state-hover-bg"
+      ]
+     }
     },
     {
      "selector": "zc-bottom-nav",
@@ -4475,7 +6444,42 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-danger",
+       "bg-fg",
+       "bg-info",
+       "bg-info-bg",
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-fg",
+       "border-muted",
+       "text-danger",
+       "text-info",
+       "text-muted",
+       "text-primary",
+       "text-surface"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full",
+       "rounded-md",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-semibold",
+       "text-caption",
+       "text-heading",
+       "text-tiny",
+       "text-title-sm"
+      ],
+      "Estados": [
+       "--state-hover-bg"
+      ]
+     }
     },
     {
      "selector": "zc-system-banner",
@@ -4498,7 +6502,47 @@
      "methods": [],
      "slots": [
       "[zcBannerAction]"
-     ]
+     ],
+     "defaultSlot": true,
+     "parts": [
+      "*",
+      "[zcBannerAction]"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-danger",
+       "bg-fg",
+       "bg-info",
+       "bg-info-bg",
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-fg",
+       "border-muted",
+       "text-danger",
+       "text-info",
+       "text-muted",
+       "text-primary",
+       "text-surface"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full",
+       "rounded-md",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-semibold",
+       "text-caption",
+       "text-heading",
+       "text-tiny",
+       "text-title-sm"
+      ],
+      "Estados": [
+       "--state-hover-bg"
+      ]
+     }
     },
     {
      "selector": "zc-pull-refresh",
@@ -4518,7 +6562,46 @@
        "doc": "La página actualiza y llama a done() (o pone [busy] en false)."
       }
      ],
-     "methods": []
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-danger",
+       "bg-fg",
+       "bg-info",
+       "bg-info-bg",
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-fg",
+       "border-muted",
+       "text-danger",
+       "text-info",
+       "text-muted",
+       "text-primary",
+       "text-surface"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full",
+       "rounded-md",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-semibold",
+       "text-caption",
+       "text-heading",
+       "text-tiny",
+       "text-title-sm"
+      ],
+      "Estados": [
+       "--state-hover-bg"
+      ]
+     }
     },
     {
      "selector": "zc-swipe-item",
@@ -4543,7 +6626,46 @@
        "type": "string"
       }
      ],
-     "methods": []
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-danger",
+       "bg-fg",
+       "bg-info",
+       "bg-info-bg",
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-fg",
+       "border-muted",
+       "text-danger",
+       "text-info",
+       "text-muted",
+       "text-primary",
+       "text-surface"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full",
+       "rounded-md",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-semibold",
+       "text-caption",
+       "text-heading",
+       "text-tiny",
+       "text-title-sm"
+      ],
+      "Estados": [
+       "--state-hover-bg"
+      ]
+     }
     },
     {
      "selector": "zc-pin-pad",
@@ -4585,7 +6707,42 @@
        "params": "",
        "doc": "La página llama a reject() si el PIN es incorrecto: vibra, tiembla y se limpia."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-danger",
+       "bg-fg",
+       "bg-info",
+       "bg-info-bg",
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-fg",
+       "border-muted",
+       "text-danger",
+       "text-info",
+       "text-muted",
+       "text-primary",
+       "text-surface"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full",
+       "rounded-md",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-semibold",
+       "text-caption",
+       "text-heading",
+       "text-tiny",
+       "text-title-sm"
+      ],
+      "Estados": [
+       "--state-hover-bg"
+      ]
+     }
     },
     {
      "selector": "zc-permission-prompt",
@@ -4616,7 +6773,31 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-info-bg",
+       "bg-primary",
+       "bg-warning-bg",
+       "text-info",
+       "text-muted",
+       "text-on-primary",
+       "text-warning"
+      ],
+      "Forma": [
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-bold",
+       "text-body-sm",
+       "text-caption",
+       "text-title-sm"
+      ]
+     }
     },
     {
      "selector": "zc-push-preview",
@@ -4646,7 +6827,27 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-info-bg",
+       "bg-primary",
+       "bg-warning-bg",
+       "text-info",
+       "text-muted",
+       "text-on-primary",
+       "text-warning"
+      ],
+      "Forma": [
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-bold",
+       "text-body-sm",
+       "text-caption",
+       "text-title-sm"
+      ]
+     }
     }
    ]
   },
@@ -4673,7 +6874,12 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Forma": [
+       "rounded-xs"
+      ]
+     }
     }
    ]
   },
@@ -4719,7 +6925,16 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "text-muted"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-caption"
+      ]
+     }
     }
    ]
   },
@@ -4748,7 +6963,37 @@
        "type": "void"
       }
      ],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-danger",
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "decoration-border-strong",
+       "text-fg",
+       "text-muted",
+       "text-subtle"
+      ],
+      "Forma": [
+       "rounded-full",
+       "rounded-ms"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-semibold",
+       "text-body",
+       "text-body-sm",
+       "text-caption",
+       "text-tiny"
+      ],
+      "Sombra": [
+       "shadow-xs"
+      ],
+      "Estados": [
+       "--state-hover-bg"
+      ]
+     }
     }
    ]
   },
@@ -4821,7 +7066,25 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "border-border",
+       "text-fg",
+       "text-muted",
+       "text-subtle"
+      ],
+      "Forma": [
+       "rounded-l-sm",
+       "rounded-r-sm"
+      ],
+      "Estados": [
+       "--state-hover-bg"
+      ],
+      "Tamaño": [
+       "w-target"
+      ]
+     }
     }
    ]
   },
@@ -4843,7 +7106,19 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-fg",
+       "text-surface"
+      ],
+      "Forma": [
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "text-body-sm"
+      ]
+     }
     }
    ]
   },
@@ -4888,7 +7163,32 @@
        "doc": "Emite el código al completar todos los dígitos."
       }
      ],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "bg-surface-2",
+       "border-border-strong",
+       "border-danger",
+       "border-focus",
+       "border-success",
+       "text-fg",
+       "text-subtle"
+      ],
+      "Forma": [
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-title"
+      ],
+      "Estados": [
+       "--focus-halo"
+      ],
+      "Tamaño": [
+       "h-target"
+      ]
+     }
     }
    ]
   },
@@ -4977,7 +7277,11 @@
        "type": "AlertDialogResult"
       }
      ],
-     "methods": []
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ]
     },
     {
      "selector": "zc-modal, zc-drawer",
@@ -5053,7 +7357,46 @@
      "slots": [
       "[zcOverlayMeta]",
       "[zcOverlayFooter]"
-     ]
+     ],
+     "defaultSlot": true,
+     "parts": [
+      "[zcOverlayMeta]",
+      "*",
+      "[zcOverlayFooter]"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-border-strong",
+       "bg-surface",
+       "border-border",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-full",
+       "rounded-sheet",
+       "rounded-t-sheet"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body-sm",
+       "text-title"
+      ],
+      "Sombra": [
+       "shadow-2"
+      ],
+      "Estados": [
+       "--state-hover-bg"
+      ],
+      "Tamaño": [
+       "size-icon-btn"
+      ],
+      "Movimiento": [
+       "--dur-base",
+       "--dur-slow",
+       "ease-enter"
+      ]
+     }
     }
    ]
   },
@@ -5105,7 +7448,23 @@
      "slots": [
       "[zcHeaderLead]",
       "[zcHeaderMeta]"
-     ]
+     ],
+     "defaultSlot": true,
+     "parts": [
+      "[zcHeaderLead]",
+      "[zcHeaderMeta]",
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "text-muted"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body-sm",
+       "text-heading"
+      ]
+     }
     }
    ]
   },
@@ -5180,7 +7539,32 @@
        "params": "p: number, e: Event | null",
        "doc": "Va a la página (limitada a 1..N). Si el botón usado queda deshabilitado, el foco pasa al campo \"Página\"."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-field-bg",
+       "bg-primary",
+       "border-field-bd",
+       "text-fg",
+       "text-muted",
+       "text-on-primary"
+      ],
+      "Forma": [
+       "rounded-control",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Estados": [
+       "--state-hover-bg"
+      ],
+      "Tamaño": [
+       "h-target-sm",
+       "w-target-sm"
+      ]
+     }
     }
    ]
   },
@@ -5204,7 +7588,38 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-border-strong",
+       "bg-surface",
+       "border-border",
+       "text-fg"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full",
+       "rounded-t-sheet"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-title-sm"
+      ],
+      "Sombra": [
+       "shadow-2"
+      ],
+      "Estados": [
+       "--state-hover-bg"
+      ],
+      "Tamaño": [
+       "size-icon-btn"
+      ],
+      "Movimiento": [
+       "--dur-base",
+       "--dur-slow",
+       "ease-enter"
+      ]
+     }
     }
    ]
   },
@@ -5225,7 +7640,14 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Tipografía": [
+       "font-bold",
+       "text-2xs",
+       "tracking-snug"
+      ]
+     }
     }
    ]
   },
@@ -5255,7 +7677,21 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "border-border"
+      ],
+      "Forma": [
+       "rounded-md"
+      ],
+      "Tipografía": [
+       "font-semibold"
+      ],
+      "Tamaño": [
+       "min-h-target"
+      ]
+     }
     }
    ]
   },
@@ -5331,7 +7767,44 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-accent-bg",
+       "bg-danger-bg",
+       "bg-info-bg",
+       "bg-success-bg",
+       "bg-surface-2",
+       "bg-warning-bg",
+       "border-accent-bd",
+       "border-border",
+       "border-danger-bd",
+       "border-info-bd",
+       "border-success-bd",
+       "border-warning-bd",
+       "text-accent",
+       "text-danger",
+       "text-fg",
+       "text-info",
+       "text-muted",
+       "text-success",
+       "text-warning"
+      ],
+      "Forma": [
+       "rounded-md"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-caption",
+       "text-title-sm"
+      ],
+      "Sombra": [
+       "shadow-1"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     }
    ]
   },
@@ -5365,7 +7838,20 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "text-muted"
+      ],
+      "Tipografía": [
+       "text-body",
+       "text-body-sm"
+      ]
+     }
     }
    ]
   },
@@ -5437,7 +7923,20 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-surface"
+      ],
+      "Forma": [
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body-sm",
+       "text-caption"
+      ]
+     }
     }
    ]
   },
@@ -5494,7 +7993,17 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ],
+     "tokens": {
+      "Tipografía": [
+       "font-medium",
+       "text-body-sm"
+      ]
+     }
     },
     {
      "selector": "zc-radio",
@@ -5537,7 +8046,41 @@
      "methods": [],
      "slots": [
       "[zcRadioAside]"
-     ]
+     ],
+     "defaultSlot": true,
+     "parts": [
+      "[zcRadioAside]",
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-border-strong",
+       "border-primary",
+       "outline-focus",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-ms"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-caption"
+      ],
+      "Estados": [
+       "--opacity-disabled"
+      ],
+      "Tamaño": [
+       "min-h-target"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     }
    ]
   },
@@ -5610,7 +8153,27 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "outline-focus",
+       "text-muted",
+       "text-subtle",
+       "text-warning"
+      ],
+      "Forma": [
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Estados": [
+       "--focus-ring-width",
+       "--opacity-disabled"
+      ]
+     }
     }
    ]
   },
@@ -5666,7 +8229,29 @@
        "params": "",
        "doc": "Marca todo y enfoca el primer error. Devuelve cuántas filas tienen datos por corregir y cuántas no tienen cantidad."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-info-bg",
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-danger",
+       "text-danger",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-md"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-normal",
+       "font-semibold",
+       "text-body-sm",
+       "text-caption"
+      ]
+     }
     }
    ]
   },
@@ -5713,7 +8298,39 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-info-bg",
+       "bg-primary",
+       "bg-surface",
+       "border-border-strong",
+       "border-primary",
+       "text-fg",
+       "text-info",
+       "text-muted",
+       "text-on-primary"
+      ],
+      "Forma": [
+       "rounded-full",
+       "rounded-md"
+      ],
+      "Espacio": [
+       "--space-field",
+       "--space-field-x"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Estados": [
+       "--state-hover-bg"
+      ],
+      "Tamaño": [
+       "size-target"
+      ]
+     }
     }
    ]
   },
@@ -5770,7 +8387,36 @@
        "params": "e: MouseEvent",
        "doc": "Los botones no roban la selección del texto."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-border-strong",
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-border-strong",
+       "border-danger",
+       "border-focus",
+       "text-fg",
+       "text-muted",
+       "text-subtle"
+      ],
+      "Forma": [
+       "rounded-sm",
+       "rounded-t-sm",
+       "rounded-xs"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-body",
+       "text-caption"
+      ],
+      "Estados": [
+       "--focus-halo",
+       "--opacity-disabled",
+       "--state-hover-bg"
+      ]
+     }
     }
    ]
   },
@@ -5808,7 +8454,23 @@
        "params": "f: ZcRuleField",
        "doc": "Decimales del campo: los indicados, o los de la moneda del país (S/ 2, CLP 0) en money."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-full",
+       "rounded-md"
+      ],
+      "Tipografía": [
+       "font-bold",
+       "text-caption"
+      ]
+     }
     }
    ]
   },
@@ -5838,7 +8500,13 @@
        "params": "",
        "doc": "Abre la cámara (trasera por defecto) y busca códigos cada 350 ms."
       }
-     ]
+     ],
+     "tokens": {
+      "Tipografía": [
+       "text-body",
+       "text-caption"
+      ]
+     }
     }
    ]
   },
@@ -5880,7 +8548,23 @@
        "doc": "Se mostró el valor completo (para registrarlo en la auditoría)."
       }
      ],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "border-field-bd",
+       "text-fg"
+      ],
+      "Forma": [
+       "rounded-control"
+      ],
+      "Tipografía": [
+       "text-body-sm",
+       "tracking-snug"
+      ],
+      "Tamaño": [
+       "h-field"
+      ]
+     }
     }
    ]
   },
@@ -5918,7 +8602,33 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "bg-surface-2",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-body",
+       "text-caption"
+      ],
+      "Sombra": [
+       "shadow-xs"
+      ],
+      "Estados": [
+       "--opacity-disabled"
+      ],
+      "Movimiento": [
+       "--dur-base",
+       "ease-standard"
+      ]
+     }
     }
    ]
   },
@@ -6024,7 +8734,40 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-field-bg",
+       "bg-surface-2",
+       "border-border",
+       "border-danger",
+       "border-field-bd",
+       "border-focus",
+       "border-muted",
+       "text-muted",
+       "text-subtle"
+      ],
+      "Forma": [
+       "rounded-control",
+       "rounded-l-sm"
+      ],
+      "Tipografía": [
+       "text-body",
+       "text-body-sm"
+      ],
+      "Estados": [
+       "--focus-halo",
+       "--opacity-disabled",
+       "--state-hover-bg"
+      ],
+      "Tamaño": [
+       "h-field",
+       "h-target-sm"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     }
    ]
   },
@@ -6155,7 +8898,33 @@
      ],
      "slots": [
       "[zcSidebarBrand]"
-     ]
+     ],
+     "parts": [
+      "[zcSidebarBrand]"
+     ],
+     "tokens": {
+      "Forma": [
+       "rounded-full",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-semibold",
+       "text-body",
+       "text-body-sm",
+       "text-caption",
+       "text-tiny"
+      ],
+      "Sombra": [
+       "shadow-2"
+      ],
+      "Tamaño": [
+       "size-icon-btn"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     }
    ]
   },
@@ -6175,7 +8944,26 @@
        "type": "SignatureResult"
       }
      ],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-border-strong",
+       "bg-surface",
+       "border-border",
+       "border-border-strong",
+       "border-danger",
+       "border-focus",
+       "text-fg",
+       "text-subtle"
+      ],
+      "Forma": [
+       "rounded-card"
+      ],
+      "Tipografía": [
+       "text-body",
+       "text-display-lg"
+      ]
+     }
     }
    ]
   },
@@ -6209,7 +8997,22 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "border-border"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full",
+       "rounded-md"
+      ],
+      "Espacio": [
+       "--space-card-inset",
+       "--space-group"
+      ]
+     }
     }
    ]
   },
@@ -6268,7 +9071,22 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-primary",
+       "bg-surface-3"
+      ],
+      "Forma": [
+       "rounded-full"
+      ],
+      "Estados": [
+       "--opacity-disabled"
+      ],
+      "Tamaño": [
+       "h-target"
+      ]
+     }
     },
     {
      "selector": "zc-range-slider",
@@ -6332,7 +9150,22 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-primary",
+       "bg-surface-3"
+      ],
+      "Forma": [
+       "rounded-full"
+      ],
+      "Estados": [
+       "--opacity-disabled"
+      ],
+      "Tamaño": [
+       "h-target"
+      ]
+     }
     }
    ]
   },
@@ -6381,7 +9214,12 @@
        "params": "it: T",
        "doc": "Angular mueve el nodo al reordenar y el foco se pierde: se devuelve al asa después del render."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "outline-focus"
+      ]
+     }
     },
     {
      "selector": "[zcSortableItem]",
@@ -6396,7 +9234,12 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "outline-focus"
+      ]
+     }
     },
     {
      "selector": "[zcSortableHandle]",
@@ -6417,7 +9260,12 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "outline-focus"
+      ]
+     }
     }
    ]
   },
@@ -6473,7 +9321,12 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Forma": [
+       "rounded-full"
+      ]
+     }
     }
    ]
   },
@@ -6544,7 +9397,20 @@
      "slots": [
       "[zcSplitStart]",
       "[zcSplitEnd]"
-     ]
+     ],
+     "parts": [
+      "[zcSplitStart]",
+      "[zcSplitEnd]"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-border-strong",
+       "bg-primary"
+      ],
+      "Forma": [
+       "rounded-full"
+      ]
+     }
     }
    ]
   },
@@ -6595,7 +9461,27 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Forma": [
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-semibold",
+       "text-body"
+      ],
+      "Sombra": [
+       "shadow-hairline"
+      ],
+      "Tamaño": [
+       "h-target",
+       "w-target"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     }
    ]
   },
@@ -6646,7 +9532,34 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-danger-bg",
+       "bg-surface-2",
+       "border-border-strong",
+       "text-danger",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-md",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body-sm",
+       "text-caption",
+       "text-title-sm"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     }
    ]
   },
@@ -6679,7 +9592,35 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-danger-bg",
+       "bg-primary",
+       "bg-success",
+       "bg-surface-2",
+       "bg-surface-3",
+       "border-border-strong",
+       "border-danger-bd",
+       "border-primary",
+       "border-success",
+       "text-danger",
+       "text-fg",
+       "text-muted",
+       "text-on-primary",
+       "text-surface"
+      ],
+      "Forma": [
+       "rounded-full",
+       "rounded-md"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-semibold",
+       "text-body-sm",
+       "text-caption"
+      ]
+     }
     },
     {
      "selector": "zc-form-summary",
@@ -6695,7 +9636,35 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-danger-bg",
+       "bg-primary",
+       "bg-success",
+       "bg-surface-2",
+       "bg-surface-3",
+       "border-border-strong",
+       "border-danger-bd",
+       "border-primary",
+       "border-success",
+       "text-danger",
+       "text-fg",
+       "text-muted",
+       "text-on-primary",
+       "text-surface"
+      ],
+      "Forma": [
+       "rounded-full",
+       "rounded-md"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-semibold",
+       "text-body-sm",
+       "text-caption"
+      ]
+     }
     }
    ]
   },
@@ -6726,7 +9695,32 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-surface-2",
+       "border-border",
+       "border-fg",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-semibold",
+       "text-body-sm",
+       "text-caption",
+       "tracking-wide"
+      ],
+      "Estados": [
+       "--state-hover-bg"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     }
    ]
   },
@@ -6759,7 +9753,29 @@
        "params": "n: string",
        "doc": "WhatsApp abre el chat con solo los dígitos del número."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "outline-focus",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body-sm"
+      ],
+      "Estados": [
+       "--focus-ring-width",
+       "--state-hover-bg"
+      ]
+     }
     }
    ]
   },
@@ -6799,7 +9815,27 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "text-muted"
+      ],
+      "Tipografía": [
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Estados": [
+       "--opacity-disabled"
+      ],
+      "Tamaño": [
+       "min-h-target",
+       "min-h-target-sm"
+      ]
+     }
     }
    ]
   },
@@ -6827,7 +9863,47 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-border-strong",
+       "bg-primary",
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-border-strong",
+       "text-fg",
+       "text-muted",
+       "text-on-primary"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full",
+       "rounded-md",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-body",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Sombra": [
+       "shadow-1"
+      ],
+      "Estados": [
+       "--state-hover-bg",
+       "--state-selected-bg"
+      ],
+      "Tamaño": [
+       "h-target-sm",
+       "min-h-target",
+       "size-target-sm"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     },
     {
      "selector": "ng-template[zcRowDetail]",
@@ -6836,7 +9912,47 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-border-strong",
+       "bg-primary",
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-border-strong",
+       "text-fg",
+       "text-muted",
+       "text-on-primary"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full",
+       "rounded-md",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-body",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Sombra": [
+       "shadow-1"
+      ],
+      "Estados": [
+       "--state-hover-bg",
+       "--state-selected-bg"
+      ],
+      "Tamaño": [
+       "h-target-sm",
+       "min-h-target",
+       "size-target-sm"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     },
     {
      "selector": "ng-template[zcRowActions]",
@@ -6845,7 +9961,47 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-border-strong",
+       "bg-primary",
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-border-strong",
+       "text-fg",
+       "text-muted",
+       "text-on-primary"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full",
+       "rounded-md",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-body",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Sombra": [
+       "shadow-1"
+      ],
+      "Estados": [
+       "--state-hover-bg",
+       "--state-selected-bg"
+      ],
+      "Tamaño": [
+       "h-target-sm",
+       "min-h-target",
+       "size-target-sm"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     },
     {
      "selector": "ng-template[zcRowCard]",
@@ -6854,7 +10010,47 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-border-strong",
+       "bg-primary",
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-border-strong",
+       "text-fg",
+       "text-muted",
+       "text-on-primary"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full",
+       "rounded-md",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-body",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Sombra": [
+       "shadow-1"
+      ],
+      "Estados": [
+       "--state-hover-bg",
+       "--state-selected-bg"
+      ],
+      "Tamaño": [
+       "h-target-sm",
+       "min-h-target",
+       "size-target-sm"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     },
     {
      "selector": "ng-template[zcBulkActions]",
@@ -6863,7 +10059,47 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-border-strong",
+       "bg-primary",
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-border-strong",
+       "text-fg",
+       "text-muted",
+       "text-on-primary"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full",
+       "rounded-md",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-body",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Sombra": [
+       "shadow-1"
+      ],
+      "Estados": [
+       "--state-hover-bg",
+       "--state-selected-bg"
+      ],
+      "Tamaño": [
+       "h-target-sm",
+       "min-h-target",
+       "size-target-sm"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     },
     {
      "selector": "zc-data-table",
@@ -6978,7 +10214,52 @@
       "[zcTableTools]",
       "[zcTableEmpty]",
       "[zcTableFooter]"
-     ]
+     ],
+     "parts": [
+      "[zcTableTools]",
+      "[zcTableEmpty]",
+      "[zcTableFooter]"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-border-strong",
+       "bg-primary",
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-border-strong",
+       "text-fg",
+       "text-muted",
+       "text-on-primary"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full",
+       "rounded-md",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-body",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Sombra": [
+       "shadow-1"
+      ],
+      "Estados": [
+       "--state-hover-bg",
+       "--state-selected-bg"
+      ],
+      "Tamaño": [
+       "h-target-sm",
+       "min-h-target",
+       "size-target-sm"
+      ],
+      "Movimiento": [
+       "--dur"
+      ]
+     }
     },
     {
      "selector": "ng-template[zcCardsView]",
@@ -7017,7 +10298,33 @@
        "params": "id: string, v: boolean",
        "doc": "Agrega o quita un id (checkbox de una tarjeta)."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-primary",
+       "bg-surface",
+       "bg-surface-2",
+       "text-fg",
+       "text-muted",
+       "text-on-primary"
+      ],
+      "Forma": [
+       "rounded-full",
+       "rounded-md"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-body"
+      ],
+      "Sombra": [
+       "shadow-1",
+       "shadow-2"
+      ],
+      "Tamaño": [
+       "min-h-target",
+       "size-target-sm"
+      ]
+     }
     },
     {
      "selector": "ng-template[zcTableView]",
@@ -7056,7 +10363,33 @@
        "params": "id: string, v: boolean",
        "doc": "Agrega o quita un id (checkbox de una tarjeta)."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-primary",
+       "bg-surface",
+       "bg-surface-2",
+       "text-fg",
+       "text-muted",
+       "text-on-primary"
+      ],
+      "Forma": [
+       "rounded-full",
+       "rounded-md"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-body"
+      ],
+      "Sombra": [
+       "shadow-1",
+       "shadow-2"
+      ],
+      "Tamaño": [
+       "min-h-target",
+       "size-target-sm"
+      ]
+     }
     },
     {
      "selector": "zc-data-view",
@@ -7098,7 +10431,36 @@
      ],
      "slots": [
       "[zcDataViewBar]"
-     ]
+     ],
+     "parts": [
+      "[zcDataViewBar]"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-primary",
+       "bg-surface",
+       "bg-surface-2",
+       "text-fg",
+       "text-muted",
+       "text-on-primary"
+      ],
+      "Forma": [
+       "rounded-full",
+       "rounded-md"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-body"
+      ],
+      "Sombra": [
+       "shadow-1",
+       "shadow-2"
+      ],
+      "Tamaño": [
+       "min-h-target",
+       "size-target-sm"
+      ]
+     }
     },
     {
      "selector": "ng-template[zcFilterMain]",
@@ -7163,7 +10525,35 @@
        "params": "c: ZcFilterChip, i: number",
        "doc": "Al quitar un chip el foco pasa al siguiente (o al botón de filtros): nunca se pierde en la página."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-field-bg",
+       "bg-primary",
+       "border-field-bd",
+       "border-focus",
+       "border-muted",
+       "text-muted",
+       "text-on-primary",
+       "text-subtle"
+      ],
+      "Forma": [
+       "rounded-control",
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Estados": [
+       "--focus-halo"
+      ],
+      "Tamaño": [
+       "h-field"
+      ]
+     }
     },
     {
      "selector": "ng-template[zcFilterMore]",
@@ -7228,7 +10618,35 @@
        "params": "c: ZcFilterChip, i: number",
        "doc": "Al quitar un chip el foco pasa al siguiente (o al botón de filtros): nunca se pierde en la página."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-field-bg",
+       "bg-primary",
+       "border-field-bd",
+       "border-focus",
+       "border-muted",
+       "text-muted",
+       "text-on-primary",
+       "text-subtle"
+      ],
+      "Forma": [
+       "rounded-control",
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Estados": [
+       "--focus-halo"
+      ],
+      "Tamaño": [
+       "h-field"
+      ]
+     }
     },
     {
      "selector": "zc-filter-bar",
@@ -7293,7 +10711,35 @@
        "params": "c: ZcFilterChip, i: number",
        "doc": "Al quitar un chip el foco pasa al siguiente (o al botón de filtros): nunca se pierde en la página."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-field-bg",
+       "bg-primary",
+       "border-field-bd",
+       "border-focus",
+       "border-muted",
+       "text-muted",
+       "text-on-primary",
+       "text-subtle"
+      ],
+      "Forma": [
+       "rounded-control",
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body",
+       "text-body-sm",
+       "text-caption"
+      ],
+      "Estados": [
+       "--focus-halo"
+      ],
+      "Tamaño": [
+       "h-field"
+      ]
+     }
     }
    ]
   },
@@ -7328,7 +10774,45 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-fg",
+       "bg-primary",
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "text-fg",
+       "text-muted",
+       "text-on-primary"
+      ],
+      "Forma": [
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-semibold",
+       "text-body",
+       "text-caption"
+      ],
+      "Sombra": [
+       "shadow-1"
+      ],
+      "Estados": [
+       "--opacity-disabled"
+      ],
+      "Tamaño": [
+       "h-target"
+      ],
+      "Movimiento": [
+       "--dur-base",
+       "ease-standard"
+      ]
+     }
     },
     {
      "selector": "[zcTabPanel]",
@@ -7337,7 +10821,41 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-fg",
+       "bg-primary",
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "text-fg",
+       "text-muted",
+       "text-on-primary"
+      ],
+      "Forma": [
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-semibold",
+       "text-body",
+       "text-caption"
+      ],
+      "Sombra": [
+       "shadow-1"
+      ],
+      "Estados": [
+       "--opacity-disabled"
+      ],
+      "Tamaño": [
+       "h-target"
+      ],
+      "Movimiento": [
+       "--dur-base",
+       "ease-standard"
+      ]
+     }
     }
    ]
   },
@@ -7388,7 +10906,19 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "text-subtle"
+      ],
+      "Tipografía": [
+       "text-body"
+      ],
+      "Tamaño": [
+       "h-field",
+       "min-h-field"
+      ]
+     }
     }
    ]
   },
@@ -7426,7 +10956,17 @@
       }
      ],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "border-border",
+       "text-muted"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-body-sm"
+      ]
+     }
     }
    ]
   },
@@ -7441,7 +10981,18 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-bg",
+       "bg-surface",
+       "border-border"
+      ],
+      "Espacio": [
+       "--content-narrow",
+       "--space-page-block"
+      ]
+     }
     },
     {
      "selector": "[zcPageKpis]",
@@ -7450,7 +11001,18 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-bg",
+       "bg-surface",
+       "border-border"
+      ],
+      "Espacio": [
+       "--content-narrow",
+       "--space-page-block"
+      ]
+     }
     },
     {
      "selector": "[zcPageFilters]",
@@ -7459,7 +11021,18 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-bg",
+       "bg-surface",
+       "border-border"
+      ],
+      "Espacio": [
+       "--content-narrow",
+       "--space-page-block"
+      ]
+     }
     },
     {
      "selector": "[zcPageFooter]",
@@ -7468,7 +11041,18 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-bg",
+       "bg-surface",
+       "border-border"
+      ],
+      "Espacio": [
+       "--content-narrow",
+       "--space-page-block"
+      ]
+     }
     },
     {
      "selector": "[zcPageTabs]",
@@ -7477,7 +11061,18 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-bg",
+       "bg-surface",
+       "border-border"
+      ],
+      "Espacio": [
+       "--content-narrow",
+       "--space-page-block"
+      ]
+     }
     },
     {
      "selector": "[zcPageAside]",
@@ -7486,7 +11081,18 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-bg",
+       "bg-surface",
+       "border-border"
+      ],
+      "Espacio": [
+       "--content-narrow",
+       "--space-page-block"
+      ]
+     }
     },
     {
      "selector": "[zcPageSteps]",
@@ -7495,7 +11101,18 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-bg",
+       "bg-surface",
+       "border-border"
+      ],
+      "Espacio": [
+       "--content-narrow",
+       "--space-page-block"
+      ]
+     }
     },
     {
      "selector": "[zcPageActions]",
@@ -7504,7 +11121,18 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-bg",
+       "bg-surface",
+       "border-border"
+      ],
+      "Espacio": [
+       "--content-narrow",
+       "--space-page-block"
+      ]
+     }
     },
     {
      "selector": "zc-list-page",
@@ -7519,7 +11147,26 @@
       "[zcPageKpis]",
       "[zcPageFilters]",
       "[zcPageFooter]"
-     ]
+     ],
+     "defaultSlot": true,
+     "parts": [
+      "[zcPageHeader]",
+      "[zcPageKpis]",
+      "[zcPageFilters]",
+      "*",
+      "[zcPageFooter]"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-bg",
+       "bg-surface",
+       "border-border"
+      ],
+      "Espacio": [
+       "--content-narrow",
+       "--space-page-block"
+      ]
+     }
     },
     {
      "selector": "zc-detail-page",
@@ -7533,7 +11180,25 @@
       "[zcPageHeader]",
       "[zcPageTabs]",
       "[zcPageAside]"
-     ]
+     ],
+     "defaultSlot": true,
+     "parts": [
+      "[zcPageHeader]",
+      "[zcPageTabs]",
+      "*",
+      "[zcPageAside]"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-bg",
+       "bg-surface",
+       "border-border"
+      ],
+      "Espacio": [
+       "--content-narrow",
+       "--space-page-block"
+      ]
+     }
     },
     {
      "selector": "zc-form-page",
@@ -7547,7 +11212,25 @@
       "[zcPageHeader]",
       "[zcPageSteps]",
       "[zcPageActions]"
-     ]
+     ],
+     "defaultSlot": true,
+     "parts": [
+      "[zcPageHeader]",
+      "[zcPageSteps]",
+      "*",
+      "[zcPageActions]"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-bg",
+       "bg-surface",
+       "border-border"
+      ],
+      "Espacio": [
+       "--content-narrow",
+       "--space-page-block"
+      ]
+     }
     },
     {
      "selector": "zc-dashboard-page",
@@ -7561,7 +11244,25 @@
       "[zcPageHeader]",
       "[zcPageKpis]",
       "[zcPageAside]"
-     ]
+     ],
+     "defaultSlot": true,
+     "parts": [
+      "[zcPageHeader]",
+      "[zcPageKpis]",
+      "*",
+      "[zcPageAside]"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-bg",
+       "bg-surface",
+       "border-border"
+      ],
+      "Espacio": [
+       "--content-narrow",
+       "--space-page-block"
+      ]
+     }
     }
    ]
   },
@@ -7653,7 +11354,21 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-border",
+       "bg-surface-2",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-caption"
+      ]
+     }
     }
    ]
   },
@@ -7675,7 +11390,37 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "border-border",
+       "decoration-border-strong",
+       "text-danger",
+       "text-fg",
+       "text-info",
+       "text-muted",
+       "text-success"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-semibold",
+       "text-body-sm"
+      ],
+      "Sombra": [
+       "shadow-2"
+      ],
+      "Estados": [
+       "--state-hover-bg"
+      ],
+      "Tamaño": [
+       "size-icon-btn"
+      ]
+     }
     },
     {
      "selector": "zc-toaster",
@@ -7684,7 +11429,37 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "border-border",
+       "decoration-border-strong",
+       "text-danger",
+       "text-fg",
+       "text-info",
+       "text-muted",
+       "text-success"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-semibold",
+       "text-body-sm"
+      ],
+      "Sombra": [
+       "shadow-2"
+      ],
+      "Estados": [
+       "--state-hover-bg"
+      ],
+      "Tamaño": [
+       "size-icon-btn"
+      ]
+     }
     }
    ]
   },
@@ -7700,7 +11475,12 @@
      "inputs": [],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Forma": [
+       "rounded-full"
+      ]
+     }
     }
    ]
   },
@@ -7733,7 +11513,35 @@
        "params": "e: KeyboardEvent",
        "doc": "El foco no sale de la tarjeta."
       }
-     ]
+     ],
+     "tokens": {
+      "Color": [
+       "bg-fg",
+       "bg-surface",
+       "bg-surface-3",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-full",
+       "rounded-ms",
+       "rounded-sheet"
+      ],
+      "Tipografía": [
+       "text-body-sm",
+       "text-caption",
+       "text-title-sm"
+      ],
+      "Sombra": [
+       "shadow-2"
+      ],
+      "Estados": [
+       "--state-hover-bg"
+      ],
+      "Tamaño": [
+       "size-icon-btn"
+      ]
+     }
     }
    ]
   },
@@ -7782,7 +11590,38 @@
        "doc": "Nodo activado con Enter o clic (navegar a su detalle)."
       }
      ],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-on-primary",
+       "bg-primary",
+       "border-border-strong",
+       "border-primary",
+       "outline-focus",
+       "text-muted",
+       "text-on-primary"
+      ],
+      "Forma": [
+       "rounded-full",
+       "rounded-sm",
+       "rounded-xs"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-body",
+       "text-caption"
+      ],
+      "Estados": [
+       "--focus-ring-width",
+       "--opacity-disabled",
+       "--state-active-bg",
+       "--state-hover-bg"
+      ],
+      "Movimiento": [
+       "--dur-base",
+       "ease-standard"
+      ]
+     }
     }
    ]
   },
@@ -7897,7 +11736,36 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "border-border",
+       "text-fg",
+       "text-muted",
+       "text-primary"
+      ],
+      "Forma": [
+       "rounded-full",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-bold",
+       "font-medium",
+       "font-semibold",
+       "text-2xs",
+       "text-body",
+       "text-caption",
+       "text-display",
+       "text-heading",
+       "text-tiny",
+       "tracking-wider",
+       "tracking-widest"
+      ],
+      "Sombra": [
+       "shadow-2"
+      ]
+     }
     },
     {
      "selector": "zc-wallet-pass",
@@ -7930,7 +11798,36 @@
      ],
      "models": [],
      "outputs": [],
-     "methods": []
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "border-border",
+       "text-fg",
+       "text-muted",
+       "text-primary"
+      ],
+      "Forma": [
+       "rounded-full",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-bold",
+       "font-medium",
+       "font-semibold",
+       "text-2xs",
+       "text-body",
+       "text-caption",
+       "text-display",
+       "text-heading",
+       "text-tiny",
+       "tracking-wider",
+       "tracking-widest"
+      ],
+      "Sombra": [
+       "shadow-2"
+      ]
+     }
     }
    ]
   }

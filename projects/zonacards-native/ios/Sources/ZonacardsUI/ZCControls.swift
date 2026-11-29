@@ -7,10 +7,13 @@ struct ZCControlRow<Control: View>: View {
     let label: String?
     let description: String?
     let control: Control
+    /// Alto del control (casilla y radio 22, interruptor 28 o 22): la primera línea de la etiqueta ocupa esa misma altura para quedar centrada con él.
+    let controlHeight: CGFloat
 
-    init(label: String?, description: String?, @ViewBuilder control: () -> Control) {
+    init(label: String?, description: String?, controlHeight: CGFloat = 22, @ViewBuilder control: () -> Control) {
         self.label = label
         self.description = description
+        self.controlHeight = controlHeight
         self.control = control()
     }
 
@@ -19,7 +22,7 @@ struct ZCControlRow<Control: View>: View {
             control
             if label != nil || description != nil {
                 VStack(alignment: .leading, spacing: 2) {
-                    if let label { Text(label).font(.zc(ZCType.body, theme: theme)).foregroundStyle(theme.colors.text) }
+                    if let label { Text(label).font(.zc(ZCType.body, theme: theme)).foregroundStyle(theme.colors.text).frame(minHeight: controlHeight, alignment: .leading) }
                     if let description { Text(description).font(.zc(ZCType.caption, theme: theme)).foregroundStyle(theme.colors.textMuted) }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -61,7 +64,7 @@ private struct ZCSwitchBody: View {
         let thumb = h - 4
         let on = configuration.isOn
         Button { configuration.isOn.toggle() } label: {
-            ZCControlRow(label: label, description: description) {
+            ZCControlRow(label: label, description: description, controlHeight: h) {
                 ZStack(alignment: on ? .trailing : .leading) {
                     Capsule().fill(on ? c.successFg : c.borderStrong)
                     Circle().fill(c.thumb).frame(width: thumb, height: thumb).shadow(color: .black.opacity(0.2), radius: 1, y: 1).padding(2)
@@ -162,7 +165,7 @@ public struct ZCCheckbox: View {
 
     public var body: some View {
         Button(action: action) {
-            ZCControlRow(label: label, description: description) { ZCCheckBox(state: state, invalid: invalid).padding(.top, label == nil ? 0 : 1) }
+            ZCControlRow(label: label, description: description) { ZCCheckBox(state: state, invalid: invalid) }
                 .frame(minWidth: ZCSize.targetSm)
         }
         .buttonStyle(.plain)

@@ -30,6 +30,30 @@ function callArgs(src, start) {
   return src.slice(start, k).trim();
 }
 
+/**
+ * Tokens de diseño que usa el código de un componente, por familia, según lo que escribe en sus clases: color (bg-surface, text-muted…), forma
+ * (rounded-card…), espacio (--space-*), tipografía (text-caption, font-medium…), sombra, estados (--opacity-disabled, --state-*…), tamaño
+ * (h-target…) y movimiento (--dur-*, ease-standard). Es lo que el código dice, no una lista escrita a mano.
+ */
+const TOKEN_FAMILIES = [
+  ['Color', /(?<![\w-])(?:bg|text|border|ring|fill|stroke|outline|from|to|via|divide|decoration|accent|caret)-(?:bg|fg|surface(?:-[23])?|muted|subtle|border(?:-strong)?|primary|on-primary|secondary|on-secondary|focus|(?:success|warning|danger|info|accent|neutral)(?:-(?:bg|bd))?|field-bg|field-bd|thumb|overlay)(?![\w-])/g],
+  ['Forma', /(?<![\w-])rounded(?:-[tblr]{1,2})?-(?:card|control|sheet|button|ms|xs|sm|md|lg|full)(?![\w-])/g],
+  ['Espacio', /--(?:space|margin|content)-[a-z-]+/g],
+  ['Tipografía', /(?<![\w-])(?:text-(?:2xs|tiny|caption|body-sm|body|title-sm|title|heading|display-sm|display|display-lg)|font-(?:light|normal|medium|semibold|bold)|tracking-(?:snug|tight|wide|wider|widest))(?![\w-])/g],
+  ['Sombra', /(?<![\w-])shadow-(?:1|2|xs|hairline)(?![\w-])/g],
+  ['Estados', /--(?:opacity-disabled|scale-pressed|state-(?:hover|active|selected)-bg|focus-ring-width|focus-ring-offset|focus-halo(?:-danger)?)/g],
+  ['Tamaño', /(?<![\w-])(?:h|min-h|size|w)-(?:target(?:-sm)?|field|icon-btn)(?![\w-])/g],
+  ['Movimiento', /--dur(?:-[a-z]+)?(?![\w-])|(?<![\w-])ease-(?:standard|enter|exit)(?![\w-])/g],
+];
+function tokensIn(src) {
+  const out = {};
+  for (const [family, re] of TOKEN_FAMILIES) {
+    const found = [...new Set([...src.matchAll(re)].map(m => m[0]))].sort();
+    if (found.length) out[family] = found;
+  }
+  return out;
+}
+
 function parseClass(src, cls) {
   const lines = src.split('\n');
   const members = [];
@@ -111,7 +135,11 @@ for (const entry of entries) {
       const { members, methods } = parseClass(body, m[3]);
       // Huecos de proyección: <ng-content select="[zcCardAside]"> → quien arme la pantalla pone ese atributo en el hijo.
       const slots = [...new Set([...m[2].matchAll(/ng-content\s+select="([^"]+)"/g)].map(x => x[1]))];
-      blocks.push({ slots, kind: m[1], sel, cls: m[3], doc: classDoc.split(/ - | · /).slice(0, 2).join(' · ').slice(0, 400), members, methods });
+      // Contenido por defecto (<ng-content />, sin select): lo que va entre las etiquetas del componente.
+      const defaultSlot = /<ng-content\s*\/>|<ng-content>\s*<\/ng-content>/.test(m[2]);
+      // Los huecos en el orden en que aparecen en la plantilla ('*' es el contenido por defecto): con eso se dibuja la anatomía del componente.
+      const parts = [...new Set([...m[2].matchAll(/<ng-content(?:\s+select="([^"]+)")?\s*\/?>/g)].map(x => x[1] ?? '*'))];
+      blocks.push({ slots, defaultSlot, parts, tokens: tokensIn(src), kind: m[1], sel, cls: m[3], doc: classDoc.split(/ - | · /).slice(0, 2).join(' · ').slice(0, 400), members, methods });
       count++;
     }
   }
@@ -138,6 +166,9 @@ for (const entry of entries) {
       outputs: b.members.filter(x => x.kind === 'output').map(x => ({ name: x.name, type: x.type, doc: x.doc || undefined })),
       methods: b.methods.map(x => ({ name: x.name, params: x.params, doc: x.doc })),
       ...(b.slots.length ? { slots: b.slots } : {}),
+      ...(b.defaultSlot ? { defaultSlot: true } : {}),
+      ...(b.parts.length ? { parts: b.parts } : {}),
+      ...(Object.keys(b.tokens).length ? { tokens: b.tokens } : {}),
     })),
     ...(fns.length ? { functions: fns.map(x => ({ name: x.name, signature: x.sig.replace(/\s+/g, ' '), doc: x.doc || undefined })) } : {}),
   };
