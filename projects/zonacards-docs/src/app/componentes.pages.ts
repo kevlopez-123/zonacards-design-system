@@ -40,7 +40,7 @@ const GRID = 'm-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(100%,var
         @if (results().length) {
           <ul [class]="grid">
             @for (r of results(); track r.section.id) {
-              <li class="min-w-0"><zc-card [title]="r.section.title" [eyebrow]="r.level.title + ' · ' + r.group.title" [link]="['/componentes', r.level.route, r.section.id]" /></li>
+              <li class="grid min-w-0"><zc-card class="h-full" [title]="r.section.title" [eyebrow]="r.level.title + ' · ' + r.group.title" [link]="['/componentes', r.level.route, r.section.id]" /></li>
             }
           </ul>
         } @else {
@@ -52,8 +52,9 @@ const GRID = 'm-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(100%,var
         <h2 id="h-niveles" class="text-heading font-semibold">Niveles</h2>
         <ul [class]="gridWide">
           @for (l of levels; track l.id) {
-            <li class="min-w-0">
-              <zc-card [title]="l.title" [subtitle]="l.subtitle" [icon]="icon[l.route]" [link]="['/componentes', l.route]">
+            <!-- El li es una grilla y la tarjeta ocupa todo su alto: las tarjetas de una fila miden lo mismo, sin huecos debajo de las más cortas. -->
+            <li class="grid min-w-0">
+              <zc-card class="h-full" [title]="l.title" [subtitle]="l.subtitle" [icon]="icon[l.route]" [link]="['/componentes', l.route]">
                 <p class="m-0 text-body-sm text-muted">{{ count(l) }} secciones: {{ groupNames(l) }}.</p>
               </zc-card>
             </li>
@@ -104,8 +105,8 @@ export class ComponentesHome {
           <h2 class="flex items-center gap-2 text-caption font-semibold tracking-wide text-muted uppercase">{{ g.title }}<span class="text-subtle num">{{ g.sections.length }}</span><span class="h-px flex-1 bg-border" aria-hidden="true"></span></h2>
           <ul [class]="grid">
             @for (s of g.sections; track s.id) {
-              <li class="min-w-0">
-                <zc-card [title]="s.title" [link]="['/componentes', l.route, s.id]">
+              <li class="grid min-w-0">
+                <zc-card class="h-full" [title]="s.title" [link]="['/componentes', l.route, s.id]">
                   <zc-badge [tone]="status[s.status].tone" [icon]="status[s.status].icon">{{ status[s.status].label }}</zc-badge>
                 </zc-card>
               </li>
