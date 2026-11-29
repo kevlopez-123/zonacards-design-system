@@ -32,8 +32,9 @@ interface Heading { id: string; text: string; level: 2 | 3 }
       <div class="grid min-w-0 grid-cols-[minmax(0,1fr)] items-start gap-10 xl:grid-cols-[minmax(0,1fr)_14rem]">
         <article #body class="zc-prose" [class.zc-prose-wide]="wide()" [innerHTML]="html.value()"></article>
         @if (toc().length > 1) {
-          <nav aria-label="En esta página" class="hidden xl:block">
-            <div class="sticky top-[calc(var(--topbar-h)+1.5rem)] max-h-[calc(100dvh-var(--topbar-h)-3rem)] overflow-y-auto pb-4">
+          <!-- El sticky va en la propia columna (self-start): dentro de un contenedor que mide solo lo que el índice, no tendría por dónde moverse. -->
+          <nav aria-label="En esta página" class="sticky top-[calc(var(--topbar-h)+1.5rem)] hidden max-h-[calc(100dvh-var(--topbar-h)-3rem)] self-start overflow-y-auto pb-4 xl:block">
+            <div>
               <p class="m-0 pb-2 text-caption font-semibold text-muted">En esta página</p>
               <ul class="m-0 grid list-none gap-0.5 border-l border-border p-0">
                 @for (h of toc(); track h.id) {
