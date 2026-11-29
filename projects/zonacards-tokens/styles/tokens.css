@@ -83,6 +83,9 @@
   --icon-sm: 16px; --icon-md: 20px; --icon-lg: 24px; --icon-xl: 32px;
   --opacity-disabled: 0.45;
   --scale-pressed: 0.97;           /* control pulsado: se aprieta un 3 % (igual en web, Android e iOS) */
+  /* Proporciones de los contenedores de imagen (ancho / alto). media es la foto por defecto (tarjetas y productos); wide, video y portadas;
+     photo, galerías y miniaturas; banner, franjas de pases y cabeceras. Web: aspect-(--aspect-media); nativo: ZcAspect / ZCAspect. */
+  --aspect-square: 1 / 1; --aspect-photo: 4 / 3; --aspect-media: 16 / 10; --aspect-wide: 16 / 9; --aspect-banner: 3 / 1;
   --focus-ring-width: 2px; --focus-ring-offset: 2px;
   /* Márgenes y ancho del contenido */
   --margin-page: var(--s4);        /* margen lateral de la página; 32 desde 768 px */

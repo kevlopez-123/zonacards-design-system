@@ -74,6 +74,7 @@ public enum ZCIconName: String, CaseIterable, Sendable {
     case sHamburgerMenu = "zc_ic_s_hamburger_menu" // s:hamburger-menu
     case sMenuDotsVerticalBold = "zc_ic_s_menu_dots_vertical_bold" // s:menu-dots-vertical-bold
     case sAltArrowDown = "zc_ic_s_alt_arrow_down" // s:alt-arrow-down
+    case sAltArrowUp = "zc_ic_s_alt_arrow_up" // s:alt-arrow-up
     case sAltArrowLeft = "zc_ic_s_alt_arrow_left" // s:alt-arrow-left
     case sAltArrowRight = "zc_ic_s_alt_arrow_right" // s:alt-arrow-right
     case sRefresh = "zc_ic_s_refresh" // s:refresh

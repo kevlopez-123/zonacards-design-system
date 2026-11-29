@@ -67,6 +67,7 @@ import com.zonacards.ui.tokens.R
 import com.zonacards.ui.tokens.ZcBreakpoint
 import com.zonacards.ui.tokens.ZcWeight
 import com.zonacards.ui.tokens.ZcDomainData
+import com.zonacards.ui.tokens.ZcAspect
 import com.zonacards.ui.tokens.ZcIcons
 import com.zonacards.ui.tokens.ZcRadius
 import com.zonacards.ui.tokens.ZcSize
@@ -564,7 +565,7 @@ fun ZcAuth(
                 ZcText(ctx.getString(if (shop) R.string.zc_auth_lado_shop_texto else R.string.zc_auth_lado_admin_texto), Modifier.widthIn(max = 360.dp), style = ZcType.body, color = c.onSecondary.copy(alpha = 0.85f))
             }
             Box(
-                Modifier.fillMaxWidth().aspectRatio(16f / 10f).clip(RoundedCornerShape(ZcRadius.md)).background(Brush.linearGradient(listOf(lerp(c.secondary, c.infoFg, 0.55f), c.infoFg))),
+                Modifier.fillMaxWidth().aspectRatio(ZcAspect.media).clip(RoundedCornerShape(ZcRadius.md)).background(Brush.linearGradient(listOf(lerp(c.secondary, c.infoFg, 0.55f), c.infoFg))),
                 contentAlignment = Alignment.Center,
             ) { ZcIcon(ZcIcons.sFlag, null, size = ZcSize.iconXl, tint = c.onSecondary) }
         }

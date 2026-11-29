@@ -573,6 +573,9 @@
        "text-caption",
        "text-display-sm",
        "text-heading"
+      ],
+      "Proporción": [
+       "--aspect-media"
       ]
      }
     }
@@ -1374,6 +1377,9 @@
       "Sombra": [
        "shadow-1"
       ],
+      "Proporción": [
+       "--aspect-media"
+      ],
       "Movimiento": [
        "--dur"
       ]
@@ -1414,6 +1420,9 @@
       ],
       "Sombra": [
        "shadow-1"
+      ],
+      "Proporción": [
+       "--aspect-media"
       ],
       "Movimiento": [
        "--dur"
@@ -1456,6 +1465,9 @@
       "Sombra": [
        "shadow-1"
       ],
+      "Proporción": [
+       "--aspect-media"
+      ],
       "Movimiento": [
        "--dur"
       ]
@@ -1496,6 +1508,9 @@
       ],
       "Sombra": [
        "shadow-1"
+      ],
+      "Proporción": [
+       "--aspect-media"
       ],
       "Movimiento": [
        "--dur"
@@ -1589,6 +1604,9 @@
       ],
       "Sombra": [
        "shadow-1"
+      ],
+      "Proporción": [
+       "--aspect-media"
       ],
       "Movimiento": [
        "--dur"
@@ -3043,6 +3061,9 @@
       ],
       "Sombra": [
        "shadow-1"
+      ],
+      "Proporción": [
+       "--aspect-media"
       ],
       "Movimiento": [
        "--dur"
@@ -5223,6 +5244,9 @@
       ],
       "Estados": [
        "--state-hover-bg"
+      ],
+      "Proporción": [
+       "--aspect-photo"
       ],
       "Movimiento": [
        "--dur"
@@ -11990,6 +12014,9 @@
       ],
       "Sombra": [
        "shadow-2"
+      ],
+      "Proporción": [
+       "--aspect-banner"
       ]
      }
     }

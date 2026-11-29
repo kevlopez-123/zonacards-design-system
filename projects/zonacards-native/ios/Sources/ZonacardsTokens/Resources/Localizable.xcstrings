@@ -14103,6 +14103,23 @@
         }
       }
     },
+    "ui.enEstaPagina": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En esta página"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On this page"
+          }
+        }
+      }
+    },
     "ui.enLinea": {
       "extractionState": "manual",
       "localizations": {
@@ -15789,6 +15806,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Back"
+          }
+        }
+      }
+    },
+    "ui.volverArriba": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver arriba"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scroll to top"
           }
         }
       }

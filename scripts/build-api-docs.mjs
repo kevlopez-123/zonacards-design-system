@@ -43,6 +43,7 @@ const TOKEN_FAMILIES = [
   ['Sombra', /(?<![\w-])shadow-(?:1|2|xs|hairline)(?![\w-])/g],
   ['Estados', /--(?:opacity-disabled|scale-pressed|state-(?:hover|active|selected)-bg|focus-ring-width|focus-ring-offset|focus-halo(?:-danger)?)/g],
   ['Tamaño', /(?<![\w-])(?:h|min-h|size|w)-(?:target(?:-sm)?|field|icon-btn)(?![\w-])/g],
+  ['Proporción', /--aspect-[a-z]+/g],
   ['Movimiento', /--dur(?:-[a-z]+)?(?![\w-])|(?<![\w-])ease-(?:standard|enter|exit)(?![\w-])/g],
 ];
 function tokensIn(src) {

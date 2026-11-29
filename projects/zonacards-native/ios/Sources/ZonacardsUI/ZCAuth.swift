@@ -351,7 +351,7 @@ public struct ZCAuth<Logo: View, Captcha: View, MfaSetup: View>: View {
                             Text(ZCString.text(shop ? "auth.lado.shop.texto" : "auth.lado.admin.texto")).font(.zc(ZCType.body, theme: theme)).foregroundStyle(c.onSecondary.opacity(0.85)).frame(maxWidth: 360, alignment: .leading)
                         }
                         Spacer()
-                        ZCIcon(.sFlag, size: ZCSize.iconXl).foregroundStyle(c.onSecondary).frame(maxWidth: .infinity).aspectRatio(16.0 / 10.0, contentMode: .fit)
+                        ZCIcon(.sFlag, size: ZCSize.iconXl).foregroundStyle(c.onSecondary).frame(maxWidth: .infinity).aspectRatio(ZCAspect.media, contentMode: .fit)
                             .background(LinearGradient(colors: [c.secondary.opacity(0.45), c.infoFg], startPoint: .topLeading, endPoint: .bottomTrailing), in: RoundedRectangle(cornerRadius: ZCRadius.md, style: .continuous))
                     }
                     .padding(ZCSpace.v8)

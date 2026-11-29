@@ -78,6 +78,7 @@ object ZcIcons {
     @DrawableRes val sHamburgerMenu = R.drawable.zc_ic_s_hamburger_menu // s:hamburger-menu
     @DrawableRes val sMenuDotsVerticalBold = R.drawable.zc_ic_s_menu_dots_vertical_bold // s:menu-dots-vertical-bold
     @DrawableRes val sAltArrowDown = R.drawable.zc_ic_s_alt_arrow_down // s:alt-arrow-down
+    @DrawableRes val sAltArrowUp = R.drawable.zc_ic_s_alt_arrow_up // s:alt-arrow-up
     @DrawableRes val sAltArrowLeft = R.drawable.zc_ic_s_alt_arrow_left // s:alt-arrow-left
     @DrawableRes val sAltArrowRight = R.drawable.zc_ic_s_alt_arrow_right // s:alt-arrow-right
     @DrawableRes val sRefresh = R.drawable.zc_ic_s_refresh // s:refresh

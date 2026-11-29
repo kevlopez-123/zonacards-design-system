@@ -821,6 +821,7 @@
     <string name="zc_ui_elegir_hora" formatted="false">Elegir hora</string>
     <string name="zc_ui_elegir_periodo" formatted="false">Elegir periodo</string>
     <string name="zc_ui_elige_fin" formatted="false">Elige la fecha final</string>
+    <string name="zc_ui_en_esta_pagina" formatted="false">En esta página</string>
     <string name="zc_ui_en_linea" formatted="false">En línea</string>
     <string name="zc_ui_error" formatted="false">Error</string>
     <string name="zc_ui_errores_de">Errores en %1$s</string> <!-- name -->
@@ -919,6 +920,7 @@
     <string name="zc_ui_ubigeo_provincia" formatted="false">Provincia</string>
     <string name="zc_ui_ultima_pagina" formatted="false">Última página</string>
     <string name="zc_ui_volver" formatted="false">Volver</string>
+    <string name="zc_ui_volver_arriba" formatted="false">Volver arriba</string>
     <string name="zc_ui_vs_anterior" formatted="false">vs. anterior</string>
     <string name="zc_validacion_amount_decimals">Usa como máximo %1$s decimales.</string> <!-- decimals -->
     <string name="zc_validacion_amount_positive" formatted="false">El monto debe ser mayor a cero.</string>

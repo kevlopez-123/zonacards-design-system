@@ -68,18 +68,18 @@ const cal = (() => {
         <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
           @for (g of gallery; track g) {
             <button type="button" class="grid cursor-pointer gap-2 text-left" [attr.aria-label]="'Ampliar imagen de ' + g" (click)="zoom.set(g)">
-              <span class="aspect-[4/3] overflow-hidden rounded-md"><zc-art [category]="g" /></span><span class="text-body-sm">{{ g }}</span>
+              <span class="aspect-(--aspect-photo) overflow-hidden rounded-md"><zc-art [category]="g" /></span><span class="text-body-sm">{{ g }}</span>
             </button>
           }
         </div>
         <zc-modal [title]="zoom() ?? ''" subtitle="Imagen de categoría · 1200 × 900" size="lg" [open]="!!zoom()" (openChange)="!$event && zoom.set(null)">
-          <div class="aspect-[4/3] overflow-hidden rounded-2xl"><zc-art [category]="zoom() ?? 'Gastronomía'" /></div>
+          <div class="aspect-(--aspect-photo) overflow-hidden rounded-2xl"><zc-art [category]="zoom() ?? 'Gastronomía'" /></div>
           <p class="flex items-start gap-2 text-caption text-muted"><zc-icon name="s:info-circle" [size]="16" class="mt-px shrink-0" />En la app: foto de Pexels o Unsplash, WebP de máximo 200 KB, con crédito en CREDITS.md.</p>
         </zc-modal>
         <h4 class="text-caption font-semibold uppercase tracking-wide text-muted">Carousel</h4>
         <zc-carousel label="Plantillas" [items]="templates" [itemLabel]="tplName">
           <ng-template zcSlide let-p>
-            <div class="aspect-video"><zc-art [category]="p[1]" /></div>
+            <div class="aspect-(--aspect-wide)"><zc-art [category]="p[1]" /></div>
             <div class="grid gap-0.5 px-4 py-3"><strong>{{ p[0] }}</strong><span class="text-caption text-muted">Correo + PDF + pase Wallet</span></div>
           </ng-template>
         </zc-carousel>

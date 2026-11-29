@@ -25,7 +25,7 @@ for (const d of [`${IOS}/Generated`, `${IOS}/Resources`, KT, `${AND}/res`]) rmSy
 
 // ---------- Nombres ----------
 const camel = (path) => {
-  const s = path.replace(/^(color|breakpoint|opacity|scale|spacing|space|radius|shape|size|duration|easing|shadow|font\.size|font\.lineHeight|font\.weight)\./, '')
+  const s = path.replace(/^(color|breakpoint|opacity|scale|aspect|spacing|space|radius|shape|size|duration|easing|shadow|font\.size|font\.lineHeight|font\.weight)\./, '')
     .replace(/^2xs$/, 'xxs').split(/[.\-_]/).filter(Boolean)
     .map((w, i) => (i ? w[0].toUpperCase() + w.slice(1) : w)).join('');
   return /^\d/.test(s) ? 'v' + s : s;
@@ -125,6 +125,8 @@ const weights = Object.entries(primitives).filter(([p]) => p.startsWith('font.we
 const SWIFT_WEIGHT = { 100: 'ultraLight', 200: 'thin', 300: 'light', 400: 'regular', 500: 'medium', 600: 'semibold', 700: 'bold', 800: 'heavy', 900: 'black' };
 // Escala del estado pulsado (--scale-*), sin unidad.
 const scales = Object.entries(primitives).filter(([p]) => p.startsWith('scale.')).map(([p, t]) => [camel(p), Number(t.value)]);
+// Proporciones de contenedores de imagen (--aspect-*): ancho / alto, sin unidad.
+const aspects = Object.entries(primitives).filter(([p]) => p.startsWith('aspect.')).map(([p, t]) => [camel(p), Number(t.value)]);
 // Opacidades de estado (--opacity-*), sin unidad.
 const opacity = Object.entries(primitives).filter(([p]) => p.startsWith('opacity.')).map(([p, t]) => [camel(p), Number(t.value)]);
 // Espaciado semántico (--space-*, --margin-*, --content-*): valores de móvil; los alias a la escala se resuelven aquí.
@@ -178,6 +180,7 @@ swift += swiftEnum('ZCRadius', radii, 'Radios de esquina en puntos.');
 swift += swiftEnum('ZCSpacing', spacing, 'Espaciado semántico en puntos: qué separación va entre qué elementos (campos, bloques, secciones, tarjetas) y los márgenes de página. Valores de teléfono.');
 swift += `/// Opacidades de estado: \`disabled\` es el único valor de un control deshabilitado en todo el sistema.\npublic enum ZCOpacity {\n${opacity.map(([k, v]) => `    public static let ${k}: Double = ${num(v)}`).join('\n')}\n}\n\n`;
 swift += `/// Escala de un control pulsado (igual en las tres plataformas).\npublic enum ZCScale {\n${scales.map(([k, v]) => `    public static let ${k}: Double = ${num(v)}`).join('\n')}\n}\n\n`;
+swift += `/// Proporciones (ancho / alto) de los contenedores de imagen: \`media\` es la foto por defecto de tarjetas y productos.\npublic enum ZCAspect {\n${aspects.map(([k, v]) => `    public static let ${k}: CGFloat = ${num(v)}`).join('\n')}\n}\n\n`;
 swift += `/// Pesos de letra del sistema: usa estos nombres, no un peso suelto.\npublic enum ZCWeight {\n${weights.map(([k, v]) => `    public static let ${k}: Font.Weight = .${SWIFT_WEIGHT[v]}`).join('\n')}\n}\n\n`;
 swift += swiftEnum('ZCBreakpoint', breakpoints, 'Puntos de quiebre en puntos: sm, md, lg y xl son los de la web; phone y wide son los umbrales propios de iOS.');
 swift += swiftEnum('ZCSize', sizes, 'Medidas de componentes en puntos. Toque mínimo en iOS: 44 pt.');
@@ -210,6 +213,7 @@ kt += ktObj('ZcRadius', radii, 'Radios de esquina en dp.');
 kt += ktObj('ZcSpacing', spacing, 'Espaciado semántico en dp: qué separación va entre qué elementos (campos, bloques, secciones, tarjetas) y los márgenes de página. Valores de teléfono.');
 kt += `/** Opacidades de estado: \`disabled\` es el único valor de un control deshabilitado en todo el sistema. */\nobject ZcOpacity {\n${opacity.map(([k, v]) => `    const val ${k} = ${num(v)}f`).join('\n')}\n}\n\n`;
 kt += `/** Escala de un control pulsado (igual en las tres plataformas). */\nobject ZcScale {\n${scales.map(([k, v]) => `    const val ${k} = ${num(v)}f`).join('\n')}\n}\n\n`;
+kt += `/** Proporciones (ancho / alto) de los contenedores de imagen: \`media\` es la foto por defecto de tarjetas y productos. */\nobject ZcAspect {\n${aspects.map(([k, v]) => `    const val ${k} = ${num(v)}f`).join('\n')}\n}\n\n`;
 kt += `/** Pesos de letra del sistema: usa estos nombres, no un peso suelto. */\nobject ZcWeight {\n${weights.map(([k, v]) => `    val ${k} = FontWeight(${v})`).join('\n')}\n}\n\n`;
 kt += ktObj('ZcBreakpoint', breakpoints, 'Puntos de quiebre en dp: sm, md, lg y xl son los de la web; phone y wide son los umbrales propios de Android.');
 kt += ktObj('ZcSize', sizes, 'Medidas de componentes en dp. Toque mínimo en Android: 48 dp.');

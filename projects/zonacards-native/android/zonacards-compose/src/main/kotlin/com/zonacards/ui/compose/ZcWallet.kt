@@ -42,6 +42,7 @@ import com.google.zxing.MultiFormatWriter
 import com.google.zxing.common.BitMatrix
 import com.zonacards.ui.tokens.R
 import com.zonacards.ui.tokens.ZcWeight
+import com.zonacards.ui.tokens.ZcAspect
 import com.zonacards.ui.tokens.ZcRadius
 import com.zonacards.ui.tokens.ZcType
 import com.zonacards.ui.tokens.domain.ZcDateStyle
@@ -108,7 +109,7 @@ fun ZcWalletPass(pass: ZcLoyaltyPass, modifier: Modifier = Modifier, os: ZcWalle
                     ZcText(pass.tier, style = ZcType.body, weight = ZcWeight.semibold, color = pass.fg)
                 }
             }
-            if (pass.art != null) Image(pass.art, null, contentScale = ContentScale.Crop, modifier = Modifier.bleed(14.dp).aspectRatio(3f))
+            if (pass.art != null) Image(pass.art, null, contentScale = ContentScale.Crop, modifier = Modifier.bleed(14.dp).aspectRatio(ZcAspect.banner))
             Column {
                 ZcText(ctx.getString(R.string.zc_mol_wallet_puntos), style = labelStyle, weight = ZcWeight.semibold, color = pass.label)
                 ZcText(pts, style = TextStyle(fontSize = 30.sp, lineHeight = 33.sp).merge(Tabular), weight = ZcWeight.semibold, color = pass.fg)
@@ -129,7 +130,7 @@ fun ZcWalletPass(pass: ZcLoyaltyPass, modifier: Modifier = Modifier, os: ZcWalle
                 Column { ZcText(ctx.getString(R.string.zc_mol_wallet_nivel_g), style = ZcTextTw.xs, color = pass.fg.copy(alpha = 0.8f)); ZcText(pass.tier, weight = ZcWeight.semibold, color = pass.fg) }
             }
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { ZcCodeImage(pass.code, ZcBarcode.QR) }
-            if (pass.art != null) Image(pass.art, null, contentScale = ContentScale.Crop, modifier = Modifier.bleed(16.dp).aspectRatio(3f))
+            if (pass.art != null) Image(pass.art, null, contentScale = ContentScale.Crop, modifier = Modifier.bleed(16.dp).aspectRatio(ZcAspect.banner))
         }
     }
 }

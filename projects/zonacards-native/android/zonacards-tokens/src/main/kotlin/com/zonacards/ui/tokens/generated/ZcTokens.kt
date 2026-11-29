@@ -2203,6 +2203,15 @@ object ZcScale {
     const val pressed = 0.97f
 }
 
+/** Proporciones (ancho / alto) de los contenedores de imagen: `media` es la foto por defecto de tarjetas y productos. */
+object ZcAspect {
+    const val square = 1f
+    const val photo = 1.3333f
+    const val media = 1.6f
+    const val wide = 1.7778f
+    const val banner = 3f
+}
+
 /** Pesos de letra del sistema: usa estos nombres, no un peso suelto. */
 object ZcWeight {
     val light = FontWeight(300)

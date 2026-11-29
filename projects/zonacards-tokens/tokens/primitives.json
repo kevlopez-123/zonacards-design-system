@@ -1248,6 +1248,33 @@
       "$description": "Escala de un control mientras se pulsa: 0,97."
     }
   },
+  "aspect": {
+    "square": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Proporción 1:1 de un contenedor de imagen (avatares, muestras)."
+    },
+    "photo": {
+      "$type": "number",
+      "$value": 1.3333,
+      "$description": "Proporción 4:3 (galerías, miniaturas y vistas previas)."
+    },
+    "media": {
+      "$type": "number",
+      "$value": 1.6,
+      "$description": "Proporción 16:10, la foto por defecto de tarjetas y productos."
+    },
+    "wide": {
+      "$type": "number",
+      "$value": 1.7778,
+      "$description": "Proporción 16:9 (video, portadas y piezas apaisadas)."
+    },
+    "banner": {
+      "$type": "number",
+      "$value": 3,
+      "$description": "Proporción 3:1 (franjas de pases y cabeceras)."
+    }
+  },
   "radius": {
     "xs": {
       "$type": "dimension",

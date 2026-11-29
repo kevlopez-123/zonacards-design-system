@@ -44,7 +44,7 @@ const fakeUpload: ZcUploader = (_f, src, progress) => new Promise(res => {
         <li [zcSortableItem]="im" class="group relative grid min-w-0 overflow-hidden rounded-md border bg-surface transition-[border-color,box-shadow] duration-(--dur) hover:shadow-1"
           [class]="im.state === 'err' ? 'border-danger-bd' : 'border-border hover:border-border-strong'">
           @if (im.state === 'err') {
-            <div class="grid aspect-[4/3] place-items-center gap-1 bg-danger-bg p-2 text-center text-caption text-danger" role="alert">
+            <div class="grid aspect-(--aspect-photo) place-items-center gap-1 bg-danger-bg p-2 text-center text-caption text-danger" role="alert">
               <zc-icon name="s:danger-circle" [size]="24" /><span>{{ errorText(im) }}</span>
             </div>
             <div class="grid min-w-0 gap-1.5 px-2.5 py-2">
@@ -61,7 +61,7 @@ const fakeUpload: ZcUploader = (_f, src, progress) => new Promise(res => {
             </div>
             <button type="button" zcSortableHandle [item]="im" [label]="t('mol.orden.reordenar', { label: im.alt || im.name })"
               class="absolute top-1.5 left-1.5 z-(--z-sticky) grid size-8 place-items-center rounded-sm bg-surface text-fg opacity-0 shadow-1 group-hover:opacity-100 group-focus-within:opacity-100 aria-pressed:opacity-100 max-md:opacity-100"><zc-icon name="l:grip-vertical" [size]="16" /></button>
-            <div class="relative grid aspect-[4/3] place-items-center overflow-hidden bg-surface-2">
+            <div class="relative grid aspect-(--aspect-photo) place-items-center overflow-hidden bg-surface-2">
               @if (im.src) { <img class="block size-full object-cover" [class.opacity-50]="im.state === 'up'" [src]="im.src" [alt]="im.alt" /> }
               @if (im.state === 'up') { <zc-progress class="absolute inset-x-2.5 bottom-2.5" [label]="t('mol.galeria.subiendo', { name: im.name })" [showLabel]="false" [value]="im.progress ?? 0" /> }
             </div>

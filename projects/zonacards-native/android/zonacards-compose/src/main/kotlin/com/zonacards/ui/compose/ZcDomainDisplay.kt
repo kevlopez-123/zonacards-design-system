@@ -64,6 +64,7 @@ import androidx.compose.ui.unit.sp
 import com.zonacards.ui.tokens.R
 import com.zonacards.ui.tokens.ZcWeight
 import com.zonacards.ui.tokens.ZcDomainData
+import com.zonacards.ui.tokens.ZcAspect
 import com.zonacards.ui.tokens.ZcIcons
 import com.zonacards.ui.tokens.ZcRadius
 import com.zonacards.ui.tokens.ZcSize
@@ -105,7 +106,7 @@ fun ZcCard(
             .clip(shape).background(c.surface).border(1.dp, if (pressed) c.borderStrong else c.border, shape)
             .then(if (onClick != null) Modifier.clickable(source, null, role = Role.Button, onClick = onClick) else Modifier),
     ) {
-        if (media != null) Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f)) { media() }
+        if (media != null) Box(Modifier.fillMaxWidth().aspectRatio(ZcAspect.media)) { media() }
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
                 if (icon != null) Box(Modifier.size(36.dp).clip(RoundedCornerShape(ZcRadius.ms)).background(c.surface2), contentAlignment = Alignment.Center) { ZcIcon(icon, null) }
@@ -328,7 +329,7 @@ fun ZcProductCard(
     val ctx = LocalContext.current
     val shape = RoundedCornerShape(ZonacardsTheme.shape.card)
     Column(modifier.clip(shape).background(c.surface).border(1.dp, c.border, shape)) {
-        Box(Modifier.fillMaxWidth().aspectRatio(16f / 10f).background(c.surface2)) {
+        Box(Modifier.fillMaxWidth().aspectRatio(ZcAspect.media).background(c.surface2)) {
             if (image != null) Image(image, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             if (isNew) Box(
                 Modifier.padding(top = 10.dp).clip(RoundedCornerShape(topEnd = 50.dp, bottomEnd = 50.dp)).background(c.brandAccent).padding(start = 12.dp, end = 10.dp, top = 4.dp, bottom = 4.dp),

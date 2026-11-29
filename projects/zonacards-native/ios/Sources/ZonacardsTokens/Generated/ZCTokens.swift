@@ -2202,6 +2202,15 @@ public enum ZCScale {
     public static let pressed: Double = 0.97
 }
 
+/// Proporciones (ancho / alto) de los contenedores de imagen: `media` es la foto por defecto de tarjetas y productos.
+public enum ZCAspect {
+    public static let square: CGFloat = 1
+    public static let photo: CGFloat = 1.3333
+    public static let media: CGFloat = 1.6
+    public static let wide: CGFloat = 1.7778
+    public static let banner: CGFloat = 3
+}
+
 /// Pesos de letra del sistema: usa estos nombres, no un peso suelto.
 public enum ZCWeight {
     public static let light: Font.Weight = .light

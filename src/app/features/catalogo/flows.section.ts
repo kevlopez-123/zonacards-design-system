@@ -45,7 +45,7 @@ interface Tile { id: string; name: string; icon: IconName; from: string; to: str
                 <li [zcSortableItem]="x" class="group relative min-w-0 overflow-hidden rounded-card border border-border bg-surface transition-[border-color,box-shadow] duration-(--dur) hover:border-border-strong hover:shadow-1">
                   <button type="button" zcSortableHandle [item]="x" [label]="t('mol.orden.reordenar', { label: x.name })"
                     class="absolute top-1.5 left-1.5 z-[1] grid size-8 place-items-center rounded-sm bg-surface text-fg opacity-0 shadow-1 group-hover:opacity-100 group-focus-within:opacity-100 aria-pressed:opacity-100 max-md:opacity-100"><zc-icon name="l:grip-vertical" [size]="16" /></button>
-                  <div class="grid aspect-[4/3] place-items-center text-(--on-secondary)" [style.background]="'linear-gradient(135deg, var(' + x.from + '), var(' + x.to + '))'" aria-hidden="true"><zc-icon [name]="x.icon" [size]="32" /></div>
+                  <div class="grid aspect-(--aspect-photo) place-items-center text-(--on-secondary)" [style.background]="'linear-gradient(135deg, var(' + x.from + '), var(' + x.to + '))'" aria-hidden="true"><zc-icon [name]="x.icon" [size]="32" /></div>
                   <div class="flex items-center gap-1 px-2 py-1.5 text-caption"><span class="text-muted num" aria-hidden="true">{{ i + 1 }}</span>{{ x.name }}</div>
                 </li>
               }

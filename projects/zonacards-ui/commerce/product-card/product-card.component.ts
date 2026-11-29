@@ -19,7 +19,7 @@ import { injectTranslate } from '@zonacards/ui/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'grid min-w-0 grid-rows-[auto_1fr_auto] overflow-hidden rounded-card border border-border bg-surface transition-[border-color,box-shadow] duration-(--dur) hover:border-border-strong hover:shadow-1' },
   template: `
-    <div class="relative aspect-[16/10]">
+    <div class="relative aspect-(--aspect-media)">
       @if (image()) { <img class="size-full object-cover" [src]="image()" alt="" /> } @else { <zc-art [category]="category()" /> }
       @if (isNew()) { <span class="absolute top-2.5 left-0 z-(--z-sticky) rounded-r-full bg-(--brand-accent) py-1 pr-2.5 pl-3 text-caption font-semibold text-(--on-brand-accent)">{{ t('mol.producto.nueva') }}</span> }
       <button type="button" class="absolute top-2 right-2 z-(--z-sticky) grid size-10 cursor-pointer place-items-center rounded-full bg-(--media-control-bg) text-(--media-control-fg) aria-pressed:text-danger"

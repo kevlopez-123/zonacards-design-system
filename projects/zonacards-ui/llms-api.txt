@@ -424,7 +424,7 @@ Contenido de cada diapositiva: <ng-template zcSlide let-item let-i="index">…</
 ```html
 <zc-carousel label="Plantillas" [items]="templates" [itemLabel]="tplName">
   <ng-template zcSlide let-p>
-  <div class="aspect-video"><zc-art [category]="p[1]" /></div>
+  <div class="aspect-(--aspect-wide)"><zc-art [category]="p[1]" /></div>
   <div class="grid gap-0.5 px-4 py-3"><strong>{{ p[0] }}</strong><span class="text-caption text-muted">Correo + PDF + pase Wallet</span></div>
   </ng-template>
   </zc-carousel>

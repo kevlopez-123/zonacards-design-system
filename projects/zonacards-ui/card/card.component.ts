@@ -4,7 +4,7 @@ import { IconComponent } from '@zonacards/ui/icon';
 import { IconName } from '@zonacards/ui/icon';
 
 /** Slots de <zc-card>: imagen arriba a sangre, inicio del encabezado (avatar), extremo del encabezado (menú o estado) y pie. */
-@Directive({ selector: '[zcCardMedia]', host: { class: '-mx-5 -mt-5 block aspect-video overflow-hidden rounded-t-card max-md:-mx-4 max-md:-mt-4' } })
+@Directive({ selector: '[zcCardMedia]', host: { class: '-mx-5 -mt-5 block aspect-(--aspect-media) overflow-hidden rounded-t-card max-md:-mx-4 max-md:-mt-4' } })
 export class CardMediaDirective {}
 @Directive({ selector: '[zcCardLead]' })
 export class CardLeadDirective {}

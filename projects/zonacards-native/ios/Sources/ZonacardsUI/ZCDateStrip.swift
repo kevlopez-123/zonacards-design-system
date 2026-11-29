@@ -72,8 +72,8 @@ public struct ZCDateStrip: View {
             ZCIconButton(.sAltArrowRight, label: ZCString.text("ui.diasSiguientes"), small: true) { shift(1) }.disabled(!canNext)
         }
         .padding(8)
-        .background(c.surface, in: RoundedRectangle(cornerRadius: ZCRadius.card, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: ZCRadius.card, style: .continuous).strokeBorder(c.border, lineWidth: 1))
+        .background(c.surface, in: RoundedRectangle(cornerRadius: theme.shape.card, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: theme.shape.card, style: .continuous).strokeBorder(c.border, lineWidth: 1))
         .onChange(of: value.wrappedValue) { _, v in
             if let v, !visible.contains(v) { start = clampStart(v) }
         }

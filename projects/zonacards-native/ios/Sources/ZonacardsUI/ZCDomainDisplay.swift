@@ -39,7 +39,7 @@ public struct ZCCard<Media: View, Lead: View, Aside: View, Footer: View, Inner: 
         let c = theme.colors
         return VStack(spacing: 0) {
             if Media.self != EmptyView.self {
-                media.frame(maxWidth: .infinity).aspectRatio(16.0 / 9.0, contentMode: .fit).clipped()
+                media.frame(maxWidth: .infinity).aspectRatio(ZCAspect.media, contentMode: .fit).clipped()
             }
             VStack(alignment: .leading, spacing: ZCSpace.v4) {
                 HStack(alignment: .top, spacing: ZCSpace.v3) {
@@ -407,7 +407,7 @@ public struct ZCProductCard: View {
                 }
             }
             .frame(maxWidth: .infinity)
-            .aspectRatio(16.0 / 10.0, contentMode: .fit)
+            .aspectRatio(ZCAspect.media, contentMode: .fit)
             .clipped()
             VStack(alignment: .leading, spacing: ZCSpace.v1) {
                 Text(name).font(.zc(ZCType.body, theme: theme).weight(ZCWeight.semibold)).foregroundStyle(c.text)

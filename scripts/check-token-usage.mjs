@@ -46,6 +46,7 @@ const RULES = [
   { id: 'sombra-tailwind', files: WEB, re: /(?<![\w-])shadow-(?:sm|md|lg|xl|2xl)(?![\w-])/g, use: 'shadow-1 (en el flujo) o shadow-2 (flotante)' },
   { id: 'forma-tarjeta', files: WEB, line: l => /(?<![\w-])rounded-md(?![\w-])/.test(l) && /border-border/.test(l) && /(?<![\w-])bg-surface(?![\w-])/.test(l), re: /(?<![\w-])rounded-md(?![\w-])/g, use: '<zc-card>, o rounded-card (la forma de una tarjeta cambia con la marca); con p-(--space-card-inset) y gap-(--space-card)' },
   { id: 'forma-hoja', files: WEB, line: l => /(?<![\w-])rounded-(?:lg|xl|2xl)(?![\w-])/.test(l) && /(?<![\w-])shadow-2(?![\w-])/.test(l) && /(?<![\w-])bg-surface(?![\w-])/.test(l), re: /(?<![\w-])rounded-(?:lg|xl|2xl)(?![\w-])/g, use: 'rounded-sheet (la forma de una hoja flotante cambia con la marca)' },
+  { id: 'aspecto-suelto', files: WEB, re: /(?<![\w-])aspect-(?:video(?![\w-])|\[[^\]]+\])/g, use: 'aspect-(--aspect-media), aspect-(--aspect-wide), aspect-(--aspect-photo) o aspect-(--aspect-banner) (un cuadrado: aspect-square): la proporción de un contenedor de imagen es del sistema' },
   { id: 'color-paleta', files: WEB, re: /(?<![\w-])(?:bg|text|border|ring|fill|stroke|from|to|via|outline|divide|decoration|accent)-(?:red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|neutral|stone)-\d{2,3}(?![\w-])/g, use: 'un token (bg-surface, text-muted, text-danger…)' },
   { id: 'color-hex', files: WEB, re: /(?<![\w-])(?:bg|text|border|ring|fill|stroke|from|to|via|outline|decoration|accent)-\[#[0-9a-fA-F]{3,8}\]/g, use: 'un token de tokens.css (nunca un hexadecimal en el componente)' },
   // ── Android ──
@@ -53,12 +54,14 @@ const RULES = [
   { id: 'kt-deshabilitado', files: KOTLIN, re: /\.alpha\(if \([^)]*(?:enabled|Enabled)[^)]*\) 1f else 0\.\d+f\)/g, use: 'ZcOpacity.disabled' },
   { id: 'kt-icono', files: KOTLIN, line: l => /ZcIcon\(/.test(l), re: /\bsize = (?:16|20|24|32)\.dp/g, use: 'ZcSize.iconSm, iconMd, iconLg o iconXl' },
   { id: 'kt-ancho', files: KOTLIN, re: /zcScreenWidth\(\)\s*[<>]=?\s*\d+\.dp/g, use: 'ZcBreakpoint.sm, md, lg, xl, phone o wide' },
+  { id: 'kt-aspecto', files: KOTLIN, re: /aspectRatio\(\s*\d[\d.]*f?(?:\s*\/\s*\d[\d.]*f?)?\s*\)/g, use: 'ZcAspect.media, wide, photo, banner o square' },
   { id: 'kt-color', files: KOTLIN, re: /\bColor\(0x[0-9A-Fa-f]{6,8}\)/g, use: 'un color del tema (ZonacardsTheme.colors.*)' },
   // ── iOS ──
   { id: 'swift-peso', files: SWIFT, re: /\.(?:fontWeight|weight)\(\.(?:light|regular|medium|semibold|bold|heavy|black)\)/g, use: 'ZCWeight.medium, ZCWeight.semibold o ZCWeight.bold' },
   { id: 'swift-deshabilitado', files: SWIFT, re: /\.opacity\([^)]*nabled[^)]*\? 1 : 0\.\d+\)/g, use: 'ZCOpacity.disabled' },
   { id: 'swift-icono', files: SWIFT, line: l => /ZCIcon\(/.test(l), re: /\bsize: (?:16|20|24|32)\b(?!\.)/g, use: 'ZCSize.iconSm, iconMd, iconLg o iconXl' },
   { id: 'swift-ancho', files: SWIFT, re: /UIScreen\.main\.bounds\.width\s*[<>]=?\s*\d+/g, use: 'ZCBreakpoint.sm, md, lg, xl, phone o wide' },
+  { id: 'swift-aspecto', files: SWIFT, re: /aspectRatio\(\s*\d[\d.]*(?:\s*\/\s*\d[\d.]*)?\s*,/g, use: 'ZCAspect.media, wide, photo, banner o square' },
   { id: 'swift-color', files: SWIFT, re: /\b(?:Color|UIColor)\((?:hex:|red:)/g, use: 'un color del tema (theme.colors.*)' },
 ];
 /**
@@ -77,17 +80,20 @@ const SAMPLES = {
   'sombra-tailwind': { bad: ['shadow-md', 'shadow-lg', 'hover:shadow-sm'], good: ['shadow-1', 'shadow-2', 'shadow-xs', 'shadow-[1px_0_0_var(--border)]'] },
   'forma-tarjeta': { bad: ['class="rounded-md border border-border bg-surface p-4"'], good: ['class="rounded-card border border-border bg-surface"', 'class="rounded-md bg-surface-2"', 'class="rounded-md border border-border"'] },
   'forma-hoja': { bad: ['class="rounded-lg border border-border bg-surface shadow-2"'], good: ['class="rounded-sheet border border-border bg-surface shadow-2"', 'class="rounded-lg bg-secondary"'] },
+  'aspecto-suelto': { bad: ['aspect-video', 'class="aspect-[16/10] overflow-hidden"', 'md:aspect-[4/3]'], good: ['aspect-(--aspect-media)', 'aspect-square', 'aspect-videoconf'] },
   'color-paleta': { bad: ['bg-red-500', 'text-gray-700', 'border-blue-200'], good: ['bg-danger', 'text-muted', 'bg-redundant'] },
   'color-hex': { bad: ['bg-[#fff]', 'text-[#0f766e]'], good: ['bg-(--primary)', 'bg-[color-mix(in_srgb,var(--primary)_20%,transparent)]'] },
   'kt-peso': { bad: ['FontWeight.SemiBold', 'fontWeight = FontWeight.Medium'], good: ['ZcWeight.semibold', 'FontWeight(600)'] },
   'kt-deshabilitado': { bad: ['.alpha(if (enabled) 1f else 0.45f)', '.alpha(if (item.enabled) 1f else 0.5f)'], good: ['.alpha(if (enabled) 1f else ZcOpacity.disabled)', '.alpha(if (i == current) 1f else 0.4f)'] },
   'kt-icono': { bad: ['ZcIcon(ZcIcons.sStar, contentDescription = null, size = 16.dp)'], good: ['ZcIcon(ZcIcons.sStar, contentDescription = null, size = ZcSize.iconSm)', 'Box(Modifier.size(size = 16.dp))'] },
   'kt-ancho': { bad: ['zcScreenWidth() >= 768.dp', 'zcScreenWidth() < 1024.dp'], good: ['zcScreenWidth() >= ZcBreakpoint.md'] },
+  'kt-aspecto': { bad: ['Modifier.aspectRatio(16f / 10f)', '.aspectRatio(3f)', 'aspectRatio(1.6f)'], good: ['Modifier.aspectRatio(ZcAspect.media)', '.aspectRatio(ratio)'] },
   'kt-color': { bad: ['Color(0xFF111827)', 'Color(0x24808080)'], good: ['ZonacardsTheme.colors.text', 'Color.Transparent'] },
   'swift-peso': { bad: ['.weight(.semibold)', '.fontWeight(.medium)'], good: ['.weight(ZCWeight.semibold)', '.fontWeight(ZCWeight.medium)'] },
   'swift-deshabilitado': { bad: ['.opacity(isEnabled ? 1 : 0.45)', '.opacity(item.enabled ? 1 : 0.55)'], good: ['.opacity(isEnabled ? 1 : ZCOpacity.disabled)', '.opacity(i == current ? 1 : 0.4)'] },
   'swift-icono': { bad: ['ZCIcon(.sStar, size: 16)'], good: ['ZCIcon(.sStar, size: ZCSize.iconSm)', 'ZCText("x", size: 16)'] },
   'swift-ancho': { bad: ['UIScreen.main.bounds.width >= 640', 'UIScreen.main.bounds.width < 900'], good: ['UIScreen.main.bounds.width >= ZCBreakpoint.sm'] },
+  'swift-aspecto': { bad: ['.aspectRatio(16.0 / 10.0, contentMode: .fit)', '.aspectRatio(3, contentMode: .fit)'], good: ['.aspectRatio(ZCAspect.media, contentMode: .fit)', '.aspectRatio(ratio, contentMode: .fill)'] },
   'swift-color': { bad: ['Color(red: 0.1, green: 0.2, blue: 0.3)', 'Color(hex: "#fff")'], good: ['theme.colors.text', 'Color.clear'] },
 };
 if (args.includes('--self-test')) {

@@ -189,7 +189,7 @@ interface Dest { name: string; wa: boolean; phone: PhoneValue; mail: boolean; em
         <div class="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 xl:grid-cols-4">
           @for (p of products; track p.brand; let i = $index) {
             <zc-card [title]="'Tarjeta Regalo ' + p.brand" [subtitle]="'Valor: ' + money(p.price)">
-              <div zcCardMedia class="relative aspect-[16/10]"><zc-art [category]="p.cat" /><zc-brand-logo [name]="p.brand" /></div>
+              <div zcCardMedia class="relative aspect-(--aspect-media)"><zc-art [category]="p.cat" /><zc-brand-logo [name]="p.brand" /></div>
               <zc-description-list layout="rows" [items]="[{ term: 'Lote', value: '#GC-13202500' + (i + 1) }, { term: 'Stock', value: '500 unidades' }]" />
               <div><zc-badge [tone]="i === 1 ? 'danger' : 'warning'" icon="s:danger-triangle">Vencen en {{ i === 1 ? 7 : 30 }} días</zc-badge></div>
               <div zcCardFooter>

@@ -31,6 +31,7 @@ function cssName(p: string[]): string {
   if (g === 'radius') return 'r-' + a;
   if (g === 'space') return 's' + a;
   if (g === 'shadow') return 'shadow-' + a;
+  if (g === 'aspect' || g === 'opacity' || g === 'scale') return g + '-' + a;
   return a;
 }
 
@@ -61,7 +62,8 @@ function cssName(p: string[]): string {
         <tbody>
           @for (r of rows(); track r.path) {
             <tr class="border-t border-border">
-              <td class="px-3 py-2">@if (r.type === 'color') { <span class="block size-7 rounded-xs border border-border" [style.background]="'var(' + r.cssVar + ')'" aria-hidden="true"></span> }</td>
+              <td class="px-3 py-2">@if (r.type === 'color') { <span class="block size-7 rounded-xs border border-border" [style.background]="'var(' + r.cssVar + ')'" aria-hidden="true"></span> }
+                @else if (r.path.startsWith('aspect.')) { <span class="block w-10 rounded-xs border border-border bg-surface-2" [style.aspect-ratio]="r.value" aria-hidden="true"></span> }</td>
               <td class="px-3 py-2"><span class="inline-flex items-center gap-1"><code class="font-mono">{{ r.cssVar }}</code><zc-copy-button [value]="'var(' + r.cssVar + ')'" [label]="'Copiar var(' + r.cssVar + ')'" /></span></td>
               <td class="px-3 py-2 font-mono text-caption text-muted">{{ r.path }}</td>
               <td class="px-3 py-2 text-caption text-muted">{{ r.type }}</td>

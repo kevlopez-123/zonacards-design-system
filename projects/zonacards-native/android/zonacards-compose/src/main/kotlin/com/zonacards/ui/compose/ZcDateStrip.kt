@@ -82,7 +82,7 @@ fun ZcDateStrip(
         val next = ZcDates.addDays(first, dir * n)
         start = if (dir < 0 && min != null && next < min) min else next
     }
-    val shape = RoundedCornerShape(ZcRadius.card)
+    val shape = RoundedCornerShape(ZonacardsTheme.shape.card)
     Row(
         modifier.fillMaxWidth().clip(shape).background(c.surface).border(1.dp, c.border, shape).padding(8.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),

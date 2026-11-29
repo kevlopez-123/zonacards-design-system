@@ -131,7 +131,7 @@ interface Tpl { name: string; desc: string; component: string; rows: Block[][] }
         <div class="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 xl:grid-cols-4">
           @for (l of layouts; track l.name) {
             <figure class="m-0 grid min-w-0 content-start gap-2">
-              <div class="grid aspect-[4/3] min-w-0 gap-[5px] overflow-hidden rounded-md border border-border bg-bg p-2" [style]="l.box" aria-hidden="true">
+              <div class="grid aspect-(--aspect-photo) min-w-0 gap-[5px] overflow-hidden rounded-md border border-border bg-bg p-2" [style]="l.box" aria-hidden="true">
                 <ng-container *ngTemplateOutlet="cellsTpl; context: { $implicit: l.cells }" />
               </div>
               <figcaption class="grid gap-0.5"><strong class="text-body">{{ l.name }}</strong><span class="text-caption text-muted">{{ l.desc }}</span></figcaption>

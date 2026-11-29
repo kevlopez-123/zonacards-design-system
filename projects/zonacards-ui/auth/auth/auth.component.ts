@@ -42,7 +42,7 @@ const RESEND_S = 30;
       <!-- Logo de la marca ([zcAuthLogo], ej. zc-brand-logo); sin él no se dibuja ninguno (antes una "Z" genérica). --><div class="empty:hidden"><ng-content select="[zcAuthLogo]" /></div>
       <strong class="max-w-[18ch] text-display-sm leading-8.5">{{ t('auth.lado.' + variant() + '.titulo') }}</strong>
       <p class="max-w-[36ch] opacity-85">{{ t('auth.lado.' + variant() + '.texto') }}</p>
-      <div class="mt-auto grid aspect-[16/10] place-items-center rounded-md bg-[linear-gradient(135deg,color-mix(in_srgb,var(--info-fg)_55%,var(--secondary)),var(--info-fg))] text-on-secondary"><zc-icon name="s:flag" [size]="32" /></div>
+      <div class="mt-auto grid aspect-(--aspect-media) place-items-center rounded-md bg-[linear-gradient(135deg,color-mix(in_srgb,var(--info-fg)_55%,var(--secondary)),var(--info-fg))] text-on-secondary"><zc-icon name="s:flag" [size]="32" /></div>
     </aside>
     <div class="grid content-center justify-items-center gap-6 px-5 py-8">
       <div class="grid w-full max-w-[400px] grid-cols-[minmax(0,1fr)] gap-6">

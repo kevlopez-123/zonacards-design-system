@@ -206,7 +206,7 @@ public struct ZCWalletPass: View {
                             Text(pass.tier).font(.zc(ZCType.body, theme: theme).weight(ZCWeight.semibold)).foregroundStyle(pass.fg)
                         }
                     }
-                    if let art = pass.art { art.resizable().scaledToFill().frame(maxWidth: .infinity).aspectRatio(3, contentMode: .fit).clipped().padding(.horizontal, -14) }
+                    if let art = pass.art { art.resizable().scaledToFill().frame(maxWidth: .infinity).aspectRatio(ZCAspect.banner, contentMode: .fit).clipped().padding(.horizontal, -14) }
                     VStack(alignment: .leading, spacing: 0) {
                         tag(ZCString.text("mol.wallet.puntos"))
                         Text(pts).font(.zc(ZCTypeStyle(size: 30, lineHeight: 33, relativeTo: .largeTitle), theme: theme).weight(ZCWeight.semibold).zcTabular()).foregroundStyle(pass.fg)
@@ -234,7 +234,7 @@ public struct ZCWalletPass: View {
                         VStack(alignment: .leading, spacing: 0) { Text(ZCString.text("mol.wallet.nivelG")).font(.zc(ZCTypeStyle(size: 12, lineHeight: 16, relativeTo: .caption), theme: theme)).foregroundStyle(pass.fg.opacity(0.8)); Text(pass.tier).font(.zc(ZCType.body, theme: theme).weight(ZCWeight.semibold)).foregroundStyle(pass.fg) }
                     }
                     ZCCodeImage(pass.code, format: .qr).frame(maxWidth: .infinity)
-                    if let art = pass.art { art.resizable().scaledToFill().frame(maxWidth: .infinity).aspectRatio(3, contentMode: .fit).clipped().padding(.horizontal, -16) }
+                    if let art = pass.art { art.resizable().scaledToFill().frame(maxWidth: .infinity).aspectRatio(ZCAspect.banner, contentMode: .fit).clipped().padding(.horizontal, -16) }
                 }
                 .padding(ZCSpace.v4)
                 .background(pass.bg, in: RoundedRectangle(cornerRadius: ZCRadius.lg, style: .continuous))

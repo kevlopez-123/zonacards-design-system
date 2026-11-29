@@ -64,6 +64,11 @@
   "icon-*": "Tamaño de ícono: sm 16, md 20, lg 24, xl 32.",
   "opacity-disabled": "Opacidad de todo control deshabilitado: 0,45.",
   "scale-pressed": "Escala de un control mientras se pulsa: 0,97.",
+  "aspect-square": "Proporción 1:1 de un contenedor de imagen (avatares, muestras).",
+  "aspect-photo": "Proporción 4:3 (galerías, miniaturas y vistas previas).",
+  "aspect-media": "Proporción 16:10, la foto por defecto de tarjetas y productos.",
+  "aspect-wide": "Proporción 16:9 (video, portadas y piezas apaisadas).",
+  "aspect-banner": "Proporción 3:1 (franjas de pases y cabeceras).",
 
   "r-*": "Radio de la escala suelta (xs a full). Los componentes usan los radios por rol (shape-*).",
   "shape-control": "Radio de campos y selects; cada marca lo cambia.",

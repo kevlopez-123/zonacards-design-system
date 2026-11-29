@@ -44,7 +44,7 @@ export interface ZcWalletPass {
           <span class="flex min-w-0 items-center gap-2 font-semibold"><span class="grid size-7 shrink-0 place-items-center rounded-sm text-caption font-bold" [style.background]="p.fg" [style.color]="p.bg">{{ p.program.charAt(0) }}</span><span class="truncate">{{ p.program }}</span></span>
           <span class="grid text-right"><small class="text-2xs font-semibold tracking-wider" [style.color]="p.label">{{ t('mol.wallet.nivel') }}</small><b class="text-body font-semibold">{{ p.tier }}</b></span>
         </div>
-        <div class="-mx-3.5 aspect-[3/1] overflow-hidden"><zc-art [category]="p.category ?? 'Experiencias'" /></div>
+        <div class="-mx-3.5 aspect-(--aspect-banner) overflow-hidden"><zc-art [category]="p.category ?? 'Experiencias'" /></div>
         <div class="grid"><small class="text-2xs font-semibold tracking-wider" [style.color]="p.label">{{ t('mol.wallet.puntos') }}</small><b class="text-display leading-[1.1] font-semibold num">{{ points() }}</b></div>
         <div class="flex justify-between gap-2">
           <span class="grid min-w-0"><small class="text-2xs font-semibold tracking-wider" [style.color]="p.label">{{ t('mol.wallet.miembro') }}</small><b class="truncate text-body font-semibold">{{ p.member }}</b></span>
@@ -62,7 +62,7 @@ export interface ZcWalletPass {
           <span class="grid"><small class="text-caption opacity-80">{{ t('mol.wallet.nivelG') }}</small><b>{{ p.tier }}</b></span>
         </div>
         <ng-container *ngTemplateOutlet="qr" />
-        <div class="-mx-4 -mb-4 aspect-[3/1] overflow-hidden"><zc-art [category]="p.category ?? 'Experiencias'" /></div>
+        <div class="-mx-4 -mb-4 aspect-(--aspect-banner) overflow-hidden"><zc-art [category]="p.category ?? 'Experiencias'" /></div>
       </div>
     }
     <ng-template #qr>
