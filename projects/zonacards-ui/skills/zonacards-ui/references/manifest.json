@@ -4119,7 +4119,7 @@
        "type": "",
        "required": false,
        "default": "7",
-       "doc": "Cuántos días muestra la tira."
+       "doc": "Máximo de días que muestra la tira; en un contenedor angosto muestra menos (3 como mínimo)."
       },
       {
        "name": "timeZone",

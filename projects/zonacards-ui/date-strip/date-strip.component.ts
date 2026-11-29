@@ -1,4 +1,4 @@
-import { afterRenderEffect, ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, model, signal, untracked } from '@angular/core';
+import { afterRenderEffect, ChangeDetectionStrategy, Component, computed, DestroyRef, ElementRef, inject, input, model, signal, untracked } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { addDays, formatDate, injectLang, IsoDate, isoToDate, todayIso } from '@zonacards/ui/core';
 import { IconComponent } from '@zonacards/ui/icon';
@@ -8,7 +8,7 @@ import { IconComponent } from '@zonacards/ui/icon';
  * Para fechas cercanas (entrega, canje, agenda) donde un mes completo sobra; para fechas lejanas usa zc-date-field.
  * Las flechas de los extremos pasan de a `days` días. Con el teclado: ←/→ mueven el día, Inicio/Fin van a los extremos de la tira,
  * Enter o Espacio eligen. Hoy lleva fondo suave; el día elegido, el color primario. Deshabilita lo que queda fuera de [min, max].
- * En pantallas angostas usa `days` 4 o 5 para conservar zonas táctiles cómodas.
+ * En un contenedor angosto (teléfono) muestra menos días, los que caben con 44 px cada uno, y las flechas pasan de a esa cantidad.
  */
 @Component({
   selector: 'zc-date-strip',
@@ -37,7 +37,7 @@ export class DateStripComponent {
   readonly max = input<IsoDate | null>(null);
   /** Fechas que no se pueden elegir además de las que quedan fuera de [min, max] (feriados, días sin cupo). */
   readonly unavailable = input<((d: IsoDate) => boolean) | null>(null);
-  /** Cuántos días muestra la tira. */
+  /** Máximo de días que muestra la tira; en un contenedor angosto muestra menos (3 como mínimo). */
   readonly days = input(7);
   /** Zona horaria del país de la operación (define qué día es "hoy"). */
   readonly timeZone = input('America/Lima');
@@ -49,16 +49,28 @@ export class DateStripComponent {
   /** Primer día visible. */
   private readonly start = signal<IsoDate | null>(null);
   readonly first = computed(() => this.start() ?? this.clampStart(this.value() ?? this.today()));
-  readonly visible = computed(() => Array.from({ length: Math.max(1, this.days()) }, (_, i) => addDays(this.first(), i)));
+  /** Ancho del componente; con él se calcula cuántos días caben (cada uno necesita 44 px). */
+  private readonly width = signal(0);
+  /** Días visibles: `days` como máximo, menos si no caben (mínimo 3). */
+  readonly count = computed(() => {
+    const max = Math.max(1, this.days()), w = this.width();
+    return w ? Math.max(Math.min(3, max), Math.min(max, Math.floor((w - 104 + 4) / 48))) : max;
+  });
+  readonly visible = computed(() => Array.from({ length: this.count() }, (_, i) => addDays(this.first(), i)));
   readonly focusDay = computed(() => this.focus() ?? (this.value() && this.visible().includes(this.value()!) ? this.value()! : this.visible().find(d => !this.isOff(d)) ?? this.first()));
   private readonly focus = signal<IsoDate | null>(null);
   private keyboard = false;
 
   readonly canPrev = computed(() => !this.min() || addDays(this.first(), -1) >= this.min()!);
-  readonly canNext = computed(() => !this.max() || addDays(this.first(), this.days()) <= this.max()!);
+  readonly canNext = computed(() => !this.max() || addDays(this.first(), this.count()) <= this.max()!);
   readonly navBtn = 'grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-fg transition hover:enabled:bg-(--state-hover-bg) disabled:cursor-not-allowed disabled:text-subtle disabled:opacity-(--opacity-disabled)';
 
   constructor() {
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(([e]) => this.width.set(Math.round(e.contentRect.width)));
+      ro.observe(this.el.nativeElement);
+      inject(DestroyRef).onDestroy(() => ro.disconnect());
+    }
     // Si el valor llega desde fuera y queda fuera de la tira, la tira lo sigue.
     afterRenderEffect(() => {
       const v = this.value();
@@ -93,7 +105,7 @@ export class DateStripComponent {
 
   shift(dir: 1 | -1) {
     this.keyboard = false;
-    const next = addDays(this.first(), dir * this.days());
+    const next = addDays(this.first(), dir * this.count());
     this.start.set(dir < 0 && this.min() && next < this.min()! ? this.min()! : next);
     this.focus.set(null);
   }
@@ -112,7 +124,7 @@ export class DateStripComponent {
       if (this.min() && next < this.min()!) next = this.min()!;
       if (this.max() && next > this.max()!) next = this.max()!;
       this.keyboard = true;
-      if (!vis.includes(next)) this.start.set(next < vis[0] ? next : addDays(next, -(this.days() - 1)));
+      if (!vis.includes(next)) this.start.set(next < vis[0] ? next : addDays(next, -(this.count() - 1)));
       this.focus.set(next);
     } else if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault(); this.choose(cur);

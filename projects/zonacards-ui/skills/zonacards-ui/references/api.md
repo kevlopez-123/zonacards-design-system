@@ -1048,7 +1048,7 @@ Métodos: `presetOff(p: RangePreset)` Un periodo predefinido más largo que el t
 | `[min]` | `IsoDate \| null` | `null` |  |
 | `[max]` | `IsoDate \| null` | `null` |  |
 | `[unavailable]` | `((d: IsoDate) => boolean) \| null` | `(d: IsoDate) => boolean` | Fechas que no se pueden elegir además de las que quedan fuera de [min, max] (feriados, días sin cupo). |
-| `[days]` |  | `7` | Cuántos días muestra la tira. |
+| `[days]` |  | `7` | Máximo de días que muestra la tira; en un contenedor angosto muestra menos (3 como mínimo). |
 | `[timeZone]` |  | `'America/Lima'` | Zona horaria del país de la operación (define qué día es "hoy"). |
 | `[ariaLabel]` |  | `''` |  |
 
