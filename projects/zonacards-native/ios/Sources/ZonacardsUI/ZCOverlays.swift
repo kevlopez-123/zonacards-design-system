@@ -423,12 +423,12 @@ private struct ZCToastRow: View {
         let shape = RoundedRectangle(cornerRadius: ZCRadius.md, style: .continuous)
         HStack(alignment: .top, spacing: ZCSpace.v3) {
             if toast.kind == .loading {
-                ZCSpinner(size: 20, color: c.textMuted).padding(.top, 2)
+                ZCSpinner(size: 20, color: c.textMuted).frame(height: ZCType.body.lineHeight)
             } else {
-                ZCIcon(icon, size: ZCSize.iconMd).foregroundStyle(tone).padding(.top, 2)
+                ZCIcon(icon, size: ZCSize.iconMd).foregroundStyle(tone).frame(height: ZCType.body.lineHeight)
             }
             VStack(alignment: .leading, spacing: 2) {
-                Text(toast.title).font(.zc(ZCType.body, theme: theme).weight(ZCWeight.semibold)).foregroundStyle(c.text)
+                Text(toast.title).font(.zc(ZCType.body, theme: theme).weight(ZCWeight.semibold)).foregroundStyle(c.text).frame(minHeight: ZCType.body.lineHeight, alignment: .leading)
                 if let text = toast.text { Text(text).font(.zc(ZCType.bodySm, theme: theme)).foregroundStyle(c.textMuted) }
                 if let label = toast.actionLabel {
                     ZCButton(label, variant: .link, size: .sm) { toast.onAction?(); state.dismiss(toast.id) }

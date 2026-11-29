@@ -39,9 +39,10 @@ public struct ZCAlert<Actions: View>: View {
         }()
         let shape = RoundedRectangle(cornerRadius: ZCRadius.md, style: .continuous)
         HStack(alignment: .top, spacing: ZCSpace.v3) {
-            ZCIcon(icon, size: ZCSize.iconMd).foregroundStyle(fg).padding(.top, 2)
+            // El ícono y la primera línea del título comparten una caja de la altura del interlineado: quedan centrados entre sí.
+            ZCIcon(icon, size: ZCSize.iconMd).foregroundStyle(fg).frame(height: ZCType.body.lineHeight)
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.zc(ZCType.body, theme: theme).weight(ZCWeight.semibold)).foregroundStyle(fg)
+                Text(title).font(.zc(ZCType.body, theme: theme).weight(ZCWeight.semibold)).foregroundStyle(fg).frame(minHeight: ZCType.body.lineHeight, alignment: .leading)
                 if let text { Text(text).font(.zc(ZCType.bodySm, theme: theme)).foregroundStyle(fg) }
                 if Actions.self != EmptyView.self {
                     HStack(spacing: ZCSpace.v2) { actions }.padding(.top, ZCSpace.v3)

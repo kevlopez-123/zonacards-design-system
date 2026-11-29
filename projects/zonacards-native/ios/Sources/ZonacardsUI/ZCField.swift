@@ -121,11 +121,12 @@ public struct ZCField<Control: View>: View {
             if shownError != nil || success != nil || hint != nil || counter != nil || reserve {
                 HStack(alignment: .top, spacing: 6) {
                     if let shownError {
-                        ZCIcon(.sDangerCircle, size: ZCSize.iconSm).foregroundStyle(c.dangerFg)
-                        Text(shownError).font(.zc(caption, theme: theme)).foregroundStyle(c.dangerFg).frame(maxWidth: .infinity, alignment: .leading)
+                        // El ícono y la primera línea comparten una caja de la altura del interlineado (20): quedan centrados entre sí.
+                        ZCIcon(.sDangerCircle, size: ZCSize.iconSm).foregroundStyle(c.dangerFg).frame(height: caption.lineHeight)
+                        Text(shownError).font(.zc(caption, theme: theme)).foregroundStyle(c.dangerFg).frame(maxWidth: .infinity, minHeight: caption.lineHeight, alignment: .leading)
                     } else if let success {
-                        ZCIcon(.sCheckCircle, size: ZCSize.iconSm).foregroundStyle(c.successFg)
-                        Text(success).font(.zc(caption, theme: theme)).foregroundStyle(c.successFg).frame(maxWidth: .infinity, alignment: .leading)
+                        ZCIcon(.sCheckCircle, size: ZCSize.iconSm).foregroundStyle(c.successFg).frame(height: caption.lineHeight)
+                        Text(success).font(.zc(caption, theme: theme)).foregroundStyle(c.successFg).frame(maxWidth: .infinity, minHeight: caption.lineHeight, alignment: .leading)
                     } else {
                         Text(hint ?? "").font(.zc(caption, theme: theme)).foregroundStyle(c.textMuted).frame(maxWidth: .infinity, alignment: .leading)
                     }

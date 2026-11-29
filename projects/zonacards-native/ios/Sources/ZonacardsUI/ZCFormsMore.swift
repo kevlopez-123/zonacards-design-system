@@ -106,9 +106,9 @@ public struct ZCFormSummary: View {
             let c = theme.colors
             let shape = RoundedRectangle(cornerRadius: ZCRadius.md, style: .continuous)
             HStack(alignment: .top, spacing: ZCSpace.v3) {
-                ZCIcon(.sDangerCircle, size: ZCSize.iconMd).foregroundStyle(c.dangerFg).padding(.top, 2)
+                ZCIcon(.sDangerCircle, size: ZCSize.iconMd).foregroundStyle(c.dangerFg).frame(height: ZCType.body.lineHeight)
                 VStack(alignment: .leading, spacing: ZCSpace.v1) {
-                    Text(title).font(.zc(ZCType.body, theme: theme).weight(ZCWeight.semibold)).foregroundStyle(c.dangerFg).accessibilityAddTraits(.isHeader)
+                    Text(title).font(.zc(ZCType.body, theme: theme).weight(ZCWeight.semibold)).foregroundStyle(c.dangerFg).frame(minHeight: ZCType.body.lineHeight, alignment: .leading).accessibilityAddTraits(.isHeader)
                     ForEach(errors) { e in
                         Button { onGo(e.id) } label: {
                             Text(e.message).font(.zc(ZCType.bodySm, theme: theme)).underline().foregroundStyle(c.dangerFg)
