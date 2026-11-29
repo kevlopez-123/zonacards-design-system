@@ -102,8 +102,10 @@ private struct ZCButtonBody: View {
         let isLink = style.variant == .link
         let pressed = configuration.isPressed && isEnabled && !style.loading && !isLink
         let height = style.size == .md ? ZCSize.target : ZCSize.targetSm
-        // Con radio de pastilla (9999) el borde de un rectángulo redondeado "continuo" se dibuja con tramos rectos: se limita a la mitad del alto.
-        let shape = RoundedRectangle(cornerRadius: isLink ? 0 : min(theme.shape.button, height / 2), style: .continuous)
+        // Con radio de pastilla (9999) un rectángulo redondeado "continuo" deja tramos rectos en los costados (en el borde se ven como dos rayitas
+        // verticales que sobresalen): una pastilla es una cápsula circular; el resto de las marcas, su radio con esquinas continuas.
+        let pill = !isLink && theme.shape.button >= height / 2
+        let shape: AnyShape = pill ? AnyShape(Capsule(style: .circular)) : AnyShape(RoundedRectangle(cornerRadius: isLink ? 0 : theme.shape.button, style: .continuous))
         HStack(spacing: ZCSpace.v2) {
             if style.loading {
                 ZCSpinner(size: 18, color: colors.fg, decorative: true)
