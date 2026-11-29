@@ -121,10 +121,10 @@ public struct ZCField<Control: View>: View {
             if shownError != nil || success != nil || hint != nil || counter != nil || reserve {
                 HStack(alignment: .top, spacing: 6) {
                     if let shownError {
-                        ZCIcon(.sDangerCircle, size: ZCSize.iconSm).foregroundStyle(c.dangerFg).padding(.top, 2)
+                        ZCIcon(.sDangerCircle, size: ZCSize.iconSm).foregroundStyle(c.dangerFg)
                         Text(shownError).font(.zc(caption, theme: theme)).foregroundStyle(c.dangerFg).frame(maxWidth: .infinity, alignment: .leading)
                     } else if let success {
-                        ZCIcon(.sCheckCircle, size: ZCSize.iconSm).foregroundStyle(c.successFg).padding(.top, 2)
+                        ZCIcon(.sCheckCircle, size: ZCSize.iconSm).foregroundStyle(c.successFg)
                         Text(success).font(.zc(caption, theme: theme)).foregroundStyle(c.successFg).frame(maxWidth: .infinity, alignment: .leading)
                     } else {
                         Text(hint ?? "").font(.zc(caption, theme: theme)).foregroundStyle(c.textMuted).frame(maxWidth: .infinity, alignment: .leading)
