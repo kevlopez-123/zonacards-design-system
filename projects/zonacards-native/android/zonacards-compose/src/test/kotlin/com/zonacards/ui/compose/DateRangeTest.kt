@@ -36,6 +36,16 @@ class DateRangeTest {
 
     private fun has(text: String) = rule.onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes().isNotEmpty()
 
+    @Test fun dateStripPicksADayAndBlocksUnavailableOnes() {
+        var picked: String? = null
+        rule.setContent {
+            ZonacardsTheme(dark = false) { ZcDateStrip(picked, { picked = it }, today = today, min = today, unavailable = { it == "2026-11-22" }, days = 4) }
+        }
+        rule.onNodeWithContentDescription("22 de noviembre", substring = true, ignoreCase = true).assertIsNotEnabled()
+        rule.onNodeWithContentDescription("21 de noviembre", substring = true, ignoreCase = true).performClick()
+        assertEquals("2026-11-21", picked)
+    }
+
     @Test fun presetsMatchTheWeb() {
         assertEquals("2026-11-20" to "2026-11-20", zcPresetRange(ZcRangePreset.TODAY, today))
         assertEquals("2026-11-19" to "2026-11-19", zcPresetRange(ZcRangePreset.YESTERDAY, today))

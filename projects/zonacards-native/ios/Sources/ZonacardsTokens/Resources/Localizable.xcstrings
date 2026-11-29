@@ -13967,6 +13967,40 @@
         }
       }
     },
+    "ui.diasAnteriores": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Días anteriores"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous days"
+          }
+        }
+      }
+    },
+    "ui.diasSiguientes": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Días siguientes"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next days"
+          }
+        }
+      }
+    },
     "ui.disminuir": {
       "extractionState": "manual",
       "localizations": {

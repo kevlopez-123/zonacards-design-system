@@ -64,6 +64,7 @@ final class DateRangeTests: XCTestCase {
                     VStack(spacing: 16) {
                         ZCDateRange("Reserva", value: .constant(nil), today: "2026-11-23", allowFuture: true, maxDays: 7, unavailable: { $0 == "2026-11-25" }, hint: "Máximo 7 días")
                         ZCCalendar(month: .constant("2026-11-01"), today: "2026-11-23", min: "2026-11-05", unavailable: { $0 == "2026-11-12" }, onPick: { _ in })
+                        ZCDateStrip("Día de entrega", value: .constant("2026-11-26"), today: "2026-11-23", min: "2026-11-23", unavailable: { $0 == "2026-11-25" })
                         ZCDateTimeField("Envío programado", value: .constant("2026-12-24T09:30"), min: "2026-11-23", hint: "Hora de Lima")
                         ZCDateTimeField("Envío programado", value: .constant(nil), error: "Elige fecha y hora", required: true)
                     }

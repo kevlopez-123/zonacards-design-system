@@ -22,7 +22,7 @@ import { IconComponent } from '@zonacards/ui/icon';
         @for (d of visible(); track d) {
           <button type="button" role="option" [attr.data-day]="d" [class]="dayClass(d)" [disabled]="isOff(d)" [attr.aria-selected]="d === value()" [attr.aria-label]="label(d)"
             [attr.aria-current]="d === today() ? 'date' : null" [attr.tabindex]="d === focusDay() ? 0 : -1" (click)="choose(d)">
-            <span class="text-caption uppercase" [class.text-muted]="d !== value()">{{ month(d) }}</span>
+            <span class="text-tiny uppercase" [class.text-muted]="d !== value()">{{ month(d) }}</span>
             <span class="text-body font-medium num">{{ +d.slice(8) }}</span>
           </button>
         }

@@ -383,6 +383,14 @@ Periodo de reportes y filtros (zc-date-range). Disparador con un ícono de calen
 
 `ZcDateRange(value: ZcDateRangeValue?, onValueChange: (ZcDateRangeValue) -> Unit, label: String, modifier: Modifier = …, today: String = …, allowFuture: Boolean = …, /** Largo máximo del periodo en días: al elegir el inicio, lo que lo pasaría queda deshabilitado, igual que los periodos predefinidos más largos. */ maxDays: Int? = …, /** Fechas que no se pueden elegir; un periodo tampoco puede cruzarlas. Una función nueva cada vez que cambia la regla. */ unavailable: ((String) -> Boolean)? = …, lang: String = …, hint: String? = …, error: String? = …, required: Boolean = …, enabled: Boolean = …)`
 
+## ZcDateStrip.kt
+
+### ZcDateStrip
+
+Elegir un día en una tira horizontal (zc-date-strip): mes abreviado (11 sp) y número, con flechas que pasan de a `days` días. Para fechas cercanas (entrega, canje, agenda); para fechas lejanas, el campo de fecha. Cada día es un botón de 56 dp de alto con la fecha completa como nombre. Hoy lleva fondo `surface-2`; el elegido, `primary`. Deshabilita lo que sale de `min, max` o `unavailable`. En teléfonos angostos usa 5 días (el valor por defecto). /
+
+`ZcDateStrip(value: String?, onValueChange: (String) -> Unit, modifier: Modifier = …, today: String = …, min: String? = …, max: String? = …, /** Fechas que no se pueden elegir además de las que quedan fuera de [min, max] (feriados, días sin cupo). */ unavailable: ((String) -> Boolean)? = …, days: Int = …, lang: String = …)`
+
 ## ZcDateTime.kt
 
 ### ZcDateTimeField

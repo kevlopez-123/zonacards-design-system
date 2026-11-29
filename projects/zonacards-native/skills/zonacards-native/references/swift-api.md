@@ -487,6 +487,14 @@ Periodo de reportes y filtros (`zc-date-range`). Disparador con un ícono de cal
 
 `ZCDateRange(_ label: String, value: Binding<ZCDateRangeValue?>, today: String = …, allowFuture: Bool = …, maxDays: Int? = …, unavailable: ((String) -> Bool)? = …, lang: String = …, hint: String? = …, error: String? = …, required: Bool = …)`
 
+## ZCDateStrip.swift
+
+### ZCDateStrip
+
+Elegir un día en una tira horizontal (`zc-date-strip`): mes abreviado (11 pt) y número, con flechas que pasan de a `days` días. Para fechas cercanas (entrega, canje, agenda); para fechas lejanas, `ZCDateField`. Cada día es un botón de 56 pt de alto con la fecha completa como nombre. Hoy lleva fondo `surface2`; el elegido, `primary`. Deshabilita lo que sale de [min, max] o `unavailable`. En teléfonos angostos usa 5.
+
+`ZCDateStrip(_ label: String, value: Binding<String?>, today: String = …, min: String? = …, max: String? = …, unavailable: ((String) -> Bool)? = …, days: Int = …, lang: String = …)`
+
 ## ZCDateTime.swift
 
 ### ZCDateTimeField

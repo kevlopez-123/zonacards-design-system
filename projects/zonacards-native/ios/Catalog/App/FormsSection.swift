@@ -33,6 +33,7 @@ struct FormsSection: View {
     @State private var serverGeneral: String? = nil
     @State private var shipment: String? = nil
     @State private var booking: ZCDateRangeValue? = nil
+    @State private var delivery: String? = nil
 
     /// Ejemplo de fechas no disponibles: los domingos.
     private static func isSunday(_ iso: String) -> Bool {
@@ -110,6 +111,9 @@ struct FormsSection: View {
             group("Fecha con hora y periodo con tope") {
                 ZCDateTimeField("Envío programado", value: $shipment, min: "2026-11-23", hint: shipment.map { "Un solo valor: \($0)" } ?? "Un solo valor, incompleto.")
                 ZCDateRange("Reserva", value: $booking, today: "2026-11-23", allowFuture: true, maxDays: 7, unavailable: Self.isSunday, hint: "Máximo 7 días y sin domingos.")
+            }
+            group("Día cercano en una tira") {
+                ZCDateStrip("Día de entrega", value: $delivery, today: "2026-11-23", min: "2026-11-23", unavailable: Self.isSunday)
             }
             group("Periodo de reportes") {
                 ZCDateRange("Periodo", value: $period, today: "2026-11-23", hint: "Elige un periodo o escribe las fechas.")

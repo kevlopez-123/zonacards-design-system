@@ -115,6 +115,13 @@ fun FieldsMoreScreen(toasts: ZcToastState) {
                 unavailable = { java.time.LocalDate.parse(it).dayOfWeek == java.time.DayOfWeek.SUNDAY }, hint = "Máximo 7 días y sin domingos.",
             )
         }
+        Section("Día cercano en una tira") {
+            var delivery by remember { mutableStateOf<String?>(null) }
+            ZcDateStrip(
+                delivery, { delivery = it }, today = "2026-11-23", min = "2026-11-23",
+                unavailable = { java.time.LocalDate.parse(it).dayOfWeek == java.time.DayOfWeek.SUNDAY },
+            )
+        }
         Section("Errores del servidor") {
             // Respuesta simulada del servidor: cada mensaje cae en su campo y el foco va al primero; editar un campo borra su error.
             val server = rememberZcServerErrors("email", "nombre")

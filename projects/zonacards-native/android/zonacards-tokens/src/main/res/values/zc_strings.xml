@@ -813,6 +813,8 @@
     <string name="zc_ui_de_n">de %1$s</string> <!-- n -->
     <string name="zc_ui_descargar_errores" formatted="false">Descargar errores</string>
     <string name="zc_ui_desde" formatted="false">Desde</string>
+    <string name="zc_ui_dias_anteriores" formatted="false">Días anteriores</string>
+    <string name="zc_ui_dias_siguientes" formatted="false">Días siguientes</string>
     <string name="zc_ui_disminuir" formatted="false">Disminuir</string>
     <string name="zc_ui_elegir_archivo" formatted="false">Elegir archivo</string>
     <string name="zc_ui_elegir_fecha" formatted="false">Elegir fecha</string>
