@@ -8,7 +8,7 @@ import XCTest
 /// - elementos deshabilitados (iOS no exige contraste en ellos);
 /// - texto "cortado" por el borde de la pantalla: el catálogo es una lista que se desplaza y lo que asoma a medias no está cortado;
 /// - área de toque de un campo de texto o de un indicador: el campo entero se toca (la caja), aunque el marco de accesibilidad sea la línea de texto;
-/// - contraste de un texto que queda en los 100 pt inferiores de la pantalla (material del sistema): AVISO con su marco;
+/// - contraste de un texto que queda en los 100 pt inferiores de la pantalla o fuera de ella (no se puede medir): AVISO con su marco;
 /// - AVISO: texto cortado dentro de la pantalla y Dynamic Type en Fundamentos (hallazgos abiertos, ver docs/plan-ios.md). Dynamic Type en las demás secciones falla.
 final class AccessibilityAuditTests: XCTestCase {
     private let sections = ["fundamentos", "atomos", "formularios", "estructura", "dominio", "compra", "cuenta", "acceso", "graficos", "adaptable"]
@@ -32,9 +32,9 @@ final class AccessibilityAuditTests: XCTestCase {
                 warnings.append(line)
                 return true
             case .contrast:
-                // El borde inferior de la pantalla lo cubre el material del sistema (indicador de inicio y difuminado del desplazamiento): un texto que queda justo ahí al
-                // abrir la sección se mide contra ese material y no contra su fondo. Pasa con el mismo texto negro sobre blanco cuando un cambio de altura arriba lo baja
-                // unos puntos, así que no depende del diseño. Se informa como AVISO, con su marco, para poder verlo; el resto de la pantalla sí falla.
+                // Un texto que queda en el borde inferior de la pantalla, o ya por debajo de él (medido en CI: «Montos y comisiones» en y 851–911 de 852, fuera de la
+                // pantalla), no se puede medir contra su fondo: la captura no lo trae o trae el indicador de inicio. Pasa con el mismo texto negro sobre blanco cuando un
+                // cambio de altura arriba lo baja unos puntos, así que no depende del diseño. Se informa como AVISO, con su marco; el resto de la pantalla sí falla.
                 if let frame = element?.frame, frame.maxY > screen.maxY - 100 {
                     warnings.append("\(line) · y \(Int(frame.minY))–\(Int(frame.maxY)) de \(Int(screen.maxY)) (borde inferior)")
                     return true
