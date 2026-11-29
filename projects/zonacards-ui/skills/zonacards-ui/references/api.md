@@ -2949,6 +2949,22 @@ Un toast. Su temporizador se pausa con el mouse encima o con foco dentro (WCAG 2
 
 <zc-toaster /> · región de toasts (una sola, en el shell). Desktop: abajo a la derecha, 400 px. Móvil: ancho completo al pie, sobre el área segura. Las regiones existen siempre, así los lectores de pantalla anuncian lo que entra: errores en role="alert"; éxito e información en aria-live="polite".
 
+## `@zonacards/ui/toc`
+
+### `zc-toc` · TocComponent
+
+<zc-toc for="main"> · índice "En esta página" de un texto largo (términos, ayuda, fichas): lista los H2 y H3 del contenedor, marca con una barra el apartado que se está leyendo y ofrece "Volver arriba". `for` es un selector CSS o un elemento; el índice se rearma solo si el contenido cambia. Los encabezados sin id reciben uno. Con más de `collapseAbove` encabezados lista solo los H2. No dibuja nada
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[for]` | `string \| HTMLElement \| null \| undefined` | **obligatorio** | Contenedor del texto: selector CSS (`main`) o elemento. |
+| `[label]` |  | `''` | Título del índice; por defecto "En esta página". |
+| `[scrollTop]` |  | `true` | Mostrar "Volver arriba" al pie. |
+| `[collapseAbove]` |  | `60` | Con más encabezados que esto, solo se listan los de primer nivel. |
+| `[offset]` |  | `72` | Alto de la barra fija de la app, para que el encabezado no quede debajo al saltar. |
+
+Métodos: `go(e: Event, id: string)` Salta al encabezado sin tocar la URL de la app y deja el foco en él para lectores de pantalla.
+
 ## `@zonacards/ui/tooltip`
 
 ### `[zcTooltip]` · TooltipDirective

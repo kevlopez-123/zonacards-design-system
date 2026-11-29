@@ -4163,7 +4163,7 @@
       "Tipografía": [
        "font-medium",
        "text-body",
-       "text-caption"
+       "text-tiny"
       ],
       "Estados": [
        "--opacity-disabled",
@@ -11546,6 +11546,82 @@
       ],
       "Tamaño": [
        "size-icon-btn"
+      ]
+     }
+    }
+   ]
+  },
+  "toc": {
+   "import": "@zonacards/ui/toc",
+   "use": "Índice \"En esta página\" de un texto largo (términos, ayuda, fichas) en pantallas anchas, con el apartado actual marcado y Volver arriba",
+   "notFor": "Navegación entre páginas: zc-sidebar o zc-subnav; en móvil, un acordeón",
+   "components": [
+    {
+     "selector": "zc-toc",
+     "class": "TocComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "for",
+       "type": "string | HTMLElement | null | undefined",
+       "required": true,
+       "doc": "Contenedor del texto: selector CSS (`main`) o elemento."
+      },
+      {
+       "name": "label",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Título del índice; por defecto \"En esta página\"."
+      },
+      {
+       "name": "scrollTop",
+       "type": "",
+       "required": false,
+       "default": "true",
+       "doc": "Mostrar \"Volver arriba\" al pie."
+      },
+      {
+       "name": "collapseAbove",
+       "type": "",
+       "required": false,
+       "default": "60",
+       "doc": "Con más encabezados que esto, solo se listan los de primer nivel."
+      },
+      {
+       "name": "offset",
+       "type": "",
+       "required": false,
+       "default": "72",
+       "doc": "Alto de la barra fija de la app, para que el encabezado no quede debajo al saltar."
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": [
+      {
+       "name": "go",
+       "params": "e: Event, id: string",
+       "doc": "Salta al encabezado sin tocar la URL de la app y deja el foco en él para lectores de pantalla."
+      }
+     ],
+     "tokens": {
+      "Color": [
+       "border-border",
+       "border-primary",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "font-semibold",
+       "text-caption"
+      ],
+      "Tamaño": [
+       "min-h-target"
       ]
      }
     }

@@ -729,6 +729,13 @@ Generado desde el código del paquete (`node scripts/build-components-doc.mjs`):
 - **Selectores:** `zc-toast`, `zc-toaster`
 - **Exporta:** `ToastComponent`, `ToasterComponent`
 
+### `@zonacards/ui/toc`
+
+- **Para:** Índice "En esta página" de un texto largo (términos, ayuda, fichas) en pantallas anchas, con el apartado actual marcado y Volver arriba
+- **No para:** Navegación entre páginas: zc-sidebar o zc-subnav; en móvil, un acordeón
+- **Selectores:** `zc-toc`
+- **Exporta:** `TocComponent`
+
 ### `@zonacards/ui/tooltip`
 
 - **Para:** [zcTooltip] para ayudas breves con mouse y foco

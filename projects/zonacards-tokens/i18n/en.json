@@ -66,6 +66,8 @@
     "mesSiguiente": "Next month",
     "diasAnteriores": "Previous days",
     "diasSiguientes": "Next days",
+    "enEstaPagina": "On this page",
+    "volverArriba": "Scroll to top",
     "formatoFecha": "dd/mm/yyyy",
     "abrirCalendario": "Open calendar",
     "elegirFecha": "Choose date",

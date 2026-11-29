@@ -114,6 +114,7 @@ export * from '@zonacards/ui/templates';
 export * from '@zonacards/ui/time-field';
 export * from '@zonacards/ui/timeline';
 export * from '@zonacards/ui/toast';
+export * from '@zonacards/ui/toc';
 export * from '@zonacards/ui/tooltip';
 export * from '@zonacards/ui/tour';
 export * from '@zonacards/ui/tree';

@@ -118,6 +118,10 @@
                        "para":  "Una fecha (ISO aaaa-mm-dd)",
                        "noPara":  "Rango: zc-date-range"
                    },
+    "toc":  {
+               "para":  "Índice \"En esta página\" de un texto largo (términos, ayuda, fichas) en pantallas anchas, con el apartado actual marcado y Volver arriba",
+               "noPara":  "Navegación entre páginas: zc-sidebar o zc-subnav; en móvil, un acordeón"
+           },
     "date-strip":  {
                        "para":  "Elegir un día cercano en una tira horizontal con flechas (entrega, canje, agenda)",
                        "noPara":  "Fechas lejanas o escritas a mano: zc-date-field; rangos: zc-date-range"
