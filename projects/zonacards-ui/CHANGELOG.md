@@ -23,6 +23,26 @@ Los imports de componentes y `@zonacards/ui/styles/zonacards.css` no cambian.
 **Forma y estilo por marca**
 - Tokens `--shape-control`, `--shape-card`, `--shape-sheet`, `--shape-button`, `--shape-field-h`, `--field-bg` y `--field-bd`; utilidades `rounded-control`, `rounded-card`, `rounded-sheet`, `rounded-button`, `h-field`, `bg-field-bg`, `border-field-bd`. Los valores por defecto no cambian el aspecto.
 
+**Más componentes nuevos**
+- `zc-date-strip` (`date-strip`): elegir un día cercano en una tira horizontal con flechas (entrega, canje, agenda); muestra solo los días que caben (3 como mínimo) y las flechas pasan de a esa cantidad. `min`, `max`, `unavailable`, teclado y `aria-selected`.
+- `zc-toc` (`toc`): índice "En esta página" de un texto largo, con el apartado actual marcado y "Volver arriba" (solo pantallas anchas). Ícono nuevo `s:alt-arrow-up`.
+
+**Tokens nuevos** (todos con descripción en el JSON DTCG; en Android e iOS los trae `npm run native`)
+- Proporciones de imagen `--aspect-square|photo|media|wide|banner` (1:1, 4:3, 16:10, 16:9, 3:1): `aspect-(--aspect-media)`. `ZcAspect` y `ZCAspect`.
+- Estados: `--opacity-disabled`, `--scale-pressed`, `--state-hover-bg`, `--state-active-bg`, `--state-selected-bg`, `--focus-ring-width`, `--focus-ring-offset`, `--focus-halo`.
+- Espaciado semántico (`--space-field`, `--space-block`, `--space-card`, `--margin-page`, `--content-max`…), puntos de quiebre `--bp-*` y tamaños de ícono `--icon-*`.
+- Tipografía en una sola escala (`--fs-*`, `--lh-*`) con pesos `--fw-*` e interletraje `--ls-*`.
+
+**Cambios que se notan en la app**
+- **Radio** (`zc-radio`): círculo de 20 px; vacío es un anillo fino y marcado un anillo de 5 px del color primario, sin punto interno.
+- **Tarjeta con imagen** (`zcCardMedia`) y producto: 16:10 (antes `aspect-video`, 16:9).
+- **`--ease` se retiró**: usa `--motion-ease-standard` o la clase `ease-standard`. Las sombras son `--shadow-xs|hairline|1|2` (ya no `--elev-*`).
+- Tarjetas de una misma fila miden lo mismo (la tarjeta ocupa todo el alto de su celda).
+
+**Ajustes de la app que se pueden borrar al actualizar**
+- Clases sueltas `aspect-video`, `aspect-[16/10]` o `aspect-[4/3]` en tus imágenes: usa los tokens `--aspect-*`.
+- Estilos propios de anillo para el radio, de opacidad de deshabilitado (`opacity-45`) o de hover (`hover:bg-surface-2`): ya los dan los tokens.
+
 **Mejoras**
 - `toPdf`: métricas de Helvetica, montos alineados solos, "página / total", resumen y fecha opcionales.
 - `zc-button` se aprieta con un resorte al presionar.
