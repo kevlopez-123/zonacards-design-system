@@ -7,7 +7,7 @@ struct ZCControlRow<Control: View>: View {
     let label: String?
     let description: String?
     let control: Control
-    /// Alto del control (casilla y radio 22, interruptor 28 o 22): la primera línea de la etiqueta ocupa esa misma altura para quedar centrada con él.
+    /// Alto del control (casilla 22, radio 20, interruptor 28 o 22): la primera línea de la etiqueta ocupa esa misma altura para quedar centrada con él.
     let controlHeight: CGFloat
 
     init(label: String?, description: String?, controlHeight: CGFloat = 22, @ViewBuilder control: () -> Control) {
@@ -211,8 +211,8 @@ private struct ZCRadioDot: View {
         Circle()
             .fill(enabled ? c.surface : c.surface2)
             .overlay(Circle().stroke(invalid ? c.dangerFg : (on ? c.primary : c.borderStrong), lineWidth: on ? 1.5 : 1))
-            .overlay { if on { Circle().fill(c.primary).frame(width: 10, height: 10) } }
-            .frame(width: 22, height: 22)
+            .overlay { if on { Circle().fill(c.primary).frame(width: 8, height: 8) } }
+            .frame(width: 20, height: 20)
             .accessibilityHidden(true)
     }
 }
@@ -239,7 +239,7 @@ public struct ZCRadioGroup<Value: Hashable>: View {
             ForEach(options) { option in
                 let on = selection.wrappedValue == option.value
                 Button { selection.wrappedValue = option.value } label: {
-                    ZCControlRow(label: option.label, description: option.description) {
+                    ZCControlRow(label: option.label, description: option.description, controlHeight: 20) {
                         ZCRadioDot(on: on, invalid: error != nil, enabled: option.enabled)
                     }
                 }

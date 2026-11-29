@@ -28,7 +28,7 @@ import { RadioGroupComponent } from './radio-group.component';
         </span>
         @if (description()) { <span class="text-caption leading-4.5 text-muted">{{ description() }}</span> }
       } @else {
-        <hlm-radio [value]="value()" [disabled]="disabled()" [class]="card() ? 'pt-px' : ''"><hlm-radio-indicator indicator /></hlm-radio>
+        <hlm-radio [value]="value()" [disabled]="disabled()"><hlm-radio-indicator indicator /></hlm-radio>
         <span class="grid grid-cols-[minmax(0,1fr)] min-w-0 flex-1 gap-0.5">
           <span class="break-words" [class.font-medium]="card()"><ng-container *ngTemplateOutlet="text" /></span>
           @if (description()) { <span class="text-caption text-muted">{{ description() }}</span> }

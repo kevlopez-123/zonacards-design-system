@@ -174,15 +174,15 @@ data class ZcRadioOption<T>(
 
 enum class ZcRadioVariant { LIST, CARD }
 
-/** Círculo de 22 con punto de 10 en `primary` (hlm-radio). */
+/** Círculo de 20 con punto de 8 en `primary` (hlm-radio). La zona táctil es la fila. */
 @Composable
 private fun RadioDot(on: Boolean, invalid: Boolean, enabled: Boolean) {
     val c = ZonacardsTheme.colors
     Box(
-        Modifier.size(22.dp).clip(CircleShape).background(if (enabled) c.surface else c.surface2)
+        Modifier.size(20.dp).clip(CircleShape).background(if (enabled) c.surface else c.surface2)
             .border(if (on) 1.5.dp else 1.dp, if (invalid) c.dangerFg else if (on) c.primary else c.borderStrong, CircleShape),
         contentAlignment = Alignment.Center,
-    ) { if (on) Box(Modifier.size(10.dp).clip(CircleShape).background(c.primary)) }
+    ) { if (on) Box(Modifier.size(8.dp).clip(CircleShape).background(c.primary)) }
 }
 
 /**
