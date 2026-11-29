@@ -45,6 +45,10 @@ interface NavLink { link: string; label: string; icon: IconName; exact?: boolean
             <a [routerLink]="l.link" routerLinkActive="bg-surface-2 font-medium text-fg" [routerLinkActiveOptions]="{ exact: !!l.exact }" ariaCurrentWhenActive="page"
               class="flex min-h-10 items-center gap-3 rounded-sm px-3 text-body-sm text-muted no-underline hover:bg-surface-2 hover:text-fg" (click)="menu.set(false)">
               <zc-icon [name]="l.icon" [size]="16" />{{ l.label }}
+              <!-- Los niveles se despliegan con sus secciones: el chevron lo anuncia (abajo si está abierto, a la derecha si no). Decorativo: el estado lo da aria-current. -->
+              @if (isLevel(l.link)) {
+                <zc-icon name="s:alt-arrow-down" [size]="16" class="ml-auto text-subtle transition-transform duration-(--dur) motion-reduce:transition-none" [class.-rotate-90]="!isOpen(l.link)" />
+              }
             </a>
             <!-- El nivel abierto se despliega con todas sus secciones: cada una es la página de un componente. -->
             @if (activeLevel(); as lv) {
@@ -72,6 +76,9 @@ export class DocsShell {
   private readonly url = toSignal(this.router.events.pipe(filter(e => e instanceof NavigationEnd), map(() => this.router.url)), { initialValue: this.router.url });
   /** Nivel del catálogo que se está viendo (su índice o la página de una de sus secciones): el menú lo despliega. */
   readonly activeLevel = computed(() => CATALOG.find(l => this.url().split(/[?#]/)[0].startsWith('/componentes/' + l.route)) ?? null);
+  /** El enlace es el de un nivel del catálogo (se despliega con sus secciones). */
+  isLevel(link: string) { return CATALOG.some(l => link === '/componentes/' + l.route); }
+  isOpen(link: string) { const lv = this.activeLevel(); return !!lv && link === '/componentes/' + lv.route; }
   readonly narrow = injectMedia(NARROW_QUERY);
   readonly menu = signal(false);
   readonly version = pkg.version;

@@ -10,7 +10,11 @@
 @import "../../zonacards-ui/styles/zonacards.css";
 
 /* Texto de las guías (Markdown): mismos tokens y escala del sistema. */
-.zc-prose { max-width: 76ch; color: var(--text); font-size: var(--fs-body); line-height: 1.65; }
+.zc-prose { max-width: 84ch; color: var(--text); font-size: var(--fs-body); line-height: 1.65; }
+/* API y recetas: tablas y bloques de código anchos, sin el límite de lectura. */
+.zc-prose-wide { max-width: none; }
+/* Un encabezado al que se llega desde el índice "En esta página" no queda tapado por la barra superior. */
+.zc-prose h2, .zc-prose h3 { scroll-margin-top: calc(var(--topbar-h) + 1rem); }
 .zc-prose h1 { font-size: var(--fs-display-sm); line-height: var(--lh-display-sm); font-weight: 600; margin: 0 0 1rem; }
 .zc-prose h2 { font-size: var(--fs-heading); line-height: var(--lh-heading); font-weight: 600; margin: 2.25rem 0 .75rem; padding-top: .5rem; border-top: 1px solid var(--border); }
 .zc-prose h3 { font-size: var(--fs-title-sm); line-height: var(--lh-title-sm); font-weight: 600; margin: 1.75rem 0 .5rem; }

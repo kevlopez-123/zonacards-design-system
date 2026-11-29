@@ -5,7 +5,7 @@ import { Routes } from '@angular/router';
  * administración (mismas demostraciones que prueban los e2e) y la API generada desde el código.
  * Cada guía se carga al abrirla (markdown.page.ts): el Markdown no entra en el paquete inicial.
  */
-const md = (title: string, doc: string) => ({ title: `${title} · Zonacards UI`, loadComponent: () => import('./markdown.page').then(m => m.MarkdownPage), data: { doc, heading: title } });
+const md = (title: string, doc: string, wide = false) => ({ title: `${title} · Zonacards UI`, loadComponent: () => import('./markdown.page').then(m => m.MarkdownPage), data: { doc, heading: title, wide } });
 
 export const DOCS_ROUTES: Routes = [
   {
@@ -22,8 +22,8 @@ export const DOCS_ROUTES: Routes = [
           { path: ':nivel/:id', title: 'Componente · Zonacards UI', loadComponent: () => import('./seccion.page').then(m => m.SeccionPage) },
         ],
       },
-      { path: 'recetas', ...md('Recetas de pantalla', 'recipes') },
-      { path: 'api', ...md('API de componentes', 'api') },
+      { path: 'recetas', ...md('Recetas de pantalla', 'recipes', true) },
+      { path: 'api', ...md('API de componentes', 'api', true) },
       { path: 'guia-ia', ...md('Guía para asistentes de código', 'skill') },
       { path: 'revision', ...md('Revisión antes de terminar', 'checklist') },
       { path: 'cambios', ...md('Cambios', 'changelog') },
