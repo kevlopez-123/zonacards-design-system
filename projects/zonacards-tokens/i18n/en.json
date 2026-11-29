@@ -64,6 +64,8 @@
     "repetido": "That item is already on the list.",
     "mesAnterior": "Previous month",
     "mesSiguiente": "Next month",
+    "diasAnteriores": "Previous days",
+    "diasSiguientes": "Next days",
     "formatoFecha": "dd/mm/yyyy",
     "abrirCalendario": "Open calendar",
     "elegirFecha": "Choose date",

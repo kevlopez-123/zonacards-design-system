@@ -1036,6 +1036,26 @@ Métodos: `flexOf(w: ZcWidget)` Base de cada widget según las columnas (gap de 
 
 Métodos: `presetOff(p: RangePreset)` Un periodo predefinido más largo que el tope no se puede elegir.
 
+## `@zonacards/ui/date-strip`
+
+### `zc-date-strip` · DateStripComponent
+
+<zc-date-strip [(value)]="entrega" [min]="hoy" [days]="7"> · elige un día en una tira horizontal (mes abreviado y número). Para fechas cercanas (entrega, canje, agenda) donde un mes completo sobra; para fechas lejanas usa zc-date-field. Las flechas de los extremos pasan de a `days` días. Con el teclado: ←/→ mueven el día, Inicio/Fin van a los extremos de la tira, Enter o Espacio eligen. Hoy lleva 
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[(value)]` | `IsoDate \| null` | `null` | Día elegido (aaaa-mm-dd). |
+| `[min]` | `IsoDate \| null` | `null` |  |
+| `[max]` | `IsoDate \| null` | `null` |  |
+| `[unavailable]` | `((d: IsoDate) => boolean) \| null` | `(d: IsoDate) => boolean` | Fechas que no se pueden elegir además de las que quedan fuera de [min, max] (feriados, días sin cupo). |
+| `[days]` |  | `7` | Cuántos días muestra la tira. |
+| `[timeZone]` |  | `'America/Lima'` | Zona horaria del país de la operación (define qué día es "hoy"). |
+| `[ariaLabel]` |  | `''` |  |
+
+```html
+<zc-date-strip class="max-w-xl" [(value)]="entrega" [min]="today" [unavailable]="sinDomingos" ariaLabel="Día de entrega" />
+```
+
 ## `@zonacards/ui/datetime-field`
 
 ### `zc-datetime-field` · DateTimeFieldComponent
@@ -2074,7 +2094,7 @@ Métodos: `go(p: number, e: Event | null)` Va a la página (limitada a 1..N). Si
 
 ### `zc-radio-group` · RadioGroupComponent
 
-<zc-radio-group label="Canal de envío" [(value)]="canal"> <zc-radio value="mail">Correo</zc-radio> … </zc-radio-group> Sobre spartan radio-group: flechas recorren y marcan, Tab sale del grupo. Funciona con formularios reactivos. variant="card" para tarjetas seleccionables (opciones con descripción, precio o imagen).
+<zc-radio-group label="Canal de envío" [(value)]="canal"> <zc-radio value="mail">Correo</zc-radio> … </zc-radio-group> Sobre spartan radio-group: flechas recorren y marcan, Tab sale del grupo. Funciona con formularios reactivos. variant="card" para tarjetas seleccionables (opciones con descripción, precio o imagen). Indicador: círculo de 20 px; vacío es un anillo fino y marcado un anillo de 5 px e
 
 | Nombre | Tipo | Defecto | Descripción |
 | --- | --- | --- | --- |

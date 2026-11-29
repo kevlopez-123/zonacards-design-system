@@ -64,6 +64,8 @@
     "repetido": "Ese dato ya está en la lista.",
     "mesAnterior": "Mes anterior",
     "mesSiguiente": "Mes siguiente",
+    "diasAnteriores": "Días anteriores",
+    "diasSiguientes": "Días siguientes",
     "formatoFecha": "dd/mm/aaaa",
     "abrirCalendario": "Abrir calendario",
     "elegirFecha": "Elegir fecha",

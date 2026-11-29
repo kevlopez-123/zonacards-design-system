@@ -122,6 +122,9 @@
       <zc-field label="Reserva" hint="Máximo 7 días y sin domingos: lo que pasaría del tope o cruzaría un domingo no se puede elegir.">
         <zc-date-range [(value)]="reserva" [allowFuture]="true" [maxDays]="7" [unavailable]="sinDomingos" />
       </zc-field>
+      <zc-field label="Día de entrega" class="md:col-span-2 xl:col-span-3" hint="Tira de días para fechas cercanas: {{ entrega() ?? 'sin elegir' }}. Los domingos no tienen reparto.">
+        <zc-date-strip class="max-w-xl" [(value)]="entrega" [min]="today" [unavailable]="sinDomingos" ariaLabel="Día de entrega" />
+      </zc-field>
     </div>
   </zc-ds-section>
 }

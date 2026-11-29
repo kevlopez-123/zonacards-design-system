@@ -118,6 +118,10 @@
                        "para":  "Una fecha (ISO aaaa-mm-dd)",
                        "noPara":  "Rango: zc-date-range"
                    },
+    "date-strip":  {
+                       "para":  "Elegir un día cercano en una tira horizontal con flechas (entrega, canje, agenda)",
+                       "noPara":  "Fechas lejanas o escritas a mano: zc-date-field; rangos: zc-date-range"
+                   },
     "date-range":  {
                        "para":  "Rango de fechas con atajos"
                    },

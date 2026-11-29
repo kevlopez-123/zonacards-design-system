@@ -208,10 +208,12 @@ private struct ZCRadioDot: View {
 
     var body: some View {
         let c = theme.colors
+        // Vacío: anillo fino en borderStrong. Marcado: anillo grueso de 5 en primary con el centro en la superficie (hueco de 10, la mitad del
+        // diámetro): un solo trazo, no un disco con un punto encima. Deshabilitado y marcado: el mismo anillo atenuado.
+        let ring: Color = invalid ? c.dangerFg : (on ? (enabled ? c.primary : c.textMuted) : c.borderStrong)
         Circle()
             .fill(enabled ? c.surface : c.surface2)
-            .overlay(Circle().stroke(invalid ? c.dangerFg : (on ? c.primary : c.borderStrong), lineWidth: on ? 1.5 : 1))
-            .overlay { if on { Circle().fill(c.primary).frame(width: 8, height: 8) } }
+            .overlay(Circle().strokeBorder(ring, lineWidth: on ? 5 : 1))
             .frame(width: 20, height: 20)
             .accessibilityHidden(true)
     }

@@ -4085,6 +4085,94 @@
     }
    ]
   },
+  "date-strip": {
+   "import": "@zonacards/ui/date-strip",
+   "use": "Elegir un día cercano en una tira horizontal con flechas (entrega, canje, agenda)",
+   "notFor": "Fechas lejanas o escritas a mano: zc-date-field; rangos: zc-date-range",
+   "components": [
+    {
+     "selector": "zc-date-strip",
+     "class": "DateStripComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "min",
+       "type": "IsoDate | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "max",
+       "type": "IsoDate | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "unavailable",
+       "type": "((d: IsoDate) => boolean) | null",
+       "required": false,
+       "default": "(d: IsoDate) => boolean",
+       "doc": "Fechas que no se pueden elegir además de las que quedan fuera de [min, max] (feriados, días sin cupo)."
+      },
+      {
+       "name": "days",
+       "type": "",
+       "required": false,
+       "default": "7",
+       "doc": "Cuántos días muestra la tira."
+      },
+      {
+       "name": "timeZone",
+       "type": "",
+       "required": false,
+       "default": "'America/Lima'",
+       "doc": "Zona horaria del país de la operación (define qué día es \"hoy\")."
+      },
+      {
+       "name": "ariaLabel",
+       "type": "",
+       "required": false,
+       "default": "''"
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": "IsoDate | null",
+       "doc": "Día elegido (aaaa-mm-dd)."
+      }
+     ],
+     "outputs": [],
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-primary",
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "text-fg",
+       "text-muted",
+       "text-on-primary",
+       "text-subtle"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full",
+       "rounded-ms"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-body",
+       "text-caption"
+      ],
+      "Estados": [
+       "--opacity-disabled",
+       "--state-hover-bg"
+      ]
+     }
+    }
+   ]
+  },
   "datetime-field": {
    "import": "@zonacards/ui/datetime-field",
    "use": "Fecha y hora juntas en un solo campo (programar envíos, vencimientos con hora)",

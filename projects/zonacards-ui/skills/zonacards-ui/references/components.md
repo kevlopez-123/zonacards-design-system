@@ -232,6 +232,13 @@ Generado desde el código del paquete (`node scripts/build-components-doc.mjs`):
 - **Selectores:** `zc-date-range`
 - **Exporta:** `DateRangeComponent`
 
+### `@zonacards/ui/date-strip`
+
+- **Para:** Elegir un día cercano en una tira horizontal con flechas (entrega, canje, agenda)
+- **No para:** Fechas lejanas o escritas a mano: zc-date-field; rangos: zc-date-range
+- **Selectores:** `zc-date-strip`
+- **Exporta:** `DateStripComponent`
+
 ### `@zonacards/ui/datetime-field`
 
 - **Para:** Fecha y hora juntas en un solo campo (programar envíos, vencimientos con hora)

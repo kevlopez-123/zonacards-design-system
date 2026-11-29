@@ -7,6 +7,7 @@ let seq = 0;
  * <zc-radio-group label="Canal de envío" [(value)]="canal"> <zc-radio value="mail">Correo</zc-radio> … </zc-radio-group>
  * Sobre spartan radio-group: flechas recorren y marcan, Tab sale del grupo. Funciona con formularios reactivos.
  * variant="card" para tarjetas seleccionables (opciones con descripción, precio o imagen).
+ * Indicador: círculo de 20 px; vacío es un anillo fino y marcado un anillo de 5 px en el color primario con el centro en la superficie.
  */
 @Component({
   selector: 'zc-radio-group',
