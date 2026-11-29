@@ -53,3 +53,34 @@ describe('zc-chip', () => {
     expect((f.nativeElement.querySelectorAll('zc-chip')[3] as HTMLElement).querySelector('button')).toBeNull();
   });
 });
+
+@Component({
+  imports: [ChipComponent],
+  template: `
+    <zc-chip label="Propias" [selectable]="true" [(selected)]="picked" />
+    <zc-chip label="Bloqueado" [selectable]="true" [disabled]="true" />`,
+})
+class StateHost { picked = signal(false); }
+
+describe('zc-chip · estados', () => {
+  beforeEach(() => TestBed.configureTestingModule({
+    imports: [TranslocoTestingModule.forRoot({ langs: { es: { ui: { quitar: 'Quitar {{label}}', invalido: 'No válido' } } }, translocoConfig: { availableLangs: ['es'], defaultLang: 'es' } })],
+  }));
+
+  it('al elegirlo se rellena con el color primario', async () => {
+    const f = TestBed.createComponent(StateHost);
+    await f.whenStable();
+    const b = f.nativeElement.querySelectorAll('button')[0] as HTMLButtonElement;
+    expect(b.className).not.toContain('bg-primary');
+    b.click(); f.detectChanges();
+    expect(b.className).toContain('bg-primary');
+  });
+
+  it('deshabilitado bloquea el botón y usa el token de opacidad', async () => {
+    const f = TestBed.createComponent(StateHost);
+    await f.whenStable();
+    const b = f.nativeElement.querySelectorAll('button')[1] as HTMLButtonElement;
+    expect(b.disabled).toBe(true);
+    expect(b.className).toContain('disabled:opacity-(--opacity-disabled)');
+  });
+});

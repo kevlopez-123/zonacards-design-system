@@ -308,7 +308,8 @@ public struct ZCSsoButton: View {
         let name = ZCString.text(nameKey)
         let textKey: String = { switch text { case .continue?: return "mol.sso.continue"; case .signup?: return "mol.sso.signup"; default: return "mol.sso.signin" } }()
         let label = ZCString.text(textKey, name)
-        let shape = RoundedRectangle(cornerRadius: provider == .microsoft ? 2 : ZCRadius.full, style: .continuous)
+        // Google y Apple son pastillas: una cápsula circular (un rectángulo continuo con radio máximo deja rayitas rectas en el borde).
+        let shape: AnyShape = provider == .microsoft ? AnyShape(RoundedRectangle(cornerRadius: 2, style: .continuous)) : AnyShape(Capsule(style: .circular))
         Button(action: action) {
             HStack(spacing: 10) {
                 if let entry = ZCLogoRegistry.shared.sso[key] {
