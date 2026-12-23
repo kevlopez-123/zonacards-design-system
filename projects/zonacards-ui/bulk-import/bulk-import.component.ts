@@ -23,7 +23,7 @@ import { IconComponent } from '@zonacards/ui/icon';
     <section class="grid gap-2" [attr.aria-label]="'mol.importar.paso1' | transloco">
       <h3 class="m-0 text-body font-semibold">{{ 'mol.importar.paso1' | transloco }}</h3>
       <p class="m-0 text-muted">{{ 'mol.importar.paso1Texto' | transloco }}</p>
-      <div><button zcButton type="button" variant="outline" size="sm" (click)="downloadTemplate()"><zc-icon name="s:import" [size]="16" />{{ 'mol.importar.descargarPlantilla' | transloco }}</button></div>
+      <div><button zcButton type="button" variant="outline" size="sm" (click)="downloadTemplate()"><zc-icon name="s:download-minimalistic" [size]="16" />{{ 'mol.importar.descargarPlantilla' | transloco }}</button></div>
     </section>
     <section class="grid gap-3" [attr.aria-label]="'mol.importar.paso2' | transloco">
       <h3 class="m-0 text-body font-semibold">{{ 'mol.importar.paso2' | transloco }}</h3>

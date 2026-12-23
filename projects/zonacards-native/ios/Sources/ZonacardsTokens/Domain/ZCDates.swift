@@ -62,6 +62,41 @@ public enum ZCDates {
             .replacingOccurrences(of: ".", with: "")
     }
 
+    /// Rango en una línea con el estilo `.medium` y sin repetir lo que coincide: "5 Feb, 2027" (un día), "5 – 20 Feb, 2027",
+    /// "28 Dic – 11 Ene, 2027", "28 Dic, 2026 – 11 Ene, 2027" (en inglés: "Feb 5 – 20, 2027"). Si vienen al revés los ordena.
+    /// Los días se comparan en `timeZone`. Distinto de `formatRange` (patrones de Intl).
+    public static func formatDateRange(_ from: Date, _ to: Date, lang: String = "es", timeZone: String = defaultTimeZone) -> String {
+        var first = from
+        var second = to
+        var pa = parts(first, timeZone)
+        var pb = parts(second, timeZone)
+        if iso(pa.year, pa.month, pa.day) > iso(pb.year, pb.month, pb.day) {
+            let tmpDate = first; first = second; second = tmpDate
+            let tmpParts = pa; pa = pb; pb = tmpParts
+        }
+        if pa.year == pb.year && pa.month == pb.month && pa.day == pb.day {
+            return format(first, .medium, lang: lang, timeZone: timeZone)
+        }
+        if pa.year != pb.year {
+            return "\(format(first, .medium, lang: lang, timeZone: timeZone)) – \(format(second, .medium, lang: lang, timeZone: timeZone))"
+        }
+        let months = ZCLocaleSpec.dates(lang)["monthsShort"] as! [String]
+        func mon(_ month: Int) -> String {
+            var short = months[month - 1]
+            if let dot = short.firstIndex(of: ".") { short.remove(at: dot) }
+            return cap(short)
+        }
+        let sameMonth = pa.month == pb.month
+        if lang == "en" {
+            return sameMonth
+                ? "\(mon(pa.month)) \(pa.day) – \(pb.day), \(pa.year)"
+                : "\(mon(pa.month)) \(pa.day) – \(mon(pb.month)) \(pb.day), \(pa.year)"
+        }
+        return sameMonth
+            ? "\(pa.day) – \(pb.day) \(mon(pa.month)), \(pa.year)"
+            : "\(pa.day) \(mon(pa.month)) – \(pb.day) \(mon(pb.month)), \(pa.year)"
+    }
+
     /// "hace 3 horas", "mañana", "dentro de 3 días".
     public static func formatRelative(_ date: Date, now: Date = Date(), lang: String = "es") -> String {
         let s = (date.timeIntervalSince1970 * 1000).rounded() / 1000 - (now.timeIntervalSince1970 * 1000).rounded() / 1000

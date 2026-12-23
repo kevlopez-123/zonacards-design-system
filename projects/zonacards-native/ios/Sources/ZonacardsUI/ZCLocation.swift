@@ -34,6 +34,7 @@ public struct ZCLocationPicker: View {
     @State private var lngText: String
     @State private var latError: String?
     @State private var lngError: String?
+    @State private var showFields = false
     private let value: Binding<ZCLatLng?>
     private let label: String
     private let center: ZCLatLng
@@ -124,7 +125,15 @@ public struct ZCLocationPicker: View {
                 ZCIcon(.sMapPoint, size: ZCSize.iconMd).foregroundStyle(c.text)
                 Text(label).font(.zc(ZCType.body, theme: theme).weight(ZCWeight.semibold)).foregroundStyle(c.text).accessibilityAddTraits(.isHeader)
             }
-            map
+            // «Usar mi ubicación» va sobre el mapa (arriba a la derecha) y su aviso de error, justo debajo del mapa.
+            map.overlay(alignment: .topTrailing) {
+                if let onUseMyLocation {
+                    ZCButton(ZCString.text("mol.ubicacion.usarMia"), variant: .outline, size: .sm, leadingIcon: .sMapPoint, loading: locating, action: onUseMyLocation)
+                        .background(c.surface, in: RoundedRectangle(cornerRadius: theme.shape.control, style: .continuous))
+                        .padding(ZCSpace.v2)
+                }
+            }
+            if let locationError { ZCAlert(ZCString.text("mol.ubicacion.errorTitulo"), tone: .warning, text: locationError) }
             if value.wrappedValue != nil {
                 HStack(spacing: ZCSpace.v2) {
                     nudgeButton(.sAltArrowDown, turn: 180, label: ZCString.text("mol.ubicacion.mover.norte")) { nudge(dLat: 0.0005, dLng: 0) }
@@ -136,14 +145,15 @@ public struct ZCLocationPicker: View {
             Text(value.wrappedValue.map { ZCString.text("mol.ubicacion.coordenadas", $0.format()) } ?? ZCString.text("mol.ubicacion.sinPunto"))
                 .font(.zc(ZCType.bodySm, theme: theme).zcTabular()).foregroundStyle(c.textMuted)
                 .accessibilityAddTraits(.updatesFrequently)
-            HStack(alignment: .top, spacing: ZCSpace.v3) {
-                ZCTextField(ZCString.text("mol.ubicacion.latitud"), text: Binding(get: { latText }, set: { typed($0, lngText) }), error: latError, keyboard: .numbersAndPunctuation)
-                ZCTextField(ZCString.text("mol.ubicacion.longitud"), text: Binding(get: { lngText }, set: { typed(latText, $0) }), error: lngError, keyboard: .numbersAndPunctuation)
+            // Latitud y longitud se leen como texto; los campos se abren con «Escribir coordenadas» (y solos si hay un error).
+            if showFields || latError != nil || lngError != nil {
+                HStack(alignment: .top, spacing: ZCSpace.v3) {
+                    ZCTextField(ZCString.text("mol.ubicacion.latitud"), text: Binding(get: { latText }, set: { typed($0, lngText) }), error: latError, keyboard: .numbersAndPunctuation)
+                    ZCTextField(ZCString.text("mol.ubicacion.longitud"), text: Binding(get: { lngText }, set: { typed(latText, $0) }), error: lngError, keyboard: .numbersAndPunctuation)
+                }
+            } else {
+                ZCButton(ZCString.text("mol.ubicacion.escribir"), variant: .link, size: .sm) { showFields = true }
             }
-            if let onUseMyLocation {
-                ZCButton(ZCString.text("mol.ubicacion.usarMia"), variant: .outline, size: .sm, leadingIcon: .sMapPoint, loading: locating, action: onUseMyLocation)
-            }
-            if let locationError { ZCAlert(ZCString.text("mol.ubicacion.errorTitulo"), tone: .warning, text: locationError) }
         }
         .onChange(of: value.wrappedValue) { _, v in
             // Las cajas siguen al punto que llega de afuera (mapa o botón) sin pisar lo que se está escribiendo.

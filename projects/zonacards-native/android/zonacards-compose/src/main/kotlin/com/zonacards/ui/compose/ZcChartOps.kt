@@ -99,7 +99,7 @@ internal class OpsEnv(
 private fun emptyGeo() = OpsGeo(emptyList()) { }
 
 private fun firstSeries(data: ZcChartData, coerce: Boolean = true): List<Double> = List(data.categories.size) { i ->
-    val v = data.series.firstOrNull()?.values?.getOrElse(i) { 0.0 } ?: 0.0
+    val v = data.series.firstOrNull()?.orZero(i) ?: 0.0
     if (coerce) v.coerceAtLeast(0.0) else v
 }
 
@@ -108,32 +108,34 @@ private fun firstSeries(data: ZcChartData, coerce: Boolean = true): List<Double>
 private fun buildFunnel(e: OpsEnv, data: ZcChartData): OpsGeo {
     val n = data.categories.size
     if (n == 0) return emptyGeo()
+    // Orden de entrada, un solo color y barras que parten de cero (ancho proporcional al valor, sin mínimo); la etiqueta va junto a la barra.
     val vals = firstSeries(data)
     val mx = vals.max().takeIf { it > 0 } ?: 1.0
-    val left = e.w * 0.04f; val pw = e.w * 0.78f; val cx = left + pw / 2f
+    val left = e.w * 0.04f; val pw = e.w * 0.52f
+    val labelX0 = left + pw + e.px(8f); val labelW = (e.w - labelX0 - e.px(4f)).toInt().coerceAtLeast(1)
     val top = e.px(8f); val gap = e.px(3f)
     val band = (e.h - 2 * top - gap * (n - 1)) / n
-    fun wAt(v: Double) = pw * max(0.3f, (v / mx).toFloat())
+    fun wAt(v: Double) = pw * (v / mx).toFloat()
     class Stage(val y0: Float, val y1: Float, val tw: Float, val bw: Float)
     val stages = List(n) { i -> val y0 = top + i * (band + gap); Stage(y0, y0 + band, wAt(vals[i]), wAt(vals.getOrElse(i + 1) { vals[i] })) }
-    fun path(s: Stage) = Path().apply { moveTo(cx - s.tw / 2, s.y0); lineTo(cx + s.tw / 2, s.y0); lineTo(cx + s.bw / 2, s.y1); lineTo(cx - s.bw / 2, s.y1); close() }
-    val labels = stages.mapIndexed { i, s ->
+    fun path(s: Stage) = Path().apply { moveTo(left, s.y0); lineTo(left + s.tw, s.y0); lineTo(left + s.bw, s.y1); lineTo(left, s.y1); close() }
+    val labels = List(n) { i ->
         val one = band < e.px(32f)
         val txt = if (one) "${data.categories[i]}  ${e.format(vals[i])}" else "${data.categories[i]}\n${e.format(vals[i])}"
-        e.text(txt, ellipsis = true, maxLines = if (one) 1 else 3, fixedW = (min(s.tw, s.bw) - e.px(8f)).toInt().coerceAtLeast(1), st = e.st(12f, center = true))
+        e.text(txt, ellipsis = true, maxLines = if (one) 1 else 3, fixedW = labelW, st = e.st(12f))
     }
     val regions = stages.mapIndexed { i, s ->
-        OpsRegion(Offset(cx + s.tw / 2, (s.y0 + s.y1) / 2), data.categories[i], listOf(TipRow(e.palette[i % e.palette.size], null, e.format(vals[i])))) { p ->
-            p.y in s.y0..s.y1 && abs(p.x - cx) <= max(s.tw, s.bw) / 2
+        OpsRegion(Offset(left + max(s.tw, s.bw), (s.y0 + s.y1) / 2), data.categories[i], listOf(TipRow(e.palette[0], null, e.format(vals[i])))) { p ->
+            p.y in s.y0..s.y1 && p.x <= e.w
         }
     }
     return OpsGeo(regions) { sel ->
         stages.forEachIndexed { i, s ->
-            val fill = e.palette[i % e.palette.size]
+            val fill = e.palette[0]
             drawPath(path(s), fill)
             if (sel == i) drawPath(path(s), e.c.text, style = Stroke(2.dp.toPx()))
             val l = labels[i]
-            drawText(l, e.onFill(fill), Offset(cx - l.size.width / 2f, (s.y0 + s.y1) / 2f - l.size.height / 2f))
+            drawText(l, e.c.text, Offset(labelX0, (s.y0 + s.y1) / 2f - l.size.height / 2f))
         }
     }
 }
@@ -208,7 +210,7 @@ private fun DrawScope.drawRamp(e: OpsEnv, end: Color, centerX: Float, top: Float
 private fun buildHeatmap(e: OpsEnv, data: ZcChartData): OpsGeo {
     val rows = data.series; val cols = data.categories.size
     if (rows.isEmpty() || cols == 0) return emptyGeo()
-    val mx = max(1.0, rows.maxOf { s -> s.values.maxOrNull() ?: 0.0 })
+    val mx = max(1.0, rows.maxOf { s -> s.values.filterNotNull().maxOrNull() ?: 0.0 })
     val rowLabels = rows.map { e.text(it.name, e.px(80f).toInt(), true) }
     val colLabels = data.categories.map { e.text(it) }
     val colStep = if (e.narrow) 3 else 2
@@ -218,7 +220,7 @@ private fun buildHeatmap(e: OpsEnv, data: ZcChartData): OpsGeo {
     val top = e.px(4f); val bottom = max(e.h - colH - e.px(8f) - legendH - legendGap - e.px(6f), top + 1f)
     val cw = (right - left) / cols; val ch = (bottom - top) / rows.size
     fun cell(x: Int, y: Int) = Rect(left + x * cw, top + y * ch, left + (x + 1) * cw, top + (y + 1) * ch)
-    fun v(x: Int, y: Int) = rows[y].values.getOrElse(x) { 0.0 }
+    fun v(x: Int, y: Int) = rows[y].orZero(x)
     val regions = buildList {
         for (y in rows.indices) for (x in 0 until cols) {
             val r = cell(x, y)
@@ -429,7 +431,7 @@ private fun buildSankey(e: OpsEnv, data: ZcChartData): OpsGeo {
 // ---------- Medidor ----------
 
 private fun buildGauge(e: OpsEnv, data: ZcChartData): OpsGeo {
-    val vals = data.series.firstOrNull()?.values.orEmpty()
+    val vals = data.series.firstOrNull()?.values.orEmpty().map { it ?: 0.0 }
     val done = vals.getOrElse(0) { 0.0 }
     val goal = vals.getOrElse(1) { 1.0 }.takeIf { it != 0.0 } ?: 1.0
     val pct = (done / goal * 100).roundToInt()

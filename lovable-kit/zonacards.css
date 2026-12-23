@@ -1,0 +1,303 @@
+/* ==========================================================================
+   Zonacards · Tokens del design system (v0.9)
+   Única fuente de valores. Ningún componente usa colores, tamaños ni radios fijos.
+   - Cambiar la tipografía: --zc-font-sans
+   - Cambiar la marca: bloque --brand-* o data-brand en <html>
+   - Tema oscuro: clase .dark en <html> (la pone ThemeService)
+   ========================================================================== */
+
+:root {
+  --zc-font-sans: "Figtree Variable", "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --brand-primary: #000000;
+  --brand-secondary: #172948;
+  --brand-accent: #f8ae23;
+  --on-brand-accent: #000000; /* Texto sobre el acento (cinta "Nueva", destacados). */
+  /* Controles sobre imágenes (favorito, logo de la marca): no cambian con el tema. */
+  --media-control-bg: rgb(255 255 255 / .92); --media-control-fg: #111111;
+  --media-overlay-bg: rgb(0 0 0 / .55); --media-overlay-fg: #ffffff;
+  /* Medios de pago sin logo vectorial (insignia de texto con su color de marca). */
+  --pay-yape: #742284; --on-pay-yape: #ffffff; --pay-plin: #00b5e2; --on-pay-plin: #0b1626;
+  --pay-pagoefectivo: #ffcc00; --on-pay-pagoefectivo: #111111; --pay-puntos: #c41230; --on-pay-puntos: #ffffff;
+  /* Vista previa de correo: el correo real es claro aunque la app esté en tema oscuro. */
+  --email-paper: #ffffff; --email-ink: #111111; --email-text: #333333; --email-muted: #666666; --email-rule: #e5e5e5;
+  --email-hover: #b6c8e6; --email-selected: #2563eb;
+  /* Escáner (vista de cámara, siempre oscura) y vistas previas de dispositivo. */
+  --camera-bg: #0b0f17; --camera-fg: #ffffff; --camera-mask: rgb(0 0 0 / .55); --camera-btn: rgb(255 255 255 / .08);
+  --device-frame: #111111; --lock-from: #1e3a8a; --lock-to: #0e1a30; --lock-fg: #ffffff;
+  --push-bg: rgb(255 255 255 / .82); --push-fg: #111111; --push-muted: #555555;
+  /* Pase Wallet: el código QR siempre negro sobre blanco para que se pueda leer. */
+  --qr-bg: #ffffff; --qr-fg: #000000;
+
+  --neutral-50: #fafafa; --neutral-100: #f5f5f5; --neutral-200: #e5e5e5; --neutral-300: #d4d4d4;
+  --neutral-400: #a3a3a3; --neutral-450: #8e8e8e; --neutral-500: #737373; --neutral-550: #666666; --neutral-600: #525252; --neutral-700: #404040;
+  --neutral-800: #262626; --neutral-900: #171717; --neutral-950: #0a0a0a;
+
+  /* Rampas de color (11 pasos). Son la fuente de los colores de estado y de la paleta del catálogo; scripts/check-palette.mjs
+     comprueba que el catálogo muestre estos mismos valores. Los semánticos (--success-*, --danger-*…) apuntan a ellas. */
+  --navy-50: #eef3fa; --navy-100: #d9e3f3; --navy-200: #b6c8e6; --navy-300: #8aa6d4; --navy-400: #5d7fbd; --navy-500: #3f61a3;
+  --navy-600: #2f4b85; --navy-700: #253c6b; --navy-800: #1e3157; --navy-900: #172948; --navy-950: #0e1a30;
+  --sky-50: #ecfaff; --sky-100: #d4f2ff; --sky-200: #b0e8ff; --sky-300: #78dcff; --sky-400: #38c6ff; --sky-500: #009ede;
+  --sky-600: #0084bd; --sky-700: #0077a8; --sky-800: #005f86; --sky-900: #064f6e; --sky-950: #04324a;
+  --amber-50: #fffbeb; --amber-100: #fef3c7; --amber-200: #fde68a; --amber-300: #fcd34d; --amber-400: #fbbf24; --amber-500: #f59e0b;
+  --amber-600: #d97706; --amber-700: #b45309; --amber-800: #92400e; --amber-900: #78350f; --amber-950: #451a03;
+  --green-50: #f0fdf4; --green-100: #dcfce7; --green-200: #bbf7d0; --green-300: #86efac; --green-400: #4ade80; --green-500: #22c55e;
+  --green-600: #16a34a; --green-700: #15803d; --green-800: #166534; --green-900: #14532d; --green-950: #052e16;
+  --red-50: #fef2f2; --red-100: #fee2e2; --red-200: #fecaca; --red-300: #fca5a5; --red-400: #f87171; --red-500: #ef4444;
+  --red-600: #dc2626; --red-700: #b91c1c; --red-800: #991b1b; --red-900: #7f1d1d; --red-950: #450a0a;
+  --blue-50: #eff6ff; --blue-100: #dbeafe; --blue-200: #bfdbfe; --blue-300: #93c5fd; --blue-400: #60a5fa; --blue-500: #3b82f6;
+  --blue-600: #2563eb; --blue-700: #1d4ed8; --blue-800: #1e40af; --blue-900: #1e3a8a; --blue-950: #172554;
+  --purple-50: #faf5ff; --purple-100: #f3e8ff; --purple-200: #e9d5ff; --purple-300: #d8b4fe; --purple-400: #c084fc; --purple-500: #a855f7;
+  --purple-600: #9333ea; --purple-700: #7e22ce; --purple-800: #6b21a8; --purple-900: #581c87; --purple-950: #3b0764;
+  --teal-50: #f0fdfa; --teal-100: #ccfbf1; --teal-200: #99f6e4; --teal-300: #5eead4; --teal-400: #2dd4bf; --teal-500: #14b8a6;
+  --teal-600: #0d9488; --teal-700: #0f766e; --teal-800: #115e59; --teal-900: #134e4a; --teal-950: #042f2e;
+
+  /* Peso e interletraje: font-medium, font-semibold, tracking-wide… leen estos tokens (puente en @theme), así que una marca los ajusta aquí. */
+  --fw-light: 300; --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700; --fw-extrabold: 800;
+  --ls-snug: 0.02em;               /* códigos y etiquetas pequeñas (cupón, clave, sello de pago) */
+  --ls-tight: -0.01em;             /* títulos grandes y cifras */
+  --ls-wide: 0.04em;               /* etiquetas en mayúsculas y encabezados de grupo */
+  --ls-wider: 0.06em;              /* etiquetas en mayúsculas pequeñas */
+  --ls-widest: 0.08em;             /* sellos y marcas de ejes */
+  /* Espacio (base 4) */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px;
+  /* Espaciado semántico: qué separación va entre qué elementos (usa estos nombres, no la escala; reglas en docs/reglas-implementacion.md).
+     En Tailwind: gap-(--space-field), p-(--space-card-inset), px-(--margin-page), max-w-(--content-max). */
+  --space-inline: var(--s2);       /* ícono y texto, botones de una fila, chips */
+  --space-group: var(--s3);        /* elementos de un mismo grupo: accesos con terceros, opciones bajo un campo */
+  --space-field: var(--s4);        /* entre campos (vertical) y dentro de drawers, modales y sheets */
+  --space-field-x: var(--s5);      /* entre campos en horizontal */
+  --space-block: var(--s4);        /* entre bloques de un panel o de una lista (tarjetas, KPI, filtros) */
+  --space-page-block: var(--s4);   /* entre los bloques de una página (encabezado, KPI, filtros, resultados); 24 desde 768 px */
+  --space-card: var(--s4);         /* entre los elementos de una tarjeta */
+  --space-card-inset: var(--s4);   /* borde interno de una tarjeta; 20 desde 768 px */
+  --space-section: var(--s10);     /* entre secciones de una página (32 a 48) */
+  /* Estados: un solo valor para todo control deshabilitado (junto con el cursor y la trama) y el anillo de foco de teclado (color: --focus). */
+  /* Halo de foco de un campo (solo web): el borde ya cambia de color y el halo lo acompaña; en error, rojo y más fuerte (el borde ya era rojo). */
+  --focus-halo: 0 0 0 3px color-mix(in srgb, var(--focus) 22%, transparent);
+  --focus-halo-danger: 0 0 0 3px color-mix(in srgb, var(--danger-fg) 30%, transparent);
+  /* Puntos de quiebre. Web: los de Tailwind (sm:, md:, lg:, xl:); en los @media y en JS van como número (core/breakpoints.ts) y
+     scripts/check-breakpoints.mjs comprueba que coincidan. Nativo: phone (600) y wide (900) son los umbrales propios de Android e iOS, hoy
+     distintos de los de la web (768 y 1024): están nombrados para que la diferencia sea explícita y no un número suelto. */
+  --bp-sm: 640px; --bp-md: 768px; --bp-lg: 1024px; --bp-xl: 1280px; --bp-phone: 600px; --bp-wide: 900px;
+  /* Tamaños de ícono (zc-icon: 16, 20, 24 y 32). */
+  --icon-sm: 16px; --icon-md: 20px; --icon-lg: 24px; --icon-xl: 32px;
+  --opacity-disabled: 0.45;
+  --scale-pressed: 0.97;           /* control pulsado: se aprieta un 3 % (igual en web, Android e iOS) */
+  /* Proporciones de los contenedores de imagen (ancho / alto). media es la foto por defecto (tarjetas y productos); wide, video y portadas;
+     photo, galerías y miniaturas; banner, franjas de pases y cabeceras. Web: aspect-(--aspect-media); nativo: ZcAspect / ZCAspect. */
+  --aspect-square: 1 / 1; --aspect-photo: 4 / 3; --aspect-media: 16 / 10; --aspect-wide: 16 / 9; --aspect-banner: 3 / 1;
+  --focus-ring-width: 2px; --focus-ring-offset: 2px;
+  /* Márgenes y ancho del contenido */
+  --margin-page: var(--s4);        /* margen lateral de la página; 32 desde 768 px */
+  --margin-page-y: var(--s6);      /* margen superior e inferior de la página */
+  --content-max: 1200px;           /* ancho máximo del contenido de la página */
+  --content-narrow: 880px;         /* ancho máximo de un formulario o flujo de un solo paso */
+  /* Radios */
+  --r-xs: 6px; /* checkbox */ --r-ms: 12px; /* avatar cuadrado (empresa) */
+  --r-sm: 8px; --r-md: 16px; --r-lg: 24px; --r-full: 9999px;
+  /*
+   * Forma y estilo (los componentes usan estos nombres, no la escala de radios): una marca los cambia en su bloque data-brand
+   * y todo el sistema (web, Android, iOS) los sigue. control: campos, selects y disparadores · card: tarjetas, paneles y listas ·
+   * sheet: modal, drawer y bottom sheet · button: botones · field-h: alto de los campos · field-bg / field-bd: relleno y borde.
+   */
+  --shape-control: var(--r-sm); --shape-card: var(--r-md); --shape-sheet: var(--r-lg); --shape-button: var(--r-full);
+  --shape-field-h: var(--target);
+  /* Targets: 48 px con mouse, 56 px en táctil o menos de 768 px */
+  --target: 48px; --target-sm: 36px; --icon-btn: 40px;
+  --line: 20px;
+  --field-bg: var(--surface); --field-bd: var(--border-strong);
+  --dur: var(--dur-exit);
+  /*
+   * Movimiento (Material 3 / HeroUI): solo transform y opacidad, de un solo bloque. Entradas que frenan, salidas que aceleran y más
+   * cortas (≈ 60–70 % de la entrada). fast: presión, check, switch · base: menús, popovers, pestañas, acordeón · slow: sheets, drawers.
+   */
+  /*
+   * Escala tipográfica (tamaño / interlineado). Utilidades: text-2xs, text-tiny, text-caption, text-body-sm, text-body, text-title-sm,
+   * text-title, text-heading, text-display-sm, text-display, text-display-lg. Una marca puede ajustar la escala redefiniendo estos tokens.
+   * 2xs: etiquetas de pase · tiny: marcas de ejes y contadores · caption: ayudas, metadatos, tablas densas · body-sm: celdas de tabla
+   * · body: texto base de controles y párrafos · title-sm/title: títulos de bloque, sheets y modales · heading y display: páginas y cifras.
+   */
+  --fs-2xs: 10px; --lh-2xs: 14px;
+  --fs-tiny: 11px; --lh-tiny: 16px;
+  --fs-caption: 13px; --lh-caption: 18px;
+  --fs-body-sm: 14.5px; --lh-body-sm: 21px;
+  --fs-body: 15px; --lh-body: 22px;
+  --fs-title-sm: 17px; --lh-title-sm: 24px;
+  --fs-title: 19px; --lh-title: 26px;
+  --fs-heading: 22px; --lh-heading: 28px;
+  --fs-display-sm: 26px; --lh-display-sm: 34px;
+  --fs-display: 30px; --lh-display: 36px;
+  --fs-display-lg: 34px; --lh-display-lg: 40px;
+  /*
+   * Capas (z-index): de lo que sube un poco a lo que va encima de todo. Los overlays de CDK (modales, menús, sheets) viven en su
+   * contenedor propio (z 1000); el aviso (toast) va por encima de ellos.
+   */
+  --z-raised: 1; --z-sticky: 2; --z-sticky-top: 3; --z-floating: 10; --z-drawer-scrim: 40; --z-drawer: 50;
+  --z-tour: 140; --z-tour-card: 141; --z-toast: 1100;
+  /* Elevación mínima: sombra de un control elegido (segmentado, pestaña) y borde fino sobre imágenes (banderas, logos). */
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / .1);
+  --shadow-hairline: 0 0 0 1px rgb(0 0 0 / .08);
+  /* Fondo que oscurece la página alrededor de un elemento resaltado (tour). */
+  --scrim-strong: rgb(10 14 22 / .62);
+  --dur-fast: 120ms; --dur-base: 200ms; --dur-slow: 280ms; --dur-exit: 160ms;
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-enter: cubic-bezier(0.32, 0.72, 0, 1);
+  --motion-ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+  /* Layout: barra superior, sidebar (expandido, riel y drawer) y overlays */
+  --topbar-h: 68px; --sidebar-w: 264px; --sidebar-rail-w: 76px; --sidebar-drawer-w: min(288px, 88vw);
+  --drawer-w: 460px; --modal-w: 520px; --modal-w-lg: 760px; --sheet-w: 560px;
+  --chart-h: 240px; --table-row: 56px; --table-row-compact: 44px;
+  /* Mínimo común de las grillas de tarjetas: grid-cols-[repeat(auto-fill,minmax(var(--card-w),1fr))] o min-w-card. */
+  --card-w-sm: 12rem; --card-w: 18rem; --card-w-lg: 20rem;
+  /* Colores de marcas de terceros (no cambian con el tema): botón "Escríbenos por WhatsApp" */
+  --brand-whatsapp: #25d366; --on-brand-whatsapp: #003b1b;
+  /* Botones de acceso (guías oficiales de Google, Apple y Microsoft): no cambian con el tema ni con la marca */
+  --sso-google-light-bg: #ffffff; --sso-google-light-bd: #747775; --sso-google-light-fg: #1f1f1f; --sso-google-light-hover: #f8faff;
+  --sso-google-dark-bg: #131314; --sso-google-dark-bd: #8e918f; --sso-google-dark-fg: #e3e3e3;
+  --sso-google-neutral-bg: #f2f2f2; --sso-google-neutral-fg: #1f1f1f;
+  --sso-apple-black: #000000; --sso-apple-white: #ffffff;
+  --sso-ms-light-bd: #8c8c8c; --sso-ms-light-fg: #5e5e5e; --sso-ms-dark-bg: #2f2f2f;
+}
+@media (min-width: 768px) { :root { --chart-h: 280px; --margin-page: var(--s8); --space-page-block: var(--s6); --space-card-inset: var(--s5); } }
+@media (pointer: coarse), (max-width: 767px) {
+  :root { --target: 56px; --target-sm: 44px; --icon-btn: 48px; }
+}
+
+/* Semánticos · tema claro */
+:root {
+  --bg: var(--neutral-50); --surface: #ffffff; --surface-2: var(--neutral-100); --surface-3: var(--neutral-200);
+  --border: var(--neutral-200); --border-strong: var(--neutral-450);
+  --text: #000000; --text-muted: var(--neutral-600); --text-subtle: var(--neutral-550);
+  /* Código y JSON (zc-code-block): contraste AA sobre --code-bg. */
+  --code-bg: var(--surface-2); --code-fg: var(--text); --code-muted: var(--neutral-600); --code-key: var(--blue-700); --code-string: #047857; --code-number: #a16207; --code-literal: #7c3aed;
+  --primary: var(--brand-primary); --on-primary: #ffffff;
+  --secondary: var(--brand-secondary); --on-secondary: #ffffff;
+  --focus: var(--blue-600);
+  --success-bg: var(--green-50);  --success-fg: var(--green-700);  --success-bd: var(--green-300);
+  --warning-bg: var(--amber-50);  --warning-fg: var(--amber-700);  --warning-bd: var(--amber-300);
+  --danger-bg: var(--red-50);     --danger-fg: var(--red-700);     --danger-bd: var(--red-300);
+  --info-bg: var(--blue-50);      --info-fg: var(--blue-700);      --info-bd: var(--blue-300);
+  --accent-bg: var(--purple-50);  --accent-fg: var(--purple-700);  --accent-bd: var(--purple-300);
+  --neutral-bg: var(--neutral-100); --neutral-fg: var(--neutral-700); --neutral-bd: var(--neutral-300);
+  --chart-1: #172948; --chart-2: #f59e0b; --chart-3: #0d9488; --chart-4: #7c3aed; --chart-5: #e11d48; --chart-6: #64748b;
+  /* Mapa (o-media): tierra, países del alcance, límites y agua. */
+  --map-land: #e7e5e4; --map-scope: #c3d2ec; --map-line: #ffffff; --map-water: #f8fafc;
+  --sidebar-bg: var(--surface); --sidebar-border: var(--border); --sidebar-active-bg: var(--surface-2);
+  --sidebar-fg: var(--text-muted); --sidebar-fg-active: var(--text); --sidebar-hover-bg: var(--surface-2);
+  /* Variantes aprobadas del sidebar (sección 20): tinte de marca suave sin borde y marca oscura (navy) */
+  --sidebar-tint-bg: color-mix(in srgb, var(--secondary) 6%, var(--bg));
+  --sidebar-brand-bg: var(--brand-secondary); --sidebar-brand-fg: #c7d4ec; --sidebar-brand-fg-active: #ffffff;
+  --sidebar-brand-hover-bg: rgb(255 255 255 / .08); --sidebar-brand-active-bg: rgb(255 255 255 / .14); --sidebar-brand-border: rgb(255 255 255 / .1);
+  --row-selected-bg: color-mix(in srgb, var(--info-bg) 70%, var(--surface));
+  /* Capas de estado (roles; usa estos nombres, no surface-2 suelto). El hover es del mouse: en táctil el estado pulsado lo da --scale-pressed. */
+  --state-hover-bg: var(--surface-2);          /* hover de un elemento sobre una superficie: filas, ítems, botones fantasma */
+  --state-active-bg: var(--surface-2);         /* opción activa (teclado) de listas y menús: solo este fondo, sin bordes */
+  --state-selected-bg: var(--row-selected-bg); /* fila o elemento seleccionado */
+  --overlay: rgb(0 0 0 / .45);
+  --thumb: #ffffff; /* pulgar del switch, igual en ambos temas */
+  --shadow-1: 0 1px 2px rgb(16 24 40 / .04), 0 8px 24px rgb(105 108 128 / .06);
+  --shadow-2: 0 24px 48px rgb(15 23 42 / .16);
+  color-scheme: light;
+}
+
+/* Semánticos · tema oscuro */
+:root.dark {
+  --bg: var(--neutral-950); --surface: var(--neutral-900); --surface-2: var(--neutral-800); --surface-3: var(--neutral-700);
+  --border: var(--neutral-700); --border-strong: var(--neutral-500);
+  /* text-subtle entre 400 y 500 (≈ #949494): 5,9:1 sobre surface y 4,9:1 sobre surface-2 (AA), y sigue más tenue que text-muted.
+     Con neutral-500 los marcadores de zc-select quedaban en 3,8:1. */
+  --text: var(--neutral-50); --text-muted: var(--neutral-400); --text-subtle: color-mix(in srgb, var(--neutral-400) 70%, var(--neutral-500));
+  --row-selected-bg: color-mix(in srgb, var(--info-bg) 70%, var(--surface));
+  --code-bg: var(--neutral-950); --code-fg: var(--neutral-100); --code-muted: var(--neutral-400); --code-key: #93c5fd; --code-string: #6ee7b7; --code-number: #fcd34d; --code-literal: #c4b5fd;
+  --primary: #ffffff; --on-primary: #000000; --secondary: #c7d4ec; --on-secondary: #0b1220; --focus: #60a5fa;
+  /* En oscuro el texto es el paso 400 de la rampa; fondo y borde son el paso 500/400 con transparencia (rgb() literal: DTCG y nativo no leen color-mix con transparent). */
+  --success-bg: rgb(34 197 94 / .15); --success-fg: var(--green-400);  --success-bd: rgb(74 222 128 / .4);
+  --warning-bg: rgb(245 158 11 / .15); --warning-fg: var(--amber-400); --warning-bd: rgb(251 191 36 / .4);
+  --danger-bg: rgb(239 68 68 / .15);  --danger-fg: var(--red-400);     --danger-bd: rgb(248 113 113 / .4);
+  --info-bg: rgb(59 130 246 / .15);   --info-fg: var(--blue-400);      --info-bd: rgb(96 165 250 / .4);
+  --accent-bg: rgb(168 85 247 / .15); --accent-fg: var(--purple-400);  --accent-bd: rgb(192 132 252 / .4);
+  --neutral-bg: var(--neutral-800); --neutral-fg: var(--neutral-300); --neutral-bd: var(--neutral-600);
+  --chart-1: #93b4ec; --chart-2: #fbbf24; --chart-3: #2dd4bf; --chart-4: #a78bfa; --chart-5: #fb7185; --chart-6: #94a3b8;
+  --map-land: #2b2b2b; --map-scope: #2d4066; --map-line: #0a0a0a; --map-water: #141414;
+  --sidebar-bg: var(--neutral-900); --sidebar-border: var(--neutral-800);
+  --overlay: rgb(0 0 0 / .6); --shadow-1: none; --shadow-2: 0 24px 48px rgb(0 0 0 / .5);
+  color-scheme: dark;
+}
+
+/* Temas por producto (solo cambian marca y tipografía) */
+:root[data-brand="giftealo"] { --zc-font-sans: "Lato", ui-sans-serif, system-ui, sans-serif; --brand-accent: #009ede; --on-brand-accent: #0b1626; }
+:root[data-brand="giftealo"]:not(.dark) { --primary: #0077a8; --bg: #f5f8fc; --focus: #0077a8; --chart-2: #009ede; }
+:root[data-brand="giftealo"].dark { --primary: #4cc3f0; --on-primary: #0b1626; --secondary: #bae7ff; }
+:root[data-brand="enjoy"] { --zc-font-sans: "Outfit Variable", "Outfit", ui-sans-serif, system-ui, sans-serif; --brand-accent: #f8ae23; --shape-control: var(--r-lg); --shape-card: 28px; --shape-sheet: 28px; --shape-field-h: 56px; }
+:root[data-brand="enjoy"]:not(.dark) { --field-bg: var(--neutral-100); --field-bd: var(--neutral-500); }
+:root[data-brand="motiva"] { --zc-font-sans: "Geist", ui-sans-serif, system-ui, sans-serif; --brand-accent: #14b8a6; }
+:root[data-brand="motiva"]:not(.dark) { --primary: #171717; --secondary: #0f3d3a; --chart-1: #0f766e; }
+
+/* ==========================================================================
+   Puente para Lovable (Tailwind v4 + shadcn/ui). Se agrega a continuación de tokens.css.
+   Los nombres de shadcn (background, foreground, card, muted, accent, destructive, input, ring…) apuntan a los tokens de
+   Zonacards, así que cualquier componente shadcn que genere Lovable sale con la marca activa. Los nombres propios de
+   Zonacards (bg-surface, text-fg, rounded-card, text-body…) también existen.
+   Ojo, dos nombres cambian de sentido respecto al sistema Angular: `accent` es el relleno suave de hover de shadcn (no el
+   morado de estado) y `secondary` es una superficie neutra (el azul de marca queda como `brand-secondary`).
+   ========================================================================== */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--zc-font-sans);
+  --font-weight-light: var(--fw-light); --font-weight-normal: var(--fw-regular); --font-weight-medium: var(--fw-medium);
+  --font-weight-semibold: var(--fw-semibold); --font-weight-bold: var(--fw-bold); --font-weight-extrabold: var(--fw-extrabold);
+
+  /* Nombres de shadcn → tokens */
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--surface);               --color-card-foreground: var(--text);
+  --color-popover: var(--surface);            --color-popover-foreground: var(--text);
+  --color-primary: var(--primary);            --color-primary-foreground: var(--on-primary);
+  --color-secondary: var(--surface-2);        --color-secondary-foreground: var(--text);
+  --color-muted: var(--surface-2);            --color-muted-foreground: var(--text-muted);
+  --color-accent: var(--state-hover-bg);      --color-accent-foreground: var(--text);
+  --color-destructive: var(--red-600);        --color-destructive-foreground: #ffffff;
+  --color-border: var(--border);
+  --color-input: var(--field-bd);
+  --color-ring: var(--focus);
+
+  /* Nombres propios de Zonacards */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface); --color-surface-2: var(--surface-2); --color-surface-3: var(--surface-3);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--text); --color-subtle: var(--text-subtle);
+  --color-brand-secondary: var(--secondary); --color-on-brand-secondary: var(--on-secondary);
+  --color-brand-accent: var(--brand-accent); --color-on-brand-accent: var(--on-brand-accent);
+  --color-focus: var(--focus);
+  --color-success: var(--success-fg); --color-success-bg: var(--success-bg); --color-success-bd: var(--success-bd);
+  --color-warning: var(--warning-fg); --color-warning-bg: var(--warning-bg); --color-warning-bd: var(--warning-bd);
+  --color-danger: var(--danger-fg);   --color-danger-bg: var(--danger-bg);   --color-danger-bd: var(--danger-bd);
+  --color-info: var(--info-fg);       --color-info-bg: var(--info-bg);       --color-info-bd: var(--info-bd);
+  --color-neutral: var(--neutral-fg); --color-neutral-bg: var(--neutral-bg); --color-neutral-bd: var(--neutral-bd);
+  --color-field-bg: var(--field-bg); --color-field-bd: var(--field-bd);
+
+  /* Forma por marca: shadcn usa rounded-md/lg/xl; aquí siguen la marca activa */
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--shape-control);
+  --radius-lg: var(--shape-card);
+  --radius-xl: var(--shape-sheet);
+  --radius-control: var(--shape-control); --radius-card: var(--shape-card); --radius-sheet: var(--shape-sheet); --radius-button: var(--shape-button);
+  --spacing-field: var(--shape-field-h); --spacing-target: var(--target); --spacing-target-sm: var(--target-sm); --spacing-icon-btn: var(--icon-btn);
+
+  /* Escala tipográfica: text-body, text-title, text-heading… en lugar de text-sm, text-lg */
+  --text-2xs: var(--fs-2xs); --text-2xs--line-height: var(--lh-2xs);
+  --text-tiny: var(--fs-tiny); --text-tiny--line-height: var(--lh-tiny);
+  --text-caption: var(--fs-caption); --text-caption--line-height: var(--lh-caption);
+  --text-body-sm: var(--fs-body-sm); --text-body-sm--line-height: var(--lh-body-sm);
+  --text-body: var(--fs-body); --text-body--line-height: var(--lh-body);
+  --text-title-sm: var(--fs-title-sm); --text-title-sm--line-height: var(--lh-title-sm);
+  --text-title: var(--fs-title); --text-title--line-height: var(--lh-title);
+  --text-heading: var(--fs-heading); --text-heading--line-height: var(--lh-heading);
+  --text-display-sm: var(--fs-display-sm); --text-display-sm--line-height: var(--lh-display-sm);
+  --text-display: var(--fs-display); --text-display--line-height: var(--lh-display);
+  --text-display-lg: var(--fs-display-lg); --text-display-lg--line-height: var(--lh-display-lg);
+
+  --shadow-xs: var(--shadow-xs); --shadow-1: var(--shadow-1); --shadow-2: var(--shadow-2);
+  --ease-standard: var(--motion-ease-standard); --ease-enter: var(--motion-ease-enter); --ease-exit: var(--motion-ease-exit);
+}

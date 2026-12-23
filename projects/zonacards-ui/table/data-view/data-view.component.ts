@@ -1,11 +1,11 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Directive, TemplateRef, computed, contentChild, inject, input, model } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Directive, TemplateRef, computed, contentChild, inject, input, model, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { IconComponent } from '@zonacards/ui/icon';
 import { TooltipDirective } from '@zonacards/ui/tooltip';
 import { WIDE_QUERY, injectMedia } from '@zonacards/ui/core';
 import { CheckboxComponent } from '@zonacards/ui/checkbox';
-import { BulkActionsDirective } from '../data-table/data-table.component';
+import { BulkActionsDirective, DATA_VIEW_TOOLS } from '../data-table/data-table.component';
 
 export type DataViewMode = 'cards' | 'table';
 
@@ -18,7 +18,8 @@ export class TableViewDirective { readonly tpl = inject(TemplateRef); }
 /**
  * <zc-data-view [(view)]="vista"> · listado en tarjetas por defecto; tabla como alternativa desde 1024 px.
  * Por debajo de 1024 px no existe el selector y siempre se ven tarjetas.
- * [zcDataViewBar]: conteo y orden a la izquierda del selector. Plantillas: ng-template zcCardsView y zcTableView.
+ * [zcDataViewBar]: conteo y orden a la izquierda del selector. Con la vista tabla, Columnas y Densidad de la tabla suben a esta misma barra
+ * (una sola barra, no dos apiladas). Plantillas: ng-template zcCardsView y zcTableView.
  * Selección en tarjetas: [selectable] + [(selection)] (ids) + [ids] (los de la página, para "Seleccionar todas") y
  * <ng-template zcBulkActions let-ids> con las acciones. La barra de acciones masivas es la misma de zc-data-table; en la vista tabla
  * la dibuja la tabla (pásale la misma selección).
@@ -27,10 +28,12 @@ export class TableViewDirective { readonly tpl = inject(TemplateRef); }
   selector: 'zc-data-view',
   imports: [NgTemplateOutlet, TranslocoPipe, IconComponent, TooltipDirective, CheckboxComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [{ provide: DATA_VIEW_TOOLS, useFactory: () => signal<TemplateRef<unknown> | null>(null) }],
   host: { class: 'grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4' },
   template: `
     <div class="flex min-w-0 flex-wrap items-center gap-3">
       <div class="flex min-w-0 flex-1 flex-wrap items-center gap-3"><ng-content select="[zcDataViewBar]" /></div>
+      @if (effective() === 'table' && tools(); as tt) { <ng-container *ngTemplateOutlet="tt" /> }
       @if (wide() && tableTpl()) {
         <div role="radiogroup" [attr.aria-label]="'org.vista' | transloco" class="inline-flex shrink-0 gap-1 rounded-full bg-surface-2 p-1" (keydown)="onKey($event)">
           @for (o of options; track o.v) {
@@ -64,6 +67,8 @@ export class TableViewDirective { readonly tpl = inject(TemplateRef); }
     }`,
 })
 export class DataViewComponent {
+  /** Herramientas de la tabla (Columnas, Densidad) que la tabla hija entrega para dibujarlas en esta barra. */
+  readonly tools = inject(DATA_VIEW_TOOLS);
   readonly view = model<DataViewMode>('cards');
   readonly selectable = input(false);
   /** Ids seleccionados (en tarjetas, cada zc-card con su checkbox los actualiza). */

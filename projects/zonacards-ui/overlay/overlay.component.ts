@@ -89,10 +89,12 @@ export class OverlayComponent implements SubscreenHost {
 
   private ref?: OverlayRef;
   private trap?: FocusTrap;
+  private autofocusObserver?: MutationObserver;
   private returnTo: HTMLElement | null = null;
 
   readonly frameClass = computed(() => {
-    const base = 'relative flex flex-col overflow-hidden bg-surface text-fg shadow-2 outline-none ';
+    // overflow-clip (no hidden): recorta igual las esquinas pero no es un contenedor desplazable, así que enfocar un campo no corre el marco.
+    const base = 'relative flex flex-col overflow-clip bg-surface text-fg shadow-2 outline-none ';
     switch (this.mode()) {
       case 'sheet': return base + 'max-h-[90dvh] w-screen rounded-t-sheet animate-in slide-in-from-bottom-full duration-(--dur-slow) ease-enter motion-reduce:animate-none md:w-sheet';
       case 'drawer': return base + 'h-dvh w-[min(var(--drawer-w),100vw)] animate-in slide-in-from-right-full duration-(--dur-slow) ease-enter motion-reduce:animate-none';
@@ -102,7 +104,7 @@ export class OverlayComponent implements SubscreenHost {
   });
   readonly headClass = computed(() => 'flex shrink-0 items-start gap-3 pr-4 pl-6 max-md:pl-4 '
     + (this.mode() === 'modal' ? 'pt-5' : this.mode() === 'sheet' ? 'touch-none border-b border-border pt-2 pb-3' : 'border-b border-border pt-4 pb-3'));
-  readonly bodyClass = computed(() => 'grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] content-start gap-4 overflow-y-auto px-6 py-5 max-md:px-4');
+  readonly bodyClass = computed(() => 'grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] content-start gap-4 overflow-y-auto px-6 py-5 empty:hidden max-md:px-4');
   /** El pie se proyecta en un contenedor (<div zcOverlayFooter>): se aplana para que sus botones midan lo mismo. */
   readonly footClass = computed(() => 'flex shrink-0 gap-3 px-6 pt-3 pb-[calc(12px+env(safe-area-inset-bottom,0px))] empty:hidden max-md:px-4 [&>*]:contents [&>*>*]:min-w-0 [&>*>*]:flex-1 '
     + (this.mode() === 'modal' ? 'pb-5 sm:justify-end sm:[&>*>*]:flex-none' : 'border-t border-border'));
@@ -118,6 +120,12 @@ export class OverlayComponent implements SubscreenHost {
         if (this.ref) this.detach(false);
         this.attach(mode);
       });
+    });
+    // Mientras hay una acción en curso el cuerpo puede quedar inerte o rehacerse: al terminar (busy pasa a false) el foco vuelve al primer campo.
+    let wasBusy = false;
+    effect(() => {
+      const busy = this.busy();
+      untracked(() => { if (wasBusy && !busy && this.ref) this.focusInitial(false); wasBusy = busy; });
     });
     // Si la app destruye el overlay abierto (@if alrededor de <zc-alert-dialog> que se apaga al cerrar), el foco estaba dentro y se
     // perdería en el <body>: se devuelve igual. Si el foco ya está en otro lugar (navegación), no se toca.
@@ -174,18 +182,49 @@ export class OverlayComponent implements SubscreenHost {
         const el = this.frame()?.nativeElement;
         if (!el) return;
         this.trap = this.trapFactory.create(el);
-        // Primero el elemento marcado; si no, el primer control del cuerpo; si no, el primero enfocable (la X).
-        const target = el.querySelector<HTMLElement>('[data-autofocus]') ?? el.children[mode === 'sheet' ? 2 : 1]?.querySelector<HTMLElement>(FOCUSABLE)
-          ?? el.querySelector<HTMLElement>(FOCUSABLE) ?? el;
-        if (target === el) el.tabIndex = -1;
-        target.focus({ preventScroll: true });
+        this.focusInitial(true);
+        this.watchAutofocus(el);
       },
     }, { injector: this.injector });
+  }
+
+  /**
+   * Primero el elemento marcado (data-autofocus); si no, el primer control del cuerpo; si no, el primero enfocable (la X).
+   * Con force=false solo actúa si el foco se perdió (body o el marco): no le quita el foco a quien ya está escribiendo.
+   */
+  private focusInitial(force: boolean) {
+    const el = this.frame()?.nativeElement;
+    if (!el) return;
+    const active = document.activeElement;
+    if (!force && active && active !== document.body && active !== el && el.contains(active) && active.isConnected) return;
+    const target = el.querySelector<HTMLElement>('[data-autofocus]') ?? el.children[this.mode() === 'sheet' ? 2 : 1]?.querySelector<HTMLElement>(FOCUSABLE)
+      ?? el.querySelector<HTMLElement>(FOCUSABLE) ?? el;
+    if (target === el) el.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  }
+
+  /**
+   * Un [data-autofocus] que aparece después de abrir (contenido que carga o un @if) recibe el foco una vez, siempre que el foco siga
+   * donde lo dejó la apertura (el primer control por defecto) o se haya perdido: si la persona ya se movió, no se le quita.
+   */
+  private watchAutofocus(el: HTMLElement) {
+    if (typeof MutationObserver === 'undefined' || el.querySelector('[data-autofocus]')) return;
+    const initial = document.activeElement;
+    const mo = new MutationObserver(() => {
+      const t = el.querySelector<HTMLElement>('[data-autofocus]');
+      if (!t) return;
+      mo.disconnect(); this.autofocusObserver = undefined;
+      const a = document.activeElement;
+      if (!a || a === document.body || a === el || a === initial) t.focus({ preventScroll: true });
+    });
+    mo.observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-autofocus'] });
+    this.autofocusObserver = mo;
   }
 
   /** animate: sale con su animación (sheet baja, drawer sale por la derecha, modal se desvanece); al destruir o cambiar de patrón, de inmediato. */
   private detach(restoreFocus: boolean, animate = false) {
     this.sub.set(null);
+    this.autofocusObserver?.disconnect(); this.autofocusObserver = undefined;
     this.trap?.destroy(); this.trap = undefined;
     if (!this.ref) return;
     const ref = this.ref; this.ref = undefined;

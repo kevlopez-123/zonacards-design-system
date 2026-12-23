@@ -180,7 +180,9 @@ test('texto enriquecido: la vista previa vacía explica qué verá quien escribe
 test('recurrencia: frase, próximas fechas y semanal sin días', async ({ page }) => {
   const r = region(page, 'Selector de recurrencia');
   await expect(r.getByText(/^Cada semana los lunes y jueves a las 9:00/)).toBeVisible();
-  await expect(r.locator('li')).toHaveCount(4);
+  // La regla por defecto termina el 31 de diciembre del año en curso: en las últimas semanas del año quedan menos de 4 fechas.
+  await expect.poll(() => r.locator('li').count()).toBeGreaterThan(0);
+  await expect.poll(() => r.locator('li').count()).toBeLessThanOrEqual(4);
   await r.getByRole('button', { name: 'lunes' }).click();
   await r.getByRole('button', { name: 'jueves' }).click();
   await expect(r.getByText('Elige al menos un día.')).toBeVisible();

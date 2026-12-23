@@ -26,7 +26,7 @@ Tu trabajo con esta skill: **componer pantallas con componentes `zc-*` existente
 - **Tipografía con la escala**: `text-2xs`, `text-tiny`, `text-caption`, `text-body-sm`, `text-body`, `text-title-sm`, `text-title`, `text-heading`, `text-display-sm`, `text-display`, `text-display-lg` (tamaño e interlineado). Nunca `text-[13px]`. Capas con `z-(--z-*)` (`--z-sticky`, `--z-floating`, `--z-toast`…), nunca `z-[1100]`.
 - **Solo tokens**: utilidades de Tailwind sobre tokens (`bg-surface`, `bg-surface-2`, `text-muted`, `border-border`, `text-primary`, `h-target`, `rounded-md`). Para campos, tarjetas, hojas y botones usa los nombres de forma por marca (`rounded-control`, `rounded-card`, `rounded-sheet`, `rounded-button`, `h-field`/`min-h-field`, `bg-field-bg`, `border-field-bd`): así una marca cambia la forma sin tocar el componente. Nunca hexadecimales, `px` sueltos de color, radios o alturas fijas, ni colores de Tailwind por defecto (`bg-blue-500`). Colores de marca: redefine `--brand-*` en CSS.
 - **Nada nativo cuando hay componente**: no `<select>`, no `title=""` para ayudas, no `confirm()`/`alert()`, no `<dialog>` propio, no toasts propios, no emojis como íconos.
-- **Íconos**: `<zc-icon name="s:nombre">` (Solar Linear; sufijo `-bold` para estado activo; `l:` Lucide solo si Solar no lo tiene). Banderas con `<zc-flag>`, logos de pago con `<zc-logo>`/`<zc-pay-badge>`.
+- **Íconos**: `<zc-icon name="s:nombre">` (Solar Linear; sufijo `-bold` para estado activo; `l:` Lucide solo si Solar no lo tiene). Banderas con `<zc-flag>`, logos de pago con `<zc-logo>`/`<zc-pay-badge>`. **Importar y descargar**: importar o subir (carga masiva, elegir un archivo) es `s:upload-minimalistic` y descargar (plantilla, exportar) es `s:download-minimalistic`; no uses `s:import`, cuya flecha también va hacia abajo y se lee como "descargar".
 - **Textos**: todo texto visible desde Transloco. En `computed()` usa `injectTranslate()` de `@zonacards/ui/core`, no `TranslocoService.translate()`. No guardes textos traducidos en datos dentro de un handler: guarda la causa y traduce al dibujar.
 - **Formato**: montos con `formatMoney()` o `<zc-money>` (por defecto `display: 'auto'`: "CLP 12.345" donde el símbolo sería "$"; no lo cambies a `'symbol'` en vistas con varios países), fechas con `formatDate()`, relativas con `formatRelative()`, teléfonos con `formatPhone()`. Nunca a mano ni con `DatePipe`/`CurrencyPipe`. Fechas de calendario como ISO `aaaa-mm-dd` (`todayIso()`, `addDays()`).
 - **Angular moderno**: standalone, `ChangeDetectionStrategy.OnPush`, signals, `input()`/`output()`/`model()`, `inject()`, `@if`/`@for`/`@defer`, `httpResource` (consulta `hasValue()` antes de `value()`).
@@ -77,6 +77,7 @@ Más abajo, en la tabla, y en [references/components.md](references/components.m
 | Dejar columnas visibles al desplazar en horizontal | `pin: 'start'` o `pin: 'end'` en la `ZcColumn` (con `width`): se agrupan en su borde y se quedan fijas; la primera ya lo está en listados | `position: sticky` a mano |
 | Tabla simple de detalle | `<zc-data-table [toolbar]="false" density="compact">` | |
 | Tarjeta de registro | `<zc-card [link]>` con slots `zcCardMedia/Lead/Aside/Footer` | `<article>` a mano |
+| Datos agrupados de una ficha (título con ícono y cantidad, lápiz de editar) | `<zc-section-card [title] [icon] [count]>` con `zcCardAside` y `zc-description-list` (ítem con `span` ocupa dos columnas) | `zc-card` sin enlace ni un `<section>` a mano |
 | Métrica | `<zc-kpi [trend] [delta]>`, `zc-sparkline`, `zc-bullet` (stock/meta) | |
 | Gráfico / mapa por país | `<zc-chart kind>` / `<zc-map>` dentro de `@defer (on viewport)` | Chart.js, teselas para datos por país |
 | Mapa de calles, ubicación de un local | `<zc-geo-map [points] [editable] (picked)>` (`@zonacards/ui/geo-map`, requiere `leaflet` y `styles/geo-map.css`) + campos de latitud/longitud | Leaflet directo en la app |
@@ -152,6 +153,7 @@ export class Orders {
     <button zcButton><zc-icon name="s:add-circle" [size]="16" />{{ 'pedidos.crear' | transloco }}</button>
   </zc-page-header>
   <zc-filter-bar zcPageFilters [searchLabel]="'pedidos.buscar' | transloco" [(query)]="query">
+    <!-- Si los filtros salen de una plantilla compartida (ngTemplateOutlet dentro de zcFilterMain), pasa ngTemplateOutletInjector="outlet": sin él, el outlet anidado no hereda la señal que oculta las etiquetas y se ven duplicadas. -->
     <ng-template zcFilterMain><!-- zc-field + zc-select principales --></ng-template>
     <ng-template zcFilterMore><!-- filtros secundarios (van al drawer) --></ng-template>
   </zc-filter-bar>

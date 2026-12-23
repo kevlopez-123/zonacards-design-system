@@ -279,11 +279,12 @@ fun ZcModal(
     closable: Boolean = true,
     busy: Boolean = false,
     footer: (@Composable RowScope.() -> Unit)? = null,
-    content: @Composable () -> Unit,
+    /** Cuerpo del modal. `null` (o sin pasarlo): sin cuerpo y sin el relleno inferior que lo acompaña (solo título, subtítulo y pie). */
+    content: (@Composable () -> Unit)? = null,
 ) {
     if (LocalConfiguration.current.screenWidthDp < 600) {
         ZcBottomSheet(onDismiss, title, subtitle, closable, busy, footer = footer) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) { content() }
+            if (content != null) Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) { content() }
         }
         return
     }
@@ -299,7 +300,7 @@ fun ZcModal(
                 Column(Modifier.widthIn(max = size.maxWidth.dp).padding(24.dp).clip(RoundedCornerShape(ZonacardsTheme.shape.sheet)).background(c.surface).semantics { paneTitle = title }.imePadding()) {
                     Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
                         SubscreenBody(host, { OverlayHeader(title, subtitle, closable, border = false, onClose = ::close) }) {
-                            Column(Modifier.padding(horizontal = 24.dp).padding(bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) { content() }
+                            if (content != null) Column(Modifier.padding(horizontal = 24.dp).padding(bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) { content() }
                         }
                     }
                     if (footer != null) Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 20.dp), horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End), content = footer)

@@ -48,6 +48,36 @@ export function todayIso(timeZone = 'America/Lima', now: Date = new Date()): Iso
   return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
 }
 
+/** Fecha y hora locales como texto "aaaa-mm-ddThh:mm" (hora de la operación, sin zona). */
+export type IsoDateTime = string;
+/** "aaaa-mm-ddThh:mm" con una fecha que existe y una hora de 24 h válida. */
+export const isIsoDateTime = (s: unknown): s is IsoDateTime =>
+  typeof s === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(s) && toIso(isoToDate(s.slice(0, 10))) === s.slice(0, 10) && isValidHm(s.slice(11));
+
+/** Ahora, al minuto, en la zona horaria del país de la operación: "aaaa-mm-ddThh:mm". Pareja de `todayIso`. */
+export function nowLocal(timeZone = 'America/Lima', now: Date = new Date()): IsoDateTime {
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(now);
+  const p = (t: string) => parts.find(x => x.type === t)?.value ?? '';
+  // Algunos motores devuelven "24" a medianoche con h23 antiguo: se normaliza a "00".
+  const hour = p('hour') === '24' ? '00' : p('hour');
+  return `${p('year')}-${p('month')}-${p('day')}T${hour}:${p('minute')}`;
+}
+
+/**
+ * ¿La fecha (o fecha y hora) ya pasó? Regla P8 «fechas que no pueden haber pasado», pura para que la repita el servidor.
+ * - `kind: 'date'`: pasó si es anterior al día de `now`; hoy es válido.
+ * - `kind: 'datetime'`: pasó si es anterior al minuto de `now`; el minuto actual es válido (`<`, no `<=`): quien elige "ahora" en un
+ *   campo con minutos no debe fallar por los segundos que tardó en enviar.
+ * - `keep`: el valor que el registro ya tenía; al editar se respeta aunque haya pasado (valor === keep → nunca pasó).
+ * Un valor vacío o con formato inválido no es "pasado" (eso lo dicen `isIsoDate`/`isIsoDateTime` y el validador de formato).
+ * `now` es la salida de `nowLocal(timeZone)` ("aaaa-mm-ddThh:mm"); con un "aaaa-mm-dd" se compara solo el día.
+ */
+export function isPastDate(value: unknown, o: { kind: 'date' | 'datetime'; now: IsoDateTime | IsoDate; keep?: unknown }): boolean {
+  if (typeof value !== 'string' || (o.kind === 'date' ? !isIsoDate(value) : !isIsoDateTime(value))) return false;
+  if (o.keep !== undefined && o.keep !== null && value === o.keep) return false;
+  return o.kind === 'date' ? value < o.now.slice(0, 10) : value < (o.now.length === 10 ? o.now + 'T00:00' : o.now);
+}
+
 export function addDays(iso: IsoDate, n: number): IsoDate {
   const d = isoToDate(iso); d.setUTCDate(d.getUTCDate() + n); return toIso(d);
 }
@@ -104,6 +134,32 @@ export function formatRange(a: Date, b: Date, o: DateFormatOptions = {}): string
   const locale = (o.lang ?? 'es') === 'en' ? 'en-US' : 'es-PE';
   const fmt = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: o.timeZone ?? 'America/Lima' });
   return fmt.formatRange(a, b).replace(/\./g, '');
+}
+
+/**
+ * Rango de fechas en una línea, con el mismo formato que `formatDate(d, 'medium')` y sin repetir lo que coincide:
+ * - un solo día (en la zona horaria): "5 Feb, 2027" (sin guion);
+ * - mismo mes: "5 – 20 Feb, 2027" (en inglés "Feb 5 – 20, 2027");
+ * - mismo año, otro mes: "28 Dic – 11 Ene, 2027"... si cruza de año: "28 Dic, 2026 – 11 Ene, 2027".
+ * Distinto de `formatRange` (Intl, "1–15 mar 2026"): este sigue el estilo de fecha del sistema. Las fechas se comparan en `timeZone`.
+ * Aún sin vectores de conformance ni equivalente en Android e iOS.
+ */
+export function formatDateRange(a: Date, b: Date, o: DateFormatOptions = {}): string {
+  const lang = o.lang ?? 'es';
+  const locale = lang === 'en' ? 'en-US' : 'es-PE';
+  const tz = o.timeZone ?? 'America/Lima';
+  const iso = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+  if (iso(a) > iso(b)) [a, b] = [b, a];
+  const ia = iso(a), ib = iso(b);
+  if (ia === ib) return formatDate(a, 'medium', o);
+  if (ia.slice(0, 4) !== ib.slice(0, 4)) return `${formatDate(a, 'medium', o)} – ${formatDate(b, 'medium', o)}`;
+  const part = (d: Date, opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { timeZone: tz, ...opts }).format(d);
+  const day = (d: Date) => part(d, { day: 'numeric' });
+  const mon = (d: Date) => cap(part(d, { month: 'short' }).replace('.', ''));
+  const year = part(a, { year: 'numeric' });
+  const sameMonth = ia.slice(0, 7) === ib.slice(0, 7);
+  if (lang === 'en') return sameMonth ? `${mon(a)} ${day(a)} – ${day(b)}, ${year}` : `${mon(a)} ${day(a)} – ${mon(b)} ${day(b)}, ${year}`;
+  return sameMonth ? `${day(a)} – ${day(b)} ${mon(a)}, ${year}` : `${day(a)} ${mon(a)} – ${day(b)} ${mon(b)}, ${year}`;
 }
 
 /** "hace 3 horas", "mañana", "dentro de 3 días". Mostrar la fecha completa en tooltip. */

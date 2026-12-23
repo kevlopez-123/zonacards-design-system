@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -92,10 +93,15 @@ private fun presetLabel(p: ZcRangePreset) = when (p) {
 private fun instantOf(iso: String) = LocalDate.parse(iso).atStartOfDay().toInstant(ZoneOffset.UTC)
 private fun longDate(iso: String, lang: String) = ZcDates.format(instantOf(iso), ZcDateStyle.FULL, lang, "UTC")
 
+private val CalendarDay = 44.dp
+private val CalendarFluidMax = 416.dp
+private val CalendarRowGap = 4.dp
+
 /**
  * Un mes de lunes a domingo (zc-calendar). Cada día es un botón de 44 dp con la fecha completa como nombre; hoy lleva un punto,
  * la elegida o los extremos del rango van rellenos y lo que queda entre ellos, con `surface-2`. Deshabilita lo que sale de [min, max].
- * Las siete columnas miden 308 dp (7 × 44): en un panel con margen de 16 dp sobresalen unos pocos dp, sin recortarse.
+ * Con `fluid` (por defecto) ocupa el ancho disponible hasta 416 dp, con días de 44 dp de alto y 4 dp entre filas; sin `fluid`
+ * (zc-date-range) las siete columnas miden 308 dp (7 × 44): en un panel con margen de 16 dp sobresalen unos pocos dp, sin recortarse.
  */
 @Composable
 fun ZcCalendar(
@@ -113,6 +119,8 @@ fun ZcCalendar(
     unavailable: ((String) -> Boolean)? = null,
     hideOutside: Boolean = true,
     lang: String = "es",
+    /** true: ancho fluido hasta 416 dp y 4 dp entre filas; false: 308 dp fijos (el panel de zc-date-range). */
+    fluid: Boolean = true,
 ) {
     val c = ZonacardsTheme.colors
     val ctx = LocalContext.current
@@ -123,8 +131,10 @@ fun ZcCalendar(
         long to long.take(1).uppercase()
     }
     fun off(d: String) = (min != null && d < min) || (max != null && d > max) || unavailable?.invoke(d) == true
-    Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        Column(Modifier.requiredWidth(308.dp)) {
+    BoxWithConstraints(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        val gridW = if (fluid) minOf(maxWidth, CalendarFluidMax).coerceAtLeast(CalendarDay * 7) else CalendarDay * 7
+        val cellW = gridW / 7
+        Column(Modifier.requiredWidth(gridW), verticalArrangement = Arrangement.spacedBy(if (fluid) CalendarRowGap else 0.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                 ZcIconButton(ZcIcons.sAltArrowLeft, ctx.getString(R.string.zc_ui_mes_anterior), { onMonthChange(ZcDates.addMonths(month, -1)) })
                 ZcText(title, Modifier.semantics { heading(); liveRegion = LiveRegionMode.Polite }, style = ZcTextTw.base, weight = ZcWeight.semibold)
@@ -132,7 +142,7 @@ fun ZcCalendar(
             }
             Row {
                 weekdays.forEach { (long, short) ->
-                    Box(Modifier.size(44.dp, 32.dp).semantics(mergeDescendants = true) { contentDescription = long }, contentAlignment = Alignment.Center) {
+                    Box(Modifier.size(cellW, 32.dp).semantics(mergeDescendants = true) { contentDescription = long }, contentAlignment = Alignment.Center) {
                         ZcText(short, style = ZcType.caption, color = c.textMuted, modifier = Modifier.clearAndSetSemantics { })
                     }
                 }
@@ -142,12 +152,12 @@ fun ZcCalendar(
                 Row {
                     week.forEach { d ->
                         val out = !ZcDates.sameMonth(d, month)
-                        if (out && hideOutside) { Box(Modifier.size(44.dp)); return@forEach }
+                        if (out && hideOutside) { Box(Modifier.size(cellW, CalendarDay)); return@forEach }
                         val edge = d == selected || d == rangeStart || d == rangeEnd
                         val inside = rangeStart != null && rangeEnd != null && d > rangeStart && d < rangeEnd
                         val disabled = off(d)
                         Box(
-                            Modifier.size(44.dp).clip(if (inside) RoundedCornerShape(0.dp) else RoundedCornerShape(ZcRadius.sm))
+                            Modifier.size(cellW, CalendarDay).clip(if (inside) RoundedCornerShape(0.dp) else RoundedCornerShape(ZcRadius.sm))
                                 .background(if (edge) c.primary else if (inside) c.surface2 else androidx.compose.ui.graphics.Color.Transparent)
                                 .clickable(enabled = !disabled, role = Role.Button) { onPick(d) }
                                 .semantics { contentDescription = longDate(d, lang); this.selected = edge },
@@ -299,7 +309,7 @@ private fun RangeSheet(
                 ZcTextField(fromText, { typed(it, false) }, ctx.getString(R.string.zc_ui_desde), Modifier.weight(1f), placeholder = ctx.getString(R.string.zc_ui_formato_fecha), error = fromError, keyboardType = KeyboardType.Number)
                 ZcTextField(toText, { typed(it, true) }, ctx.getString(R.string.zc_ui_hasta), Modifier.weight(1f), placeholder = ctx.getString(R.string.zc_ui_formato_fecha), error = toError, keyboardType = KeyboardType.Number)
             }
-            ZcCalendar(month, { month = it }, today, ::pick, rangeStart = f, rangeEnd = t, max = maxDate, unavailable = blocked, lang = lang)
+            ZcCalendar(month, { month = it }, today, ::pick, rangeStart = f, rangeEnd = t, max = maxDate, unavailable = blocked, lang = lang, fluid = false)
             ZcCheckbox(
                 compare, { compare = it }, label = ctx.getString(R.string.zc_ui_comparar_anterior),
                 description = if (f != null && t != null) zcPreviousRange(f, t).let { (a, b) -> "${ZcDates.formatDmy(a)} – ${ZcDates.formatDmy(b)}" } else null,

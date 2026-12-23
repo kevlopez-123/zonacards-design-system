@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, signal, Vi
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { COUNTRIES, CountryCode, countryByCode } from '@zonacards/ui/core';
-import { addDays, todayIso } from '@zonacards/ui/core';
+import { addDays, nowLocal, todayIso } from '@zonacards/ui/core';
 import { fieldError } from '@zonacards/ui/core';
 import { DateRangeValue, PhoneValue, zcValidators } from '@zonacards/ui/core';
 import { ButtonDirective } from '@zonacards/ui/button';
@@ -201,6 +201,22 @@ export class FormMoleculesSection {
   private readonly toError = fieldError(this.dates.controls.to, { required: 'Ingresa la hora de fin.' });
   readonly windowError = computed(() => this.fromError() ?? this.toError());
   validateDates() { this.dates.markAllAsTouched(); }
+
+  /** P8 · fechas que no pueden haber pasado: una campaña que se edita (inicio ya guardado hace 20 días) con fin ordenado y un envío con hora. */
+  readonly savedStart = addDays(this.today, -20);
+  readonly savedSend = `${addDays(this.today, -2)}T09:00`;
+  readonly campaign = new FormGroup({
+    start: new FormControl<string | null>(this.savedStart, [Validators.required, zcValidators.date({ min: () => todayIso(), keep: this.savedStart })]),
+    end: new FormControl<string | null>(addDays(this.today, 30), [Validators.required, zcValidators.date({ min: () => todayIso() })]),
+    send: new FormControl<string | null>(this.savedSend, [Validators.required, zcValidators.datetime({ min: () => nowLocal(), keep: this.savedSend })]),
+  }, { validators: zcValidators.dateOrder('start', 'end') });
+  readonly startError = fieldError(this.campaign.controls.start, { required: 'Ingresa la fecha de inicio.' });
+  readonly endError = fieldError(this.campaign.controls.end, { required: 'Ingresa la fecha de fin.' });
+  readonly sendError = fieldError(this.campaign.controls.send, { required: 'Elige la fecha y la hora del envío.' });
+  private readonly campaignStart = toSignal(this.campaign.controls.start.valueChanges, { initialValue: this.campaign.controls.start.value });
+  /** El fin no ofrece días anteriores al inicio elegido (ni a hoy). */
+  readonly endMin = computed(() => { const s = this.campaignStart(); return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && s > this.today ? s : this.today; });
+  validateCampaign() { this.campaign.markAllAsTouched(); }
   private last30(): DateRangeValue { const [from, to] = presetRange('ult30', todayIso())!; return { from, to, preset: 'ult30' }; }
 
   constructor() {

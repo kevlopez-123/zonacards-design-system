@@ -115,6 +115,18 @@
       </zc-field>
       <div class="md:col-span-2 xl:col-span-3"><button zcButton variant="outline" type="submit">Validar fechas</button></div>
     </form>
+    <form class="mt-6 grid grid-cols-[minmax(0,1fr)] items-start gap-x-(--space-field-x) gap-y-(--space-field) md:grid-cols-2 xl:grid-cols-3" [formGroup]="campaign" (ngSubmit)="validateCampaign()" novalidate>
+      <zc-field label="Inicio de la campaña" [required]="true" [error]="startError()" hint="Al editar, la fecha ya guardada (hace 20 días) se respeta; otra fecha pasada no.">
+        <zc-date-field formControlName="start" [min]="today" [keep]="savedStart" />
+      </zc-field>
+      <zc-field label="Fin de la campaña" [required]="true" [error]="endError()" hint="No ofrece días anteriores al inicio (zcValidators.dateOrder).">
+        <zc-date-field formControlName="end" [min]="endMin()" />
+      </zc-field>
+      <zc-field label="Envío con hora" [required]="true" [error]="sendError()" hint="Desde este minuto en adelante; el valor guardado (hace 2 días) se respeta.">
+        <zc-datetime-field formControlName="send" [min]="today" [keep]="savedSend" />
+      </zc-field>
+      <div class="md:col-span-2 xl:col-span-3"><button zcButton variant="outline" type="submit">Validar vigencia</button></div>
+    </form>
     <div class="mt-6 grid grid-cols-[minmax(0,1fr)] items-start gap-x-(--space-field-x) gap-y-(--space-field) md:grid-cols-2 xl:grid-cols-3">
       <zc-field label="Envío programado" hint="Fecha y hora de Lima; un solo valor: {{ envio() ?? 'incompleto' }}.">
         <zc-datetime-field [(value)]="envio" [min]="today" />

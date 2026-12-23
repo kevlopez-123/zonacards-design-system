@@ -6126,6 +6126,24 @@
         }
       }
     },
+    "mol.galeria.bajar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bajar %1$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move %1$@ down"
+          }
+        }
+      },
+      "comment": "Argumentos: name"
+    },
     "mol.galeria.conteo": {
       "extractionState": "manual",
       "localizations": {
@@ -6213,6 +6231,24 @@
         }
       },
       "comment": "Argumentos: mb, max"
+    },
+    "mol.galeria.movida": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: posición %2$@ de %3$@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: position %2$@ of %3$@."
+          }
+        }
+      },
+      "comment": "Argumentos: name, n, total"
     },
     "mol.galeria.nuevaPortada": {
       "extractionState": "manual",
@@ -6308,17 +6344,34 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "JPG, PNG o WebP · máx. %1$@ MB · mínimo 800 × 600 px · hasta %2$@ imágenes. La primera es la portada."
+            "value": "JPG, PNG o WebP · máx. %1$@ MB · mínimo %2$@ × %3$@ px · hasta %4$@ imágenes."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "JPG, PNG or WebP · max %1$@ MB · at least 800 × 600 px · up to %2$@ images. The first one is the cover."
+            "value": "JPG, PNG or WebP · max %1$@ MB · at least %2$@ × %3$@ px · up to %4$@ images."
           }
         }
       },
-      "comment": "Argumentos: mb, max"
+      "comment": "Argumentos: mb, minW, minH, max"
+    },
+    "mol.galeria.reglasPortada": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La primera es la portada."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The first one is the cover."
+          }
+        }
+      }
     },
     "mol.galeria.subida": {
       "extractionState": "manual",
@@ -6351,6 +6404,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uploading %1$@"
+          }
+        }
+      },
+      "comment": "Argumentos: name"
+    },
+    "mol.galeria.subir": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subir %1$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move %1$@ up"
           }
         }
       },
@@ -11012,6 +11083,23 @@
       },
       "comment": "Argumentos: p"
     },
+    "mol.tarjetaSeccion.datos": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data"
+          }
+        }
+      }
+    },
     "mol.ubicacion.coordenadas": {
       "extractionState": "manual",
       "localizations": {
@@ -11094,6 +11182,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "We could not find you"
+          }
+        }
+      }
+    },
+    "mol.ubicacion.escribir": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribir coordenadas"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type coordinates"
           }
         }
       }
@@ -13587,6 +13692,23 @@
         }
       }
     },
+    "ui.borrarBusqueda": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar búsqueda"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear search"
+          }
+        }
+      }
+    },
     "ui.borrarRecientes": {
       "extractionState": "manual",
       "localizations": {
@@ -15945,6 +16067,78 @@
           "stringUnit": {
             "state": "translated",
             "value": "The date cannot be before %1$@."
+          }
+        }
+      },
+      "comment": "Argumentos: min"
+    },
+    "validacion.dateOrder": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La fecha final no puede ser anterior a %1$@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The end date cannot be before %1$@."
+          }
+        }
+      },
+      "comment": "Argumentos: from"
+    },
+    "validacion.dateOrderStrict": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La fecha final debe ser posterior a %1$@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The end date must be after %1$@."
+          }
+        }
+      },
+      "comment": "Argumentos: from"
+    },
+    "validacion.datetimeMax": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La fecha y hora no pueden ser posteriores a %1$@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The date and time cannot be after %1$@."
+          }
+        }
+      },
+      "comment": "Argumentos: max"
+    },
+    "validacion.datetimeMin": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La fecha y hora no pueden ser anteriores a %1$@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The date and time cannot be before %1$@."
           }
         }
       },

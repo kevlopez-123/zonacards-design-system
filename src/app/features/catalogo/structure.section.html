@@ -40,7 +40,7 @@
   <p class="max-w-[76ch] text-body text-muted">Migas, título de una línea, conteo que se anuncia al cambiar y una sola acción principal. En móvil la principal va a todo el ancho y las secundarias pasan a "Más acciones".</p>
   <div class="rounded-lg border border-border bg-surface p-6 max-md:p-4">
     <zc-page-header title="Lotes" subtitle="144 de 1.240 lotes" [crumbs]="crumbs" [level]="2">
-      <button zcButton variant="outline" class="max-md:hidden" (click)="onAction(moreActions[0])"><zc-icon name="s:import" [size]="16" />Carga masiva</button>
+      <button zcButton variant="outline" class="max-md:hidden" (click)="onAction(moreActions[0])"><zc-icon name="s:upload-minimalistic" [size]="16" />Carga masiva</button>
       <button zcButton variant="outline" size="icon" class="max-md:hidden" aria-label="Descargar lotes" zcTooltip="Descargar (Excel, CSV, PDF)"><zc-icon name="s:download-minimalistic" /></button>
       <zc-menu class="md:hidden" label="Más acciones" [items]="moreActions" triggerVariant="outline" (select)="onAction($event)" />
       <button zcButton (click)="onAction({ id: 'nuevo', label: 'Nuevo lote' })"><zc-icon name="s:add" [size]="16" />Nuevo lote</button>

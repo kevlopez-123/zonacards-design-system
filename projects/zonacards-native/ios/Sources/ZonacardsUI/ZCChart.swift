@@ -3,16 +3,37 @@ import UIKit
 import ZonacardsTokens
 
 /// Serie de un gráfico. `dashed`: periodo anterior (línea punteada en gris).
+/// Un dato que no existe va como `nil` (por ejemplo, el día 31 de un mes de 30): la línea queda cortada y el globo, el resumen y la vista Datos
+/// dicen «—»; nunca se dibuja ni se lee como 0.
 public struct ZCChartSeries: Sendable {
     public let name: String
-    public let values: [Double]
+    public let values: [Double?]
     public let dashed: Bool
 
-    public init(name: String, values: [Double], dashed: Bool = false) {
+    public init(name: String, values: [Double?], dashed: Bool = false) {
         self.name = name
         self.values = values
         self.dashed = dashed
     }
+}
+
+extension ZCChartSeries {
+    /// Valor de la categoría `i`, o nil si no existe.
+    func valueAt(_ i: Int) -> Double? { values.indices.contains(i) ? values[i] : nil }
+    /// Valor de la categoría `i` donde un dato ausente cuenta como 0 (sumas, barras apiladas, dona).
+    func orZero(_ i: Int) -> Double { valueAt(i) ?? 0 }
+}
+
+let zcChartMissing = "—"
+
+/// Tramos de índices seguidos con dato (los nil separan los tramos): [1, 2, nil, 4] → [[0, 1], [3]].
+func zcLineSegments(_ n: Int, _ at: (Int) -> Double?) -> [[Int]] {
+    var out: [[Int]] = []
+    var open = false
+    for i in 0..<n {
+        if at(i) == nil { open = false } else if open { out[out.count - 1].append(i) } else { out.append([i]); open = true }
+    }
+    return out
 }
 
 /// Mismos datos que `ChartData` de la web: categorías y series con un valor por categoría.
@@ -30,10 +51,10 @@ public struct ZCChartData: Sendable {
 /// calendario, sankey y medidor), con la misma forma de datos.
 public enum ZCChartKind: Sendable { case line, barH, stacked, donut, funnel, waterfall, heatmap, treemap, calendar, sankey, gauge }
 
-/// `hasData` de la web: hay categorías y al menos un valor distinto de cero.
+/// `hasData` de la web: hay categorías y al menos un valor distinto de cero (un dato ausente no cuenta).
 public func zcChartHasData(_ d: ZCChartData?) -> Bool {
     guard let d else { return false }
-    return !d.categories.isEmpty && d.series.contains { $0.values.contains { $0 != 0 } }
+    return !d.categories.isEmpty && d.series.contains { $0.values.contains { ($0 ?? 0) != 0 } }
 }
 
 private func chartLocale() -> Locale { Locale.current.language.languageCode?.identifier == "en" ? Locale(identifier: "en_US") : Locale(identifier: "es_PE") }
@@ -82,12 +103,12 @@ func zcChartSummary(title: String?, data: ZCChartData, kind: ZCChartKind, format
     var out = ""
     if let title, !title.trimmingCharacters(in: .whitespaces).isEmpty { out += title + ". " }
     func top(_ pairs: [(String, Double)]) -> String { pairs.sorted { $0.1 > $1.1 }.prefix(8).map { "\($0.0): \(format($0.1))" }.joined(separator: "; ") }
-    let first = data.series.first?.values ?? []
+    let first = (data.series.first?.values ?? []).map { $0 ?? 0 }
     func v(_ i: Int) -> Double { first.indices.contains(i) ? first[i] : 0 }
     switch kind {
     case .heatmap:
         var pairs: [(String, Double)] = []
-        for s in data.series { for (i, c) in data.categories.enumerated() { pairs.append(("\(s.name) \(c)", s.values.indices.contains(i) ? s.values[i] : 0)) } }
+        for s in data.series { for (i, c) in data.categories.enumerated() { pairs.append(("\(s.name) \(c)", s.orZero(i))) } }
         out += top(pairs)
     case .calendar:
         out += top(data.categories.enumerated().map { ($1, v($0)) })
@@ -95,7 +116,9 @@ func zcChartSummary(title: String?, data: ZCChartData, kind: ZCChartKind, format
         let denom = first.indices.contains(1) && first[1] != 0 ? first[1] : 1
         let pct = Int((v(0) / denom * 100).rounded())
         out += data.categories.enumerated().map { "\($1): \(format(v($0)))" }.joined(separator: "; ") + " (\(pct) %)"
-    case .funnel, .waterfall, .treemap, .sankey, .barH:
+    case .barH:
+        out += data.categories.enumerated().map { i, c in "\(c): \(data.series.first?.valueAt(i).map(format) ?? zcChartMissing)" }.joined(separator: "; ")
+    case .funnel, .waterfall, .treemap, .sankey:
         out += data.categories.enumerated().map { "\($1): \(format(v($0)))" }.joined(separator: "; ")
     case .donut:
         let total = first.reduce(0, +)
@@ -105,7 +128,7 @@ func zcChartSummary(title: String?, data: ZCChartData, kind: ZCChartKind, format
         }.joined(separator: "; ")
     default:
         out += data.categories.enumerated().map { i, c in
-            c + ": " + data.series.map { s in "\(s.name) \(format(s.values.indices.contains(i) ? s.values[i] : 0))" }.joined(separator: ", ")
+            c + ": " + data.series.map { s in "\(s.name) \(s.valueAt(i).map(format) ?? zcChartMissing)" }.joined(separator: ", ")
         }.joined(separator: "; ")
     }
     return out
@@ -223,23 +246,24 @@ struct ZCAxisGeo {
         let n = data.categories.count
         guard size.width > 0, size.height > 0, n > 0 else { return nil }
         if kind == .barH {
-            let vals = (0..<n).map { max(0, data.series.first?.values.indices.contains($0) == true ? data.series[0].values[$0] : 0) }
+            let raw = (0..<n).map { data.series.first?.valueAt($0) }
+            let vals = raw.map { max(0, $0 ?? 0) }
             let scale = zcNiceScale(0, vals.max() ?? 0, target: narrow ? 3 : 5)
             let ticks = scale.ticks.map { ($0, zcAxisShort($0), meter.size(zcAxisShort($0))) }
-            let maxCat: CGFloat = narrow ? 80 : 120
+            let maxCat = zcBarLabelWidth(size.width, narrow: narrow)
             let cats = data.categories.map { s -> (String, CGSize) in let sz = meter.size(s); return (s, CGSize(width: min(sz.width, maxCat), height: sz.height)) }
-            let valueLabels = vals.map { (format($0), meter.size(format($0))) }
+            let valueLabels = raw.map { r -> (String, CGSize) in let t = r.map(format) ?? zcChartMissing; return (t, meter.size(t)) }
             let left = (cats.map(\.1.width).max() ?? 0) + 12
             let right = max(size.width - ((valueLabels.map(\.1.width).max() ?? 0) + 12), left + 1)
             let bottom = max(size.height - (ticks.first?.2.height ?? 0) - 10, 9)
             return ZCAxisGeo(kind: kind, n: n, plot: CGRect(x: left, y: 4, width: right - left, height: bottom - 4), scale: scale, ticks: ticks,
                              catLabels: cats.enumerated().map { ($0, $1.0, $1.1) }, vals: vals, valueLabels: valueLabels)
         }
-        let all = data.series.flatMap(\.values)
+        let all = data.series.flatMap(\.values).compactMap { $0 }
         let lo: Double, hi: Double
         if kind == .stacked {
             lo = 0
-            hi = (0..<n).map { i in data.series.reduce(0.0) { $0 + max(0, $1.values.indices.contains(i) ? $1.values[i] : 0) } }.max() ?? 0
+            hi = (0..<n).map { i in data.series.reduce(0.0) { $0 + max(0, $1.orZero(i)) } }.max() ?? 0
         } else { lo = all.min() ?? 0; hi = all.max() ?? 0 }
         let scale = zcNiceScale(lo, hi, target: 4)
         let ticks = scale.ticks.map { ($0, zcAxisShort($0), meter.size(zcAxisShort($0))) }
@@ -258,6 +282,13 @@ struct ZCAxisGeo {
         let shown = cats.enumerated().compactMap { i, c in i % every == 0 ? (i, c.0, c.1) : nil }
         return ZCAxisGeo(kind: kind, n: n, plot: plot, scale: scale, ticks: ticks, catLabels: shown, vals: [], valueLabels: [])
     }
+}
+
+/// Ancho máximo de las etiquetas de categoría en las barras horizontales (como `barLabelWidth` de la web): 40 % del ancho disponible, entre 80 y 240 pt.
+/// Sin ancho medido (cero o negativo): 80 en angosto y 120 en ancho.
+func zcBarLabelWidth(_ width: CGFloat, narrow: Bool) -> CGFloat {
+    guard width > 0 else { return narrow ? 80 : 120 }
+    return min(240, max(80, (width * 0.4).rounded()))
 }
 
 private func zcSmoothPath(_ pts: [CGPoint]) -> Path {
@@ -399,8 +430,8 @@ private struct ZCAxisBody: View {
                 )
                 if let g = geom, let i = sel, i < g.n {
                     let rows: [ZCTipRow] = kind == .barH
-                        ? [ZCTipRow(color: palette[0], label: data.series.first?.name, value: format(g.vals[i]))]
-                        : data.series.enumerated().map { si, s in ZCTipRow(color: zcSeriesColor(palette, si, s), label: s.name, value: format(s.values.indices.contains(i) ? s.values[i] : 0)) }
+                        ? [ZCTipRow(color: palette[0], label: data.series.first?.name, value: data.series.first?.valueAt(i).map(format) ?? zcChartMissing)]
+                        : data.series.enumerated().map { si, s in ZCTipRow(color: zcSeriesColor(palette, si, s), label: s.name, value: s.valueAt(i).map(format) ?? zcChartMissing) }
                     ZCChartTooltip(anchor: g.anchor(i), bounds: geo.size, title: data.categories[i], rows: rows)
                 }
             }
@@ -435,22 +466,26 @@ private struct ZCAxisBody: View {
         switch kind {
         case .line:
             for (si, s) in data.series.enumerated() {
-                let pts = (0..<g.n).map { CGPoint(x: g.cx($0), y: g.at(s.values.indices.contains($0) ? s.values[$0] : 0)) }
                 let color = zcSeriesColor(palette, si, s)
-                if si == 0 && !s.dashed && pts.count > 1 {
-                    var area = zcSmoothPath(pts)
-                    area.addLine(to: CGPoint(x: pts.last!.x, y: g.plot.maxY)); area.addLine(to: CGPoint(x: pts[0].x, y: g.plot.maxY)); area.closeSubpath()
-                    ctx.fill(area, with: .color(palette[0].opacity(0.08)))
+                // Un dato ausente corta la línea: cada tramo de datos seguidos se dibuja aparte.
+                for seg in zcLineSegments(g.n, { s.valueAt($0) }) {
+                    let pts = seg.map { CGPoint(x: g.cx($0), y: g.at(s.orZero($0))) }
+                    if si == 0 && !s.dashed && pts.count > 1 {
+                        var area = zcSmoothPath(pts)
+                        area.addLine(to: CGPoint(x: pts.last!.x, y: g.plot.maxY)); area.addLine(to: CGPoint(x: pts[0].x, y: g.plot.maxY)); area.closeSubpath()
+                        ctx.fill(area, with: .color(palette[0].opacity(0.08)))
+                    }
+                    if pts.count == 1 { ctx.fill(Path(ellipseIn: CGRect(x: pts[0].x - 3, y: pts[0].y - 3, width: 6, height: 6)), with: .color(color)) }
+                    ctx.stroke(zcSmoothPath(pts), with: .color(color), style: StrokeStyle(lineWidth: s.dashed ? 1.5 : 2.5, lineCap: .round, dash: s.dashed ? [6, 4] : []))
                 }
-                if pts.count == 1 { ctx.fill(Path(ellipseIn: CGRect(x: pts[0].x - 3, y: pts[0].y - 3, width: 6, height: 6)), with: .color(color)) }
-                ctx.stroke(zcSmoothPath(pts), with: .color(color), style: StrokeStyle(lineWidth: s.dashed ? 1.5 : 2.5, lineCap: .round, dash: s.dashed ? [6, 4] : []))
             }
             if let selected {
                 let x = g.cx(selected)
                 var l = Path(); l.move(to: CGPoint(x: x, y: g.plot.minY)); l.addLine(to: CGPoint(x: x, y: g.plot.maxY))
                 ctx.stroke(l, with: .color(c.borderStrong), lineWidth: 1)
                 for (si, s) in data.series.enumerated() {
-                    let p = CGPoint(x: x, y: g.at(s.values.indices.contains(selected) ? s.values[selected] : 0))
+                    guard let sv = s.valueAt(selected) else { continue }
+                    let p = CGPoint(x: x, y: g.at(sv))
                     ctx.fill(Path(ellipseIn: CGRect(x: p.x - 5.5, y: p.y - 5.5, width: 11, height: 11)), with: .color(c.surface))
                     ctx.fill(Path(ellipseIn: CGRect(x: p.x - 3.5, y: p.y - 3.5, width: 7, height: 7)), with: .color(zcSeriesColor(palette, si, s)))
                 }
@@ -459,9 +494,9 @@ private struct ZCAxisBody: View {
             let barW = min(g.plot.width / CGFloat(g.n) * 0.6, narrow ? 20 : 32)
             for i in 0..<g.n {
                 var acc = 0.0
-                let topIdx = data.series.lastIndex { ($0.values.indices.contains(i) ? $0.values[i] : 0) > 0 }
+                let topIdx = data.series.lastIndex { $0.orZero(i) > 0 }
                 for (si, s) in data.series.enumerated() {
-                    let v = s.values.indices.contains(i) ? s.values[i] : 0
+                    let v = s.orZero(i)
                     if v <= 0 { continue }
                     let yTop = g.at(acc + v), yBottom = g.at(acc)
                     acc += v
@@ -531,7 +566,7 @@ private struct ZCDonutBody: View {
         _sel = State(initialValue: initialSelection)
     }
 
-    private var values: [Double] { data.categories.indices.map { max(0, data.series.first?.values.indices.contains($0) == true ? data.series[0].values[$0] : 0) } }
+    private var values: [Double] { data.categories.indices.map { max(0, data.series.first?.orZero($0) ?? 0) } }
 
     private func hit(_ p: CGPoint, size s: CGFloat, total: Double) -> Int? {
         let outer = s / 2 - 4, th = outer * 0.32
@@ -655,7 +690,7 @@ public struct ZCChartTable: View {
                 HStack(spacing: ZCSpace.v3) {
                     Text(cat).font(.zc(ZCType.bodySm, theme: theme)).foregroundStyle(c.text).frame(maxWidth: .infinity, alignment: .leading).layoutPriority(1.4)
                     ForEach(Array(series.enumerated()), id: \.offset) { _, s in
-                        Text(format(s.values.indices.contains(i) ? s.values[i] : 0)).font(.zc(ZCType.bodySm, theme: theme).zcTabular()).foregroundStyle(c.text).frame(maxWidth: .infinity, alignment: .trailing)
+                        Text(s.valueAt(i).map(format) ?? zcChartMissing).font(.zc(ZCType.bodySm, theme: theme).zcTabular()).foregroundStyle(c.text).frame(maxWidth: .infinity, alignment: .trailing)
                     }
                 }
                 .padding(.vertical, ZCSpace.v2).frame(minHeight: 44)

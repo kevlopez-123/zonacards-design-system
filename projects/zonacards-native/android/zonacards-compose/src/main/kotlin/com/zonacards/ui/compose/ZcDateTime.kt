@@ -1,6 +1,7 @@
 package com.zonacards.ui.compose
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,6 +24,9 @@ import com.zonacards.ui.tokens.ZcWeight
 import com.zonacards.ui.tokens.ZcIcons
 import com.zonacards.ui.tokens.ZcType
 import com.zonacards.ui.tokens.domain.ZcDates
+
+/** Ancho bajo el cual fecha y hora se apilan (contenido del componente, no un punto de quiebre del diseño). */
+internal val DateTimeStackBelow = 400.dp
 
 private fun datePart(v: String?): String? = v?.substringBefore('T')?.takeIf { it.length == 10 }
 private fun timePart(v: String?): String? = v?.substringAfter('T', "")?.takeIf { it.isNotEmpty() }
@@ -65,9 +69,18 @@ fun ZcDateTimeField(
             ZcText(label, style = ZcTextTw.sm, weight = ZcWeight.medium, modifier = Modifier.semantics { heading() })
             if (required) ZcText(" *", style = ZcTextTw.sm, color = c.dangerFg, modifier = Modifier.semantics { })
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            ZcDateField(date, { date = it; emit() }, ctx.getString(R.string.zc_ui_fecha), Modifier.weight(1f), min = min, max = max, lang = lang, enabled = enabled)
-            ZcTimeField(time, { time = it; emit() }, ctx.getString(R.string.zc_ui_hora), Modifier.weight(0.7f), enabled = enabled)
+        BoxWithConstraints {
+            // Angosto: fecha y hora apiladas (en fila la hora quedaba con ~46 dp de texto y "10:00" no cabía con fuente grande).
+            val stacked = maxWidth < DateTimeStackBelow
+            val dateLabel = ctx.getString(R.string.zc_ui_fecha)
+            val timeLabel = ctx.getString(R.string.zc_ui_hora)
+            if (stacked) Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                ZcDateField(date, { date = it; emit() }, dateLabel, Modifier.fillMaxWidth(), min = min, max = max, lang = lang, enabled = enabled)
+                ZcTimeField(time, { time = it; emit() }, timeLabel, Modifier.fillMaxWidth(), enabled = enabled)
+            } else Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                ZcDateField(date, { date = it; emit() }, dateLabel, Modifier.weight(1f), min = min, max = max, lang = lang, enabled = enabled)
+                ZcTimeField(time, { time = it; emit() }, timeLabel, Modifier.weight(0.85f), enabled = enabled)
+            }
         }
         if (error != null) Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 2.dp)) {
             ZcIcon(ZcIcons.sDangerCircle, null, size = ZcSize.iconSm, tint = c.dangerFg)

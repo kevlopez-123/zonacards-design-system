@@ -51,7 +51,7 @@ const DEMO_NAV: ZcNavGroup[] = [{
 
 const CAMPAIGNS: ZcOption<number>[] = [{ value: 1, label: 'Navidad 2026' }, { value: 2, label: 'Bienvenida clientes' }, { value: 3, label: 'Cyber Wow' }];
 const MORE: ZcMenuItem[] = [
-  { id: 'carga', label: 'Carga masiva', icon: 's:import' },
+  { id: 'carga', label: 'Carga masiva', icon: 's:upload-minimalistic' },
   { id: 'excel', label: 'Descargar Excel', icon: 's:download-minimalistic' },
   { id: 'csv', label: 'Descargar CSV', icon: 's:download-minimalistic' },
 ];

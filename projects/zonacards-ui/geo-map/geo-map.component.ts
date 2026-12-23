@@ -96,6 +96,11 @@ export class GeoMapComponent {
       const editable = this.editable();
       if (this.L && this.map) untracked(() => this.draw(points, editable));
     });
+    // Sin puntos, el mapa sigue al centro que llega de afuera (por ejemplo, el distrito elegido).
+    effect(() => {
+      const c = this.center();
+      if (this.L && this.map && !untracked(() => this.points()).length) untracked(() => this.map!.setView(c, this.map!.getZoom()));
+    });
     this.destroy.onDestroy(() => { this.map?.remove(); this.map = null; });
   }
 

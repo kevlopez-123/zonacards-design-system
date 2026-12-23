@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { currencySymbol, formatMoney, formatMoneyCompact, formatMoneyWhole, MoneyDisplay } from './money';
 import { CountryCode } from './countries';
-import { formatDate } from './dates';
+import { formatDate, formatDateRange } from './dates';
 import { APPROVAL_TRANSITIONS, canTransition, GIFTCARD_TRANSITIONS } from './states';
 
 describe('montos', () => {
@@ -67,5 +67,25 @@ describe('máquinas de estado', () => {
   });
   it('una aprobación rechazada vuelve a solicitarse', () => {
     expect(canTransition(APPROVAL_TRANSITIONS, 'rejected', 'requested')).toBe(true);
+  });
+});
+
+describe('formatDateRange', () => {
+  const d = (iso: string) => new Date(iso + 'T15:00:00Z');
+  it('mismo mes: sin repetir mes ni año', () => {
+    expect(formatDateRange(d('2027-02-05'), d('2027-02-20'))).toBe('5 – 20 Feb, 2027');
+    expect(formatDateRange(d('2027-02-05'), d('2027-02-20'), { lang: 'en' })).toBe('Feb 5 – 20, 2027');
+  });
+  it('cruza de mes en el mismo año: un solo año al final', () => {
+    expect(formatDateRange(d('2027-01-28'), d('2027-03-02'))).toBe('28 Ene – 2 Mar, 2027');
+  });
+  it('cruza de año: muestra los dos', () => {
+    expect(formatDateRange(d('2026-12-28'), d('2027-01-11'))).toBe('28 Dic, 2026 – 11 Ene, 2027');
+  });
+  it('un solo día va sin guion', () => {
+    expect(formatDateRange(d('2027-02-05'), d('2027-02-05'))).toBe('5 Feb, 2027');
+  });
+  it('si vienen al revés los ordena', () => {
+    expect(formatDateRange(d('2027-02-20'), d('2027-02-05'))).toBe('5 – 20 Feb, 2027');
   });
 });

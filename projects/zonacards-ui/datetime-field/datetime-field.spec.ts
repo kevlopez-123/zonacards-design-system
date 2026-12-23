@@ -67,4 +67,16 @@ describe('zc-datetime-field', () => {
     // Los dos campos de adentro no deben repetir el id del zc-field.
     expect(date.id === time.id && date.id !== '').toBe(false);
   });
+
+  it('pasar de la fecha a la hora no marca el campo como tocado', async () => {
+    const { f, ctrl, date, time } = await setup();
+    date.focus();
+    time.focus();
+    await new Promise(r => setTimeout(r, 10));
+    await f.whenStable();
+    expect(ctrl.touched).toBe(false);
+    time.blur();
+    await new Promise(r => setTimeout(r, 10));
+    expect(ctrl.touched).toBe(true);
+  });
 });

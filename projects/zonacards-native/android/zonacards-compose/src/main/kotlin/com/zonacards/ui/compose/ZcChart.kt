@@ -87,8 +87,20 @@ import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.roundToInt
 
-/** Serie de un gráfico. `dashed`: periodo anterior (línea punteada en gris). */
-data class ZcChartSeries(val name: String, val values: List<Double>, val dashed: Boolean = false)
+/**
+ * Serie de un gráfico. `dashed`: periodo anterior (línea punteada en gris).
+ * Un dato que no existe va como `null` (por ejemplo, el día 31 de un mes de 30): la línea queda cortada y el globo y el resumen
+ * dicen «—»; nunca se dibuja ni se lee como 0.
+ */
+data class ZcChartSeries(val name: String, val values: List<Double?>, val dashed: Boolean = false)
+
+/** Valor de la categoría `i`, o null si no existe. */
+internal fun ZcChartSeries.valueAt(i: Int): Double? = values.getOrNull(i)
+
+/** Valor de la categoría `i` donde un dato ausente cuenta como 0 (sumas, barras apiladas, dona). */
+internal fun ZcChartSeries.orZero(i: Int): Double = values.getOrNull(i) ?: 0.0
+
+private const val MISSING = "—"
 
 /** Mismos datos que `ChartData` de la web: categorías y series con un valor por categoría. */
 data class ZcChartData(val categories: List<String>, val series: List<ZcChartSeries>)
@@ -99,8 +111,8 @@ data class ZcChartData(val categories: List<String>, val series: List<ZcChartSer
  */
 enum class ZcChartKind { LINE, BAR_H, STACKED, DONUT, FUNNEL, WATERFALL, HEATMAP, TREEMAP, CALENDAR, SANKEY, GAUGE }
 
-/** `hasData` de la web: hay categorías y al menos un valor distinto de cero. */
-fun zcChartHasData(d: ZcChartData?): Boolean = d != null && d.categories.isNotEmpty() && d.series.any { s -> s.values.any { it != 0.0 } }
+/** `hasData` de la web: hay categorías y al menos un valor distinto de cero (un dato ausente no cuenta). */
+fun zcChartHasData(d: ZcChartData?): Boolean = d != null && d.categories.isNotEmpty() && d.series.any { s -> s.values.any { it != null && it != 0.0 } }
 
 private fun chartLocale() = if (Locale.getDefault().language == "en") Locale.US else Locale.forLanguageTag("es-PE")
 
@@ -143,27 +155,27 @@ internal fun chartSummary(title: String?, data: ZcChartData, kind: ZcChartKind, 
     fun top(pairs: List<Pair<String, Double>>) = pairs.sortedByDescending { it.second }.take(8).joinToString("; ") { "${it.first}: ${format(it.second)}" }
     when (kind) {
         // Una celda por hora y día (o por día del año): el resumen solo nombra las mayores; la tabla Datos lo trae completo.
-        ZcChartKind.HEATMAP -> append(top(data.series.flatMap { s -> data.categories.mapIndexed { i, c -> "${s.name} $c" to s.values.getOrElse(i) { 0.0 } } }))
-        ZcChartKind.CALENDAR -> { val v = data.series.firstOrNull()?.values.orEmpty(); append(top(data.categories.mapIndexed { i, c -> c to v.getOrElse(i) { 0.0 } })) }
+        ZcChartKind.HEATMAP -> append(top(data.series.flatMap { s -> data.categories.mapIndexed { i, c -> "${s.name} $c" to s.orZero(i) } }))
+        ZcChartKind.CALENDAR -> { val s0 = data.series.firstOrNull(); append(top(data.categories.mapIndexed { i, c -> c to (s0?.orZero(i) ?: 0.0) })) }
         ZcChartKind.GAUGE -> {
-            val v = data.series.firstOrNull()?.values.orEmpty()
+            val v = data.series.firstOrNull()?.values.orEmpty().map { it ?: 0.0 }
             val pct = (v.getOrElse(0) { 0.0 } / (v.getOrElse(1) { 1.0 }.takeIf { it != 0.0 } ?: 1.0) * 100).roundToInt()
             append(data.categories.mapIndexed { i, c -> "$c: ${format(v.getOrElse(i) { 0.0 })}" }.joinToString("; ")).append(" ($pct %)")
         }
         ZcChartKind.FUNNEL, ZcChartKind.WATERFALL, ZcChartKind.TREEMAP, ZcChartKind.SANKEY -> {
             val s = data.series.firstOrNull()
-            append(data.categories.mapIndexed { i, c -> "$c: ${format(s?.values?.getOrElse(i) { 0.0 } ?: 0.0)}" }.joinToString("; "))
+            append(data.categories.mapIndexed { i, c -> "$c: ${format(s?.orZero(i) ?: 0.0)}" }.joinToString("; "))
         }
         ZcChartKind.DONUT -> {
-            val v = data.series.firstOrNull()?.values.orEmpty()
+            val v = data.series.firstOrNull()?.values.orEmpty().map { it ?: 0.0 }
             val total = v.sum()
             append(data.categories.mapIndexed { i, c -> val x = v.getOrElse(i) { 0.0 }; "$c: ${format(x)}" + if (total > 0) " (${(x / total * 100).roundToInt()} %)" else "" }.joinToString("; "))
         }
         ZcChartKind.BAR_H -> {
             val s = data.series.firstOrNull()
-            append(data.categories.mapIndexed { i, c -> "$c: ${format(s?.values?.getOrElse(i) { 0.0 } ?: 0.0)}" }.joinToString("; "))
+            append(data.categories.mapIndexed { i, c -> "$c: ${s?.valueAt(i)?.let(format) ?: MISSING}" }.joinToString("; "))
         }
-        else -> append(data.categories.mapIndexed { i, c -> c + ": " + data.series.joinToString(", ") { s -> "${s.name} ${format(s.values.getOrElse(i) { 0.0 })}" } }.joinToString("; "))
+        else -> append(data.categories.mapIndexed { i, c -> c + ": " + data.series.joinToString(", ") { s -> "${s.name} ${s.valueAt(i)?.let(format) ?: MISSING}" } }.joinToString("; "))
     }
 }
 
@@ -240,22 +252,25 @@ private fun buildAxisGeo(kind: ZcChartKind, data: ZcChartData, size: IntSize, d:
         tm.measure(s, style, if (ellipsis) TextOverflow.Ellipsis else TextOverflow.Clip, false, 1, Constraints(maxWidth = maxW))
 
     if (kind == ZcChartKind.BAR_H) {
-        val vals = List(n) { (data.series.firstOrNull()?.values?.getOrElse(it) { 0.0 } ?: 0.0).coerceAtLeast(0.0) }
+        val raw = List(n) { data.series.firstOrNull()?.valueAt(it) }
+        val vals = raw.map { (it ?: 0.0).coerceAtLeast(0.0) }
         val scale = zcNiceScale(0.0, vals.max(), if (narrow) 3 else 5)
         val ticks = scale.ticks.map { it to measure(zcAxisShort(it)) }
-        val cats = data.categories.map { measure(it, (if (narrow) 80 else 120).dp.toPx().toInt(), true) }
-        val valueLabels = vals.map { measure(format(it)) }
+        // Como la web (barLabelWidth): hasta el 40 % del ancho disponible, entre 80 y 240 dp (antes un tope fijo de 120 o 80 dp).
+        val catMax = (size.width * 0.4f).coerceIn(80.dp.toPx(), 240.dp.toPx()).toInt()
+        val cats = data.categories.map { measure(it, catMax, true) }
+        val valueLabels = raw.map { measure(it?.let(format) ?: MISSING) }
         val left = cats.maxOf { it.size.width } + 12.dp.toPx()
         val right = max(size.width - (valueLabels.maxOf { it.size.width } + 12.dp.toPx()), left + 1f)
         val bottom = max(size.height - ticks.first().second.size.height - 10.dp.toPx(), 8.dp.toPx() + 1f)
         return AxisGeo(kind, n, Rect(left, 4.dp.toPx(), right, bottom), scale, ticks, cats.mapIndexed { i, l -> i to l }, vals, valueLabels)
     }
 
-    val all = data.series.flatMap { it.values }
+    val all = data.series.flatMap { it.values }.filterNotNull()
     val lo: Double
     val hi: Double
     if (kind == ZcChartKind.STACKED) {
-        lo = 0.0; hi = (0 until n).maxOf { i -> data.series.sumOf { s -> s.values.getOrElse(i) { 0.0 }.coerceAtLeast(0.0) } }
+        lo = 0.0; hi = (0 until n).maxOf { i -> data.series.sumOf { s -> s.orZero(i).coerceAtLeast(0.0) } }
     } else { lo = all.minOrNull() ?: 0.0; hi = all.maxOrNull() ?: 0.0 }
     val scale = zcNiceScale(lo, hi, 4)
     val ticks = scale.ticks.map { it to measure(zcAxisShort(it)) }
@@ -272,6 +287,15 @@ private fun buildAxisGeo(kind: ZcChartKind, data: ZcChartData, size: IntSize, d:
     val lineCap = if (kind == ZcChartKind.LINE) ceil(n / (if (narrow) 4f else 7f)).toInt() else 1
     val every = max(1, max(lineCap, ceil((maxCw + 8.dp.toPx()) / slot).toInt()))
     return AxisGeo(kind, n, plot, scale, ticks, cats.mapIndexedNotNull { i, l -> if (i % every == 0) i to l else null }, emptyList(), emptyList())
+}
+
+/** Tramos de índices seguidos con dato (los nulls separan los tramos): [1,2,null,4] → [[0,1],[3]]. */
+internal fun lineSegments(n: Int, at: (Int) -> Double?): List<List<Int>> {
+    val out = mutableListOf<MutableList<Int>>(); var cur: MutableList<Int>? = null
+    for (i in 0 until n) {
+        if (at(i) == null) { cur = null } else { if (cur == null) { cur = mutableListOf(); out.add(cur) }; cur.add(i) }
+    }
+    return out
 }
 
 private fun smoothPath(into: Path, pts: List<Offset>) {
@@ -406,24 +430,27 @@ private fun AxisBody(data: ZcChartData, kind: ZcChartKind, narrow: Boolean, form
             when (kind) {
                 ZcChartKind.LINE -> {
                     data.series.forEachIndexed { si, s ->
-                        val pts = List(g.n) { i -> Offset(g.cx(i), g.at(s.values.getOrElse(i) { 0.0 })) }
                         val color = seriesColor(palette, si, s)
-                        if (si == 0 && !s.dashed && pts.size > 1) {
-                            val area = Path().also { smoothPath(it, pts) }.apply { lineTo(pts.last().x, g.plot.bottom); lineTo(pts.first().x, g.plot.bottom); close() }
-                            drawPath(area, palette[0].copy(alpha = 0.08f))
+                        // Un dato ausente corta la línea: cada tramo de datos seguidos se dibuja aparte.
+                        lineSegments(g.n) { s.valueAt(it) }.forEach { seg ->
+                            val pts = seg.map { i -> Offset(g.cx(i), g.at(s.orZero(i))) }
+                            if (si == 0 && !s.dashed && pts.size > 1) {
+                                val area = Path().also { smoothPath(it, pts) }.apply { lineTo(pts.last().x, g.plot.bottom); lineTo(pts.first().x, g.plot.bottom); close() }
+                                drawPath(area, palette[0].copy(alpha = 0.08f))
+                            }
+                            if (pts.size == 1) drawCircle(color, 3.dp.toPx(), pts[0])
+                            val line = Path().also { smoothPath(it, pts) }
+                            drawPath(line, color, style = Stroke(
+                                width = (if (s.dashed) 1.5f else 2.5f).dp.toPx(), cap = StrokeCap.Round,
+                                pathEffect = if (s.dashed) PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx())) else null,
+                            ))
                         }
-                        if (pts.size == 1) drawCircle(color, 3.dp.toPx(), pts[0])
-                        val line = Path().also { smoothPath(it, pts) }
-                        drawPath(line, color, style = Stroke(
-                            width = (if (s.dashed) 1.5f else 2.5f).dp.toPx(), cap = StrokeCap.Round,
-                            pathEffect = if (s.dashed) PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx())) else null,
-                        ))
                     }
                     if (selected != null) {
                         val x = g.cx(selected)
                         drawLine(c.borderStrong, Offset(x, g.plot.top), Offset(x, g.plot.bottom), 1.dp.toPx())
                         data.series.forEachIndexed { si, s ->
-                            val p = Offset(x, g.at(s.values.getOrElse(selected) { 0.0 }))
+                            val p = Offset(x, g.at(s.valueAt(selected) ?: return@forEachIndexed))
                             drawCircle(c.surface, 5.5f.dp.toPx(), p)
                             drawCircle(seriesColor(palette, si, s), 3.5f.dp.toPx(), p)
                         }
@@ -433,9 +460,9 @@ private fun AxisBody(data: ZcChartData, kind: ZcChartKind, narrow: Boolean, form
                     val barW = min(g.plot.width / g.n * 0.6f, (if (narrow) 20 else 32).dp.toPx())
                     for (i in 0 until g.n) {
                         var acc = 0.0
-                        val topIdx = data.series.indexOfLast { it.values.getOrElse(i) { 0.0 } > 0 }
+                        val topIdx = data.series.indexOfLast { it.orZero(i) > 0 }
                         data.series.forEachIndexed { si, s ->
-                            val v = s.values.getOrElse(i) { 0.0 }
+                            val v = s.orZero(i)
                             if (v <= 0) return@forEachIndexed
                             val yTop = g.at(acc + v); val yBottom = g.at(acc); acc += v
                             val l = g.cx(i) - barW / 2f
@@ -461,8 +488,8 @@ private fun AxisBody(data: ZcChartData, kind: ZcChartKind, narrow: Boolean, form
         val g = geo
         val i = sel
         if (g != null && i != null && i < g.n) {
-            val rows = if (kind == ZcChartKind.BAR_H) listOf(TipRow(palette[0], data.series.firstOrNull()?.name, format(g.vals[i])))
-            else data.series.mapIndexed { si, s -> TipRow(seriesColor(palette, si, s), s.name, format(s.values.getOrElse(i) { 0.0 })) }
+            val rows = if (kind == ZcChartKind.BAR_H) listOf(TipRow(palette[0], data.series.firstOrNull()?.name, data.series.firstOrNull()?.valueAt(i)?.let(format) ?: MISSING))
+            else data.series.mapIndexed { si, s -> TipRow(seriesColor(palette, si, s), s.name, s.valueAt(i)?.let(format) ?: MISSING) }
             ChartTooltip(g.anchor(i), boxSize, data.categories[i], rows)
         }
     }
@@ -472,7 +499,7 @@ private fun AxisBody(data: ZcChartData, kind: ZcChartKind, narrow: Boolean, form
 @Composable
 private fun DonutBody(data: ZcChartData, narrow: Boolean, maxW: Dp, format: (Double) -> String, description: String?, totalLabel: String, palette: List<Color>, initialSelection: Int?) {
     val c = ZonacardsTheme.colors
-    val values = remember(data) { data.categories.indices.map { (data.series.firstOrNull()?.values?.getOrElse(it) { 0.0 } ?: 0.0).coerceAtLeast(0.0) } }
+    val values = remember(data) { data.categories.indices.map { (data.series.firstOrNull()?.orZero(it) ?: 0.0).coerceAtLeast(0.0) } }
     val total = values.sum()
     var sel by remember(data) { mutableStateOf(initialSelection) }
     var anchor by remember { mutableStateOf(Offset.Zero) }
@@ -564,7 +591,7 @@ fun ZcChartTable(
         data.categories.forEachIndexed { i, cat ->
             Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 ZcText(cat, Modifier.weight(1.4f), style = ZcTextTw.sm)
-                series.forEach { s -> ZcText(format(s.values.getOrElse(i) { 0.0 }), Modifier.weight(1f), style = ZcTextTw.sm, textAlign = androidx.compose.ui.text.style.TextAlign.End) }
+                series.forEach { s -> ZcText(s.valueAt(i)?.let(format) ?: MISSING, Modifier.weight(1f), style = ZcTextTw.sm, textAlign = androidx.compose.ui.text.style.TextAlign.End) }
             }
             ZcDivider()
         }

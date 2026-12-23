@@ -1,6 +1,6 @@
 {
   "name": "@zonacards/tokens",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Fuente única del sistema de diseño Zonacards, sin framework: tokens (CSS y DTCG), textos es/en, datos (países, ubigeo del Perú), reglas de dominio en TypeScript (montos, fechas, teléfonos, importación y exportación), marcas en datos con CLI y guía para agentes. Lo usan @zonacards/ui (Angular), Android e iOS.",
   "license": "MIT",
   "author": "Kevin López <klopez@plazapoints.com>",

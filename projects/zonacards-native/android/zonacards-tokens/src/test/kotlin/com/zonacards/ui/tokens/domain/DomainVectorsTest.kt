@@ -47,6 +47,7 @@ class DomainVectorsTest {
         c["out"] to when (c["fn"].str()) {
             "formatDate" -> ZcDates.format(Instant.parse(c["instant"].str()), ZcDateStyle.of(c["style"].str()), lang, c["timeZone"].str(), c["hourCycle"].str())
             "formatRange" -> ZcDates.formatRange(Instant.parse(c["from"].str()), Instant.parse(c["to"].str()), lang, c["timeZone"].str())
+            "formatDateRange" -> ZcDates.formatDateRange(Instant.parse(c["from"].str()), Instant.parse(c["to"].str()), lang, c["timeZone"].str())
             "formatRelative" -> ZcDates.formatRelative(Instant.parse(c["instant"].str()), Instant.parse(c["now"].str()), lang)
             else -> error("fn ${c["fn"]}")
         }

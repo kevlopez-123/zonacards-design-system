@@ -41,6 +41,9 @@ public struct ZCDateTimeField: View {
         return t.isEmpty ? nil : t
     }
 
+    /// Fecha y hora van en columna por debajo de `ZCBreakpoint.sm` (640 pt): un teléfono en vertical.
+    static func stacks(width: CGFloat) -> Bool { width < ZCBreakpoint.sm }
+
     private func emit() {
         let joined: String? = ZCDates.isIsoDate(date) && time.map(ZCDates.isValidHm) == true ? "\(date)T\(time!)" : nil
         emitted = joined
@@ -55,10 +58,19 @@ public struct ZCDateTimeField: View {
                 if required { Text(" *").font(.zc(ZCType.bodySm, theme: theme)).foregroundStyle(c.dangerFg).accessibilityHidden(true) }
             }
             .accessibilityAddTraits(.isHeader)
-            HStack(alignment: .top, spacing: 12) {
-                ZCDateField(ZCString.text("ui.fecha"), iso: Binding(get: { date }, set: { date = $0; emit() }), min: minDate, max: maxDate)
-                ZCTimeField(ZCString.text("ui.hora"), value: Binding(get: { time }, set: { time = $0; emit() }))
-                    .frame(maxWidth: 140)
+            let dateField = ZCDateField(ZCString.text("ui.fecha"), iso: Binding(get: { date }, set: { date = $0; emit() }), min: minDate, max: maxDate)
+            let timeField = ZCTimeField(ZCString.text("ui.hora"), value: Binding(get: { time }, set: { time = $0; emit() }))
+            if Self.stacks(width: UIScreen.main.bounds.width) {
+                // Ancho angosto: fecha y hora en una columna, cada una a todo el ancho (la hora ya no queda apretada a 140 pt).
+                VStack(alignment: .leading, spacing: ZCSpace.v2) {
+                    dateField
+                    timeField
+                }
+            } else {
+                HStack(alignment: .top, spacing: 12) {
+                    dateField
+                    timeField.frame(maxWidth: 140)
+                }
             }
             if let error {
                 HStack(spacing: 6) {

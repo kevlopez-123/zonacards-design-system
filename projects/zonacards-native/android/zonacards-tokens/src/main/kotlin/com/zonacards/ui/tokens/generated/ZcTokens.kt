@@ -1,5 +1,5 @@
 // Archivo generado por scripts/build-native.mjs. No editar a mano.
-// @zonacards/ui 2.0.0
+// @zonacards/ui 2.1.0
 package com.zonacards.ui.tokens
 
 import androidx.compose.animation.core.CubicBezierEasing

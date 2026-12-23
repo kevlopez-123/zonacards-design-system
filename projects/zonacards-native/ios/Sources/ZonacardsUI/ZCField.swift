@@ -186,6 +186,7 @@ public struct ZCTextField: View {
     private let onBlur: (() -> Void)?
     private let onFocusChange: ((Bool) -> Void)?
     private let focusRequest: Int
+    private let selectAllOnFocus: Bool
 
     public init(
         _ label: String,
@@ -219,7 +220,8 @@ public struct ZCTextField: View {
         onSubmit: (() -> Void)? = nil,
         onBlur: (() -> Void)? = nil,
         onFocusChange: ((Bool) -> Void)? = nil,
-        focusRequest: Int = 0
+        focusRequest: Int = 0,
+        selectAllOnFocus: Bool = false
     ) {
         self.label = label
         self.text = text
@@ -253,6 +255,7 @@ public struct ZCTextField: View {
         self.onBlur = onBlur
         self.onFocusChange = onFocusChange
         self.focusRequest = focusRequest
+        self.selectAllOnFocus = selectAllOnFocus
     }
 
     private var activeFlash: ZCFlash { flash ?? ownFlash }
@@ -329,6 +332,16 @@ public struct ZCTextField: View {
         .onChange(of: focused) { old, new in
             if old && !new { onBlur?() }
             onFocusChange?(new)
+        }
+        // `selectAllOnFocus`: al empezar a editar se selecciona todo el texto (SwiftUI de iOS 17 no tiene selección programática; `TextSelection` es de iOS 18).
+        // UIKit avisa con esta notificación para cualquier campo: se actúa solo si ESTE campo tiene el foco y su UITextField es el que empezó a editarse.
+        .onReceive(NotificationCenter.default.publisher(for: UITextField.textDidBeginEditingNotification)) { note in
+            guard selectAllOnFocus, let field = note.object as? UITextField else { return }
+            // Un instante después: SwiftUI ya actualizó el foco y el texto que el campo reescribe al enfocarse (el monto).
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                guard focused, field.isFirstResponder else { return }
+                field.selectAll(nil)
+            }
         }
     }
 

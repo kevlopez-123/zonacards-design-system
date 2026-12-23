@@ -144,7 +144,7 @@
   --motion-ease-enter: cubic-bezier(0.32, 0.72, 0, 1);
   --motion-ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
   /* Layout: barra superior, sidebar (expandido, riel y drawer) y overlays */
-  --topbar-h: 68px; --sidebar-w: 264px; --sidebar-rail-w: 76px; --sidebar-drawer-w: min(288px, 88vw);
+  --topbar-h: 68px; --sidebar-w: 264px; --sidebar-rail-w: 104px; --sidebar-drawer-w: min(288px, 88vw);
   --drawer-w: 460px; --modal-w: 520px; --modal-w-lg: 760px; --sheet-w: 560px;
   --chart-h: 240px; --table-row: 56px; --table-row-compact: 44px;
   /* Mínimo común de las grillas de tarjetas: grid-cols-[repeat(auto-fill,minmax(var(--card-w),1fr))] o min-w-card. */

@@ -42,7 +42,8 @@ public struct ZCCard<Media: View, Lead: View, Aside: View, Footer: View, Inner: 
                 media.frame(maxWidth: .infinity).aspectRatio(ZCAspect.media, contentMode: .fit).clipped()
             }
             VStack(alignment: .leading, spacing: ZCSpace.v4) {
-                HStack(alignment: .top, spacing: ZCSpace.v3) {
+                // Sin subtítulo, ícono y título quedan centrados entre sí; con subtítulo, arriba.
+                HStack(alignment: subtitle == nil ? .center : .top, spacing: ZCSpace.v3) {
                     if let icon {
                         ZCIcon(icon, size: ZCSize.iconMd).foregroundStyle(c.text).frame(width: 36, height: 36).background(c.surface2, in: RoundedRectangle(cornerRadius: ZCRadius.ms, style: .continuous))
                     }
@@ -201,10 +202,18 @@ public struct ZCKpi: View {
                     VStack(alignment: .leading, spacing: 6) { HStack(spacing: 6) { pill(delta, trendIcon, tone); if let deltaLabel { muted(deltaLabel) } }; ZCSparkline(values: trend, color: tone.fg) }
                 }
             } else if let delta {
-                HStack(spacing: ZCSpace.v1) {
-                    ZCIcon(trendIcon, size: ZCSize.iconSm).foregroundStyle(tone.fg)
-                    Text(zcFormatDelta(delta)).font(.zc(ZCType.caption, theme: theme)).foregroundStyle(tone.fg)
-                    if let deltaLabel { muted(deltaLabel) }
+                // Solo variación: si las dos partes («−12.9 %» y «vs. S/ 2,890.77») no caben en una línea, la segunda baja entera (nunca se parte por dentro ni se corta).
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: ZCSpace.v2) {
+                        deltaPart(delta, trendIcon, tone)
+                        if let deltaLabel { muted(deltaLabel).fixedSize(horizontal: true, vertical: false) }
+                    }
+                    VStack(alignment: .leading, spacing: ZCSpace.v1) {
+                        deltaPart(delta, trendIcon, tone)
+                        if let deltaLabel {
+                            Text(deltaLabel).font(.zc(ZCType.caption, theme: theme)).foregroundStyle(c.textMuted).fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
                 }
             }
         }
@@ -221,6 +230,14 @@ public struct ZCKpi: View {
                 .accessibilityAddTraits(on ? [.isButton, .isSelected] : [.isButton])
         } else {
             card.accessibilityElement(children: .ignore).accessibilityLabel(summary)
+        }
+    }
+
+    /// Ícono de tendencia y variación, siempre en una línea.
+    private func deltaPart(_ delta: Double, _ icon: ZCIconName, _ tone: ZCToneColors) -> some View {
+        HStack(spacing: ZCSpace.v1) {
+            ZCIcon(icon, size: ZCSize.iconSm).foregroundStyle(tone.fg)
+            Text(zcFormatDelta(delta)).font(.zc(ZCType.caption, theme: theme)).foregroundStyle(tone.fg).lineLimit(1).fixedSize(horizontal: true, vertical: false)
         }
     }
 

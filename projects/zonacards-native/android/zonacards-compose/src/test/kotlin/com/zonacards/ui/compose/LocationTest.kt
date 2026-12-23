@@ -5,11 +5,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
@@ -57,6 +59,8 @@ class LocationTest {
     @Test fun typingValidCoordinatesMovesThePointAndInvalidOnesShowTheError() {
         var got: ZcLatLng? = ZcLatLng(-12.0, -77.0)
         rule.setContent { ZonacardsTheme(dark = false) { ZcLocationPicker(got, { got = it }, "Ubica el punto", fetchTile = { tile }) } }
+        rule.onAllNodes(hasSetTextAction()).assertCountEquals(0) // las coordenadas se muestran como texto; los campos están tras el enlace
+        rule.onNodeWithText("Escribir coordenadas").performClick()
         val boxes = rule.onAllNodes(hasSetTextAction())
         boxes[0].performTextClearance(); boxes[0].performTextInput("-13,5")
         rule.waitForIdle()
@@ -77,6 +81,16 @@ class LocationTest {
         assertEquals(-12.0464, got!!.lat, 0.01)
         assertEquals(-77.0428, got!!.lng, 0.01)
         rule.onNodeWithText("Coordenadas:", substring = true).assertExists()
+    }
+
+    @Test fun locationErrorShowsRightBelowTheMap() {
+        rule.setContent { ZonacardsTheme(dark = false) { ZcLocationPicker(null, {}, "Ubica el punto", fetchTile = { tile }, onUseMyLocation = {}, locationError = "El permiso de ubicación está desactivado.") } }
+        rule.onNodeWithText("No pudimos ubicarte").assertExists()
+        val mapBottom = rule.onNode(hasContentDescription("Ubica el punto")).getBoundsInRoot().bottom
+        val errorTop = rule.onNodeWithText("No pudimos ubicarte").getBoundsInRoot().top
+        assertTrue(errorTop >= mapBottom)
+        // "Usar mi ubicación" va sobre el mapa.
+        assertTrue(rule.onNodeWithText("Usar mi ubicación").getBoundsInRoot().bottom <= mapBottom)
     }
 
     @Test fun theUseMyLocationButtonOnlyAppearsWhenTheAppAsksForIt() {

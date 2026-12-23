@@ -127,6 +127,8 @@ fun ZcTileMap(
     fetchTile: suspend (ZcTile) -> ImageBitmap? = { zcFetchOsmTile(it) },
     attribution: String = "© OpenStreetMap",
     mapHeight: androidx.compose.ui.unit.Dp = 256.dp,
+    /** Controles dibujados sobre el mapa (por ejemplo, "Usar mi ubicación" arriba a la derecha). */
+    overlay: (@Composable androidx.compose.foundation.layout.BoxScope.() -> Unit)? = null,
 ) {
     val c = ZonacardsTheme.colors
     val ctx = LocalContext.current
@@ -239,6 +241,7 @@ fun ZcTileMap(
                 }, variant = ZcButtonVariant.OUTLINE, enabled = zoom > ZcGeo.MIN_ZOOM, small = true)
             }
             ZcText(attribution, Modifier.align(Alignment.BottomEnd).background(c.surface.copy(alpha = 0.85f)).padding(horizontal = 6.dp, vertical = 2.dp), style = ZcType.caption.copy(fontSize = androidx.compose.ui.unit.TextUnit(10f, androidx.compose.ui.unit.TextUnitType.Sp)), color = c.textMuted)
+            overlay?.invoke(this)
         }
         if (fails >= FAILS_WARN) {
             ZcAlert(
@@ -275,6 +278,7 @@ fun ZcLocationPicker(
     val c = ZonacardsTheme.colors
     var latText by remember { mutableStateOf(value?.lat?.toString() ?: "") }
     var lngText by remember { mutableStateOf(value?.lng?.toString() ?: "") }
+    var typing by remember { mutableStateOf(false) }
     var latError by remember { mutableStateOf<String?>(null) }
     var lngError by remember { mutableStateOf<String?>(null) }
     fun parse(t: String): Double? = t.trim().replace(',', '.').takeIf { Regex("^[-+]?\\d+(\\.\\d+)?$").matches(it) }?.toDouble()
@@ -298,16 +302,21 @@ fun ZcLocationPicker(
             ZcIcon(ZcIcons.sMapPoint, null, size = ZcSize.iconMd)
             ZcText(label, style = ZcTextTw.base, weight = ZcWeight.semibold, modifier = Modifier.semantics { heading() })
         }
-        ZcTileMap(label, value, { onValueChange(it) }, center = center, fetchTile = fetchTile)
+        // "Usar mi ubicación" va sobre el mapa (arriba a la derecha) y su aviso de error, justo debajo del mapa.
+        ZcTileMap(label, value, { onValueChange(it) }, center = center, fetchTile = fetchTile, overlay = if (onUseMyLocation == null) null else {
+            { ZcButton(ctx.getString(R.string.zc_mol_ubicacion_usar_mia), onUseMyLocation, Modifier.align(Alignment.TopEnd).padding(8.dp), variant = ZcButtonVariant.OUTLINE, size = ZcButtonSize.SM, loading = locating, leadingIcon = ZcIcons.sMapPoint) }
+        })
+        if (locationError != null) ZcAlert(ctx.getString(R.string.zc_mol_ubicacion_error_titulo), tone = ZcAlertTone.WARNING, text = locationError)
         ZcText(
             value?.let { ctx.getString(R.string.zc_mol_ubicacion_coordenadas, it.format()) } ?: ctx.getString(R.string.zc_mol_ubicacion_sin_punto),
             Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = ZcTextTw.sm.copy(fontFeatureSettings = "tnum"), color = c.textMuted,
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        // Latitud y longitud solo como texto; el enlace abre los campos (se abren solos si hay un error de validación).
+        val showFields = typing || latError != null || lngError != null
+        if (!showFields) ZcButton(ctx.getString(R.string.zc_mol_ubicacion_escribir), { typing = true }, variant = ZcButtonVariant.LINK, size = ZcButtonSize.SM)
+        else Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             ZcTextField(latText, { typed(it, lngText) }, ctx.getString(R.string.zc_mol_ubicacion_latitud), Modifier.weight(1f), error = latError, keyboardType = KeyboardType.Decimal)
             ZcTextField(lngText, { typed(latText, it) }, ctx.getString(R.string.zc_mol_ubicacion_longitud), Modifier.weight(1f), error = lngError, keyboardType = KeyboardType.Decimal)
         }
-        if (onUseMyLocation != null) ZcButton(ctx.getString(R.string.zc_mol_ubicacion_usar_mia), onUseMyLocation, variant = ZcButtonVariant.OUTLINE, size = ZcButtonSize.SM, loading = locating, leadingIcon = ZcIcons.sMapPoint)
-        if (locationError != null) ZcAlert(ctx.getString(R.string.zc_mol_ubicacion_error_titulo), tone = ZcAlertTone.WARNING, text = locationError)
     }
 }

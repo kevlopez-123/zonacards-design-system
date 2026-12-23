@@ -34,7 +34,7 @@ const LOT_MENU: ZcMenuItem[] = [
   { id: 'anular', label: 'Anular lote', icon: 's:close-circle', danger: true, separatorBefore: true },
 ];
 const MORE_ACTIONS: ZcMenuItem[] = [
-  { id: 'carga', label: 'Carga masiva', icon: 's:import' },
+  { id: 'carga', label: 'Carga masiva', icon: 's:upload-minimalistic' },
   { id: 'excel', label: 'Descargar Excel', icon: 's:download-minimalistic' },
   { id: 'csv', label: 'Descargar CSV', icon: 's:download-minimalistic' },
 ];

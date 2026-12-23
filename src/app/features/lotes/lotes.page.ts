@@ -243,7 +243,7 @@ export class LotesPage {
   // Descargas con los filtros aplicados
   readonly exportItems = computed(() => this.ui.exportItems());
   readonly mobileMore = computed<ZcMenuItem[]>(() => [
-    { id: 'carga', label: this.t('lotes.cargaMasiva'), icon: 's:import' },
+    { id: 'carga', label: this.t('lotes.cargaMasiva'), icon: 's:upload-minimalistic' },
     ...this.exportItems().map(i => ({ ...i, separatorBefore: i.id === 'xlsx' })),
   ]);
   readonly exporting = signal(false);

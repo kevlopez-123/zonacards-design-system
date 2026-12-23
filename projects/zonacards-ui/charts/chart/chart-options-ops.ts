@@ -14,7 +14,7 @@ import type { ChartContext, ChartData, OpsChartKind } from './chart-options';
 export function buildOpsOption(kind: OpsChartKind, data: ChartData, ctx: ChartContext, lang: 'es' | 'en'): Record<string, unknown> {
   const { theme: t, narrow, format } = ctx;
   const color = (i: number) => t.palette[i % t.palette.length];
-  const vals = data.series[0]?.values ?? [];
+  const vals = (data.series[0]?.values ?? []).map(v => v ?? 0);
   const base = {
     animationDuration: ctx.reducedMotion ? 0 : 400,
     textStyle: { fontFamily: t.font, color: t.muted },
@@ -27,9 +27,12 @@ export function buildOpsOption(kind: OpsChartKind, data: ChartData, ctx: ChartCo
   switch (kind) {
     case 'funnel':
       return { ...base, tooltip: { ...base.tooltip, formatter: (p: { name: string; value: number }) => `${p.name}: ${format(p.value)}` },
-        series: [{ type: 'funnel', left: '4%', width: '78%', top: 8, bottom: 8, minSize: '30%', sort: 'descending', gap: 3,
-          label: { show: true, position: 'inside', fontSize: 12, lineHeight: 16, formatter: (p: { name: string; value: number }) => `${p.name}\n${format(p.value)}` },
-          itemStyle: { borderWidth: 0 }, data: data.categories.map((c, i) => ({ name: c, value: vals[i], itemStyle: { color: color(i) }, label: { color: i === 1 ? t.text : t.surface } })) }] };
+        // Un solo color (el orden ya dice la etapa) y el ancho de cada barra es su proporción real: mínimo 0, sin ancho mínimo.
+        // La etiqueta va al lado de la barra: una etapa pequeña no cabe dentro.
+        series: [{ type: 'funnel', left: '4%', width: '56%', top: 8, bottom: 8, min: 0, minSize: '0%', maxSize: '100%', sort: 'none', gap: 3,
+          label: { show: true, position: 'right', color: t.text, fontSize: 12, lineHeight: 16, formatter: (p: { name: string; value: number }) => `${p.name}\n${format(p.value)}` },
+          labelLine: { show: false },
+          itemStyle: { borderWidth: 0, color: color(0) }, data: data.categories.map((c, i) => ({ name: c, value: vals[i] })) }] };
 
     case 'waterfall': {
       let acc = 0; const baseVals: number[] = []; const shown: number[] = [];
@@ -52,7 +55,7 @@ export function buildOpsOption(kind: OpsChartKind, data: ChartData, ctx: ChartCo
 
     case 'heatmap': {
       const cells: [number, number, number][] = [];
-      data.series.forEach((s, y) => s.values.forEach((v, x) => cells.push([x, y, v])));
+      data.series.forEach((s, y) => s.values.forEach((v, x) => { if (v !== null) cells.push([x, y, v]); }));
       const max = Math.max(1, ...cells.map(c => c[2]));
       return { ...base, grid: { left: 4, right: 8, top: 8, bottom: 44, containLabel: true },
         tooltip: { ...base.tooltip, formatter: (p: { value: [number, number, number] }) => `${data.series[p.value[1]].name} ${data.categories[p.value[0]]}: ${format(p.value[2])}` },

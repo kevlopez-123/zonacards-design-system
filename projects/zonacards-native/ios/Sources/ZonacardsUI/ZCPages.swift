@@ -12,18 +12,44 @@ private var zcScreenWidth: CGFloat { UIScreen.main.bounds.width }
 /// Separación entre bloques de una página: 16 en teléfono y 24 desde 768 (`--space-page-block`).
 private var zcPageBlock: CGFloat { zcScreenWidth >= ZCBreakpoint.md ? 24 : ZCSpacing.pageBlock }
 
+/// Distribución de las acciones de `ZCPageHeader` en teléfono cuando se conocen la acción principal y las secundarias.
+enum ZCPageHeaderPhoneLayout: Equatable {
+    /// Sin acción principal: las secundarias se quedan junto al título.
+    case besideTitle
+    /// Con principal y una o dos acciones en total: una fila debajo del título, cada una a partes iguales.
+    case fullRow
+    /// Con principal y tres o más acciones: la principal ocupa su fila y las demás van de a dos.
+    case primaryThenPairs
+}
+
 /// Encabezado de página: título (encabezado para VoiceOver), subtítulo y acciones. Desde 768 las acciones van a la derecha del título;
-/// antes, debajo y a lo ancho.
+/// antes, debajo y a lo ancho. Con `init(_:subtitle:primary:secondary:)` (se conocen la principal y las secundarias) el teléfono se acomoda como la web
+/// (`zc-page-header`): sin principal las secundarias se quedan junto al título; con 3 o más acciones la principal ocupa su fila y las demás van de a dos.
 public struct ZCPageHeader<Actions: View>: View {
     @Environment(\.zcTheme) private var theme
     private let title: String
     private let subtitle: String?
     private let actions: Actions
+    private let split: (primary: AnyView?, secondary: [AnyView])?
 
     public init(_ title: String, subtitle: String? = nil, @ViewBuilder actions: () -> Actions) {
         self.title = title
         self.subtitle = subtitle
         self.actions = actions()
+        self.split = nil
+    }
+
+    init(title: String, subtitle: String?, primary: AnyView?, secondary: [AnyView], actions: Actions) {
+        self.title = title
+        self.subtitle = subtitle
+        self.actions = actions
+        self.split = (primary, secondary)
+    }
+
+    /// Distribución en teléfono según haya acción principal y cuántas acciones haya en total (la principal cuenta).
+    static func phoneLayout(hasPrimary: Bool, count: Int) -> ZCPageHeaderPhoneLayout {
+        if !hasPrimary { return .besideTitle }
+        return count >= 3 ? .primaryThenPairs : .fullRow
     }
 
     private var titleBlock: some View {
@@ -38,8 +64,60 @@ public struct ZCPageHeader<Actions: View>: View {
         }
     }
 
-    public var body: some View {
+    private func row(_ views: [AnyView]) -> some View {
+        HStack(spacing: ZCSpacing.inline) {
+            ForEach(Array(views.enumerated()), id: \.offset) { _, v in v }
+        }
+    }
+
+    /// Acciones repartidas por fila a partes iguales; una fila con una sola deja la otra mitad vacía.
+    private func pairs(_ views: [AnyView]) -> some View {
+        let rows: [[AnyView]] = stride(from: 0, to: views.count, by: 2).map { Array(views[$0..<min($0 + 2, views.count)]) }
+        return VStack(spacing: ZCSpacing.inline) {
+            ForEach(Array(rows.enumerated()), id: \.offset) { _, r in
+                HStack(spacing: ZCSpacing.inline) {
+                    ForEach(Array(r.enumerated()), id: \.offset) { _, v in v.frame(maxWidth: .infinity) }
+                    if r.count == 1 { Color.clear.frame(maxWidth: .infinity, maxHeight: 0) }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private func splitBody(_ primary: AnyView?, _ secondary: [AnyView]) -> some View {
+        let all: [AnyView] = secondary + (primary.map { [$0] } ?? [])
         if zcScreenWidth >= ZCBreakpoint.md {
+            HStack(alignment: .center, spacing: ZCSpacing.group) {
+                titleBlock.frame(maxWidth: .infinity, alignment: .leading)
+                row(all)
+            }
+        } else {
+            switch Self.phoneLayout(hasPrimary: primary != nil, count: all.count) {
+            case .besideTitle:
+                HStack(alignment: .center, spacing: ZCSpacing.group) {
+                    titleBlock.frame(maxWidth: .infinity, alignment: .leading)
+                    row(all)
+                }
+            case .fullRow:
+                VStack(alignment: .leading, spacing: ZCSpacing.group) {
+                    titleBlock
+                    HStack(spacing: ZCSpacing.inline) {
+                        ForEach(Array(all.enumerated()), id: \.offset) { _, v in v.frame(maxWidth: .infinity) }
+                    }
+                }
+            case .primaryThenPairs:
+                VStack(alignment: .leading, spacing: ZCSpacing.group) {
+                    titleBlock
+                    if let primary { primary.frame(maxWidth: .infinity) }
+                    pairs(secondary)
+                }
+            }
+        }
+    }
+
+    public var body: some View {
+        if let split {
+            splitBody(split.primary, split.secondary)
+        } else if zcScreenWidth >= ZCBreakpoint.md {
             HStack(alignment: .center, spacing: ZCSpacing.group) {
                 titleBlock.frame(maxWidth: .infinity, alignment: .leading)
                 HStack(spacing: ZCSpacing.inline) { actions }
@@ -56,6 +134,12 @@ public struct ZCPageHeader<Actions: View>: View {
 public extension ZCPageHeader where Actions == EmptyView {
     init(_ title: String, subtitle: String? = nil) {
         self.init(title, subtitle: subtitle) { EmptyView() }
+    }
+
+    /// Con la acción principal y las secundarias por separado (cada una como `AnyView`): en teléfono, sin principal las secundarias se quedan junto
+    /// al título; con 3 o más acciones la principal ocupa su fila y las demás van de a dos.
+    init(_ title: String, subtitle: String? = nil, primary: AnyView?, secondary: [AnyView]) {
+        self.init(title: title, subtitle: subtitle, primary: primary, secondary: secondary, actions: EmptyView())
     }
 }
 

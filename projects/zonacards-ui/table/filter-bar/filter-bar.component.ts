@@ -7,12 +7,16 @@ import { ButtonDirective } from '@zonacards/ui/button';
 import { ChipComponent } from '@zonacards/ui/chip';
 import { IconComponent } from '@zonacards/ui/icon';
 import { FIELD_INLINE } from '@zonacards/ui/field';
-import { WIDE_QUERY, injectMedia } from '@zonacards/ui/core';
+import { NARROW_QUERY, WIDE_QUERY, injectMedia } from '@zonacards/ui/core';
 import { OverlayComponent } from '@zonacards/ui/overlay';
 
 export interface ZcFilterChip { id: string; label: string; }
 
-/** Hasta 3 filtros principales: en línea desde 1024 px; dentro del panel de filtros por debajo. */
+/**
+ * Hasta 3 filtros principales: en línea desde 1024 px; dentro del panel de filtros por debajo.
+ * Si dibujas los filtros con una plantilla compartida (`ngTemplateOutlet` anidado dentro de `zcFilterMain`), pásale
+ * `ngTemplateOutletInjector="outlet"`: sin él la plantilla anidada no hereda la señal que oculta las etiquetas en línea y se ven duplicadas.
+ */
 @Directive({ selector: 'ng-template[zcFilterMain]' })
 export class FilterMainDirective { readonly tpl = inject(TemplateRef); }
 
@@ -23,7 +27,9 @@ export class FilterMoreDirective { readonly tpl = inject(TemplateRef); }
 /**
  * <zc-filter-bar> · buscador + 3 filtros visibles + "Más filtros" (drawer) + chips removibles con "Limpiar todo".
  * - Desde 1024 px: los filtros principales van en la barra (etiqueta solo para lectores de pantalla).
- * - Tablet: buscador + "Filtros (n)" que abre un drawer con todos los filtros.
+ * - Tablet: buscador + "Filtros (n)" que abre un drawer con todos los filtros. Por debajo de 768 px el botón es solo ícono con su contador
+ *   (el texto queda como nombre accesible) para dejarle el ancho al buscador.
+ * - El buscador trae su propio botón "Borrar búsqueda" (la X nativa de type="search" se oculta: cambia de color y de lugar según el navegador).
  * - Móvil: el mismo panel como bottom sheet; los selectores dentro se abren como subpantalla con Volver.
  * - Pie del panel: Limpiar / "Ver 144 lotes". Los filtros se aplican al cambiar; el conteo se actualiza en vivo.
  * Organismo sin datos propios: los filtros son plantillas de la página y los chips llegan por input.
@@ -36,18 +42,24 @@ export class FilterMoreDirective { readonly tpl = inject(TemplateRef); }
   host: { class: '@container grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3' },
   template: `
     <div class="flex min-w-0 flex-wrap items-start gap-3 @min-[960px]:flex-nowrap">
-      <label class="relative block min-w-0 flex-[1_1_220px] @min-[960px]:flex-[1.4_1_220px]">
-        <span class="sr-only">{{ searchLabel() }}</span>
+      <div class="relative block min-w-0 flex-[1_1_220px] @min-[960px]:flex-[1.4_1_220px]">
         <zc-icon name="s:magnifier" [size]="16" class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted" />
-        <input type="search" [placeholder]="searchPlaceholder()" [value]="query()" (input)="query.set($any($event.target).value)"
-          class="h-field w-full rounded-control border border-field-bd bg-field-bg pr-4 pl-10 text-body outline-none transition placeholder:text-subtle hover:border-muted focus:border-focus focus:shadow-(--focus-halo)" />
-      </label>
+        <input #search type="search" [attr.aria-label]="searchLabel()" [placeholder]="searchPlaceholder()" [value]="query()" (input)="query.set($any($event.target).value)"
+          [class.pr-4]="!query()" [class.pr-12]="!!query()"
+          class="h-field w-full rounded-control border border-field-bd bg-field-bg pl-10 text-body outline-none transition placeholder:text-subtle placeholder-shown:text-ellipsis hover:border-muted focus:border-focus focus:shadow-(--focus-halo) [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-cancel-button]:appearance-none" />
+        @if (query()) {
+          <button type="button" [attr.aria-label]="'ui.borrarBusqueda' | transloco" (click)="clearQuery(search)"
+            class="absolute top-1/2 right-2 grid size-target-sm -translate-y-1/2 cursor-pointer place-items-center rounded-full text-muted hover:bg-(--state-hover-bg) hover:text-fg">
+            <zc-icon name="l:x" [size]="16" />
+          </button>
+        }
+      </div>
       @if (wide() && main(); as m) {
         <div class="contents [&>*]:min-w-[170px] [&>*]:flex-[1_1_170px]"><ng-container *ngTemplateOutlet="m.tpl; injector: inlineInjector" /></div>
       }
       @if (more() || (!wide() && main())) {
-        <button #trigger zcButton variant="outline" class="shrink-0" aria-haspopup="dialog" [attr.aria-expanded]="panelOpen()" (click)="panelOpen.set(true)">
-          <zc-icon name="s:tuning-2" [size]="16" />{{ (wide() ? 'org.masFiltros' : 'org.filtros') | transloco }}
+        <button #trigger zcButton variant="outline" [class]="narrow() ? 'shrink-0 px-3' : 'shrink-0'" aria-haspopup="dialog" [attr.aria-expanded]="panelOpen()" (click)="panelOpen.set(true)">
+          <zc-icon name="s:tuning-2" [size]="16" /><span [class.sr-only]="narrow()">{{ (wide() ? 'org.masFiltros' : 'org.filtros') | transloco }}</span>
           @if (badge()) { <span class="num inline-grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1.5 text-caption font-semibold text-on-primary">{{ badge() }}</span> }
         </button>
       }
@@ -84,6 +96,8 @@ export class FilterBarComponent {
   readonly main = contentChild(FilterMainDirective);
   readonly more = contentChild(FilterMoreDirective);
   readonly wide = injectMedia(WIDE_QUERY);
+  /** Menos de 768 px: "Filtros" pasa a solo ícono con contador. */
+  readonly narrow = injectMedia(NARROW_QUERY);
   private readonly injector = inject(Injector);
   readonly inlineInjector = Injector.create({ providers: [{ provide: FIELD_INLINE, useValue: true }], parent: this.injector });
   private readonly trigger = viewChild<ElementRef<HTMLButtonElement>>('trigger');
@@ -94,6 +108,12 @@ export class FilterBarComponent {
   remove(c: ZcFilterChip, i: number) {
     this.removeChip.emit(c);
     this.refocus(i);
+  }
+
+  /** La X propia del buscador: vacía el texto y deja el foco en el campo. */
+  clearQuery(input: HTMLInputElement) {
+    this.query.set('');
+    input.focus();
   }
 
   clear() {

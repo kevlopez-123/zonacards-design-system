@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, computed, forwardRef, inject, input, linkedSignal, model, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, computed, forwardRef, inject, input, model, output, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { maskHm, timeSlots } from '@zonacards/ui/core';
@@ -24,11 +24,11 @@ let seq = 0;
   host: { class: 'flex min-w-0' },
   template: `
     <div #box [class]="boxClass" [attr.data-invalid]="invalidState()" [attr.data-disabled]="isDisabled()">
-      <input #inp [class]="inputClass" type="text" inputmode="numeric" autocomplete="off" maxlength="5" [placeholder]="'ui.formatoHora' | transloco"
+      <input #inp [class]="inputClass()" type="text" inputmode="numeric" autocomplete="off" maxlength="5" [placeholder]="'ui.formatoHora' | transloco"
         [id]="inputId()" [attr.aria-label]="ariaLabel() || null" [attr.aria-describedby]="field?.messageId" [attr.aria-invalid]="invalidState() || null"
         [attr.aria-required]="field?.required() || null" [disabled]="isDisabled()" [value]="value() ?? ''"
-        (beforeinput)="onBeforeInput($event)" (input)="onInput($event)" (keydown)="onKey($event)" (blur)="!panel.isOpen() && onTouched()" />
-      <button #btn type="button" [class]="btnClass" aria-haspopup="listbox" [attr.aria-expanded]="panel.isOpen()" [attr.aria-controls]="panel.isOpen() ? listId : null"
+        (beforeinput)="onBeforeInput($event)" (input)="onInput($event)" (keydown)="onKey($event)" (blur)="!panel.isOpen() && touch()" />
+      <button #btn type="button" [class]="btnClass()" aria-haspopup="listbox" [attr.aria-expanded]="panel.isOpen()" [attr.aria-controls]="panel.isOpen() ? listId : null"
         [attr.aria-label]="'ui.elegirHora' | transloco" [disabled]="isDisabled()" (click)="toggle()"><zc-icon name="s:clock-circle" /></button>
     </div>
     <ng-template #tpl>
@@ -44,6 +44,8 @@ export class TimeFieldComponent implements ControlValueAccessor {
   readonly ariaLabel = input('');
   /** false: no toma el id del zc-field (segundo campo de un rango). */
   readonly fieldLink = input(true);
+  /** 'compact': menos margen en el campo y botón de 32 px, para horarios con varias filas donde la hora no cabe en 130 px. */
+  readonly size = input<'md' | 'compact'>('md');
   readonly disabled = input(false);
   readonly invalid = input(false);
   readonly value = model<string | null>(null);
@@ -59,9 +61,11 @@ export class TimeFieldComponent implements ControlValueAccessor {
   readonly listId = `zc-time-${++seq}`;
   readonly inputId = computed(() => (this.fieldLink() ? this.field?.controlId : null) ?? `${this.listId}-in`);
   readonly boxClass = CONTROL_BOX;
-  readonly inputClass = BARE_INPUT + ' num';
-  readonly btnClass = INLINE_BTN;
-  readonly isDisabled = linkedSignal(this.disabled);
+  readonly inputClass = computed(() => (this.size() === 'compact' ? BARE_INPUT.replace('px-4', 'px-2') : BARE_INPUT) + ' num');
+  readonly btnClass = computed(() => (this.size() === 'compact' ? INLINE_BTN.replace('size-icon-btn', 'size-8') : INLINE_BTN));
+  /** Deshabilitado si lo pide la entrada `[disabled]` o el formulario: `setDisabledState(false)` del formulario ya no anula la entrada. */
+  private readonly formDisabled = signal(false);
+  readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
   readonly invalidState = computed(() => this.invalid() || !!this.field?.invalid());
   readonly options = computed<ZcOption<string>[]>(() => timeSlots(this.from(), this.to(), this.step()).map(t => ({ value: t, label: t })));
   readonly active = signal(0);
@@ -69,6 +73,9 @@ export class TimeFieldComponent implements ControlValueAccessor {
 
   private onChange: (v: string | null) => void = () => {};
   onTouched: () => void = () => {};
+  /** Avisa que el campo quedó «tocado»: al salir del campo y al cerrarse su lista. zc-datetime-field decide si el foco se fue del grupo. */
+  readonly touched = output<void>();
+  protected touch() { this.onTouched(); this.touched.emit(); }
 
   toggle() { this.panel.isOpen() ? this.panel.close() : this.open(); }
 
@@ -80,7 +87,7 @@ export class TimeFieldComponent implements ControlValueAccessor {
     this.active.set(i >= 0 ? i : 0);
     this.panel.open(this.tpl(), {
       title: this.ariaLabel() || this.field?.label() || this.i18n.translate('ui.elegirHora'), origin: this.boxRef().nativeElement,
-      returnFocus: this.btnRef().nativeElement, closeOnTab: true, onClose: () => this.onTouched(),
+      returnFocus: this.btnRef().nativeElement, closeOnTab: true, onClose: () => this.touch(),
     });
   }
 
@@ -106,5 +113,5 @@ export class TimeFieldComponent implements ControlValueAccessor {
   writeValue(v: string | null) { this.value.set(v ?? null); }
   registerOnChange(fn: (v: string | null) => void) { this.onChange = fn; }
   registerOnTouched(fn: () => void) { this.onTouched = fn; }
-  setDisabledState(d: boolean) { this.isDisabled.set(d); }
+  setDisabledState(d: boolean) { this.formDisabled.set(d); }
 }

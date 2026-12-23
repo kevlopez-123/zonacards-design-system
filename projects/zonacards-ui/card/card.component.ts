@@ -28,7 +28,7 @@ export class CardFooterDirective {}
   host: { '[class]': 'hostClass()', '[attr.title]': 'null' },
   template: `
     <ng-content select="[zcCardMedia]" />
-    <div class="flex min-w-0 items-start gap-3">
+    <div class="flex min-w-0 gap-3" [class.items-start]="subtitle() || eyebrow()" [class.items-center]="!subtitle() && !eyebrow()">
       @if (icon()) { <span class="grid size-10 shrink-0 place-items-center rounded-ms bg-surface-2 text-fg max-md:size-9 max-[400px]:hidden"><zc-icon [name]="icon()!" /></span> }
       <ng-content select="[zcCardLead]" />
       <div class="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)]">

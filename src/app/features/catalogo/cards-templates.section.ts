@@ -14,7 +14,7 @@ import { RadioGroupComponent } from '@zonacards/ui/radio';
 import { DescriptionListComponent, ZcDescription } from '@zonacards/ui/description-list';
 import { MenuComponent, ZcMenuItem } from '@zonacards/ui/menu';
 import { ToastService } from '@zonacards/ui/toast';
-import { CARD } from '@zonacards/ui/card';
+import { CARD, SectionCardComponent } from '@zonacards/ui/card';
 import { KpiComponent } from '@zonacards/ui/kpi';
 import { DsSectionComponent } from './ds/ds-layout';
 
@@ -31,7 +31,7 @@ interface Tpl { name: string; desc: string; component: string; rows: Block[][] }
 @Component({
   selector: 'zc-catalogo-cards-templates',
   imports: [NgTemplateOutlet, AvatarComponent, BadgeComponent, BulletComponent, ButtonDirective, ChipComponent, FlagComponent, IconComponent, MoneyComponent,
-    ProgressComponent, RadioComponent, RadioGroupComponent, DescriptionListComponent, MenuComponent, CARD, KpiComponent, DsSectionComponent],
+    ProgressComponent, RadioComponent, RadioGroupComponent, DescriptionListComponent, MenuComponent, CARD, SectionCardComponent, KpiComponent, DsSectionComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'grid min-w-0 grid-cols-[minmax(0,1fr)] gap-12' },
   template: `
@@ -95,8 +95,46 @@ interface Tpl { name: string; desc: string; component: string; rows: Block[][] }
 
           <zc-radio-group class="md:col-span-2 xl:col-span-2" label="Tipo de códigos" variant="card" orientation="horizontal" [(value)]="codeType">
             <zc-radio value="own" icon="s:qr-code" subtitle="16 dígitos con verificación Luhn" description="El sistema genera los códigos y el PDF de cada vale.">Códigos propios</zc-radio>
-            <zc-radio value="third" icon="s:import" subtitle="Plantilla XLSX del proveedor" description="Si el proveedor entrega vales, se adjunta el ZIP.">Códigos de terceros</zc-radio>
+            <zc-radio value="third" icon="s:upload-minimalistic" subtitle="Plantilla XLSX del proveedor" description="Si el proveedor entrega vales, se adjunta el ZIP.">Códigos de terceros</zc-radio>
           </zc-radio-group>
+        </div>
+        <h4 class="text-caption font-semibold uppercase tracking-wide text-muted">Tarjeta de sección (datos agrupados de una ficha)</h4>
+        <div class="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <zc-section-card title="Contacto" icon="s:phone">
+            <button zcCardAside zcButton variant="ghost" size="icon" aria-label="Editar contacto" (click)="toast.info('Editar contacto', { text: 'Acción simulada.' })"><zc-icon name="s:pen" /></button>
+            <zc-description-list [items]="contactData" />
+          </zc-section-card>
+          <zc-section-card title="Contactos autorizados" icon="s:users-group-rounded" [count]="3">
+            <button zcCardAside zcButton variant="ghost" size="sm" aria-label="Ver todos: contactos autorizados">Ver todo</button>
+            <zc-description-list layout="rows" [items]="personData" />
+          </zc-section-card>
+          <zc-section-card title="Vigencia" icon="s:calendar" count="Desde el 12 mar">
+            <zc-description-list [items]="rangeData" />
+          </zc-section-card>
+          <zc-section-card title="Observaciones" icon="s:chat-round-line">
+            <p class="m-0 break-words text-body-sm">Cliente corporativo con facturación mensual consolidada; los reclamos se atienden primero por el canal de operaciones y luego por correo, según el acuerdo comercial vigente de todo el grupo.</p>
+          </zc-section-card>
+          <zc-section-card title="Sin acción ni ícono">
+            <zc-description-list [items]="userData" />
+          </zc-section-card>
+          <zc-section-card label="Datos de facturación" [flush]="true">
+            <div class="grid place-items-center gap-2 p-6 text-center text-body-sm text-muted"><zc-icon name="s:inbox" /><span>Sin encabezado: el cuerpo llega a los bordes.</span></div>
+          </zc-section-card>
+        </div>
+        <h4 class="text-caption font-semibold uppercase tracking-wide text-muted">Composición: mapa a la derecha y demás tarjetas a la izquierda (con h-full, lado a lado y de igual alto)</h4>
+        <div class="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
+          <div class="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-4">
+            <zc-section-card title="Contacto" icon="s:phone">
+              <button zcCardAside zcButton variant="ghost" size="icon" aria-label="Editar contacto"><zc-icon name="s:pen" /></button>
+              <zc-description-list [items]="contactData" />
+            </zc-section-card>
+            <zc-section-card title="Facturación" icon="s:wallet-money">
+              <zc-description-list [items]="lotData" />
+            </zc-section-card>
+          </div>
+          <zc-section-card class="h-full" title="Ubicación" icon="s:map-point" [flush]="true">
+            <div class="grid min-h-48 flex-1 place-items-center bg-surface-3 text-muted"><zc-icon name="s:map-point" [size]="32" /></div>
+          </zc-section-card>
         </div>
       </zc-ds-section>
     }
@@ -166,6 +204,9 @@ export class CardsTemplatesSection {
   readonly lotMenu: ZcMenuItem[] = [{ id: 'ver', label: 'Ver ficha', icon: 's:eye' }, { id: 'enviar', label: 'Reenviar códigos', icon: 's:letter' }, { id: 'exportar', label: 'Exportar', icon: 's:download-minimalistic' }];
   readonly lotData: ZcDescription[] = [{ term: 'Valor del lote', value: 'S/ 50,000.00' }, { term: 'Unitario', value: 'S/ 100.00' }, { term: 'Activados', value: '332 de 500' }, { term: 'Vence', value: '31/12/2026' }];
   readonly userData: ZcDescription[] = [{ term: 'Último acceso', value: 'Hoy 09:14' }, { term: '2FA', value: 'App' }];
+  readonly contactData: ZcDescription[] = [{ term: 'Correo', value: 'operaciones@interbank.com.pe' }, { term: 'Teléfono', value: '+51 1 311 9000' }, { term: 'Dirección', value: 'Av. Carlos Villarán 140, Santa Catalina, La Victoria, Lima', span: true }];
+  readonly personData: ZcDescription[] = [{ term: 'Ana Torres', value: 'Administradora' }, { term: 'Carlos Ríos', value: 'Operaciones' }, { term: 'Rosa Paz', value: 'Finanzas' }];
+  readonly rangeData: ZcDescription[] = [{ term: 'Vigencia', value: '12/03/2026 al 31/12/2026', span: true }, { term: 'Creado', value: '12/03/2026' }, { term: 'Vence', value: '31/12/2026' }];
   readonly codeType = signal<unknown>('own');
 
   readonly templates: Tpl[] = [

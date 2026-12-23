@@ -356,7 +356,10 @@ fun ZcDescriptionList(items: List<ZcDescription>, modifier: Modifier = Modifier,
 
 // ---------- Timeline ----------
 
-data class ZcTimelineItem(@DrawableRes val icon: Int, val title: String, /** Fecha, autor, detalle: una línea en gris. */ val meta: String? = null)
+data class ZcTimelineItem(@DrawableRes val icon: Int, val title: String, /** Fecha, autor, detalle: una línea en gris. */ val meta: String? = null,
+    /** Contenido propio bajo el título y el detalle (comentario, adjunto, enlace). Es opcional; la fecha y la hora van en `meta` como texto. */
+    val detail: (@Composable () -> Unit)? = null,
+)
 
 /** Historial vertical (zc-timeline): círculo con ícono, conector y título con su detalle. */
 @Composable
@@ -369,13 +372,14 @@ fun ZcTimeline(items: List<ZcTimelineItem>, modifier: Modifier = Modifier, label
                 Modifier.fillMaxWidth()
                     .drawBehind { if (!last) drawLine(c.border, Offset(17.dp.toPx(), 40.dp.toPx()), Offset(17.dp.toPx(), size.height - 4.dp.toPx()), 2.dp.toPx()) }
                     .padding(bottom = 16.dp)
-                    .clearAndSetSemantics { contentDescription = if (it.meta.isNullOrEmpty()) it.title else "${it.title}. ${it.meta}" },
+                    .then(if (it.detail == null) Modifier.clearAndSetSemantics { contentDescription = if (it.meta.isNullOrEmpty()) it.title else "${it.title}. ${it.meta}" } else Modifier.semantics(mergeDescendants = true) { }),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Box(Modifier.size(36.dp).clip(CircleShape).background(c.surface2), contentAlignment = Alignment.Center) { ZcIcon(it.icon, null, size = ZcSize.iconSm, tint = c.text) }
                 Column(Modifier.weight(1f).padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     ZcText(it.title, style = ZcType.body, weight = ZcWeight.medium)
                     if (!it.meta.isNullOrEmpty()) ZcText(it.meta, style = ZcType.caption, color = c.textMuted)
+                    it.detail?.let { d -> Box(Modifier.padding(top = 4.dp)) { d() } }
                 }
             }
         }

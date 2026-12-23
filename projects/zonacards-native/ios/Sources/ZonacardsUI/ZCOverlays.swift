@@ -99,10 +99,13 @@ struct ZCSheetBody<Content: View, Footer: View>: View {
         self.content = content()
     }
 
+    /// Cuerpo vacío (`EmptyView`): sin relleno inferior ni línea doble (con pie, la línea es la del pie).
+    private var emptyBody: Bool { Content.self == EmptyView.self }
+
     private var detents: Set<PresentationDetent> {
         // Puntos de anclaje: fracciones del alto de la pantalla; la hoja abre en el primero y se arrastra al siguiente.
         if !anchors.isEmpty { return Set(anchors.map { PresentationDetent.fraction($0) }) }
-        guard fit, scrolls, host.stack.isEmpty, bodyHeight > 0 else { return [.medium, .large] }
+        guard fit, scrolls, host.stack.isEmpty, bodyHeight > 0 || emptyBody else { return [.medium, .large] }
         // Alto del contenido más el encabezado, el pie y el margen inferior; máximo 700 pt (después se desplaza).
         let chrome: CGFloat = 20 + 64 + 1 + (hasFooter ? 89 : 0) + 34
         return [.height(min(max(bodyHeight + chrome, 160), 700)), .large]
@@ -137,8 +140,10 @@ struct ZCSheetBody<Content: View, Footer: View>: View {
                 .padding(.leading, ZCSpace.v4)
                 .padding(.trailing, ZCSpace.v2)
                 .padding(.vertical, ZCSpace.v2)
-                ZCDivider()
-                if scrolls {
+                if !emptyBody { ZCDivider() }
+                if emptyBody {
+                    EmptyView()
+                } else if scrolls {
                     ScrollView {
                         content
                             .padding(ZCSpace.v4)

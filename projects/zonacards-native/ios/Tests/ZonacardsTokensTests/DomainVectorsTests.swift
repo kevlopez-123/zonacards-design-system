@@ -43,6 +43,7 @@ final class DomainVectorsTests: XCTestCase {
             switch c["fn"] as! String {
             case "formatDate": out = ZCDates.format(date(c["instant"]), ZCDateStyle(rawValue: c["style"] as! String)!, lang: lang, timeZone: c["timeZone"] as! String, hourCycle: c["hourCycle"] as! String)
             case "formatRange": out = ZCDates.formatRange(date(c["from"]), date(c["to"]), lang: lang, timeZone: c["timeZone"] as! String)
+            case "formatDateRange": out = ZCDates.formatDateRange(date(c["from"]), date(c["to"]), lang: lang, timeZone: c["timeZone"] as! String)
             default: out = ZCDates.formatRelative(date(c["instant"]), now: date(c["now"]), lang: lang)
             }
             return (c["out"] as! NSString, out as NSString)

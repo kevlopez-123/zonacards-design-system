@@ -26,6 +26,8 @@ const fakeUpload: ZcUploader = (_f, src, progress) => new Promise(res => {
  * <zc-image-gallery [(images)]="fotos" [max]="8" /> · galería con carga de imágenes (o-images de index.html).
  * Varias a la vez (arrastrar o elegir), vista previa real, validación de tipo, peso y medidas, progreso, portada (la primera),
  * texto alternativo obligatorio y reordenar arrastrando (zcSortable). validate() marca los faltantes y enfoca el primero.
+ * [cover]="false": sin portada (la imagen principal va en otro campo): no marca la primera como "Portada" ni ofrece "Usar como portada", y cada
+ * imagen trae botones Subir y Bajar, para ordenar con un clic o un toque sin arrastrar. Las medidas mínimas son [minWidth] y [minHeight] (800 × 600 por defecto).
  */
 @Component({
   selector: 'zc-image-gallery',
@@ -34,7 +36,7 @@ const fakeUpload: ZcUploader = (_f, src, progress) => new Promise(res => {
   host: { class: 'grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3' },
   template: `
     <div class="flex flex-wrap items-center gap-2">
-      <span class="text-caption text-muted">{{ t('mol.galeria.reglas', { max: max(), mb: maxMb() }) }}</span>
+      <span class="text-caption text-muted">{{ t('mol.galeria.reglas', { max: max(), mb: maxMb(), minW: minWidth(), minH: minHeight() }) }}@if (cover()) { {{ t('mol.galeria.reglasPortada') }} }</span>
       <span class="flex-1"></span>
       <zc-badge class="num">{{ t('mol.galeria.conteo', { n: okCount(), max: max() }) }}</zc-badge>
     </div>
@@ -52,10 +54,16 @@ const fakeUpload: ZcUploader = (_f, src, progress) => new Promise(res => {
               <button zcButton variant="outline" size="sm" (click)="remove(im)">{{ t('mol.galeria.quitar') }}</button>
             </div>
           } @else {
-            @if (i === 0 && im.state === 'ok') { <zc-badge class="absolute top-2 left-12 z-(--z-sticky)" tone="info" icon="s:star">{{ t('mol.galeria.portada') }}</zc-badge> }
+            @if (cover() && i === 0 && im.state === 'ok') { <zc-badge class="absolute top-2 left-12 z-(--z-sticky)" tone="info" icon="s:star">{{ t('mol.galeria.portada') }}</zc-badge> }
             <div class="absolute top-1.5 right-1.5 z-(--z-sticky) flex gap-1">
-              @if (i > 0 && im.state === 'ok') {
-                <button type="button" class="grid size-8 cursor-pointer place-items-center rounded-full bg-(--media-overlay-bg) text-(--media-overlay-fg)" [attr.aria-label]="t('mol.galeria.usarPortada')" [zcTooltip]="t('mol.galeria.usarPortada')" (click)="cover(im)"><zc-icon name="s:star" [size]="16" /></button>
+              @if (!cover() && im.state === 'ok') {
+                <button type="button" class="grid size-8 cursor-pointer place-items-center rounded-full bg-(--media-overlay-bg) text-(--media-overlay-fg) disabled:cursor-not-allowed disabled:opacity-(--opacity-disabled)" [disabled]="i === 0"
+                  [attr.aria-label]="t('mol.galeria.subir', { name: im.alt || im.name })" [zcTooltip]="t('mol.galeria.subir', { name: im.alt || im.name })" (click)="move(im, -1)"><zc-icon name="l:arrow-up" [size]="16" /></button>
+                <button type="button" class="grid size-8 cursor-pointer place-items-center rounded-full bg-(--media-overlay-bg) text-(--media-overlay-fg) disabled:cursor-not-allowed disabled:opacity-(--opacity-disabled)" [disabled]="i === images().length - 1"
+                  [attr.aria-label]="t('mol.galeria.bajar', { name: im.alt || im.name })" [zcTooltip]="t('mol.galeria.bajar', { name: im.alt || im.name })" (click)="move(im, 1)"><zc-icon name="l:arrow-down" [size]="16" /></button>
+              }
+              @if (cover() && i > 0 && im.state === 'ok') {
+                <button type="button" class="grid size-8 cursor-pointer place-items-center rounded-full bg-(--media-overlay-bg) text-(--media-overlay-fg)" [attr.aria-label]="t('mol.galeria.usarPortada')" [zcTooltip]="t('mol.galeria.usarPortada')" (click)="makeCover(im)"><zc-icon name="s:star" [size]="16" /></button>
               }
               <button type="button" class="grid size-8 cursor-pointer place-items-center rounded-full bg-(--media-overlay-bg) text-(--media-overlay-fg)" [attr.aria-label]="t('mol.galeria.quitarN', { name: im.name })" [zcTooltip]="t('mol.galeria.quitar')" (click)="remove(im)"><zc-icon name="s:trash-bin-trash" [size]="16" /></button>
             </div>
@@ -91,6 +99,8 @@ export class ImageGalleryComponent {
   private readonly injector = inject(Injector);
   readonly images = model.required<ZcGalleryImage[]>();
   readonly max = input(8);
+  /** La primera imagen es la portada (etiqueta y "Usar como portada"). false: sin portada, con botones Subir y Bajar. */
+  readonly cover = input(true);
   readonly maxBytes = input(3 * 1024 * 1024);
   readonly minWidth = input(800);
   readonly minHeight = input(600);
@@ -108,7 +118,15 @@ export class ImageGalleryComponent {
   private patch(id: string, p: Partial<ZcGalleryImage>) { this.images.update(a => a.map(x => (x.id === id ? { ...x, ...p } : x))); }
   setAlt(im: ZcGalleryImage, alt: string) { this.patch(im.id, { alt }); if (alt.trim()) this.altErr.update(a => a.filter(x => x !== im.id)); }
   remove(im: ZcGalleryImage) { this.images.update(a => a.filter(x => x.id !== im.id)); this.live.announce(this.t('mol.galeria.quitada', { name: im.name })); }
-  cover(im: ZcGalleryImage) { this.images.update(a => [im, ...a.filter(x => x.id !== im.id)]); this.live.announce(this.t('mol.galeria.nuevaPortada', { name: im.alt || im.name })); }
+  /** Mueve una imagen una posición (-1 sube, 1 baja) y la anuncia: ordenar sin arrastrar. */
+  move(im: ZcGalleryImage, by: -1 | 1) {
+    const a = [...this.images()]; const from = a.findIndex(x => x.id === im.id); const to = from + by;
+    if (from < 0 || to < 0 || to >= a.length) return;
+    a.splice(from, 1); a.splice(to, 0, im);
+    this.images.set(a);
+    this.live.announce(this.t('mol.galeria.movida', { name: im.alt || im.name, n: to + 1, total: a.length }));
+  }
+  makeCover(im: ZcGalleryImage) { this.images.update(a => [im, ...a.filter(x => x.id !== im.id)]); this.live.announce(this.t('mol.galeria.nuevaPortada', { name: im.alt || im.name })); }
 
   over(e: DragEvent) { if (e.dataTransfer?.types.includes('Files')) { e.preventDefault(); this.drag.set(true); } }
   drop(e: DragEvent) { this.drag.set(false); if (e.dataTransfer?.files.length) { e.preventDefault(); this.add(e.dataTransfer.files); } }

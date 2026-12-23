@@ -34,7 +34,7 @@ let seq = 0;
       }
     </span>
     <ng-content />
-    <p [id]="messageId" class="flex min-h-5 items-start gap-1.5 text-caption leading-5" [class]="tone()"
+    <p [id]="messageId" class="flex items-start gap-1.5 text-caption leading-5" [class]="tone()" [class.min-h-5]="reserve() !== 'compact'" [class.min-h-3]="reserve() === 'compact'"
       [class.hidden]="!shownError() && !success() && (inline || ((inOverlay || !reserve()) && !hint() && !counter()))" aria-live="polite">
       @if (shownError(); as e) { <zc-icon name="s:danger-circle" [size]="16" class="mt-0.5 shrink-0" /><span>{{ e }}</span> }
       @else if (success(); as s) { <zc-icon name="s:check-circle" [size]="16" class="mt-0.5 shrink-0" /><span>{{ s }}</span> }
@@ -53,8 +53,11 @@ export class FieldComponent {
   readonly success = input<string | null>(null);
   /** Contador a la derecha del mensaje ("0/280"), lo calcula la página. */
   readonly counter = input<string | null>(null);
-  /** false: el mensaje vacío no reserva su línea (formularios de acceso, como .auth-card de index.html). */
-  readonly reserve = input(true);
+  /**
+   * false: el mensaje vacío no reserva su línea (formularios de acceso, como .auth-card de index.html).
+   * 'compact': reserva solo 12 px en vez de 20, un término medio: el formulario salta menos al aparecer un error que sin reserva y deja menos vacío bajo el campo.
+   */
+  readonly reserve = input<boolean | 'compact'>(true);
   readonly tone = computed(() => (this.shownError() ? 'text-danger' : this.success() ? 'text-success' : 'text-muted'));
   readonly controlId = `zc-f-${++seq}`;
   readonly labelId = `${this.controlId}-l`;

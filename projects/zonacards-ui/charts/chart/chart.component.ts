@@ -103,7 +103,7 @@ let seq = 0;
               <tr>
                 @for (c of r; track $index; let i = $index) {
                   @if (i === 0) { <th scope="row" class="h-10 border-b border-border px-3 text-left font-normal whitespace-nowrap">{{ c }}</th> }
-                  @else { <td class="h-10 border-b border-border px-3 text-right whitespace-nowrap num">{{ fmt()($any(c)) }}</td> }
+                  @else { <td class="h-10 border-b border-border px-3 text-right whitespace-nowrap num">{{ c === null ? '—' : fmt()($any(c)) }}</td> }
                 }
               </tr>
             }
@@ -147,6 +147,8 @@ export class ChartComponent {
   readonly titleId = `zc-chart-${++seq}`;
   readonly view = signal<'chart' | 'table'>('chart');
   private readonly narrow = signal(false);
+  /** Ancho del contenedor en saltos de 40 px (así un redimensionado continuo no redibuja en cada píxel): las etiquetas de las barras lo usan. */
+  private readonly width = signal(0);
   private readonly themeTick = signal(0);
   private chart?: ECharts;
 
@@ -173,6 +175,7 @@ export class ChartComponent {
         const w = this.host.nativeElement.clientWidth;
         if (!w) return;
         this.narrow.set(w < 480);
+        this.width.set(Math.round(w / 40) * 40);
         this.chart?.resize();
       });
       ro.observe(this.host.nativeElement);
@@ -182,20 +185,20 @@ export class ChartComponent {
     effect(() => {
       // ECharts necesita el DOM: en el servidor (SSR) no se dibuja; el navegador lo hace al hidratar.
       if (!this.browser) return;
-      const data = this.data(); const show = this.showData(); const kind = this.kind(); const narrow = this.narrow();
+      const data = this.data(); const show = this.showData(); const kind = this.kind(); const narrow = this.narrow(); const width = this.width();
       this.themeTick(); const lang = this.lang(); const fmt = this.fmt(); const total = this.totalLabel();
       if (!show || !data) return;
-      void this.draw(kind, data, narrow, lang, fmt, total);
+      void this.draw(kind, data, narrow, width, lang, fmt, total);
     });
     destroy.onDestroy(() => { mo?.disconnect(); ro?.disconnect(); this.chart?.dispose(); });
   }
 
-  private async draw(kind: ChartKind, data: ChartData, narrow: boolean, lang: 'es' | 'en', format: (v: number) => string, totalLabel: string) {
+  private async draw(kind: ChartKind, data: ChartData, narrow: boolean, width: number, lang: 'es' | 'en', format: (v: number) => string, totalLabel: string) {
     const { echarts } = await import('./echarts-setup');
     const el = this.chartEl().nativeElement;
     if (!this.chart || this.chart.isDisposed()) this.chart = echarts.init(el, null, { renderer: 'canvas' });
     const reducedMotion = !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const ctx = { theme: this.theme(), narrow, format, totalLabel, reducedMotion };
+    const ctx = { theme: this.theme(), narrow, width, format, totalLabel, reducedMotion };
     const option = isOpsKind(kind) ? (await import('./chart-options-ops')).buildOpsOption(kind, data, ctx, lang) : buildChartOption(kind, data, ctx, lang);
     this.chart.setOption(option, true);
     this.chart.resize();

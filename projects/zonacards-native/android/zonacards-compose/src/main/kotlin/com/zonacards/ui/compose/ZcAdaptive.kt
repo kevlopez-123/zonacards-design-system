@@ -19,6 +19,9 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.FlowRowScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -250,9 +253,20 @@ fun <T> ZcAdaptiveGrid(items: List<T>, modifier: Modifier = Modifier, minCell: D
 /**
  * Encabezado de página (zc-page-header): título 24/32 semibold, subtítulo 14 muted (anunciado al cambiar), `lead` (avatar o
  * logo) y `meta` (chips). Acciones: a la derecha desde 768; en teléfono, debajo y a todo el ancho (botones iguales).
+ * Teléfono con `hasPrimaryAction = false`: las acciones (secundarias) se quedan junto al título, a su ancho natural. Con
+ * `actionsFlow` (acciones de `FlowRowScope`) y `actionCount` >= 3, la principal ocupa su fila y las demás van de a dos.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ZcPageHeader(title: String, modifier: Modifier = Modifier, subtitle: String? = null, lead: (@Composable () -> Unit)? = null, meta: (@Composable RowScope.() -> Unit)? = null, actions: (@Composable RowScope.() -> Unit)? = null) {
+fun ZcPageHeader(
+    title: String, modifier: Modifier = Modifier, subtitle: String? = null, lead: (@Composable () -> Unit)? = null, meta: (@Composable RowScope.() -> Unit)? = null, actions: (@Composable RowScope.() -> Unit)? = null,
+    /** Variante de `actions` que envuelve en filas (de a dos en teléfono); usa `ZcHeaderAction` de `FlowRowScope`. Si se da, manda sobre `actions`. */
+    actionsFlow: (@Composable FlowRowScope.() -> Unit)? = null,
+    /** false: ninguna acción es la principal (todas secundarias); en teléfono se quedan junto al título. */
+    hasPrimaryAction: Boolean = true,
+    /** Cantidad de acciones de `actionsFlow`: con 3 o más, la principal ocupa su propia fila en teléfono. */
+    actionCount: Int = 2,
+) {
     val c = ZonacardsTheme.colors
     BoxWithConstraints(modifier.fillMaxWidth()) {
         // Como la web (md:), por el ancho de la ventana, no del contenedor.
@@ -267,21 +281,48 @@ fun ZcPageHeader(title: String, modifier: Modifier = Modifier, subtitle: String?
                 }
             }
         }
-        if (wide) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        val hasActions = actions != null || actionsFlow != null
+        if (wide || (hasActions && !hasPrimaryAction)) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             titleBlock(Modifier.weight(1f))
-            if (actions != null) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), content = actions)
+            if (hasActions) CompositionLocalProvider(LocalHeaderActions provides HeaderActionsMode.NATURAL) {
+                if (actionsFlow != null) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = actionsFlow)
+                else Row(horizontalArrangement = Arrangement.spacedBy(8.dp), content = actions!!)
+            }
         } else Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             titleBlock(Modifier)
-            if (actions != null) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), content = actions)
+            if (actionsFlow != null) CompositionLocalProvider(LocalHeaderActions provides if (actionCount >= 3) HeaderActionsMode.PRIMARY_ROW else HeaderActionsMode.EQUAL) {
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), maxItemsInEachRow = 2, content = actionsFlow)
+            } else if (actions != null) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), content = actions)
         }
     }
 }
 
-/** Botón de acción del encabezado: en teléfono ocupa su parte del ancho; desde 768, su ancho natural. */
+/** Cómo dibuja el encabezado sus acciones: lo lee `ZcHeaderAction`. */
+internal enum class HeaderActionsMode { WIDE, NATURAL, EQUAL, PRIMARY_ROW }
+internal val LocalHeaderActions = compositionLocalOf { HeaderActionsMode.WIDE }
+
+/** Botón de acción del encabezado: en teléfono ocupa su parte del ancho; desde 768, su ancho natural (o siempre, junto al título sin acción principal). */
 @Composable
 fun RowScope.ZcHeaderAction(text: String, onClick: () -> Unit, variant: ZcButtonVariant = ZcButtonVariant.PRIMARY, @DrawableRes icon: Int? = null) {
     val w = zcScreenWidth()
-    ZcButton(text, onClick, if (w < 768.dp) Modifier.weight(1f) else Modifier, variant = variant, leadingIcon = icon, block = w < 768.dp)
+    val natural = LocalHeaderActions.current == HeaderActionsMode.NATURAL
+    val fill = w < ZcBreakpoint.md && !natural
+    ZcButton(text, onClick, if (fill) Modifier.weight(1f) else Modifier, variant = variant, leadingIcon = icon, block = fill)
+}
+
+/** Igual que la de `RowScope`, para `ZcPageHeader(actionsFlow = …)`: con 3 o más acciones, la principal ocupa su fila y las demás van de a dos. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun FlowRowScope.ZcHeaderAction(text: String, onClick: () -> Unit, variant: ZcButtonVariant = ZcButtonVariant.PRIMARY, @DrawableRes icon: Int? = null) {
+    val w = zcScreenWidth()
+    val mode = LocalHeaderActions.current
+    val fill = w < ZcBreakpoint.md && (mode == HeaderActionsMode.EQUAL || mode == HeaderActionsMode.PRIMARY_ROW)
+    val m = when {
+        !fill -> Modifier
+        mode == HeaderActionsMode.PRIMARY_ROW && variant == ZcButtonVariant.PRIMARY -> Modifier.fillMaxWidth()
+        else -> Modifier.weight(1f)
+    }
+    ZcButton(text, onClick, m, variant = variant, leadingIcon = icon, block = fill)
 }
 
 /** Columna de página con desplazamiento y gap de 24 (16 en teléfono). */

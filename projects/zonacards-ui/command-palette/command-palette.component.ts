@@ -41,20 +41,21 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
         <div class="flex h-14 items-center border-b border-border">
           <zc-icon name="s:magnifier" class="ml-4 shrink-0 text-muted" />
           <input #inp class="zc-bare h-full min-w-0 flex-1 bg-transparent px-3 text-body text-fg outline-none placeholder:text-subtle" role="combobox"
-            aria-expanded="true" aria-autocomplete="list" [attr.aria-controls]="listId" [attr.aria-activedescendant]="results().length ? listId + '-' + active() : null"
+            aria-expanded="true" aria-autocomplete="list" [attr.aria-controls]="results().length ? listId : null" [attr.aria-activedescendant]="results().length ? listId + '-' + active() : null"
             [attr.aria-label]="t('top.buscar.titulo')" [placeholder]="placeholder() || t('top.buscar.placeholder')" [value]="q()" (input)="onInput($event)" />
         </div>
-        <ul [id]="listId" role="listbox" zcScrollArea [zcScrollAreaFocusable]="false" [attr.aria-label]="t('top.buscar.resultados')" class="m-0 grid max-h-[360px] list-none content-start gap-0.5 overflow-y-auto p-2">
-          @for (c of results(); track c.id; let i = $index) {
-            <li [id]="listId + '-' + i" role="option" [attr.aria-selected]="i === active()" (mousemove)="active.set(i)" (click)="choose(c)"
-              class="flex min-h-11 cursor-pointer items-center gap-3 rounded-sm px-3 py-1.5 text-body leading-5" [class]="i === active() ? 'bg-(--state-active-bg)' : ''">
-              <zc-icon [name]="c.icon ?? 's:widget-5'" [size]="16" class="shrink-0 text-muted" />
-              <span class="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)]"><span class="truncate">{{ c.label }}</span><span class="text-caption text-muted">{{ c.group }}</span></span>
-            </li>
-          } @empty {
-            <li class="px-3 py-6 text-center text-body-sm text-muted">{{ t('top.buscar.sinCoincidencias') }}</li>
-          }
-        </ul>
+        @if (results().length) {
+          <ul [id]="listId" role="listbox" zcScrollArea [zcScrollAreaFocusable]="false" [attr.aria-label]="t('top.buscar.resultados')" class="m-0 grid max-h-[360px] list-none content-start gap-0.5 overflow-y-auto p-2">
+            @for (c of results(); track c.id; let i = $index) {
+              <li [id]="listId + '-' + i" role="option" [attr.aria-selected]="i === active()" (mousemove)="active.set(i)" (click)="choose(c)"
+                class="flex min-h-11 cursor-pointer items-center gap-3 rounded-sm px-3 py-1.5 text-body leading-5" [class]="i === active() ? 'bg-(--state-active-bg)' : ''">
+                <zc-icon [name]="c.icon ?? 's:widget-5'" [size]="16" class="shrink-0 text-muted" />
+                <span class="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)]"><span class="truncate">{{ c.label }}</span><span class="text-caption text-muted">{{ c.group }}</span></span>
+              </li>
+            }
+          </ul>
+        }
+        <p role="status" class="m-0 px-3 text-center text-body-sm text-muted empty:hidden">@if (!results().length) { <span class="block py-6">{{ t('top.buscar.sinCoincidencias') }}</span> }</p>
         <div class="flex flex-wrap items-center gap-4 border-t border-border px-4 py-3 text-caption text-muted">
           <span class="inline-flex items-center gap-1"><kbd zcKbd>↑</kbd><kbd zcKbd>↓</kbd>{{ t('top.buscar.moverse') }}</span>
           <span class="inline-flex items-center gap-1"><kbd zcKbd>Enter</kbd>{{ t('top.buscar.abrir') }}</span>

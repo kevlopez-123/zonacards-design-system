@@ -16,7 +16,7 @@ let seq = 0;
   selector: 'zc-calendar',
   imports: [IconComponent, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'block w-[18rem] max-w-full' },
+  host: { '[class]': "fluid() ? 'block w-full max-w-104' : 'block w-[18rem] max-w-full'" },
   template: `
     <div class="mb-2 flex h-10 items-center justify-between">
       @if (showPrev()) {
@@ -27,7 +27,7 @@ let seq = 0;
         <button type="button" [class]="navBtn" [attr.aria-label]="'ui.mesSiguiente' | transloco" (click)="go(1)"><zc-icon name="s:alt-arrow-right" [size]="16" /></button>
       } @else { <span class="size-10" aria-hidden="true"></span> }
     </div>
-    <div role="grid" [attr.aria-labelledby]="titleId" class="grid grid-cols-[repeat(7,minmax(0,2.5rem))] justify-center" (keydown)="onKey($event)">
+    <div role="grid" [attr.aria-labelledby]="titleId" class="grid grid-cols-[repeat(7,minmax(0,1fr))] gap-y-1" (keydown)="onKey($event)">
       <div role="row" class="contents">
         @for (d of weekdays(); track $index) { <span role="columnheader" [attr.aria-label]="d.long" class="grid h-8 place-items-center text-caption text-muted">{{ d.short }}</span> }
       </div>
@@ -36,7 +36,7 @@ let seq = 0;
           @for (day of week; track day) {
             @let out = !sameMonth(day, month());
             <span role="gridcell" class="grid place-items-center" [attr.aria-selected]="isSel(day)">
-              @if (out && hideOutside()) { <span class="size-10" aria-hidden="true"></span> }
+              @if (out && hideOutside()) { <span class="h-11 w-full max-w-11" aria-hidden="true"></span> }
               @else {
                 <button type="button" [attr.data-day]="day" [class]="dayClass(day, out)" [disabled]="isOff(day)"
                   [attr.tabindex]="day === focusDay() ? 0 : -1" [attr.data-autofocus]="day === focusDay() ? '' : null" [attr.aria-label]="label(day)" [attr.aria-current]="day === today() ? 'date' : null"
@@ -61,6 +61,11 @@ export class CalendarComponent {
   readonly today = input.required<IsoDate>();
   /** Día con foco itinerante; puede cambiar de mes con el teclado. */
   readonly focusDay = model.required<IsoDate>();
+  /**
+   * true: el calendario ocupa el ancho que le da su contenedor, hasta 26 rem (columnas fluidas, días de 44 px). false: 18 rem fijos,
+   * como antes (zc-date-range los pone en fila y a 18 rem cada uno).
+   */
+  readonly fluid = input(true);
   readonly hideOutside = input(false);
   readonly showPrev = input(true);
   readonly showNext = input(true);
@@ -104,7 +109,7 @@ export class CalendarComponent {
   private inRange(d: IsoDate) { const a = this.rangeStart(), b = this.rangeEnd(); return !!a && !!b && d > a && d < b; }
 
   dayClass(d: IsoDate, out: boolean) {
-    const base = 'relative grid size-10 cursor-pointer place-items-center rounded-sm text-body-sm num transition-colors disabled:cursor-not-allowed disabled:text-subtle disabled:opacity-(--opacity-disabled) ';
+    const base = 'relative grid h-11 w-full max-w-11 cursor-pointer place-items-center rounded-sm text-body-sm num transition-colors disabled:cursor-not-allowed disabled:text-subtle disabled:opacity-(--opacity-disabled) ';
     if (this.isSel(d)) return base + 'bg-primary font-semibold text-on-primary';
     const today = d === this.today() ? "after:absolute after:bottom-[5px] after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-current after:content-[''] " : '';
     return base + today + (this.inRange(d) ? 'rounded-none bg-surface-2 ' : 'hover:enabled:bg-(--state-hover-bg) ') + (out ? 'text-subtle' : 'text-fg');

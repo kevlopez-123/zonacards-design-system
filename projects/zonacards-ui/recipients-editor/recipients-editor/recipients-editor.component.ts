@@ -44,7 +44,7 @@ let seq = 0;
       <div role="status"><zc-alert tone="warning" [title]="t('mol.destinatarios.sinAsignar', { n: zero() })">{{ t('mol.destinatarios.sinAsignarTexto', { n: rest() }) }}</zc-alert></div>
     }
     <div class="flex flex-wrap items-center gap-2">
-      <button zcButton variant="outline" size="sm" (click)="importExcel.emit()"><zc-icon name="s:import" [size]="16" />{{ t('mol.destinatarios.excel') }}</button>
+      <button zcButton variant="outline" size="sm" (click)="importExcel.emit()"><zc-icon name="s:upload-minimalistic" [size]="16" />{{ t('mol.destinatarios.excel') }}</button>
       <button zcButton variant="outline" size="sm" (click)="add()"><zc-icon name="s:add-circle" [size]="16" />{{ t('mol.destinatarios.agregar') }}</button>
       <span class="flex-1"></span>
       <button zcButton variant="secondary" size="sm" (click)="oneEach()">{{ t('mol.destinatarios.unoATodos') }}</button>

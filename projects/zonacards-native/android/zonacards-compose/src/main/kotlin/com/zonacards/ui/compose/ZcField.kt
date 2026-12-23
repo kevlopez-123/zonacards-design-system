@@ -48,6 +48,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.zonacards.ui.tokens.R
@@ -187,10 +189,17 @@ fun ZcTextField(
     reserve: Boolean = true,
     /** Para llevar el foco al campo desde afuera (por ejemplo, al primer campo con error del servidor: `ZcServerErrors`). */
     focusRequester: FocusRequester? = null,
+    /** true: al ganar el foco selecciona todo el texto (monto: escribir reemplaza, no se pega a lo existente). */
+    selectAllOnFocus: Boolean = false,
 ) {
     val c = ZonacardsTheme.colors
     val ctx = LocalContext.current
     var reveal by remember { mutableStateOf(false) }
+    var tfv by remember { mutableStateOf(TextFieldValue(value)) }
+    var selectPending by remember { mutableStateOf(false) }
+    // El texto manda desde afuera: si difiere del interno (p. ej. el monto se reescribe al enfocar) se toma el externo,
+    // seleccionado completo si el foco acaba de llegar.
+    val shownValue = if (tfv.text == value) tfv else TextFieldValue(value, if (selectPending) TextRange(0, value.length) else TextRange(tfv.selection.start.coerceAtMost(value.length), tfv.selection.end.coerceAtMost(value.length)))
     val source = remember { MutableInteractionSource() }
     val focused by source.collectIsFocusedAsState()
     var wasFocused by remember { mutableStateOf(false) }
@@ -210,16 +219,26 @@ fun ZcTextField(
             leading?.invoke()
             if (prefix != null) ZcText(prefix, color = c.textMuted, modifier = Modifier.clearAndSetSemantics { })
             BasicTextField(
-                value = value,
-                onValueChange = { raw ->
+                value = shownValue,
+                onValueChange = { rawValue ->
+                    val raw = rawValue.text
+                    if (raw == shownValue.text) { tfv = rawValue; return@BasicTextField } // solo cambió la selección o el cursor
+                    selectPending = false
                     var v = if (allowed != null) raw.filter { allowed.matches(it.toString()) } else raw
                     if (v.length < raw.length) flash.show(rejectMessage ?: ctx.getString(R.string.zc_ui_solo_numeros))
                     if (maxLength != null) v = v.take(maxLength)
+                    tfv = if (v == raw) rawValue else TextFieldValue(v, TextRange(v.length))
                     onValueChange(v)
                 },
                 modifier = Modifier.weight(1f).heightIn(min = if (multiline) 96.dp else ZonacardsTheme.shape.fieldH).padding(vertical = if (multiline) 12.dp else 0.dp)
                     .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
                     .onFocusChanged {
+                        if (it.isFocused && !wasFocused && selectAllOnFocus) {
+                            selectPending = true
+                            tfv = tfv.copy(selection = TextRange(0, tfv.text.length))
+                            // El toque que dio el foco coloca el cursor un instante después: se vuelve a seleccionar todo.
+                            scope.launch { delay(60); if (selectPending) { tfv = TextFieldValue(value, TextRange(0, value.length)); selectPending = false } }
+                        }
                         if (it.isFocused) scope.launch { delay(250); bring.bringIntoView() } // espera a que suba el teclado
                         if (wasFocused && !it.isFocused) onBlur?.invoke()
                         wasFocused = it.isFocused

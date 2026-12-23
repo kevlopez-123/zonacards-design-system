@@ -125,6 +125,14 @@ class ContentTest {
         rule.onNode(hasContentDescription("Entregado")).assertExists()
     }
 
+    @Test fun timelineItemCanCarryItsOwnDetailContent() {
+        rule.setContent { ZonacardsTheme(dark = false) {
+            ZcTimeline(listOf(ZcTimelineItem(ZcIcons.sCheckCircle, "Aprobado", "17 nov 2026 · 10:00", detail = { ZcText("Comentario del aprobador") })))
+        } }
+        rule.onNodeWithText("Comentario del aprobador").assertExists()
+        rule.onNodeWithText("17 nov 2026 · 10:00").assertExists()
+    }
+
     @Test fun copyButtonCopiesAnnouncesAndReturnsToIdle() {
         var ctx: Context? = null
         var copied: String? = null

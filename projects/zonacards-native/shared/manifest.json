@@ -1,5 +1,5 @@
 {
-  "generatedFrom": "@zonacards/ui 2.0.0",
+  "generatedFrom": "@zonacards/ui 2.1.0",
   "themes": [
     {
       "id": "zonacardsLight",
@@ -52,7 +52,7 @@
   ],
   "colors": 224,
   "icons": 163,
-  "strings": 939,
+  "strings": 950,
   "appIcons": [
     "zonacards"
   ],

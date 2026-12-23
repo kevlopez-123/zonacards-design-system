@@ -1208,6 +1208,13 @@
        "required": true
       },
       {
+       "name": "fluid",
+       "type": "",
+       "required": false,
+       "default": "true",
+       "doc": "true: el calendario ocupa el ancho que le da su contenedor, hasta 26 rem (columnas fluidas, días de 44 px). false: 18 rem fijos, como antes (zc-date-range los pone en fila y a 18 rem cada uno)."
+      },
+      {
        "name": "hideOutside",
        "type": "",
        "required": false,
@@ -1338,7 +1345,7 @@
   },
   "card": {
    "import": "@zonacards/ui/card",
-   "use": "Tarjeta de registro en listados; [link] hace clickeable toda la tarjeta",
+   "use": "Tarjeta de registro en listados; [link] hace clickeable toda la tarjeta. zc-section-card: tarjeta de sección de una ficha (título con ícono y cantidad en banda, acción a la derecha y datos agrupados debajo)",
    "notFor": "Contenedores genéricos de layout",
    "components": [
     {
@@ -1610,6 +1617,85 @@
       ],
       "Movimiento": [
        "--dur"
+      ]
+     }
+    },
+    {
+     "selector": "zc-section-card",
+     "class": "SectionCardComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "title",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "icon",
+       "type": "IconName | null",
+       "required": false,
+       "default": "null"
+      },
+      {
+       "name": "count",
+       "type": "string | number | null",
+       "required": false,
+       "default": "null",
+       "doc": "Cantidad junto al título (número o texto corto)."
+      },
+      {
+       "name": "label",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Nombre de la tarjeta cuando va sin título; por defecto «Datos»."
+      },
+      {
+       "name": "level",
+       "type": "2 | 3 | 4",
+       "required": false,
+       "default": "3",
+       "doc": "Nivel del encabezado dentro de la página (2 a 4)."
+      },
+      {
+       "name": "flush",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Cuerpo sin relleno (tablas, mapas, listas que llegan a los bordes)."
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": [],
+     "slots": [
+      "[zcCardAside]"
+     ],
+     "defaultSlot": true,
+     "parts": [
+      "[zcCardAside]",
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "text-fg",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-ms"
+      ],
+      "Espacio": [
+       "--space-card-inset"
+      ],
+      "Tipografía": [
+       "font-normal",
+       "font-semibold",
+       "text-body-sm"
       ]
      }
     }
@@ -3351,6 +3437,21 @@
      "doc": "Hoy en la zona horaria del país de la operación."
     },
     {
+     "name": "isIsoDateTime",
+     "signature": "(s: unknown): s is IsoDateTime",
+     "doc": "\"aaaa-mm-ddThh:mm\" con una fecha que existe y una hora de 24 h válida."
+    },
+    {
+     "name": "nowLocal",
+     "signature": "(timeZone = 'America/Lima', now: Date = new Date()",
+     "doc": "Ahora, al minuto, en la zona horaria del país de la operación: \"aaaa-mm-ddThh:mm\". Pareja de `todayIso`."
+    },
+    {
+     "name": "isPastDate",
+     "signature": "(value: unknown, o: { kind: 'date' | 'datetime'; now: IsoDateTime | IsoDate; keep?: unknown }): boolean",
+     "doc": "¿La fecha (o fecha y hora) ya pasó? Regla P8 «fechas que no pueden haber pasado», pura para que la repita el servidor. - `kind: 'date'`: pasó si es anterior al día de `now`; hoy es válido. - `kind: 'datetime'`: pasó si e"
+    },
+    {
      "name": "addDays",
      "signature": "(iso: IsoDate, n: number): IsoDate"
     },
@@ -3418,6 +3519,11 @@
      "name": "formatRange",
      "signature": "(a: Date, b: Date, o: DateFormatOptions = {}): string",
      "doc": "Rango compacto: \"1–15 mar 2026\" (periodos, vigencias, filtros). Sin repetir mes ni año cuando coinciden."
+    },
+    {
+     "name": "formatDateRange",
+     "signature": "(a: Date, b: Date, o: DateFormatOptions = {}): string",
+     "doc": "Rango de fechas en una línea, con el mismo formato que `formatDate(d, 'medium')` y sin repetir lo que coincide: - un solo día (en la zona horaria): \"5 Feb, 2027\" (sin guion); - mismo mes: \"5 – 20 Feb, 2027\" (en inglés \"F"
     },
     {
      "name": "formatRelative",
@@ -3916,7 +4022,7 @@
   },
   "date-field": {
    "import": "@zonacards/ui/date-field",
-   "use": "Una fecha (ISO aaaa-mm-dd)",
+   "use": "Una fecha (ISO aaaa-mm-dd); fechas que no pueden haber pasado: [min] y [keep] con zcValidators.date (receta 10)",
    "notFor": "Rango: zc-date-range",
    "components": [
     {
@@ -3942,6 +4048,13 @@
        "required": false,
        "default": "(d: IsoDate) => boolean",
        "doc": "Fechas que no se pueden elegir además de las que quedan fuera de [min, max]."
+      },
+      {
+       "name": "keep",
+       "type": "IsoDate | null",
+       "required": false,
+       "default": "null",
+       "doc": "La fecha que el registro ya tenía (al editar). Si quedó antes de `min`, sigue seleccionable en el calendario (no se ve apagada) aunque haya pasado; los días entre ella y `min` siguen apagados. Pareja de `zcValidators.date({ min, keep })`."
       },
       {
        "name": "ariaLabel",
@@ -3990,7 +4103,13 @@
        "type": "IsoDate | string | null"
       }
      ],
-     "outputs": [],
+     "outputs": [
+      {
+       "name": "touched",
+       "type": "void",
+       "doc": "Avisa que el campo quedó «tocado»: al salir del campo y al cerrarse su calendario. zc-datetime-field decide si el foco se fue del grupo."
+      }
+     ],
      "methods": [],
      "tokens": {
       "Color": [
@@ -4196,7 +4315,7 @@
   },
   "datetime-field": {
    "import": "@zonacards/ui/datetime-field",
-   "use": "Fecha y hora juntas en un solo campo (programar envíos, vencimientos con hora)",
+   "use": "Fecha y hora juntas en un solo campo (programar envíos, vencimientos con hora); que no sea pasada: zcValidators.datetime con nowLocal (receta 10)",
    "notFor": "Solo fecha: usa zc-date-field; solo hora: zc-time-field",
    "components": [
     {
@@ -4221,6 +4340,13 @@
        "type": "((d: IsoDate) => boolean) | null",
        "required": false,
        "default": "(d: IsoDate) => boolean"
+      },
+      {
+       "name": "keep",
+       "type": "string | null",
+       "required": false,
+       "default": "null",
+       "doc": "El valor \"aaaa-mm-ddThh:mm\" que el registro ya tenía (al editar): su día queda seleccionable en el calendario aunque sea anterior a `min`. Pareja de `zcValidators.datetime({ min, keep })`, que es quien decide si el valor es válido (el calendario solo apaga días)."
       },
       {
        "name": "timeZone",
@@ -4555,16 +4681,21 @@
        "bg-surface",
        "border-border",
        "text-fg",
+       "text-muted",
        "text-subtle"
       ],
       "Forma": [
-       "rounded-card"
+       "rounded-card",
+       "rounded-sm"
       ],
       "Tipografía": [
        "font-semibold",
        "text-body",
        "text-body-sm",
        "text-caption"
+      ],
+      "Estados": [
+       "--state-hover-bg"
       ],
       "Tamaño": [
        "min-h-target"
@@ -4608,16 +4739,21 @@
        "bg-surface",
        "border-border",
        "text-fg",
+       "text-muted",
        "text-subtle"
       ],
       "Forma": [
-       "rounded-card"
+       "rounded-card",
+       "rounded-sm"
       ],
       "Tipografía": [
        "font-semibold",
        "text-body",
        "text-body-sm",
        "text-caption"
+      ],
+      "Estados": [
+       "--state-hover-bg"
       ],
       "Tamaño": [
        "min-h-target"
@@ -4663,22 +4799,33 @@
       }
      ],
      "outputs": [],
-     "methods": [],
+     "methods": [
+      {
+       "name": "clearQuery",
+       "params": "input: HTMLInputElement",
+       "doc": "La X propia del buscador (la nativa de type=\"search\" se oculta): vacía el texto y deja el foco en el campo."
+      }
+     ],
      "tokens": {
       "Color": [
        "bg-surface",
        "border-border",
        "text-fg",
+       "text-muted",
        "text-subtle"
       ],
       "Forma": [
-       "rounded-card"
+       "rounded-card",
+       "rounded-sm"
       ],
       "Tipografía": [
        "font-semibold",
        "text-body",
        "text-body-sm",
        "text-caption"
+      ],
+      "Estados": [
+       "--state-hover-bg"
       ],
       "Tamaño": [
        "min-h-target"
@@ -4751,10 +4898,10 @@
       },
       {
        "name": "reserve",
-       "type": "",
+       "type": "boolean | 'compact'",
        "required": false,
        "default": "true",
-       "doc": "false: el mensaje vacío no reserva su línea (formularios de acceso, como .auth-card de index.html)."
+       "doc": "false: el mensaje vacío no reserva su línea (formularios de acceso, como .auth-card de index.html). 'compact': reserva solo 12 px en vez de 20, un término medio: el formulario salta menos al aparecer un error que sin reserva y deja menos vacío bajo el campo."
       }
      ],
      "models": [],
@@ -5173,6 +5320,13 @@
        "default": "8"
       },
       {
+       "name": "cover",
+       "type": "",
+       "required": false,
+       "default": "true",
+       "doc": "La primera imagen es la portada (etiqueta y \"Usar como portada\"). false: sin portada, con botones Subir y Bajar."
+      },
+      {
        "name": "maxBytes",
        "type": "",
        "required": false,
@@ -5205,6 +5359,11 @@
      ],
      "outputs": [],
      "methods": [
+      {
+       "name": "move",
+       "params": "im: ZcGalleryImage, by: -1 | 1",
+       "doc": "Mueve una imagen una posición (-1 sube, 1 baja) y la anuncia: ordenar sin arrastrar."
+      },
       {
        "name": "add",
        "params": "files: FileList | File[]",
@@ -5243,6 +5402,7 @@
        "shadow-1"
       ],
       "Estados": [
+       "--opacity-disabled",
        "--state-hover-bg"
       ],
       "Proporción": [
@@ -9953,7 +10113,7 @@
   },
   "table": {
    "import": "@zonacards/ui/table",
-   "use": "zc-data-view (tarjetas/tabla), zc-data-table (TanStack, orden, selección, densidad) y zc-filter-bar (búsqueda, chips, filtros en drawer)",
+   "use": "zc-data-view (tarjetas/tabla), zc-data-table (TanStack, orden, selección, densidad) y zc-filter-bar (búsqueda, chips, filtros en drawer). Filtros con plantilla compartida: dentro de zcFilterMain, un ngTemplateOutlet anidado no hereda la señal que oculta las etiquetas y se ven duplicadas; usa ngTemplateOutletInjector=\"outlet\"",
    "notFor": "<table> HTML",
    "components": [
     {
@@ -10280,6 +10440,13 @@
        "required": false,
        "default": "true",
        "doc": "Barra con Columnas y Densidad. Sin ella para tablas cortas de detalle (resultado parcial, guías): sin columna fija y con texto en varias líneas."
+      },
+      {
+       "name": "showDensity",
+       "type": "",
+       "required": false,
+       "default": "true",
+       "doc": "Selector de densidad (Cómoda / Compacta) en la barra. Con false se quita: listados con una sola altura de fila."
       },
       {
        "name": "resizable",
@@ -10636,6 +10803,11 @@
        "name": "remove",
        "params": "c: ZcFilterChip, i: number",
        "doc": "Al quitar un chip el foco pasa al siguiente (o al botón de filtros): nunca se pierde en la página."
+      },
+      {
+       "name": "clearQuery",
+       "params": "input: HTMLInputElement",
+       "doc": "La X propia del buscador: vacía el texto y deja el foco en el campo."
       }
      ],
      "tokens": {
@@ -10645,6 +10817,7 @@
        "border-field-bd",
        "border-focus",
        "border-muted",
+       "text-fg",
        "text-muted",
        "text-on-primary",
        "text-subtle"
@@ -10660,10 +10833,12 @@
        "text-caption"
       ],
       "Estados": [
-       "--focus-halo"
+       "--focus-halo",
+       "--state-hover-bg"
       ],
       "Tamaño": [
-       "h-field"
+       "h-field",
+       "size-target-sm"
       ]
      }
     },
@@ -10729,6 +10904,11 @@
        "name": "remove",
        "params": "c: ZcFilterChip, i: number",
        "doc": "Al quitar un chip el foco pasa al siguiente (o al botón de filtros): nunca se pierde en la página."
+      },
+      {
+       "name": "clearQuery",
+       "params": "input: HTMLInputElement",
+       "doc": "La X propia del buscador: vacía el texto y deja el foco en el campo."
       }
      ],
      "tokens": {
@@ -10738,6 +10918,7 @@
        "border-field-bd",
        "border-focus",
        "border-muted",
+       "text-fg",
        "text-muted",
        "text-on-primary",
        "text-subtle"
@@ -10753,10 +10934,12 @@
        "text-caption"
       ],
       "Estados": [
-       "--focus-halo"
+       "--focus-halo",
+       "--state-hover-bg"
       ],
       "Tamaño": [
-       "h-field"
+       "h-field",
+       "size-target-sm"
       ]
      }
     },
@@ -10822,6 +11005,11 @@
        "name": "remove",
        "params": "c: ZcFilterChip, i: number",
        "doc": "Al quitar un chip el foco pasa al siguiente (o al botón de filtros): nunca se pierde en la página."
+      },
+      {
+       "name": "clearQuery",
+       "params": "input: HTMLInputElement",
+       "doc": "La X propia del buscador: vacía el texto y deja el foco en el campo."
       }
      ],
      "tokens": {
@@ -10831,6 +11019,7 @@
        "border-field-bd",
        "border-focus",
        "border-muted",
+       "text-fg",
        "text-muted",
        "text-on-primary",
        "text-subtle"
@@ -10846,10 +11035,12 @@
        "text-caption"
       ],
       "Estados": [
-       "--focus-halo"
+       "--focus-halo",
+       "--state-hover-bg"
       ],
       "Tamaño": [
-       "h-field"
+       "h-field",
+       "size-target-sm"
       ]
      }
     }
@@ -11420,6 +11611,13 @@
        "doc": "false: no toma el id del zc-field (segundo campo de un rango)."
       },
       {
+       "name": "size",
+       "type": "'md' | 'compact'",
+       "required": false,
+       "default": "'md'",
+       "doc": "'compact': menos margen en el campo y botón de 32 px, para horarios con varias filas donde la hora no cabe en 130 px."
+      },
+      {
        "name": "disabled",
        "type": "",
        "required": false,
@@ -11438,8 +11636,19 @@
        "type": "string | null"
       }
      ],
-     "outputs": [],
-     "methods": []
+     "outputs": [
+      {
+       "name": "touched",
+       "type": "void",
+       "doc": "Avisa que el campo quedó «tocado»: al salir del campo y al cerrarse su lista. zc-datetime-field decide si el foco se fue del grupo."
+      }
+     ],
+     "methods": [],
+     "tokens": {
+      "Tamaño": [
+       "size-icon-btn"
+      ]
+     }
     }
    ]
   },
@@ -11447,6 +11656,41 @@
    "import": "@zonacards/ui/timeline",
    "use": "Historial de actividad",
    "components": [
+    {
+     "selector": "ng-template[zcTimelineDetail]",
+     "class": "TimelineDetailDirective",
+     "kind": "directive",
+     "inputs": [
+      {
+       "name": "items",
+       "type": "readonly ZcTimelineItem[]",
+       "required": true
+      },
+      {
+       "name": "label",
+       "type": "",
+       "required": false,
+       "default": "''"
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-border",
+       "bg-surface-2",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-caption"
+      ]
+     }
+    },
     {
      "selector": "zc-timeline",
      "class": "TimelineComponent",

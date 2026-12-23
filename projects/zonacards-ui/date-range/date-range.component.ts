@@ -88,10 +88,10 @@ export function previousRange(from: IsoDate, to: IsoDate): [IsoDate, IsoDate] {
             </zc-field>
           </div>
           <div class="flex flex-wrap justify-center gap-6" (mouseleave)="hover.set(null)">
-            <zc-calendar [(month)]="view" [(focusDay)]="focus1" [rangeStart]="dFrom()" [rangeEnd]="shownEnd()" [max]="maxDate()" [unavailable]="blocked()" [today]="today()"
+            <zc-calendar [fluid]="false" [(month)]="view" [(focusDay)]="focus1" [rangeStart]="dFrom()" [rangeEnd]="shownEnd()" [max]="maxDate()" [unavailable]="blocked()" [today]="today()"
               [hideOutside]="true" [showNext]="!twoMonths()" (pick)="pickDay($event)" (hover)="hover.set($event)" />
             @if (twoMonths()) {
-              <zc-calendar [month]="view2()" (monthChange)="view.set(addMonths($event, -1))" [(focusDay)]="focus2" [rangeStart]="dFrom()" [rangeEnd]="shownEnd()"
+              <zc-calendar [fluid]="false" [month]="view2()" (monthChange)="view.set(addMonths($event, -1))" [(focusDay)]="focus2" [rangeStart]="dFrom()" [rangeEnd]="shownEnd()"
                 [max]="maxDate()" [unavailable]="blocked()" [today]="today()" [hideOutside]="true" [showPrev]="false" (pick)="pickDay($event)" (hover)="hover.set($event)" />
             }
           </div>

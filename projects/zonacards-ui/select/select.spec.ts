@@ -18,6 +18,9 @@ const MANY: ZcOption<string>[] = 'Lima Arequipa Trujillo Quito Guayaquil Cuenca 
 })
 class Host { docs = DOCS; many = MANY; doc = signal<unknown>(null); cities = new FormControl<string[]>(['Lima'], { nonNullable: true }); }
 
+@Component({ imports: [SelectComponent, ReactiveFormsModule], template: `<zc-select [options]="docs" [disabled]="true" [formControl]="ctrl" />` })
+class DisabledHost { docs = DOCS; ctrl = new FormControl<string | null>(null); }
+
 const key = (el: Element, k: string) => el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
 
 describe('zc-select / zc-combobox', () => {
@@ -93,5 +96,12 @@ describe('zc-select / zc-combobox', () => {
     await f.whenStable();
     expect(document.querySelector('.cdk-overlay-container [role="listbox"]')).toBeNull();
     expect(document.activeElement).toBe(triggers[0]);
+  });
+
+  it('[disabled] sigue vigente aunque el formulario llame setDisabledState(false)', async () => {
+    const f = TestBed.createComponent(DisabledHost);
+    await f.whenStable();
+    const btn = f.nativeElement.querySelector('zc-select > button') as HTMLButtonElement;
+    expect(btn.disabled).toBe(true);
   });
 });

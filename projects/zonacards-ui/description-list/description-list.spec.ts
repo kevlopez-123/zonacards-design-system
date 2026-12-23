@@ -50,6 +50,17 @@ describe('zc-description-list', () => {
     expect(rows.at(-1)!.className).not.toContain('border-b');
   });
 
+  it('un ítem con span ocupa las dos columnas del grid; sin span no, y en rows no cambia nada', () => {
+    const f = TestBed.createComponent(Host);
+    f.componentInstance.items = [{ term: 'Vigencia', value: '12/03/2026 al 31/12/2026', span: true }, { term: 'Creado', value: '12/03/2026' }];
+    f.detectChanges();
+    const el = f.nativeElement as HTMLElement;
+    const grid = [...el.querySelectorAll('#grid dl > div')];
+    expect(grid[0].className).toContain('col-span-2');
+    expect(grid[1].className).not.toContain('col-span-2');
+    expect([...el.querySelectorAll('#rows dl > div')].every(r => !r.className.includes('col-span-2'))).toBe(true);
+  });
+
   it('los valores largos se parten en lugar de desbordar', () => {
     const { q } = setup();
     expect(q('grid').querySelector('dd span')!.className).toContain('break-words');

@@ -1,6 +1,6 @@
 {
   "name": "@zonacards/ui",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Sistema de diseño Zonacards para Angular 21 y 22: componentes, tokens, plantillas y textos (es/en).",
   "license": "MIT",
   "author": "Kevin López <klopez@plazapoints.com>",
@@ -35,7 +35,7 @@
     "leaflet": { "optional": true }
   },
   "dependencies": {
-    "@zonacards/tokens": "^2.0.0",
+    "@zonacards/tokens": "^2.1.0",
     "@tanstack/angular-table": "^8.21.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

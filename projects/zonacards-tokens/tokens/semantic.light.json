@@ -344,8 +344,8 @@
     },
     "sidebar-rail-w": {
       "$type": "dimension",
-      "$value": "76px",
-      "$description": "Ancho del sidebar colapsado (solo íconos)."
+      "$value": "104px",
+      "$description": "Ancho del sidebar colapsado (ícono con su nombre debajo; 104 px, 6,5 rem: cabe «Administración»)."
     },
     "sidebar-drawer-w": {
       "$type": "dimension",

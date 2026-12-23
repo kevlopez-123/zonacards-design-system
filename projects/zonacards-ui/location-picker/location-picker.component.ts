@@ -19,12 +19,22 @@ import { formatLatLng, isValidLatLng, parseCoord, roundCoord, ZcLatLng } from '.
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3' },
   template: `
-    <p class="m-0 flex items-center gap-2 text-body font-semibold"><zc-icon name="s:map-point" [size]="20" />{{ label() }}</p>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <p class="m-0 flex items-center gap-2 text-body font-semibold"><zc-icon name="s:map-point" [size]="20" />{{ label() }}</p>
+      <button zcButton type="button" variant="outline" size="sm" [disabled]="locating()" [loading]="locating()" (click)="useMine()">
+        <zc-icon name="s:map-point" [size]="16" />{{ 'mol.ubicacion.usarMia' | transloco }}
+      </button>
+    </div>
     <zc-geo-map [label]="label()" [points]="points()" [editable]="true" [center]="center()" (picked)="set($event)" />
-    <p class="m-0 text-body-sm text-muted num" aria-live="polite">
-      @if (value(); as v) { {{ 'mol.ubicacion.coordenadas' | transloco: { coords: coords(v) } }} } @else { {{ 'mol.ubicacion.sinPunto' | transloco }} }
+    @if (geoError(); as g) {
+      <zc-alert tone="warning" [title]="'mol.ubicacion.errorTitulo' | transloco">{{ ('mol.ubicacion.error.' + g) | transloco }}</zc-alert>
+    }
+    <p class="m-0 flex flex-wrap items-center justify-between gap-x-3 text-body-sm text-muted num" aria-live="polite">
+      <span>@if (value(); as v) { {{ 'mol.ubicacion.coordenadas' | transloco: { coords: coords(v) } }} } @else { {{ 'mol.ubicacion.sinPunto' | transloco }} }</span>
+      <button zcButton type="button" variant="link" size="sm" [attr.aria-expanded]="typing()" aria-controls="zc-loc-coords" (click)="typing.set(!typing())">{{ 'mol.ubicacion.escribir' | transloco }}</button>
     </p>
-    <div class="grid grid-cols-[repeat(2,minmax(0,1fr))] items-start gap-x-4">
+    @if (typing() || latError() || lngError()) {
+    <div id="zc-loc-coords" class="grid grid-cols-[repeat(2,minmax(0,1fr))] items-start gap-x-4">
       <zc-field [label]="'mol.ubicacion.latitud' | transloco" [error]="latError() ? (latError()! | transloco) : null">
         <input zcInput inputmode="decimal" autocomplete="off" class="num" [value]="latText()" (input)="typeLat($any($event.target).value)" />
       </zc-field>
@@ -32,13 +42,6 @@ import { formatLatLng, isValidLatLng, parseCoord, roundCoord, ZcLatLng } from '.
         <input zcInput inputmode="decimal" autocomplete="off" class="num" [value]="lngText()" (input)="typeLng($any($event.target).value)" />
       </zc-field>
     </div>
-    <div>
-      <button zcButton type="button" variant="outline" size="sm" [disabled]="locating()" [loading]="locating()" (click)="useMine()">
-        <zc-icon name="s:map-point" [size]="16" />{{ 'mol.ubicacion.usarMia' | transloco }}
-      </button>
-    </div>
-    @if (geoError(); as g) {
-      <zc-alert tone="warning" [title]="'mol.ubicacion.errorTitulo' | transloco">{{ ('mol.ubicacion.error.' + g) | transloco }}</zc-alert>
     }`,
 })
 export class LocationPickerComponent {
@@ -56,6 +59,8 @@ export class LocationPickerComponent {
   readonly latError = signal<string | null>(null);
   readonly lngError = signal<string | null>(null);
   readonly locating = signal(false);
+  /** Las cajas de latitud y longitud se muestran solo si la persona elige escribir las coordenadas. */
+  readonly typing = signal(false);
   readonly geoError = signal<'denegado' | 'noDisponible' | 'sinSenal' | null>(null);
 
   constructor() {

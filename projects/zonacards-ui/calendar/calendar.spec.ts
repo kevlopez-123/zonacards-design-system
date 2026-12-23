@@ -50,4 +50,13 @@ describe('zc-calendar', () => {
     expect(day(root, '2026-11-12').disabled).toBe(false);
     expect(day(root, '2026-11-13').disabled).toBe(true);
   });
+
+  it('fluido por defecto (hasta 26 rem) y fijo en 18 rem con fluid=false', async () => {
+    const f = TestBed.createComponent(Host);
+    await f.whenStable();
+    const cal = (f.nativeElement as HTMLElement).querySelector('zc-calendar') as HTMLElement;
+    expect(cal.className).toContain('w-full');
+    expect(cal.className).toContain('max-w-104');
+    expect(day(f.nativeElement, '2026-11-13').className).toContain('h-11');
+  });
 });

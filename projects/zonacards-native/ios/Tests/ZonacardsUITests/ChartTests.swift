@@ -98,4 +98,27 @@ final class ChartTests: XCTestCase {
             }
         }
     }
+
+    // MARK: - Datos que no existen (un mes de 30 días contra uno de 31)
+
+    func testMissingValueIsNotZero() {
+        let d = ZCChartData(categories: ["29", "30", "31"], series: [ZCChartSeries(name: "Mes", values: [5, 6, nil])])
+        XCTAssertNil(d.series[0].valueAt(2))
+        XCTAssertNil(d.series[0].valueAt(9))
+        XCTAssertEqual(d.series[0].orZero(2), 0)
+        XCTAssertTrue(zcChartHasData(d))
+        XCTAssertFalse(zcChartHasData(ZCChartData(categories: ["1"], series: [ZCChartSeries(name: "A", values: [nil])])), "solo datos ausentes no cuenta como datos")
+    }
+
+    func testSummaryShowsDashForMissingValue() {
+        let d = ZCChartData(categories: ["29", "30", "31"], series: [ZCChartSeries(name: "Mes", values: [5, 6, nil])])
+        XCTAssertTrue(zcChartSummary(title: nil, data: d, kind: .line, format: zcAxisShort).contains("31: Mes —"))
+        XCTAssertTrue(zcChartSummary(title: nil, data: d, kind: .barH, format: zcAxisShort).contains("31: —"))
+    }
+
+    func testLineIsCutAtMissingValues() {
+        let v: [Double?] = [1, 2, nil, 4, 5, 6, nil]
+        XCTAssertEqual(zcLineSegments(v.count) { v[$0] }, [[0, 1], [3, 4, 5]])
+        XCTAssertEqual(zcLineSegments(2) { _ in nil }, [])
+    }
 }

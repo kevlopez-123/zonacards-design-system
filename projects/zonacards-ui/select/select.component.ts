@@ -1,5 +1,5 @@
 import {
-  ChangeDetectionStrategy, Component, ElementRef, TemplateRef, computed, forwardRef, inject, input, linkedSignal, model, signal, viewChild,
+  ChangeDetectionStrategy, Component, ElementRef, TemplateRef, computed, forwardRef, inject, input, model, signal, viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -105,7 +105,9 @@ export class SelectComponent<T = unknown> implements ControlValueAccessor {
   /** Patrón APG "select-only combobox": el nombre es la etiqueta; el valor se lee del contenido del disparador. */
   readonly labelledBy = computed(() => this.linkedField()?.labelId ?? null);
   readonly title = computed(() => this.ariaLabel() || this.linkedField()?.label() || '');
-  readonly isDisabled = linkedSignal(this.disabled);
+  /** Deshabilitado si lo pide la entrada `[disabled]` o el formulario: `setDisabledState(false)` del formulario ya no anula la entrada. */
+  private readonly formDisabled = signal(false);
+  readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
   readonly invalidState = computed(() => this.invalid() || !!this.linkedField()?.invalid());
   readonly query = signal('');
   readonly active = signal(0);
@@ -185,5 +187,5 @@ export class SelectComponent<T = unknown> implements ControlValueAccessor {
   writeValue(v: T | T[] | null) { this.value.set(this.multiple() ? (v ?? []) : v); }
   registerOnChange(fn: (v: T | T[] | null) => void) { this.onChange = fn; }
   registerOnTouched(fn: () => void) { this.onTouched = fn; }
-  setDisabledState(d: boolean) { this.isDisabled.set(d); }
+  setDisabledState(d: boolean) { this.formDisabled.set(d); }
 }

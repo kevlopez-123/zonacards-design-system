@@ -251,4 +251,27 @@ class ChartsTest {
         assertEquals("b", picked)
         rule.onNodeWithText("Uno").assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, androidx.compose.ui.semantics.Role.RadioButton))
     }
+
+    // ---------- Datos que no existen (un mes de 30 días contra uno de 31) ----------
+
+    @Test fun missingValueIsNotZero() {
+        val d = ZcChartData(listOf("29", "30", "31"), listOf(ZcChartSeries("Mes", listOf(5.0, 6.0, null))))
+        assertEquals(null, d.series[0].valueAt(2))
+        assertEquals(null, d.series[0].valueAt(9))
+        assertEquals(0.0, d.series[0].orZero(2), 0.0)
+        assertTrue(zcChartHasData(d))
+        assertTrue("solo datos ausentes no cuenta como datos", !zcChartHasData(ZcChartData(listOf("1"), listOf(ZcChartSeries("A", listOf(null))))))
+    }
+
+    @Test fun summaryShowsDashForMissingValue() {
+        val d = ZcChartData(listOf("29", "30", "31"), listOf(ZcChartSeries("Mes", listOf(5.0, 6.0, null))))
+        assertTrue(chartSummary(null, d, ZcChartKind.LINE, ::zcAxisShort).contains("31: Mes —"))
+        assertTrue(chartSummary(null, d, ZcChartKind.BAR_H, ::zcAxisShort).contains("31: —"))
+    }
+
+    @Test fun lineIsCutAtMissingValues() {
+        val v = listOf(1.0, 2.0, null, 4.0, 5.0, 6.0, null)
+        assertEquals(listOf(listOf(0, 1), listOf(3, 4, 5)), lineSegments(v.size) { v[it] })
+        assertEquals(emptyList<List<Int>>(), lineSegments(2) { null })
+    }
 }

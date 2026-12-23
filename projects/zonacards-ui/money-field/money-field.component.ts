@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, forwardRef, inject, input, linkedSignal, model, signal, untracked } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, effect, forwardRef, inject, Injector, input, linkedSignal, model, signal, untracked } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { TranslocoService } from '@jsverse/transloco';
 import { countryByCode, CountryCode, currencySymbol, MoneyDisplay } from '@zonacards/ui/core';
@@ -24,7 +24,7 @@ import { rejectsInput } from '@zonacards/ui/core';
       <input [class]="input" type="text" inputmode="decimal" autocomplete="off" [id]="field?.controlId"
         [attr.aria-describedby]="field?.messageId" [attr.aria-invalid]="invalidState() || null" [attr.aria-required]="field?.required() || null"
         [placeholder]="placeholder()" [disabled]="isDisabled()" [value]="text()"
-        (beforeinput)="onBeforeInput($event)" (input)="onInput($event)" (focus)="onFocus()" (blur)="onBlur()" />
+        (beforeinput)="onBeforeInput($event)" (input)="onInput($event)" (focus)="onFocus($event)" (blur)="onBlur()" />
       <span class="shrink-0 pr-4 text-caption font-medium text-muted num">{{ currency() }}</span>
     </div>`,
 })
@@ -36,6 +36,7 @@ export class MoneyFieldComponent implements ControlValueAccessor {
 
   readonly field = inject(FieldComponent, { optional: true });
   private readonly i18n = inject(TranslocoService);
+  private readonly injector = inject(Injector);
   readonly box = CONTROL_BOX + ' overflow-hidden';
   readonly input = BARE_INPUT + ' num px-2';
   /** Prefijo de la moneda: 'auto' escribe el código cuando el símbolo sería "$" ("CLP"); "S/" y "Bs" quedan igual. */
@@ -79,7 +80,12 @@ export class MoneyFieldComponent implements ControlValueAccessor {
     this.set(v && v !== '.' ? Number(v) : null);
   }
 
-  onFocus() { const v = this.value(); this.draft.set(v === null ? '' : String(v)); }
+  /** Al enfocar el texto pasa de «39.00» a «39»: se vuelve a seleccionar todo para que escribir reemplace el monto y no se pegue al final. */
+  onFocus(e: FocusEvent) {
+    const v = this.value(); this.draft.set(v === null ? '' : String(v));
+    const el = e.target as HTMLInputElement;
+    afterNextRender(() => el.select(), { injector: this.injector });
+  }
 
   onBlur() { this.draft.set(null); this.onTouchedFn(); }
 

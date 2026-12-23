@@ -2,6 +2,20 @@
 
 Versionado semántico, con el mismo número que `@zonacards/ui` y que los paquetes de Android e iOS (versión del sistema de diseño).
 
+## 2.1.0
+
+- `--sidebar-rail-w` pasa de 76 a 104 px (el menú contraído muestra palabras completas). Android e iOS lo reciben con `npm run native`.
+- `formatDateRange` en el dominio (`@zonacards/tokens/domain`), junto a `formatDate`, y también en Android (`ZcDates.formatDateRange`) e iOS (`ZCDates.formatDateRange`) con 72 vectores de conformance. Nuevos en el dominio TypeScript: `nowLocal`, `isPastDate` e `isIsoDateTime` (aún sin equivalente nativo).
+- **Android e iOS:** `ZcChartSeries.values` y `ZCChartSeries.values` aceptan datos ausentes (`null` / `nil`): la línea queda cortada y el globo, el resumen de lectores de pantalla y la tabla Datos muestran «—» en lugar de 0. Los demás cambios son de `@zonacards/ui` (ver su CHANGELOG).
+- **Android e iOS, mismos arreglos que la web:**
+  - Monto: al enfocar se selecciona todo (`selectAllOnFocus` en `ZcTextField`/`ZCTextField`) y conserva «39.00»; escribir 90 deja 90, no 3990. En iOS depende de UIKit y de un retardo de 0,1 s: probar en simulador.
+  - Fecha y hora: una columna bajo 400 dp en Android y 640 pt en iOS.
+  - Tarjeta sin subtítulo, centrada con su ícono; KPI con la variación que baja entera.
+  - Gráficos: embudo de un color y barras desde cero; etiquetas de barras horizontales del 40 % del ancho (80 a 240).
+  - Selector de ubicación: «Usar mi ubicación» sobre el mapa, coordenadas como texto y «Escribir coordenadas».
+  - Línea de tiempo con `detail` (y `date` en iOS); calendario fluido hasta 416 (`fluid` en Android); encabezado con acciones junto al título sin principal y de a dos desde tres (en Android hay que pasar `actionsFlow`, `hasPrimaryAction` y `actionCount`); modal sin cuerpo vacío.
+  - iOS no se pudo compilar ni probar (sin Mac): correr `swift test` antes de publicar.
+
 ## 2.0.0
 
 **Paquete nuevo.** Los tokens, textos, datos y guía de principios salen de `@zonacards/ui` para poder usarse sin Angular.

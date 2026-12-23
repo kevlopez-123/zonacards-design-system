@@ -108,10 +108,11 @@ fun ZcCard(
     ) {
         if (media != null) Box(Modifier.fillMaxWidth().aspectRatio(ZcAspect.media)) { media() }
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
+            // Sin subtítulo ni eyebrow el ícono y el título se centran entre sí (con subtítulo, arriba).
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = if (subtitle == null) Alignment.CenterVertically else Alignment.Top) {
                 if (icon != null) Box(Modifier.size(36.dp).clip(RoundedCornerShape(ZcRadius.ms)).background(c.surface2), contentAlignment = Alignment.Center) { ZcIcon(icon, null) }
                 lead?.invoke()
-                Column(Modifier.weight(1f)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
                     ZcText(title, style = TextStyle(fontSize = 16.sp, lineHeight = 22.sp), weight = ZcWeight.semibold)
                     if (subtitle != null) ZcText(subtitle, style = ZcType.caption.merge(Tabular), color = c.textMuted)
                 }
@@ -193,10 +194,13 @@ fun ZcKpi(
                 }
                 if (deltaLabel != null) ZcText(deltaLabel, style = ZcType.caption, color = c.textMuted, maxLines = 1, modifier = Modifier.align(Alignment.CenterVertically))
                 ZcSparkline(trend, tone.fg)
-            } else if (delta != null) Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                ZcIcon(if (delta >= 0) ZcIcons.lTrendingUp else ZcIcons.lTrendingDown, null, size = ZcSize.iconSm, tint = tone.fg)
-                ZcText(zcFormatDelta(delta), style = ZcType.caption, color = tone.fg)
-                if (deltaLabel != null) ZcText(deltaLabel, style = ZcType.caption, color = c.textMuted)
+            } else if (delta != null) FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(2.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+                // Cada parte en su línea: "vs. S/ 2,890.77" no se parte por dentro (el texto de comparación pasa entero a la fila siguiente).
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    ZcIcon(if (delta >= 0) ZcIcons.lTrendingUp else ZcIcons.lTrendingDown, null, size = ZcSize.iconSm, tint = tone.fg)
+                    ZcText(zcFormatDelta(delta), style = ZcType.caption, color = tone.fg, maxLines = 1)
+                }
+                if (deltaLabel != null) ZcText(deltaLabel.replace(' ', '\u00A0'), style = ZcType.caption, color = c.textMuted)
             }
         }
     }

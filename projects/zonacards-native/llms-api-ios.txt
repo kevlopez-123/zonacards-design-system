@@ -222,9 +222,9 @@ Carrusel (`zc-carousel`): desliza con el dedo y encaja en cada diapositiva; boto
 
 ### ZCChartSeries
 
-Serie de un gráfico. `dashed`: periodo anterior (línea punteada en gris).
+Serie de un gráfico. `dashed`: periodo anterior (línea punteada en gris). Un dato que no existe va como `nil` (por ejemplo, el día 31 de un mes de 30): la línea queda cortada y el globo, el resumen y la vista Datos dicen «—»; nunca se dibuja ni se lee como 0.
 
-`ZCChartSeries(name: String, values: [Double], dashed: Bool = …)`
+`ZCChartSeries(name: String, values: [Double?], dashed: Bool = …)`
 
 ### ZCChartData
 
@@ -381,9 +381,9 @@ Pares dato–valor de una ficha. `grid`: dos columnas desde 448 pt de ancho (una
 
 ### ZCTimelineItem
 
-Un hecho del historial: ícono, título y una línea en gris (fecha, autor, detalle).
+Un hecho del historial: ícono, título, `date` (fecha y hora como texto ya formateado), una línea en gris (autor, detalle) y, si hace falta, contenido propio debajo (`detail`: un cuadro «antes y después», una nota, una lista).
 
-`ZCTimelineItem(icon: ZCIconName, title: String, meta: String? = …)`
+`ZCTimelineItem(icon: ZCIconName, title: String, meta: String? = …, date: String? = …)`
 
 ### ZCTimeline
 
@@ -483,7 +483,7 @@ Valor del selector: fechas ISO, el periodo elegido (nil si vino de afuera) y si 
 
 ### ZCCalendar
 
-Un mes de lunes a domingo (`zc-calendar`). Cada día es un botón de 44 pt con la fecha completa como nombre; hoy lleva un punto, la elegida o los extremos del rango van rellenos y lo que queda entre ellos, con `surface2`. Deshabilita lo que sale de [min, max]. Las siete columnas miden 308 pt.
+Un mes de lunes a domingo (`zc-calendar`). Cada día es un botón de 44 pt con la fecha completa como nombre; hoy lleva un punto, la elegida o los extremos del rango van rellenos y lo que queda entre ellos, con `surface2`. Deshabilita lo que sale de [min, max]. Fluido entre 308 y 416 pt: las siete columnas se reparten el ancho (días de 44 pt de alto) con 4 pt entre filas.
 
 `ZCCalendar(month: Binding<String>, today: String, selected: String? = …, rangeStart: String? = …, rangeEnd: String? = …, min: String? = …, max: String? = …, unavailable: ((String) -> Bool)? = …, hideOutside: Bool = …, lang: String = …, onPick: @escaping (String) -> Void)`
 
@@ -618,7 +618,7 @@ Marco de un campo: etiqueta (con * u "(opcional)" y ayuda "?"), el control y una
 
 Campo de texto: caja de alto `theme.shape.fieldH`, texto de cuerpo y un solo ícono a la derecha (contraseña: mostrar u ocultar). `allowed` (expresión regular de UN carácter, como `\d`) rechaza lo demás y avisa con `rejectMessage`; `maxLength` corta; `onBlur` normaliza. `multiline` lo vuelve área de texto (mínimo 96 pt).
 
-`ZCTextField(_ label: String, text: Binding<String>, placeholder: String? = …, hint: String? = …, error: String? = …, success: String? = …, info: String? = …, required: Bool = …, optional: Bool = …, password: Bool = …, keyboard: UIKeyboardType = …, capitalization: TextInputAutocapitalization = …, submitLabel: SubmitLabel = …, allowed: String? = …, rejectMessage: String? = …, maxLength: Int? = …, showCounter: Bool = …, multiline: Bool = …, prefix: String? = …, suffix: String? = …, trailingIcon: ZCIconName? = …, trailingLabel: String? = …, onTrailingTap: (() -> Void)? = …, hideLabel: Bool = …, flash: ZCFlash? = …, leading: AnyView? = …, below: AnyView? = …, reserve: Bool = …, onSubmit: (() -> Void)? = …, onBlur: (() -> Void)? = …, onFocusChange: ((Bool) -> Void)? = …, focusRequest: Int = …)`
+`ZCTextField(_ label: String, text: Binding<String>, placeholder: String? = …, hint: String? = …, error: String? = …, success: String? = …, info: String? = …, required: Bool = …, optional: Bool = …, password: Bool = …, keyboard: UIKeyboardType = …, capitalization: TextInputAutocapitalization = …, submitLabel: SubmitLabel = …, allowed: String? = …, rejectMessage: String? = …, maxLength: Int? = …, showCounter: Bool = …, multiline: Bool = …, prefix: String? = …, suffix: String? = …, trailingIcon: ZCIconName? = …, trailingLabel: String? = …, onTrailingTap: (() -> Void)? = …, hideLabel: Bool = …, flash: ZCFlash? = …, leading: AnyView? = …, below: AnyView? = …, reserve: Bool = …, onSubmit: (() -> Void)? = …, onBlur: (() -> Void)? = …, onFocusChange: ((Bool) -> Void)? = …, focusRequest: Int = …, selectAllOnFocus: Bool = …)`
 
 ### ZCTextArea
 
@@ -858,7 +858,7 @@ Pila de avisos arriba (bajo la barra superior). VoiceOver los anuncia al aparece
 
 ### ZCPageHeader
 
-Encabezado de página: título (encabezado para VoiceOver), subtítulo y acciones. Desde 768 las acciones van a la derecha del título; antes, debajo y a lo ancho.
+Encabezado de página: título (encabezado para VoiceOver), subtítulo y acciones. Desde 768 las acciones van a la derecha del título; antes, debajo y a lo ancho. Con `init(_:subtitle:primary:secondary:)` (se conocen la principal y las secundarias) el teléfono se acomoda como la web (`zc-page-header`): sin principal las secundarias se quedan junto al título; con 3 o más acciones la principal ocupa su fila y las demás van de a dos.
 
 `ZCPageHeader(_ title: String, subtitle: String? = …, @ViewBuilder actions: () -> Actions)`
 

@@ -1,6 +1,6 @@
 # Zonacards UI · referencia de la API
 
-> Inputs, models, outputs y métodos públicos de cada componente y directiva de @zonacards/ui 2.0.0, por punto de entrada. Generado desde el código.
+> Inputs, models, outputs y métodos públicos de cada componente y directiva de @zonacards/ui 2.1.0, por punto de entrada. Generado desde el código.
 
 <!-- skills/zonacards-ui/references/api.md -->
 
@@ -337,6 +337,7 @@ Slots (atributo en el hijo): `[zcBulletHead]`
 | `[unavailable]` | `((d: IsoDate) => boolean) \| null` | `(d: IsoDate) => boolean` | Fechas que no se pueden elegir además de las que quedan fuera de [min, max] (feriados, días sin cupo). Una función nueva cada vez que cambia la regla. |
 | `[today]` | `IsoDate` | **obligatorio** |  |
 | `[(focusDay)]` | `IsoDate` | **obligatorio** | Día con foco itinerante; puede cambiar de mes con el teclado. |
+| `[fluid]` |  | `true` | true: el calendario ocupa el ancho que le da su contenedor, hasta 26 rem (columnas fluidas, días de 44 px). false: 18 rem fijos, como antes (zc-date-range los pone en fila y a 18 rem cada uno). |
 | `[hideOutside]` |  | `false` |  |
 | `[showPrev]` |  | `true` |  |
 | `[showNext]` |  | `true` |  |
@@ -394,6 +395,28 @@ Slots de <zc-card>: imagen arriba a sangre, inicio del encabezado (avatar), extr
 ```
 
 Slots (atributo en el hijo): `[zcCardMedia]` · `[zcCardLead]` · `[zcCardAside]` · `[zcCardFooter]`
+
+### `zc-section-card` · SectionCardComponent
+
+<zc-section-card title="Contacto" icon="s:phone" [count]="3"> · tarjeta de sección (P4, datos agrupados de una ficha). Encabezado con banda (ícono en recuadro, título y cantidad opcional) que llega a los bordes y un cuerpo libre debajo (zc-description-list, zc-timeline, zc-geo-map, una tabla corta…). Lo de la derecha del encabezado, como el lápiz de editar, va con zcCardAside (de zc-card): un botó
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[title]` |  | `''` |  |
+| `[icon]` | `IconName \| null` | `null` |  |
+| `[count]` | `string \| number \| null` | `null` | Cantidad junto al título (número o texto corto). |
+| `[label]` |  | `''` | Nombre de la tarjeta cuando va sin título; por defecto «Datos». |
+| `[level]` | `2 \| 3 \| 4` | `3` | Nivel del encabezado dentro de la página (2 a 4). |
+| `[flush]` |  | `false` | Cuerpo sin relleno (tablas, mapas, listas que llegan a los bordes). |
+
+```html
+<zc-section-card title="Contacto" icon="s:phone">
+  <button zcCardAside zcButton variant="ghost" size="icon" aria-label="Editar contacto" (click)="toast.info('Editar contacto', { text: 'Acción simulada.' })"><zc-icon name="s:pen" /></button>
+  <zc-description-list [items]="contactData" />
+  </zc-section-card>
+```
+
+Slots (atributo en el hijo): `[zcCardAside]`
 
 ## `@zonacards/ui/carousel`
 
@@ -862,6 +885,9 @@ Funciones:
 - `isIsoDate(s: unknown): s is IsoDate`
 - `isoToDate(iso: IsoDate): Date` · Medianoche UTC del día: úsala con formatDate(…, { timeZone: 'UTC' }).
 - `todayIso(timeZone = 'America/Lima', now: Date = new Date()` · Hoy en la zona horaria del país de la operación.
+- `isIsoDateTime(s: unknown): s is IsoDateTime` · "aaaa-mm-ddThh:mm" con una fecha que existe y una hora de 24 h válida.
+- `nowLocal(timeZone = 'America/Lima', now: Date = new Date()` · Ahora, al minuto, en la zona horaria del país de la operación: "aaaa-mm-ddThh:mm". Pareja de `todayIso`.
+- `isPastDate(value: unknown, o: { kind: 'date' | 'datetime'; now: IsoDateTime | IsoDate; keep?: unknown }): boolean` · ¿La fecha (o fecha y hora) ya pasó? Regla P8 «fechas que no pueden haber pasado», pura para que la repita el servidor. - `kind: 'date'`: pasó si es anterior al día de `now`; hoy es válido. - `kind: 'datetime'`: pasó si e
 - `addDays(iso: IsoDate, n: number): IsoDate`
 - `addMonths(iso: IsoDate, n: number): IsoDate` · Suma meses al primer día del mes (navegación del calendario).
 - `startOfMonth(iso: IsoDate): IsoDate`
@@ -877,6 +903,7 @@ Funciones:
 - `isValidHm(s: string): boolean`
 - `timeSlots(from = '00:00', to = '23:30', step = 30): string[]` · Horas cada `step` minutos entre dos horas (incluidas).
 - `formatRange(a: Date, b: Date, o: DateFormatOptions = {}): string` · Rango compacto: "1–15 mar 2026" (periodos, vigencias, filtros). Sin repetir mes ni año cuando coinciden.
+- `formatDateRange(a: Date, b: Date, o: DateFormatOptions = {}): string` · Rango de fechas en una línea, con el mismo formato que `formatDate(d, 'medium')` y sin repetir lo que coincide: - un solo día (en la zona horaria): "5 Feb, 2027" (sin guion); - mismo mes: "5 – 20 Feb, 2027" (en inglés "F
 - `formatRelative(d: Date, now: Date = new Date()` · "hace 3 horas", "mañana", "dentro de 3 días". Mostrar la fecha completa en tooltip.
 - `toCsv(rows: Rows): string`
 - `crc32(data: Uint8Array): number`
@@ -1007,6 +1034,7 @@ Métodos: `flexOf(w: ZcWidget)` Base de cada widget según las columnas (gap de 
 | `[min]` | `IsoDate \| null` | `null` |  |
 | `[max]` | `IsoDate \| null` | `null` |  |
 | `[unavailable]` | `((d: IsoDate) => boolean) \| null` | `(d: IsoDate) => boolean` | Fechas que no se pueden elegir además de las que quedan fuera de [min, max]. |
+| `[keep]` | `IsoDate \| null` | `null` | La fecha que el registro ya tenía (al editar). Si quedó antes de `min`, sigue seleccionable en el calendario (no se ve apagada) aunque haya pasado; los días entre ella y `min` siguen apagados. Pareja  |
 | `[ariaLabel]` |  | `''` | Nombre accesible si no tiene un zc-field que lo nombre (por ejemplo, dentro de zc-datetime-field). |
 | `[fieldLink]` |  | `true` | false: no toma el id ni la ayuda del zc-field que lo contiene. |
 | `[timeZone]` |  | `'America/Lima'` | Zona horaria del país de la operación (define qué día es "hoy"). |
@@ -1014,6 +1042,7 @@ Métodos: `flexOf(w: ZcWidget)` Base de cada widget según las columnas (gap de 
 | `[disabled]` |  | `false` |  |
 | `[invalid]` |  | `false` |  |
 | `[(value)]` | `IsoDate \| string \| null` | `null` |  |
+| `(touched)` | `void` |  | Avisa que el campo quedó «tocado»: al salir del campo y al cerrarse su calendario. zc-datetime-field decide si el foco se fue del grupo. |
 
 ```html
 <zc-date-field [min]="today" [value]="dest().date" (valueChange)="patchDest({ date: $any($event) })" />
@@ -1073,6 +1102,7 @@ Métodos: `presetOff(p: RangePreset)` Un periodo predefinido más largo que el t
 | `[min]` | `IsoDate \| null` | `null` |  |
 | `[max]` | `IsoDate \| null` | `null` |  |
 | `[unavailable]` | `((d: IsoDate) => boolean) \| null` | `(d: IsoDate) => boolean` |  |
+| `[keep]` | `string \| null` | `null` | El valor "aaaa-mm-ddThh:mm" que el registro ya tenía (al editar): su día queda seleccionable en el calendario aunque sea anterior a `min`. Pareja de `zcValidators.datetime({ min, keep })`, que es quie |
 | `[timeZone]` |  | `'America/Lima'` |  |
 | `[timeFrom]` |  | `'00:00'` | Horas que se ofrecen en la lista (la hora también se puede escribir). |
 | `[timeTo]` |  | `'23:30'` |  |
@@ -1083,7 +1113,7 @@ Métodos: `presetOff(p: RangePreset)` Un periodo predefinido más largo que el t
 | `[(value)]` | `string \| null` | `null` | "aaaa-mm-ddThh:mm" o `null` mientras falte una parte. |
 
 ```html
-<zc-datetime-field [(value)]="envio" [min]="today" />
+<zc-datetime-field formControlName="send" [min]="today" [keep]="savedSend" />
 ```
 
 ## `@zonacards/ui/delete-account`
@@ -1113,7 +1143,7 @@ Métodos: `presetOff(p: RangePreset)` Un periodo predefinido más largo que el t
 
 ### `zc-description-list` · DescriptionListComponent
 
-<zc-description-list [items]="[{ term: 'Cliente', value: 'Interbank' }]" /> · pares dato–valor de una ficha (DescriptionList de index.html). layout="grid": dos columnas
+<zc-description-list [items]="[{ term: 'Cliente', value: 'Interbank' }]" /> · pares dato–valor de una ficha (DescriptionList de index.html). layout="grid": dos columnas (un ítem con span: true ocupa las dos)
 
 | Nombre | Tipo | Defecto | Descripción |
 | --- | --- | --- | --- |
@@ -1205,6 +1235,8 @@ Casillas con conteo; con [searchable] busca dentro del grupo; más de [visible] 
 <zc-facet-options [options]="catOptions()" [(value)]="cats" [searchable]="true" searchLabel="Buscar categoría" />
 ```
 
+Métodos: `clearQuery(input: HTMLInputElement)` La X propia del buscador (la nativa de type="search" se oculta): vacía el texto y deja el foco en el campo.
+
 ## `@zonacards/ui/field`
 
 ### `zc-field` · FieldComponent
@@ -1221,7 +1253,7 @@ Anatomía fija: etiqueta (20 px, una línea) · control
 | `[info]` | `string \| null` | `null` |  |
 | `[success]` | `string \| null` | `null` | Confirmación en la misma línea del mensaje ("Código válido (Luhn)."), en verde con ícono. |
 | `[counter]` | `string \| null` | `null` | Contador a la derecha del mensaje ("0/280"), lo calcula la página. |
-| `[reserve]` |  | `true` | false: el mensaje vacío no reserva su línea (formularios de acceso, como .auth-card de index.html). |
+| `[reserve]` | `boolean \| 'compact'` | `true` | false: el mensaje vacío no reserva su línea (formularios de acceso, como .auth-card de index.html). 'compact': reserva solo 12 px en vez de 20, un término medio: el formulario salta menos al aparecer  |
 
 ```html
 <zc-field label="Nombre de la campaña" [required]="true" hint="Lo verá el equipo y el cliente."><input zcInput placeholder="Ej. Navidad 2026" maxlength="60" /></zc-field>
@@ -1332,12 +1364,13 @@ Bandera SVG de flag-icons (MIT), servida desde /flags/<código>.svg y cargada so
 
 ### `zc-image-gallery` · ImageGalleryComponent
 
-<zc-image-gallery [(images)]="fotos" [max]="8" /> · galería con carga de imágenes (o-images de index.html). Varias a la vez (arrastrar o elegir), vista previa real, validación de tipo, peso y medidas, progreso, portada (la primera), texto alternativo obligatorio y reordenar arrastrando (zcSortable). validate() marca los faltantes y enfoca el primero.
+<zc-image-gallery [(images)]="fotos" [max]="8" /> · galería con carga de imágenes (o-images de index.html). Varias a la vez (arrastrar o elegir), vista previa real, validación de tipo, peso y medidas, progreso, portada (la primera), texto alternativo obligatorio y reordenar arrastrando (zcSortable). validate() marca los faltantes y enfoca el primero. [cover]="false": sin portada (la imagen princip
 
 | Nombre | Tipo | Defecto | Descripción |
 | --- | --- | --- | --- |
 | `[(images)]` | `ZcGalleryImage[]` | **obligatorio** |  |
 | `[max]` |  | `8` |  |
+| `[cover]` |  | `true` | La primera imagen es la portada (etiqueta y "Usar como portada"). false: sin portada, con botones Subir y Bajar. |
 | `[maxBytes]` |  | `3 * 1024 * 1024` |  |
 | `[minWidth]` |  | `800` |  |
 | `[minHeight]` |  | `600` |  |
@@ -1347,7 +1380,7 @@ Bandera SVG de flag-icons (MIT), servida desde /flags/<código>.svg y cargada so
 <zc-image-gallery #gal [(images)]="images" />
 ```
 
-Métodos: `add(files: FileList | File[])` Valida tipo y peso al instante, medidas al leer la imagen, y sube las válidas mostrando el avance. · `validate()` Antes de guardar: imágenes sin texto alternativo o con error. Enfoca el primer campo vacío.
+Métodos: `move(im: ZcGalleryImage, by: -1 | 1)` Mueve una imagen una posición (-1 sube, 1 baja) y la anuncia: ordenar sin arrastrar. · `add(files: FileList | File[])` Valida tipo y peso al instante, medidas al leer la imagen, y sube las válidas mostrando el avance. · `validate()` Antes de guardar: imágenes sin texto alternativo o con error. Enfoca el primer campo vacío.
 
 ## `@zonacards/ui/input-group`
 
@@ -1942,7 +1975,7 @@ Métodos: `dragStart(e: PointerEvent)` Bottom sheet: deslizar hacia abajo desde 
 ```html
 <zc-page-header zcPageHeader title="Lotes" [subtitle]="countText()" [crumbs]="pageCrumbs" [level]="2" [live]="false">
   <button zcButton variant="ghost" size="icon" aria-label="Descargar lotes" zcTooltip="Descargar"><zc-icon name="s:download-minimalistic" /></button>
-  <button zcButton variant="outline" class="max-md:hidden"><zc-icon name="s:import" [size]="16" />Carga masiva</button>
+  <button zcButton variant="outline" class="max-md:hidden"><zc-icon name="s:upload-minimalistic" [size]="16" />Carga masiva</button>
   <button zcButton><zc-icon name="s:add" [size]="16" />Nuevo lote</button>
   </zc-page-header>
 ```
@@ -2674,6 +2707,7 @@ Métodos: `waLink(n: string)` WhatsApp abre el chat con solo los dígitos del n�
 | `[manualSort]` |  | `false` | Orden en el servidor: la tabla solo emite [(sort)] y muestra las filas tal como llegan. |
 | `[maxHeight]` | `string \| null` | `null` |  |
 | `[toolbar]` |  | `true` | Barra con Columnas y Densidad. Sin ella para tablas cortas de detalle (resultado parcial, guías): sin columna fija y con texto en varias líneas. |
+| `[showDensity]` |  | `true` | Selector de densidad (Cómoda / Compacta) en la barra. Con false se quita: listados con una sola altura de fila. |
 | `[(sort)]` | `ZcSort` | `null` |  |
 | `[(selection)]` | `string[]` | `[]` |  |
 | `[(density)]` | `ZcDensity` | `'comfortable'` |  |
@@ -2722,7 +2756,7 @@ Métodos: `toggle(id: string, v: boolean)` Agrega o quita un id (checkbox de una
 
 ### `zc-data-view` · DataViewComponent
 
-<zc-data-view [(view)]="vista"> · listado en tarjetas por defecto; tabla como alternativa desde 1024 px. Por debajo de 1024 px no existe el selector y siempre se ven tarjetas. [zcDataViewBar]: conteo y orden a la izquierda del selector. Plantillas: ng-template zcCardsView y zcTableView. Selección en tarjetas: [selectable] + [(selection)] (ids) + [ids] (los de la página, para "Seleccionar todas") y
+<zc-data-view [(view)]="vista"> · listado en tarjetas por defecto; tabla como alternativa desde 1024 px. Por debajo de 1024 px no existe el selector y siempre se ven tarjetas. [zcDataViewBar]: conteo y orden a la izquierda del selector. Con la vista tabla, Columnas y Densidad de la tabla suben a esta misma barra (una sola barra, no dos apiladas). Plantillas: ng-template zcCardsView y zcTableView. 
 
 | Nombre | Tipo | Defecto | Descripción |
 | --- | --- | --- | --- |
@@ -2741,7 +2775,7 @@ Métodos: `toggle(id: string, v: boolean)` Agrega o quita un id (checkbox de una
 
 ### `ng-template[zcFilterMain]` · FilterMainDirective
 
-Hasta 3 filtros principales: en línea desde 1024 px; dentro del panel de filtros por debajo.
+Hasta 3 filtros principales: en línea desde 1024 px; dentro del panel de filtros por debajo. Si dibujas los filtros con una plantilla compartida (`ngTemplateOutlet` anidado dentro de `zcFilterMain`), pásale `ngTemplateOutletInjector="outlet"`: sin él la plantilla anidada no hereda la señal que oculta las etiquetas en línea y se ven duplicadas.
 
 | Nombre | Tipo | Defecto | Descripción |
 | --- | --- | --- | --- |
@@ -2759,7 +2793,7 @@ Hasta 3 filtros principales: en línea desde 1024 px; dentro del panel de filtro
 <ng-template zcFilterMain>
 ```
 
-Métodos: `remove(c: ZcFilterChip, i: number)` Al quitar un chip el foco pasa al siguiente (o al botón de filtros): nunca se pierde en la página.
+Métodos: `remove(c: ZcFilterChip, i: number)` Al quitar un chip el foco pasa al siguiente (o al botón de filtros): nunca se pierde en la página. · `clearQuery(input: HTMLInputElement)` La X propia del buscador: vacía el texto y deja el foco en el campo.
 
 ### `ng-template[zcFilterMore]` · FilterMoreDirective
 
@@ -2781,7 +2815,7 @@ Filtros avanzados: siempre dentro del panel ("Más filtros").
 <ng-template zcFilterMore>
 ```
 
-Métodos: `remove(c: ZcFilterChip, i: number)` Al quitar un chip el foco pasa al siguiente (o al botón de filtros): nunca se pierde en la página.
+Métodos: `remove(c: ZcFilterChip, i: number)` Al quitar un chip el foco pasa al siguiente (o al botón de filtros): nunca se pierde en la página. · `clearQuery(input: HTMLInputElement)` La X propia del buscador: vacía el texto y deja el foco en el campo.
 
 ### `zc-filter-bar` · FilterBarComponent
 
@@ -2804,7 +2838,7 @@ Métodos: `remove(c: ZcFilterChip, i: number)` Al quitar un chip el foco pasa al
   (removeChip)="removeChip($event)" (clearAll)="clearFilters()">
 ```
 
-Métodos: `remove(c: ZcFilterChip, i: number)` Al quitar un chip el foco pasa al siguiente (o al botón de filtros): nunca se pierde en la página.
+Métodos: `remove(c: ZcFilterChip, i: number)` Al quitar un chip el foco pasa al siguiente (o al botón de filtros): nunca se pierde en la página. · `clearQuery(input: HTMLInputElement)` La X propia del buscador: vacía el texto y deja el foco en el campo.
 
 ## `@zonacards/ui/tabs`
 
@@ -2918,15 +2952,26 @@ Slots (atributo en el hijo): `[zcPageHeader]` · `[zcPageKpis]` · `[zcPageAside
 | `[step]` |  | `30` |  |
 | `[ariaLabel]` |  | `''` | Nombre accesible si comparte la etiqueta con otro campo (rango desde–hasta). |
 | `[fieldLink]` |  | `true` | false: no toma el id del zc-field (segundo campo de un rango). |
+| `[size]` | `'md' \| 'compact'` | `'md'` | 'compact': menos margen en el campo y botón de 32 px, para horarios con varias filas donde la hora no cabe en 130 px. |
 | `[disabled]` |  | `false` |  |
 | `[invalid]` |  | `false` |  |
 | `[(value)]` | `string \| null` | `null` |  |
+| `(touched)` | `void` |  | Avisa que el campo quedó «tocado»: al salir del campo y al cerrarse su lista. zc-datetime-field decide si el foco se fue del grupo. |
 
 ```html
 <zc-time-field from="07:00" to="21:00" [value]="dest().time" (valueChange)="patchDest({ time: $event })" />
 ```
 
 ## `@zonacards/ui/timeline`
+
+### `ng-template[zcTimelineDetail]` · TimelineDetailDirective
+
+Contenido propio de cada elemento, bajo el título: <ng-template zcTimelineDetail let-item let-i="index">…</ng-template>.
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[items]` | `readonly ZcTimelineItem[]` | **obligatorio** |  |
+| `[label]` |  | `''` |  |
 
 ### `zc-timeline` · TimelineComponent
 

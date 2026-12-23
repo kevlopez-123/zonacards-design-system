@@ -81,7 +81,7 @@ struct ZCOpsEnv {
 
 private func firstSeries(_ data: ZCChartData, coerce: Bool = true) -> [Double] {
     (0..<data.categories.count).map { i in
-        let v = data.series.first?.values.indices.contains(i) == true ? data.series[0].values[i] : 0
+        let v = data.series.first?.orZero(i) ?? 0
         return coerce ? max(0, v) : v
     }
 }
@@ -97,10 +97,11 @@ private func buildFunnel(_ e: ZCOpsEnv, _ data: ZCChartData) -> ZCOpsGeo {
     if n == 0 { return emptyGeo }
     let vals = firstSeries(data)
     let mx = (vals.max() ?? 0) > 0 ? vals.max()! : 1
-    let left = e.w * 0.04, pw = e.w * 0.78, cx = left + pw / 2
+    // Etapas en el orden de entrada, un solo color y anchos proporcionales desde cero (sin ancho mínimo); la etiqueta va junto a la barra, a su derecha.
+    let left = e.w * 0.04, pw = e.w * 0.56, cx = left + pw / 2
     let top: CGFloat = 8, gap: CGFloat = 3
     let band = (e.h - 2 * top - gap * CGFloat(n - 1)) / CGFloat(n)
-    func wAt(_ v: Double) -> CGFloat { pw * max(0.3, CGFloat(v / mx)) }
+    func wAt(_ v: Double) -> CGFloat { pw * CGFloat(v / mx) }
     struct Stage { let y0, y1, tw, bw: CGFloat }
     let stages = (0..<n).map { i -> Stage in let y0 = top + CGFloat(i) * (band + gap); return Stage(y0: y0, y1: y0 + band, tw: wAt(vals[i]), bw: wAt(i + 1 < n ? vals[i + 1] : vals[i])) }
     func path(_ s: Stage) -> Path {
@@ -110,22 +111,22 @@ private func buildFunnel(_ e: ZCOpsEnv, _ data: ZCChartData) -> ZCOpsGeo {
         return p
     }
     let regions = stages.enumerated().map { i, s in
-        ZCOpsRegion(anchor: CGPoint(x: cx + s.tw / 2, y: (s.y0 + s.y1) / 2), title: data.categories[i], rows: [ZCTipRow(color: e.palette[i % e.palette.count], label: nil, value: e.format(vals[i]))]) { p in
+        ZCOpsRegion(anchor: CGPoint(x: cx + s.tw / 2, y: (s.y0 + s.y1) / 2), title: data.categories[i], rows: [ZCTipRow(color: e.palette[0], label: nil, value: e.format(vals[i]))]) { p in
             p.y >= s.y0 && p.y <= s.y1 && abs(p.x - cx) <= max(s.tw, s.bw) / 2
         }
     }
     return ZCOpsGeo(regions: regions) { ctx, _, sel in
         for (i, s) in stages.enumerated() {
-            let fill = e.palette[i % e.palette.count]
-            ctx.fill(path(s), with: .color(fill))
+            ctx.fill(path(s), with: .color(e.palette[0]))
             if sel == i { ctx.stroke(path(s), with: .color(e.c.text), lineWidth: 2) }
-            let maxW = max(min(s.tw, s.bw) - 8, 1)
+            let lx = cx + max(s.tw, s.bw) / 2 + 8
+            let maxW = max(e.w - lx - 4, 1)
             let one = band < 32
-            let mid = CGPoint(x: cx, y: (s.y0 + s.y1) / 2)
-            if one { e.draw(&ctx, "\(data.categories[i])  \(e.format(vals[i]))", at: mid, anchor: .center, color: e.onFill(fill), maxWidth: maxW) }
+            let midY = (s.y0 + s.y1) / 2
+            if one { e.draw(&ctx, "\(data.categories[i])  \(e.format(vals[i]))", at: CGPoint(x: lx, y: midY), anchor: .leading, color: e.c.text, maxWidth: maxW) }
             else {
-                e.draw(&ctx, data.categories[i], at: CGPoint(x: cx, y: mid.y - 8), anchor: .center, color: e.onFill(fill), maxWidth: maxW)
-                e.draw(&ctx, e.format(vals[i]), at: CGPoint(x: cx, y: mid.y + 8), anchor: .center, color: e.onFill(fill), maxWidth: maxW)
+                e.draw(&ctx, data.categories[i], at: CGPoint(x: lx, y: midY - 8), anchor: .leading, color: e.c.text, maxWidth: maxW)
+                e.draw(&ctx, e.format(vals[i]), at: CGPoint(x: lx, y: midY + 8), anchor: .leading, color: e.c.textMuted, maxWidth: maxW)
             }
         }
     }
@@ -200,7 +201,7 @@ private func drawRamp(_ e: ZCOpsEnv, _ ctx: inout GraphicsContext, end: Color, c
 private func buildHeatmap(_ e: ZCOpsEnv, _ data: ZCChartData) -> ZCOpsGeo {
     let rows = data.series, cols = data.categories.count
     if rows.isEmpty || cols == 0 { return emptyGeo }
-    let mx = max(1, rows.map { $0.values.max() ?? 0 }.max() ?? 0)
+    let mx = max(1, rows.map { $0.values.compactMap { $0 }.max() ?? 0 }.max() ?? 0)
     let rowW = rows.map { min(e.size($0.name, 12).width, 80) }.max() ?? 0
     let colStep = e.narrow ? 3 : 2
     let less = e.en ? "Less" : "Menos", more = e.en ? "More" : "Más"
@@ -211,7 +212,7 @@ private func buildHeatmap(_ e: ZCOpsEnv, _ data: ZCChartData) -> ZCOpsGeo {
     let bottom = max(e.h - colH - 8 - legendH - legendGap - 6, top + 1)
     let cw = (right - left) / CGFloat(cols), ch = (bottom - top) / CGFloat(rows.count)
     func cell(_ x: Int, _ y: Int) -> CGRect { CGRect(x: left + CGFloat(x) * cw, y: top + CGFloat(y) * ch, width: cw, height: ch) }
-    func v(_ x: Int, _ y: Int) -> Double { rows[y].values.indices.contains(x) ? rows[y].values[x] : 0 }
+    func v(_ x: Int, _ y: Int) -> Double { rows[y].orZero(x) }
     var regions: [ZCOpsRegion] = []
     for y in rows.indices { for x in 0..<cols {
         let r = cell(x, y)
@@ -441,7 +442,7 @@ private func buildSankey(_ e: ZCOpsEnv, _ data: ZCChartData) -> ZCOpsGeo {
 // MARK: - Medidor
 
 private func buildGauge(_ e: ZCOpsEnv, _ data: ZCChartData) -> ZCOpsGeo {
-    let vals = data.series.first?.values ?? []
+    let vals = (data.series.first?.values ?? []).map { $0 ?? 0 }
     let done = vals.first ?? 0
     let goal = vals.indices.contains(1) && vals[1] != 0 ? vals[1] : 1
     let pct = Int((done / goal * 100).rounded())

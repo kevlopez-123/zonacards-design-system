@@ -54,13 +54,18 @@ export interface ZcFacetOption { value: string; label: string; count: number }
 /** Casillas con conteo; con [searchable] busca dentro del grupo; más de [visible] opciones → "Mostrar N más". */
 @Component({
   selector: 'zc-facet-options',
-  imports: [CheckboxComponent, InputDirective, InputGroupComponent],
+  imports: [CheckboxComponent, IconComponent, InputDirective, InputGroupComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'grid min-w-0 grid-cols-[minmax(0,1fr)] gap-0.5' },
   template: `
     @if (searchable()) {
       <zc-input-group class="mb-1.5" prefixIcon="s:magnifer">
-        <input zcInput type="search" [value]="query()" (input)="query.set($any($event.target).value)" [placeholder]="searchLabel()" [attr.aria-label]="searchLabel()" />
+        <input #search zcInput type="search" [value]="query()" (input)="query.set($any($event.target).value)" [placeholder]="searchLabel()" [attr.aria-label]="searchLabel()"
+          class="[&::-webkit-search-cancel-button]:hidden [&::-webkit-search-cancel-button]:appearance-none" />
+        @if (query()) {
+          <button zcSuffix type="button" [attr.aria-label]="t('ui.borrarBusqueda')" (click)="clearQuery(search)"
+            class="mr-1 grid size-[calc(var(--target)-12px)] shrink-0 cursor-pointer place-items-center rounded-sm text-muted hover:bg-(--state-hover-bg) hover:text-fg"><zc-icon name="l:x" [size]="16" /></button>
+        }
       </zc-input-group>
     }
     @for (o of shown(); track o.value) {
@@ -84,6 +89,8 @@ export class FacetOptionsComponent {
   private readonly matching = computed(() => { const q = norm(this.query()); return this.options().filter(o => norm(o.label).includes(q)); });
   readonly shown = computed(() => (this.all() ? this.matching() : this.matching().slice(0, this.visible())));
   readonly hidden = computed(() => this.matching().length - this.shown().length);
+  /** La X propia del buscador (la nativa de type="search" se oculta): vacía el texto y deja el foco en el campo. */
+  clearQuery(input: HTMLInputElement) { this.query.set(''); input.focus(); }
   toggle(v: string, on: boolean) { this.value.update(a => (on ? [...a, v] : a.filter(x => x !== v))); }
 }
 

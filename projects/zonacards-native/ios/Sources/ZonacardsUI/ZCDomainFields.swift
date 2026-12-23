@@ -24,13 +24,9 @@ public struct ZCMoneyField: View {
 
     private var decimals: Int { ZCMoney.country(country).decimals }
 
+    /// Número limpio para editar, con los decimales del país y sin separadores de miles ("39.00"): el texto no cambia al enfocar (solo se selecciona).
     private func plain(_ a: Double) -> String {
-        let s = String(format: "%.\(decimals)f", a)
-        guard decimals > 0, s.contains(".") else { return s }
-        var t = s
-        while t.hasSuffix("0") { t.removeLast() }
-        if t.hasSuffix(".") { t.removeLast() }
-        return t
+        String(format: "%.\(decimals)f", a)
     }
 
     private var shown: Binding<String> {
@@ -62,7 +58,8 @@ public struct ZCMoneyField: View {
             onFocusChange: { isFocused in
                 if isFocused { raw = amount.wrappedValue.map(plain) ?? "" }
                 focused = isFocused
-            }
+            },
+            selectAllOnFocus: true
         )
         .onAppear { raw = amount.wrappedValue.map(plain) ?? "" }
         .onChange(of: country) { _, _ in raw = amount.wrappedValue.map(plain) ?? "" }

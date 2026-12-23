@@ -98,6 +98,7 @@ fun ZcMoneyField(
         label = label, modifier = modifier.onFocusChanged { if (it.hasFocus && !focused) raw = amount?.let { a -> plain(a, decimals) } ?: ""; focused = it.hasFocus },
         hint = hint, error = error, required = required, enabled = enabled,
         keyboardType = if (decimals == 0) KeyboardType.Number else KeyboardType.Decimal, prefix = symbol, suffix = code, flash = flash,
+        selectAllOnFocus = true,
     )
 }
 

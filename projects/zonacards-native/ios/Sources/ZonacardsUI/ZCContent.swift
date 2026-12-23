@@ -386,18 +386,34 @@ public struct ZCDescriptionList: View {
 
 // MARK: - Historial
 
-/// Un hecho del historial: ícono, título y una línea en gris (fecha, autor, detalle).
+/// Un hecho del historial: ícono, título, `date` (fecha y hora como texto ya formateado), una línea en gris (autor, detalle) y, si hace falta,
+/// contenido propio debajo (`detail`: un cuadro «antes y después», una nota, una lista).
 public struct ZCTimelineItem: Identifiable {
     public let id = UUID()
     public let icon: ZCIconName
     public let title: String
     public let meta: String?
+    public let date: String?
+    let detail: AnyView?
 
-    public init(icon: ZCIconName, title: String, meta: String? = nil) {
+    public init(icon: ZCIconName, title: String, meta: String? = nil, date: String? = nil) {
         self.icon = icon
         self.title = title
         self.meta = meta
+        self.date = date
+        self.detail = nil
     }
+
+    public init<Detail: View>(icon: ZCIconName, title: String, meta: String? = nil, date: String? = nil, @ViewBuilder detail: () -> Detail) {
+        self.icon = icon
+        self.title = title
+        self.meta = meta
+        self.date = date
+        self.detail = AnyView(detail())
+    }
+
+    /// Texto que lee VoiceOver cuando no hay contenido propio: título, fecha y línea en gris.
+    var spoken: String { [title, date, meta].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: ". ") }
 }
 
 /// Historial vertical: círculo con ícono, conector y título con su detalle.
@@ -420,7 +436,9 @@ public struct ZCTimeline: View {
                     ZCIcon(item.icon, size: ZCSize.iconSm).foregroundStyle(c.text).frame(width: 36, height: 36).background(c.surface2, in: Circle())
                     VStack(alignment: .leading, spacing: 2) {
                         Text(item.title).font(.zc(ZCType.body, theme: theme).weight(ZCWeight.medium)).foregroundStyle(c.text)
+                        if let date = item.date, !date.isEmpty { Text(date).font(.zc(ZCType.caption, theme: theme).zcTabular()).foregroundStyle(c.textMuted) }
                         if let meta = item.meta, !meta.isEmpty { Text(meta).font(.zc(ZCType.caption, theme: theme)).foregroundStyle(c.textMuted) }
+                        if let detail = item.detail { detail.padding(.top, ZCSpace.v2) }
                     }
                     .padding(.top, 6)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -429,8 +447,8 @@ public struct ZCTimeline: View {
                 .background(alignment: .topLeading) {
                     if !last { Rectangle().fill(c.border).frame(width: 2).padding(.top, 40).padding(.bottom, 4).padding(.leading, 17) }
                 }
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(item.meta.map { $0.isEmpty ? item.title : "\(item.title). \($0)" } ?? item.title)
+                .accessibilityElement(children: item.detail == nil ? .ignore : .contain)
+                .accessibilityLabel(item.spoken)
             }
         }
         .accessibilityElement(children: .contain)

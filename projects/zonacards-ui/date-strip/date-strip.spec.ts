@@ -2,15 +2,22 @@ import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { addDays, todayIso } from '@zonacards/ui/core';
 import { DateStripComponent } from './date-strip.component';
+
+// Fechas relativas a hoy: el componente arranca en hoy, así que fechas fijas dejan de servir cuando pasan.
+const D0 = todayIso();
+const d = (n: number) => addDays(D0, n);
 
 @Component({
   imports: [DateStripComponent],
-  template: `<zc-date-strip [(value)]="value" min="2026-11-29" max="2026-12-20" [days]="5" [unavailable]="off" />`,
+  template: `<zc-date-strip [(value)]="value" [min]="min" [max]="max" [days]="5" [unavailable]="off" />`,
 })
 class Host {
   value = signal<string | null>(null);
-  off = (d: string) => d === '2026-12-02';
+  min = D0;
+  max = d(21);
+  off = (x: string) => x === d(3);
 }
 
 describe('zc-date-strip', () => {
@@ -26,11 +33,11 @@ describe('zc-date-strip', () => {
     await f.whenStable();
     const root = f.nativeElement as HTMLElement;
     expect(root.querySelectorAll('[role="option"]').length).toBe(5);
-    expect(day(root, '2026-12-02').disabled).toBe(true);
-    day(root, '2026-12-01').click();
+    expect(day(root, d(3)).disabled).toBe(true);
+    day(root, d(2)).click();
     await f.whenStable();
-    expect(f.componentInstance.value()).toBe('2026-12-01');
-    expect(day(root, '2026-12-01').getAttribute('aria-selected')).toBe('true');
+    expect(f.componentInstance.value()).toBe(d(2));
+    expect(day(root, d(2)).getAttribute('aria-selected')).toBe('true');
   });
 
   it('las flechas avanzan de a la cantidad de días y se bloquean en los límites', async () => {
@@ -40,8 +47,8 @@ describe('zc-date-strip', () => {
     expect(nav(root, 'Días anteriores').disabled).toBe(true);
     nav(root, 'Días siguientes').click();
     await f.whenStable();
-    expect(day(root, '2026-12-04')).toBeTruthy();
-    expect(day(root, '2026-11-29')).toBeNull();
+    expect(day(root, d(5))).toBeTruthy();
+    expect(day(root, d(0))).toBeNull();
     expect(nav(root, 'Días anteriores').disabled).toBe(false);
   });
 
@@ -54,6 +61,6 @@ describe('zc-date-strip', () => {
     await f.whenStable();
     list.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
     await f.whenStable();
-    expect(f.componentInstance.value()).toBe('2026-11-30');
+    expect(f.componentInstance.value()).toBe(d(1));
   });
 });

@@ -6,7 +6,8 @@ export const isOpsKind = (k: ChartKind): k is OpsChartKind => !['line', 'bar-h',
 
 export interface ChartSeries {
   name: string;
-  values: readonly number[];
+  /** Un dato que no existe va como null: la línea queda cortada y la tabla y las descargas lo muestran vacío (nunca como 0). */
+  values: readonly (number | null)[];
   /** Línea punteada (periodo anterior). */
   dashed?: boolean;
 }
@@ -19,6 +20,8 @@ export interface ChartTheme {
 }
 export interface ChartContext {
   theme: ChartTheme;
+  /** Ancho del contenedor en px, si se conoce: las etiquetas de las barras horizontales aprovechan el espacio libre en vez de un ancho fijo. */
+  width?: number;
   /** Contenedor angosto (menos de 480 px): menos etiquetas, leyenda abajo y barras más delgadas. */
   narrow: boolean;
   format: (v: number) => string;
@@ -27,8 +30,17 @@ export interface ChartContext {
   reducedMotion: boolean;
 }
 
+/**
+ * Ancho de las etiquetas de categoría en las barras horizontales. Sin medida: 80 px en angosto y 120 en ancho (como antes).
+ * Con el ancho del contenedor: hasta 40 % de él (para que "Entretenimiento" no se corte en un gráfico a todo el ancho), entre 80 y 240.
+ */
+export function barLabelWidth(width: number | undefined, narrow: boolean): number {
+  if (!width) return narrow ? 80 : 120;
+  return Math.round(Math.min(240, Math.max(80, width * 0.4)));
+}
+
 export const hasData = (d: ChartData | null | undefined): d is ChartData =>
-  !!d && d.categories.length > 0 && d.series.some(s => s.values.some(v => v !== 0));
+  !!d && d.categories.length > 0 && d.series.some(s => s.values.some(v => v !== null && v !== 0));
 
 /** Abrevia ejes: 1.240 → 1,2K. */
 export function axisShort(v: number, lang: 'es' | 'en'): string {
@@ -74,15 +86,17 @@ export function buildChartOption(kind: Exclude<ChartKind, OpsChartKind>, data: C
   if (kind === 'bar-h') {
     const s = data.series[0];
     const cats = [...data.categories].reverse(); const vals = [...(s?.values ?? [])].reverse();
+    // El mayor (no el primero): coincide con la primera barra solo si los datos llegan de mayor a menor.
+    const top = vals.reduce<number>((best, v, i) => (v !== null && (best < 0 || v > (vals[best] ?? -Infinity)) ? i : best), -1);
     return {
       ...base, legend: { show: false },
       tooltip: { ...base.tooltip, axisPointer: { type: 'shadow' } },
       xAxis: { ...valueAxis, splitNumber: narrow ? 3 : 5 },
-      yAxis: { type: 'category', data: cats, ...axis, splitLine: { show: false }, axisLabel: { ...axis.axisLabel, width: narrow ? 80 : 120, overflow: 'truncate' } },
+      yAxis: { type: 'category', data: cats, ...axis, splitLine: { show: false }, axisLabel: { ...axis.axisLabel, width: barLabelWidth(ctx.width, narrow), overflow: 'truncate' } },
       series: [{
         name: s?.name, type: 'bar', barWidth: narrow ? 14 : 18, itemStyle: { borderRadius: [0, 6, 6, 0] },
         // El mayor se destaca con el color principal; el resto en neutro (la conclusión se lee de un vistazo).
-        data: vals.map((v, i) => ({ value: v, itemStyle: { color: i === vals.length - 1 ? color(0) : t.surface3 } })),
+        data: vals.map((v, i) => ({ value: v, itemStyle: { color: i === top ? color(0) : t.surface3 } })),
         label: { show: true, position: 'right', color: t.text, fontSize: 12, formatter: (p: { value: number }) => format(p.value) },
       }],
     };
@@ -105,7 +119,7 @@ export function buildChartOption(kind: Exclude<ChartKind, OpsChartKind>, data: C
   // Dona: el total al centro y la leyenda con porcentaje (a la derecha si hay espacio, abajo si no).
   const s = data.series[0];
   const values = s?.values ?? [];
-  const total = values.reduce((a, v) => a + v, 0);
+  const total = values.reduce<number>((a, v) => a + (v ?? 0), 0);
   const center = narrow ? ['50%', '40%'] : ['30%', '50%'];
   return {
     ...base,
@@ -113,7 +127,7 @@ export function buildChartOption(kind: Exclude<ChartKind, OpsChartKind>, data: C
       formatter: (p: { name: string; value: number; percent: number }) => `${p.name}: ${format(p.value)} (${p.percent} %)` },
     legend: {
       ...base.legend, orient: narrow ? 'horizontal' : 'vertical', left: narrow ? 'center' : '60%', top: narrow ? undefined : 'middle', bottom: narrow ? 0 : undefined,
-      formatter: (n: string) => { const i = data.categories.indexOf(n); return total ? `${n}  ${Math.round((values[i] / total) * 100)} %` : n; },
+      formatter: (n: string) => { const i = data.categories.indexOf(n); return total ? `${n}  ${Math.round(((values[i] ?? 0) / total) * 100)} %` : n; },
     },
     series: [{
       type: 'pie', radius: narrow ? ['40%', '60%'] : ['52%', '76%'], center, avoidLabelOverlap: true,
@@ -135,6 +149,7 @@ export function chartLegend(kind: ChartKind, data: ChartData): LegendItem[] {
 }
 
 /** Filas para la vista Datos y las descargas: encabezado + una fila por categoría. */
-export function chartRows(data: ChartData, categoryLabel: string): (string | number)[][] {
-  return [[categoryLabel, ...data.series.map(s => s.name)], ...data.categories.map((c, i) => [c, ...data.series.map(s => s.values[i] ?? 0)])];
+/** Un dato que no existe (null) sale como null: vacío en las descargas y «—» en la tabla. */
+export function chartRows(data: ChartData, categoryLabel: string): (string | number | null)[][] {
+  return [[categoryLabel, ...data.series.map(s => s.name)], ...data.categories.map((c, i) => [c, ...data.series.map(s => s.values[i] ?? null)])];
 }

@@ -1,0 +1,69 @@
+
+/* ==========================================================================
+   Puente para Lovable (Tailwind v4 + shadcn/ui). Se agrega a continuación de tokens.css.
+   Los nombres de shadcn (background, foreground, card, muted, accent, destructive, input, ring…) apuntan a los tokens de
+   Zonacards, así que cualquier componente shadcn que genere Lovable sale con la marca activa. Los nombres propios de
+   Zonacards (bg-surface, text-fg, rounded-card, text-body…) también existen.
+   Ojo, dos nombres cambian de sentido respecto al sistema Angular: `accent` es el relleno suave de hover de shadcn (no el
+   morado de estado) y `secondary` es una superficie neutra (el azul de marca queda como `brand-secondary`).
+   ========================================================================== */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--zc-font-sans);
+  --font-weight-light: var(--fw-light); --font-weight-normal: var(--fw-regular); --font-weight-medium: var(--fw-medium);
+  --font-weight-semibold: var(--fw-semibold); --font-weight-bold: var(--fw-bold); --font-weight-extrabold: var(--fw-extrabold);
+
+  /* Nombres de shadcn → tokens */
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--surface);               --color-card-foreground: var(--text);
+  --color-popover: var(--surface);            --color-popover-foreground: var(--text);
+  --color-primary: var(--primary);            --color-primary-foreground: var(--on-primary);
+  --color-secondary: var(--surface-2);        --color-secondary-foreground: var(--text);
+  --color-muted: var(--surface-2);            --color-muted-foreground: var(--text-muted);
+  --color-accent: var(--state-hover-bg);      --color-accent-foreground: var(--text);
+  --color-destructive: var(--red-600);        --color-destructive-foreground: #ffffff;
+  --color-border: var(--border);
+  --color-input: var(--field-bd);
+  --color-ring: var(--focus);
+
+  /* Nombres propios de Zonacards */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface); --color-surface-2: var(--surface-2); --color-surface-3: var(--surface-3);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--text); --color-subtle: var(--text-subtle);
+  --color-brand-secondary: var(--secondary); --color-on-brand-secondary: var(--on-secondary);
+  --color-brand-accent: var(--brand-accent); --color-on-brand-accent: var(--on-brand-accent);
+  --color-focus: var(--focus);
+  --color-success: var(--success-fg); --color-success-bg: var(--success-bg); --color-success-bd: var(--success-bd);
+  --color-warning: var(--warning-fg); --color-warning-bg: var(--warning-bg); --color-warning-bd: var(--warning-bd);
+  --color-danger: var(--danger-fg);   --color-danger-bg: var(--danger-bg);   --color-danger-bd: var(--danger-bd);
+  --color-info: var(--info-fg);       --color-info-bg: var(--info-bg);       --color-info-bd: var(--info-bd);
+  --color-neutral: var(--neutral-fg); --color-neutral-bg: var(--neutral-bg); --color-neutral-bd: var(--neutral-bd);
+  --color-field-bg: var(--field-bg); --color-field-bd: var(--field-bd);
+
+  /* Forma por marca: shadcn usa rounded-md/lg/xl; aquí siguen la marca activa */
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--shape-control);
+  --radius-lg: var(--shape-card);
+  --radius-xl: var(--shape-sheet);
+  --radius-control: var(--shape-control); --radius-card: var(--shape-card); --radius-sheet: var(--shape-sheet); --radius-button: var(--shape-button);
+  --spacing-field: var(--shape-field-h); --spacing-target: var(--target); --spacing-target-sm: var(--target-sm); --spacing-icon-btn: var(--icon-btn);
+
+  /* Escala tipográfica: text-body, text-title, text-heading… en lugar de text-sm, text-lg */
+  --text-2xs: var(--fs-2xs); --text-2xs--line-height: var(--lh-2xs);
+  --text-tiny: var(--fs-tiny); --text-tiny--line-height: var(--lh-tiny);
+  --text-caption: var(--fs-caption); --text-caption--line-height: var(--lh-caption);
+  --text-body-sm: var(--fs-body-sm); --text-body-sm--line-height: var(--lh-body-sm);
+  --text-body: var(--fs-body); --text-body--line-height: var(--lh-body);
+  --text-title-sm: var(--fs-title-sm); --text-title-sm--line-height: var(--lh-title-sm);
+  --text-title: var(--fs-title); --text-title--line-height: var(--lh-title);
+  --text-heading: var(--fs-heading); --text-heading--line-height: var(--lh-heading);
+  --text-display-sm: var(--fs-display-sm); --text-display-sm--line-height: var(--lh-display-sm);
+  --text-display: var(--fs-display); --text-display--line-height: var(--lh-display);
+  --text-display-lg: var(--fs-display-lg); --text-display-lg--line-height: var(--lh-display-lg);
+
+  --shadow-xs: var(--shadow-xs); --shadow-1: var(--shadow-1); --shadow-2: var(--shadow-2);
+  --ease-standard: var(--motion-ease-standard); --ease-enter: var(--motion-ease-enter); --ease-exit: var(--motion-ease-exit);
+}

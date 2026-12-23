@@ -116,10 +116,10 @@ Generado desde el código del paquete (`node scripts/build-components-doc.mjs`):
 
 ### `@zonacards/ui/card`
 
-- **Para:** Tarjeta de registro en listados; [link] hace clickeable toda la tarjeta
+- **Para:** Tarjeta de registro en listados; [link] hace clickeable toda la tarjeta. zc-section-card: tarjeta de sección de una ficha (título con ícono y cantidad en banda, acción a la derecha y datos agrupados debajo)
 - **No para:** Contenedores genéricos de layout
-- **Selectores:** `[zcCardMedia]`, `[zcCardLead]`, `[zcCardAside]`, `[zcCardFooter]`, `zc-card`
-- **Exporta:** `CardMediaDirective`, `CardLeadDirective`, `CardAsideDirective`, `CardFooterDirective`, `CardComponent`
+- **Selectores:** `[zcCardMedia]`, `[zcCardLead]`, `[zcCardAside]`, `[zcCardFooter]`, `zc-card`, `zc-section-card`
+- **Exporta:** `CardMediaDirective`, `CardLeadDirective`, `CardAsideDirective`, `CardFooterDirective`, `CardComponent`, `SectionCardComponent`
 
 ### `@zonacards/ui/carousel`
 
@@ -221,7 +221,7 @@ Generado desde el código del paquete (`node scripts/build-components-doc.mjs`):
 
 ### `@zonacards/ui/date-field`
 
-- **Para:** Una fecha (ISO aaaa-mm-dd)
+- **Para:** Una fecha (ISO aaaa-mm-dd); fechas que no pueden haber pasado: [min] y [keep] con zcValidators.date (receta 10)
 - **No para:** Rango: zc-date-range
 - **Selectores:** `zc-date-field`
 - **Exporta:** `DateFieldComponent`
@@ -241,7 +241,7 @@ Generado desde el código del paquete (`node scripts/build-components-doc.mjs`):
 
 ### `@zonacards/ui/datetime-field`
 
-- **Para:** Fecha y hora juntas en un solo campo (programar envíos, vencimientos con hora)
+- **Para:** Fecha y hora juntas en un solo campo (programar envíos, vencimientos con hora); que no sea pasada: zcValidators.datetime con nowLocal (receta 10)
 - **No para:** Solo fecha: usa zc-date-field; solo hora: zc-time-field
 - **Selectores:** `zc-datetime-field`
 - **Exporta:** `DateTimeFieldComponent`
@@ -680,7 +680,7 @@ Generado desde el código del paquete (`node scripts/build-components-doc.mjs`):
 
 ### `@zonacards/ui/table`
 
-- **Para:** zc-data-view (tarjetas/tabla), zc-data-table (TanStack, orden, selección, densidad) y zc-filter-bar (búsqueda, chips, filtros en drawer)
+- **Para:** zc-data-view (tarjetas/tabla), zc-data-table (TanStack, orden, selección, densidad) y zc-filter-bar (búsqueda, chips, filtros en drawer). Filtros con plantilla compartida: dentro de zcFilterMain, un ngTemplateOutlet anidado no hereda la señal que oculta las etiquetas y se ven duplicadas; usa ngTemplateOutletInjector="outlet"
 - **No para:** <table> HTML
 - **Selectores:** `ng-template[zcCell]`, `ng-template[zcRowDetail]`, `ng-template[zcRowActions]`, `ng-template[zcRowCard]`, `ng-template[zcBulkActions]`, `zc-data-table`, `ng-template[zcCardsView]`, `ng-template[zcTableView]`, `zc-data-view`, `ng-template[zcFilterMain]`, `ng-template[zcFilterMore]`, `zc-filter-bar`
 - **Exporta:** `CellDefDirective`, `RowDetailDirective`, `RowActionsDirective`, `RowCardDirective`, `BulkActionsDirective`, `DataTableComponent`, `CardsViewDirective`, `TableViewDirective`, `DataViewComponent`, `FilterMainDirective`, `FilterMoreDirective`, `FilterBarComponent`
@@ -719,8 +719,8 @@ Generado desde el código del paquete (`node scripts/build-components-doc.mjs`):
 ### `@zonacards/ui/timeline`
 
 - **Para:** Historial de actividad
-- **Selectores:** `zc-timeline`
-- **Exporta:** `TimelineComponent`
+- **Selectores:** `ng-template[zcTimelineDetail]`, `zc-timeline`
+- **Exporta:** `TimelineDetailDirective`, `TimelineComponent`
 
 ### `@zonacards/ui/toast`
 

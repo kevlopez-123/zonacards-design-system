@@ -4,7 +4,7 @@
       <zc-menu class="max-md:hidden" [label]="'lotes.descargar' | transloco" [tooltip]="'org.descargar' | transloco" triggerIcon="s:download-minimalistic"
         [items]="exportItems()" (select)="export($any($event.id))" />
     </ng-container>
-    <a *zcCan="'lotes.crear'" zcButton variant="outline" class="max-md:hidden" routerLink="nuevo"><zc-icon name="s:import" [size]="16" />{{ 'lotes.cargaMasiva' | transloco }}</a>
+    <a *zcCan="'lotes.crear'" zcButton variant="outline" class="max-md:hidden" routerLink="nuevo"><zc-icon name="s:upload-minimalistic" [size]="16" />{{ 'lotes.cargaMasiva' | transloco }}</a>
     <zc-menu class="md:hidden" [label]="'lotes.masAcciones' | transloco" triggerVariant="outline" [items]="mobileMore()" (select)="onMore($event)" />
     <a *zcCan="'lotes.crear'" zcButton routerLink="nuevo"><zc-icon name="s:add" [size]="16" />{{ 'lotes.nuevo' | transloco }}</a>
   </zc-page-header>

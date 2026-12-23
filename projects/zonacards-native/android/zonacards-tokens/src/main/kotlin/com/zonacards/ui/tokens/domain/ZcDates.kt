@@ -62,6 +62,30 @@ object ZcDates {
             .replace(".", "")
     }
 
+    /**
+     * Rango en una línea con el estilo MEDIUM y sin repetir lo que coincide: "5 Feb, 2027" (un día), "5 – 20 Feb, 2027",
+     * "28 Dic – 11 Ene, 2027", "28 Dic, 2026 – 11 Ene, 2027" (en inglés: "Feb 5 – 20, 2027"). Si vienen al revés los ordena.
+     * Los días se comparan en `timeZone`. Distinto de [formatRange] (patrones de Intl).
+     */
+    fun formatDateRange(from: Instant, to: Instant, lang: String = "es", timeZone: String = DEFAULT_TIME_ZONE): String {
+        val zone = ZoneId.of(timeZone)
+        var a = from; var b = to
+        if (a.atZone(zone).toLocalDate().toString() > b.atZone(zone).toLocalDate().toString()) { val t = a; a = b; b = t }
+        val za = a.atZone(zone); val zb = b.atZone(zone)
+        if (za.toLocalDate() == zb.toLocalDate()) return format(a, ZcDateStyle.MEDIUM, lang, timeZone)
+        if (za.year != zb.year) return "${format(a, ZcDateStyle.MEDIUM, lang, timeZone)} – ${format(b, ZcDateStyle.MEDIUM, lang, timeZone)}"
+        val months = ZcLocaleSpec.dates(lang)["monthsShort"].list()
+        fun mon(z: ZonedDateTime) = cap(months[z.monthValue - 1].str().replaceFirst(".", ""))
+        val sameMonth = za.monthValue == zb.monthValue
+        return if (lang == "en") {
+            if (sameMonth) "${mon(za)} ${za.dayOfMonth} – ${zb.dayOfMonth}, ${za.year}"
+            else "${mon(za)} ${za.dayOfMonth} – ${mon(zb)} ${zb.dayOfMonth}, ${za.year}"
+        } else {
+            if (sameMonth) "${za.dayOfMonth} – ${zb.dayOfMonth} ${mon(za)}, ${za.year}"
+            else "${za.dayOfMonth} ${mon(za)} – ${zb.dayOfMonth} ${mon(zb)}, ${za.year}"
+        }
+    }
+
     /** "hace 3 horas", "mañana", "dentro de 3 días". */
     fun formatRelative(instant: Instant, now: Instant = Instant.now(), lang: String = "es"): String {
         val s = (instant.toEpochMilli() - now.toEpochMilli()) / 1000.0

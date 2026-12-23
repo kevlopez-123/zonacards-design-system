@@ -58,7 +58,7 @@
                     "noPara":  "Formularios con sesión iniciada"
                 },
     "card":  {
-                 "para":  "Tarjeta de registro en listados; [link] hace clickeable toda la tarjeta",
+                 "para":  "Tarjeta de registro en listados; [link] hace clickeable toda la tarjeta. zc-section-card: tarjeta de sección de una ficha (título con ícono y cantidad en banda, acción a la derecha y datos agrupados debajo)",
                  "noPara":  "Contenedores genéricos de layout"
              },
     "carousel":  {
@@ -115,7 +115,7 @@
                       "noPara":  "Dashboard fijo simple: zc-dashboard-page"
                   },
     "date-field":  {
-                       "para":  "Una fecha (ISO aaaa-mm-dd)",
+                       "para":  "Una fecha (ISO aaaa-mm-dd); fechas que no pueden haber pasado: [min] y [keep] con zcValidators.date (receta 10)",
                        "noPara":  "Rango: zc-date-range"
                    },
     "toc":  {
@@ -356,7 +356,7 @@
                    "noPara":  "Aceptar términos: zc-checkbox"
                },
     "table":  {
-                  "para":  "zc-data-view (tarjetas/tabla), zc-data-table (TanStack, orden, selección, densidad) y zc-filter-bar (búsqueda, chips, filtros en drawer)",
+                  "para":  "zc-data-view (tarjetas/tabla), zc-data-table (TanStack, orden, selección, densidad) y zc-filter-bar (búsqueda, chips, filtros en drawer). Filtros con plantilla compartida: dentro de zcFilterMain, un ngTemplateOutlet anidado no hereda la señal que oculta las etiquetas y se ven duplicadas; usa ngTemplateOutletInjector=\"outlet\"",
                   "noPara":  "\u003ctable\u003e HTML"
               },
     "tabs":  {
@@ -409,7 +409,7 @@
                        "noPara":  "Acciones de una sola fila: usa el menú ⋮ o los botones de la tarjeta"
                    },
     "datetime-field":  {
-                           "para":  "Fecha y hora juntas en un solo campo (programar envíos, vencimientos con hora)",
+                           "para":  "Fecha y hora juntas en un solo campo (programar envíos, vencimientos con hora); que no sea pasada: zcValidators.datetime con nowLocal (receta 10)",
                            "noPara":  "Solo fecha: usa zc-date-field; solo hora: zc-time-field"
                        },
     "fieldset":  {

@@ -62,7 +62,7 @@ private func zcDate(_ iso: String) -> Date {
 private func zcLongDate(_ iso: String, lang: String) -> String { ZCDates.format(zcDate(iso), .full, lang: lang, timeZone: "UTC") }
 
 /// Un mes de lunes a domingo (`zc-calendar`). Cada día es un botón de 44 pt con la fecha completa como nombre; hoy lleva un punto, la elegida o los
-/// extremos del rango van rellenos y lo que queda entre ellos, con `surface2`. Deshabilita lo que sale de [min, max]. Las siete columnas miden 308 pt.
+/// extremos del rango van rellenos y lo que queda entre ellos, con `surface2`. Deshabilita lo que sale de [min, max]. Fluido entre 308 y 416 pt: las siete columnas se reparten el ancho (días de 44 pt de alto) con 4 pt entre filas.
 public struct ZCCalendar: View {
     @Environment(\.zcTheme) private var theme
     private let month: Binding<String>
@@ -111,17 +111,19 @@ public struct ZCCalendar: View {
                 ForEach(Array(grid.prefix(7).enumerated()), id: \.offset) { _, d in
                     let long = ZCDates.format(zcDate(d), .full, lang: lang, timeZone: "UTC").split(separator: ",")[0].split(separator: " ")[0]
                     Text(String(long.prefix(1)).uppercased()).font(.zc(ZCType.caption, theme: theme)).foregroundStyle(c.textMuted)
-                        .frame(width: 44, height: 32)
+                        .frame(maxWidth: .infinity, minHeight: 32, maxHeight: 32)
                         .accessibilityLabel(String(long))
                 }
             }
-            ForEach(Array(weeks.enumerated()), id: \.offset) { _, week in
-                HStack(spacing: 0) {
-                    ForEach(week, id: \.self) { d in day(d) }
+            VStack(spacing: 4) {
+                ForEach(Array(weeks.enumerated()), id: \.offset) { _, week in
+                    HStack(spacing: 0) {
+                        ForEach(week, id: \.self) { d in day(d) }
+                    }
                 }
             }
         }
-        .frame(width: 308)
+        .frame(minWidth: 308, maxWidth: 416)
         .frame(maxWidth: .infinity)
     }
 
@@ -129,7 +131,7 @@ public struct ZCCalendar: View {
         let c = theme.colors
         let out = !ZCDates.sameMonth(d, month.wrappedValue)
         if out && hideOutside {
-            Color.clear.frame(width: 44, height: 44)
+            Color.clear.frame(maxWidth: .infinity, minHeight: 44, maxHeight: 44)
         } else {
             let edge = d == selected || d == rangeStart || d == rangeEnd
             let inside = rangeStart != nil && rangeEnd != nil && d > rangeStart! && d < rangeEnd!
@@ -138,12 +140,12 @@ public struct ZCCalendar: View {
                 ZStack(alignment: .bottom) {
                     Text(String(Int(d.suffix(2)) ?? 0)).font(.zc(ZCType.bodySm, theme: theme).weight(edge ? .semibold : .regular)).monospacedDigit()
                         .foregroundStyle(edge ? c.onPrimary : (disabled || out ? c.textSubtle : c.text))
-                        .frame(width: 44, height: 44)
+                        .frame(maxWidth: .infinity, minHeight: 44, maxHeight: 44)
                     if d == today && !edge {
                         Circle().fill(disabled ? c.textSubtle : c.text).frame(width: 4, height: 4).padding(.bottom, 5)
                     }
                 }
-                .frame(width: 44, height: 44)
+                .frame(maxWidth: .infinity, minHeight: 44, maxHeight: 44)
                 .background(edge ? c.primary : (inside ? c.surface2 : .clear), in: RoundedRectangle(cornerRadius: inside ? 0 : ZCRadius.sm, style: .continuous))
                 .contentShape(Rectangle())
             }

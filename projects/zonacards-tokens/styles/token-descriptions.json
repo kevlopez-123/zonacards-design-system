@@ -101,7 +101,7 @@
 
   "topbar-h": "Alto de la barra superior.",
   "sidebar-w": "Ancho del sidebar expandido.",
-  "sidebar-rail-w": "Ancho del sidebar colapsado (solo íconos).",
+  "sidebar-rail-w": "Ancho del sidebar colapsado (ícono con su nombre debajo; 104 px, 6,5 rem: cabe «Administración»).",
   "sidebar-drawer-w": "Ancho del sidebar cuando se abre como drawer en móvil.",
   "drawer-w": "Ancho de un drawer lateral.",
   "modal-w": "Ancho de un modal estándar.",

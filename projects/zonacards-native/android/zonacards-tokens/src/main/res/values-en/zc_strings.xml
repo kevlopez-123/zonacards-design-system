@@ -358,19 +358,23 @@
     <string name="zc_mol_galeria_alt" formatted="false">Alt text</string>
     <string name="zc_mol_galeria_alt_de">Alt text for %1$s</string> <!-- name -->
     <string name="zc_mol_galeria_arrastra" formatted="false">Drag or choose images</string>
+    <string name="zc_mol_galeria_bajar">Move %1$s down</string> <!-- name -->
     <string name="zc_mol_galeria_conteo">%1$s/%2$s images</string> <!-- n, max -->
     <string name="zc_mol_galeria_err_danado" formatted="false">The file is damaged.</string>
     <string name="zc_mol_galeria_err_formato" formatted="false">File type not allowed. Use JPG, PNG or WebP.</string>
     <string name="zc_mol_galeria_err_medidas">It\'s %1$s × %2$s px; the minimum is %3$s × %4$s.</string> <!-- w, h, minW, minH -->
     <string name="zc_mol_galeria_err_peso">It\'s %1$s MB; the maximum is %2$s MB.</string> <!-- mb, max -->
+    <string name="zc_mol_galeria_movida">%1$s: position %2$s of %3$s.</string> <!-- name, n, total -->
     <string name="zc_mol_galeria_nueva_portada">New cover: %1$s</string> <!-- name -->
     <string name="zc_mol_galeria_portada" formatted="false">Cover</string>
     <string name="zc_mol_galeria_quitada">%1$s removed.</string> <!-- name -->
     <string name="zc_mol_galeria_quitar" formatted="false">Remove</string>
     <string name="zc_mol_galeria_quitar_n">Remove %1$s</string> <!-- name -->
-    <string name="zc_mol_galeria_reglas">JPG, PNG or WebP · max %1$s MB · at least 800 × 600 px · up to %2$s images. The first one is the cover.</string> <!-- mb, max -->
+    <string name="zc_mol_galeria_reglas">JPG, PNG or WebP · max %1$s MB · at least %2$s × %3$s px · up to %4$s images.</string> <!-- mb, minW, minH, max -->
+    <string name="zc_mol_galeria_reglas_portada" formatted="false">The first one is the cover.</string>
     <string name="zc_mol_galeria_subida">%1$s uploaded. Add its alt text.</string> <!-- name -->
     <string name="zc_mol_galeria_subiendo">Uploading %1$s</string> <!-- name -->
+    <string name="zc_mol_galeria_subir">Move %1$s up</string> <!-- name -->
     <string name="zc_mol_galeria_titulo" formatted="false">Gallery images</string>
     <string name="zc_mol_galeria_usar_portada" formatted="false">Use as cover</string>
     <string name="zc_mol_geo_mapa_ayuda_editable" formatted="false">Drag the pin or click on the map to adjust the location; the coordinates update on their own.</string>
@@ -641,11 +645,13 @@
     <string name="zc_mol_sso_redirigiendo" formatted="false">Redirecting…</string>
     <string name="zc_mol_sso_signin">Sign in with %1$s</string> <!-- p -->
     <string name="zc_mol_sso_signup">Sign up with %1$s</string> <!-- p -->
+    <string name="zc_mol_tarjeta_seccion_datos" formatted="false">Data</string>
     <string name="zc_mol_ubicacion_coordenadas">Coordinates: %1$s</string> <!-- coords -->
     <string name="zc_mol_ubicacion_error_denegado" formatted="false">Location permission is off. Turn it on in the browser or choose the point on the map.</string>
     <string name="zc_mol_ubicacion_error_no_disponible" formatted="false">This device does not offer location. Choose the point on the map.</string>
     <string name="zc_mol_ubicacion_error_sin_senal" formatted="false">No signal in time. Try again or choose the point on the map.</string>
     <string name="zc_mol_ubicacion_error_titulo" formatted="false">We could not find you</string>
+    <string name="zc_mol_ubicacion_escribir" formatted="false">Type coordinates</string>
     <string name="zc_mol_ubicacion_lat_rango" formatted="false">Latitude goes from −90 to 90, with a decimal point or comma.</string>
     <string name="zc_mol_ubicacion_latitud" formatted="false">Latitude</string>
     <string name="zc_mol_ubicacion_lng_rango" formatted="false">Longitude goes from −180 to 180, with a decimal point or comma.</string>
@@ -791,6 +797,7 @@
     <string name="zc_ui_aumentar" formatted="false">Increase</string>
     <string name="zc_ui_ayuda_archivo">Only %1$s, up to %2$s MB.</string> <!-- types, max -->
     <string name="zc_ui_borrar" formatted="false">Clear</string>
+    <string name="zc_ui_borrar_busqueda" formatted="false">Clear search</string>
     <string name="zc_ui_borrar_recientes" formatted="false">Clear recent searches</string>
     <string name="zc_ui_buscando" formatted="false">Searching…</string>
     <string name="zc_ui_buscar" formatted="false">Search</string>
@@ -928,6 +935,10 @@
     <string name="zc_validacion_date_format" formatted="false">Use the dd/mm/yyyy format with a date that exists.</string>
     <string name="zc_validacion_date_max">The date cannot be after %1$s.</string> <!-- max -->
     <string name="zc_validacion_date_min">The date cannot be before %1$s.</string> <!-- min -->
+    <string name="zc_validacion_date_order">The end date cannot be before %1$s.</string> <!-- from -->
+    <string name="zc_validacion_date_order_strict">The end date must be after %1$s.</string> <!-- from -->
+    <string name="zc_validacion_datetime_max">The date and time cannot be after %1$s.</string> <!-- max -->
+    <string name="zc_validacion_datetime_min">The date and time cannot be before %1$s.</string> <!-- min -->
     <string name="zc_validacion_email" formatted="false">Enter a valid email, e.g. ana@company.com.</string>
     <string name="zc_validacion_emails" formatted="false">1 email is not valid. Fix or remove it.</string>
     <string name="zc_validacion_emails_max">You can add up to %1$s emails.</string> <!-- max -->

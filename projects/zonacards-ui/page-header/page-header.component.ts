@@ -7,6 +7,9 @@ import { BreadcrumbsComponent, Crumb } from '@zonacards/ui/breadcrumbs';
  * - Desktop: una sola acción principal a la derecha del título; secundarias en outline; descargar como ícono.
  * - Móvil: la acción principal pasa a todo el ancho bajo el título. Las secundarias van en un zc-menu "Más acciones"
  *   (márcalas con class="max-md:hidden" y agrega el menú con class="md:hidden").
+ * - Móvil, sin acción principal (ningún botón variant="primary"): las secundarias se quedan junto al título en lugar de bajar a todo el ancho.
+ * - Móvil, con 3 o más acciones directas: la principal ocupa su propia fila y las demás van de a dos debajo. Los hijos ocultos con
+ *   max-md:hidden NO cuentan (solo los visibles en móvil): un listado con acciones ocultas y un menú "Más acciones" sigue con su layout.
  * - [zcHeaderLead]: miniatura, logo o avatar a la izquierda del título. [zcHeaderMeta]: chips de estado y datos de apoyo bajo el subtítulo.
  */
 @Component({
@@ -29,7 +32,7 @@ import { BreadcrumbsComponent, Crumb } from '@zonacards/ui/breadcrumbs';
         <div class="mt-1.5 flex min-w-0 flex-wrap items-center gap-2 empty:hidden"><ng-content select="[zcHeaderMeta]" /></div>
       </div>
       </div>
-      <div class="flex min-w-0 items-center gap-2 empty:hidden max-md:w-full max-md:[&>a]:flex-1 max-md:[&>button]:flex-1"><ng-content /></div>
+      <div class="flex min-w-0 items-center gap-2 empty:hidden max-md:w-full max-md:[&>a]:flex-1 max-md:[&>button]:flex-1 max-md:[&:not(:has(>[data-variant=primary])):not(:has(>:nth-child(3_of_:not([class~='max-md:hidden']))))]:w-auto max-md:[&:not(:has(>[data-variant=primary])):not(:has(>:nth-child(3_of_:not([class~='max-md:hidden']))))]:shrink-0 max-md:[&:has(>:nth-child(3_of_:not([class~='max-md:hidden'])))]:grid max-md:[&:has(>:nth-child(3_of_:not([class~='max-md:hidden'])))]:grid-cols-2 max-md:[&:has(>:nth-child(3_of_:not([class~='max-md:hidden'])))>[data-variant=primary]]:col-span-full"><ng-content /></div>
     </div>`,
 })
 export class PageHeaderComponent {

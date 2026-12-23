@@ -3,6 +3,40 @@
 Versionado semántico: la mayor cambia la API (hay que tocar la app), la menor agrega sin romper y el parche corrige.
 Cada entrada dice qué ajuste de la app se puede borrar al actualizar.
 
+## 2.1.0
+
+Correcciones y mejoras reportadas por el panel Toyota (`docs/SISTEMA-DISENO.md` de ese proyecto). Cada punto dice qué ajuste local de la app se puede borrar. **Cambio visible:** `--sidebar-rail-w` pasa de 76 a 104 px (el menú contraído ya muestra «Administración» completo).
+
+**Errores corregidos**
+- **`zc-money-field`:** al enfocar, el texto se reescribía de «39.00» a «39» y el cursor quedaba al final, así que escribir 90 dejaba 3990. Ahora se selecciona todo el monto al enfocar. Se puede borrar el `selectAll` local.
+- **`zc-chart`:** un dato que no existe ya no se muestra como 0. `ChartSeries.values` acepta `number | null`: la línea queda cortada, la tabla de la vista Datos muestra «—» y las descargas CSV y XLSX lo dejan vacío. Se pueden borrar `NO_DAY` y `format` locales del dashboard.
+- **`zc-chart` (barras horizontales):** se destaca la barra mayor, no la primera, y el ancho de las etiquetas se adapta al espacio (de 80 a 240 px; antes 120 fijos y cortaba «Entretenimiento»).
+- **`zc-chart` (embudo):** un solo color y barras desde cero en el orden de entrada (antes cada etapa tenía un color y la menor medía al menos 30 %).
+- **`zc-data-table`:** el menú «Columnas» tiene desplazamiento y no se sale de la pantalla. Se puede quitar el botón propio de columnas.
+- **`zc-datetime-field`:** fecha y hora van en una columna bajo 640 px (el año ya no se corta) y el campo ya no marca error al abrir el calendario ni al pasar de la fecha a la hora (`(touched)` solo cuando el foco sale del grupo y de sus paneles).
+- **`zc-select`, `zc-date-field`, `zc-time-field`, `zc-datetime-field`:** `[disabled]` sobrevive al `setDisabledState(false)` de un formulario reactivo.
+- **`zc-error-page`:** el título es un `h1`.
+- **`zc-kpi`:** la comparación («−12.9 %» y «vs. S/ 2,890.77») baja de línea entera en vez de cortarse por dentro.
+- **`zc-command-palette`:** «Sin coincidencias» sale de la lista y se anuncia con `role="status"`; sin resultados ya no queda un `listbox` vacío (corrige las violaciones de axe).
+- **Overlays:** el foco pasa al primer campo cuando el contenido carga después de abrir (`busy` termina o aparece `data-autofocus`); el marco usa `overflow-clip` (ya no rebota al abrir una lista dentro de un panel) y el cuerpo vacío de `zc-modal` y `zc-alert-dialog` no deja franja.
+- **`zc-calendar`:** fluido hasta 26 rem, días de 44 px y 4 px entre filas; el panel de `zc-date-field` mide 376 px y no dibuja el pie si no hay atajos. `zc-date-range` conserva 18 rem con `[fluid]="false"`.
+- **`zc-geo-map` y `zc-location-picker`:** el mapa recentra cuando cambia `center` y no hay punto; «Usar mi ubicación» va sobre el mapa (arriba a la derecha) con su error debajo, y las coordenadas se muestran como texto con un enlace «Escribir coordenadas» que abre los campos.
+- **Filtros y encabezados:** `zc-filter-bar` muestra «Filtros» solo con ícono y contador bajo 768 px, recorta con puntos suspensivos el texto de ayuda del buscador y tiene su propia X de borrar (también `zc-facet-options`; texto `ui.borrarBusqueda`). `zc-page-header`, en móvil: sin acción principal las secundarias se quedan junto al título; con 3 o más acciones visibles la principal ocupa su fila y las demás van de a dos (las ocultas con `max-md:hidden` no cuentan).
+- **`zc-data-view`:** en vista tabla, Columnas y Densidad suben a su barra y la tabla no dibuja otra (una fila menos).
+- **`bulk-import` y `zc-recipients-editor`:** descargar la plantilla usa `s:download-minimalistic` y subir un archivo `s:upload-minimalistic`; `s:import` parecía «descargar».
+
+**API nueva**
+- `zc-field [reserve]` acepta `'compact'` (reserva 12 px en vez de 20). `zc-time-field size="compact"`. `zc-data-table [showDensity]` (por defecto `true`). `zc-calendar [fluid]`.
+- `zc-timeline`: cada elemento admite `time` (ISO) y `timeLabel` (se dibujan en `<time>`) y un contenido propio con `<ng-template zcTimelineDetail let-item let-i="index">`.
+- `zc-image-gallery [cover]` (por defecto `true`): con `false` no hay etiqueta «Portada» y cada imagen trae botones Subir y Bajar; el texto de reglas toma `minWidth` y `minHeight`.
+- `zc-tabs` y `zc-segmented`: cada opción acepta `link` y `queryParams`; con alguna, el grupo es una `<nav>` de enlaces con `aria-current="page"` en la activa.
+- `formatDateRange` en `core`: «5 – 20 Feb, 2027», «28 Dic, 2026 – 11 Ene, 2027», un solo día sin guion. También en Android e iOS, con vectores de conformance.
+- **Fechas que no pueden haber pasado (P8):** `zcValidators.date({ min, max, keep })` (`keep` es el valor ya guardado: se respeta aunque haya pasado), `zcValidators.datetime({ min, max, keep })` para `aaaa-mm-ddThh:mm` (el minuto actual es válido; errores `datetimeMin` y `datetimeMax`) y `zcValidators.dateOrder(fromKey, toKey, { inclusive })`, un validador de grupo que deja el error en el campo final. `zc-date-field` y `zc-datetime-field` aceptan `[keep]`: la fecha guardada pasada se puede elegir y los días entre ella y hoy siguen apagados. Dominio: `nowLocal(timeZone)`, `isPastDate(value, { kind, now, keep })`, `isIsoDateTime`. Textos nuevos en `validacion`: `datetimeMin`, `datetimeMax`, `dateOrder`, `dateOrderStrict`.
+- **`zc-section-card` (P4):** tarjeta de datos agrupados en `@zonacards/ui/card`, con `title`, `icon`, `count` (texto o número), `label`, `level`, `flush` y el slot `zcCardAside` (el lápiz de editar). Con `class="h-full"` se estira en una grilla. Reemplaza el `group-card` local de Toyota. `zc-description-list` acepta `span` por ítem (ocupa las dos columnas en `layout="grid"`).
+- Textos nuevos: `ui.borrarBusqueda`, `mol.ubicacion.escribir` y los de la galería sin portada.
+
+**Documentación:** recetas 6 a 10 en `skills/zonacards-ui/references/recipes.md` (tarjeta de registro, página de un registro, ficha sobre ficha, panel o página para un formulario, fechas que no pueden haber pasado; siguen como «pendiente» solo la página de un registro, la ficha sobre ficha y el formulario por pasos), nota de `ngTemplateOutletInjector="outlet"` en `zc-filter-bar` y guía de íconos de importar y descargar.
+
 ## 2.0.0
 
 **Cambio de estructura (mayor): los tokens, textos y datos pasan a `@zonacards/tokens`.** `@zonacards/ui` lo trae como dependencia, así que no hay que instalarlo aparte, pero cambian dos rutas en `angular.json`:

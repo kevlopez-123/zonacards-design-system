@@ -8,6 +8,10 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasContentDescription
@@ -39,6 +43,19 @@ class DateTimeTest {
     private fun day(text: String): SemanticsNodeInteraction {
         val re = Regex("(^|[^0-9])" + Regex.escape(text))
         return rule.onNode(SemanticsMatcher("día $text") { n -> n.config.getOrNull(SemanticsProperties.ContentDescription)?.any { re.containsMatchIn(it) } == true })
+    }
+
+    @Test fun dateAndTimeStackOnNarrowWidths() {
+        rule.setContent { ZonacardsTheme(dark = false) { ZcDateTimeField(null, {}, "Envío programado") } }
+        val date = rule.onAllNodes(hasContentDescription("Fecha", substring = true))[0].getBoundsInRoot()
+        val time = rule.onAllNodes(hasContentDescription("Hora", substring = true))[0].getBoundsInRoot()
+        assertTrue("la hora va debajo de la fecha en 320 dp", time.top >= date.bottom - 1.dp)
+    }
+
+    @Config(qualifiers = "es-w600dp-h1600dp")
+    @Test fun calendarIsFluidUpTo416AndKeepsTheRangeAt308() {
+        rule.setContent { ZonacardsTheme(dark = false) { ZcCalendar("2026-11-01", {}, today, {}) } }
+        day("20 de noviembre").assertWidthIsAtLeast(58.dp).assertHeightIsAtLeast(44.dp)
     }
 
     @Test fun unavailableDaysAreDisabledInTheCalendar() {

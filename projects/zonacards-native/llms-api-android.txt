@@ -77,13 +77,19 @@ Grilla que se adapta al ancho como `repeat(auto-fit, minmax(min, 1fr))` de la we
 
 ### ZcPageHeader
 
-Encabezado de página (zc-page-header): título 24/32 semibold, subtítulo 14 muted (anunciado al cambiar), `lead` (avatar o logo) y `meta` (chips). Acciones: a la derecha desde 768; en teléfono, debajo y a todo el ancho (botones iguales). /
+Encabezado de página (zc-page-header): título 24/32 semibold, subtítulo 14 muted (anunciado al cambiar), `lead` (avatar o logo) y `meta` (chips). Acciones: a la derecha desde 768; en teléfono, debajo y a todo el ancho (botones iguales). Teléfono con `hasPrimaryAction = false`: las acciones (secundarias) se quedan junto al título, a su ancho natural. Con `actionsFlow` (acciones de `FlowRowScope`) y `actionCount` >= 3, la principal ocupa su fila y las demás van de a dos. /
 
-`ZcPageHeader(title: String, modifier: Modifier = …, subtitle: String? = …, lead: (() -> Unit)? = …, meta: (RowScope.() -> Unit)? = …, actions: (RowScope.() -> Unit)? = …)`
+`ZcPageHeader(title: String, modifier: Modifier = …, subtitle: String? = …, lead: (() -> Unit)? = …, meta: (RowScope.() -> Unit)? = …, actions: (RowScope.() -> Unit)? = …, /** Variante de `actions` que envuelve en filas (de a dos en teléfono); usa `ZcHeaderAction` de `FlowRowScope`. Si se da, manda sobre `actions`. */ actionsFlow: (FlowRowScope.() -> Unit)? = …, /** false: ninguna acción es la principal (todas secundarias); en teléfono se quedan junto al título. */ hasPrimaryAction: Boolean = …, /** Cantidad de acciones de `actionsFlow`: con 3 o más, la principal ocupa su propia fila en teléfono. */ actionCount: Int = …)`
 
 ### ZcHeaderAction
 
-Botón de acción del encabezado: en teléfono ocupa su parte del ancho; desde 768, su ancho natural. */
+Botón de acción del encabezado: en teléfono ocupa su parte del ancho; desde 768, su ancho natural (o siempre, junto al título sin acción principal). */
+
+`ZcHeaderAction(text: String, onClick: () -> Unit, variant: ZcButtonVariant = …, icon: Int? = …)`
+
+### ZcHeaderAction
+
+Igual que la de `RowScope`, para `ZcPageHeader(actionsFlow = …)`: con 3 o más acciones, la principal ocupa su fila y las demás van de a dos. */
 
 `ZcHeaderAction(text: String, onClick: () -> Unit, variant: ZcButtonVariant = …, icon: Int? = …)`
 
@@ -379,9 +385,9 @@ Esqueleto de carga: brillo que recorre (1,4 s) sobre `surface-2`, radio 8; anunc
 
 ### ZcCalendar
 
-Un mes de lunes a domingo (zc-calendar). Cada día es un botón de 44 dp con la fecha completa como nombre; hoy lleva un punto, la elegida o los extremos del rango van rellenos y lo que queda entre ellos, con `surface-2`. Deshabilita lo que sale de `min, max`. Las siete columnas miden 308 dp (7 × 44): en un panel con margen de 16 dp sobresalen unos pocos dp, sin recortarse. /
+Un mes de lunes a domingo (zc-calendar). Cada día es un botón de 44 dp con la fecha completa como nombre; hoy lleva un punto, la elegida o los extremos del rango van rellenos y lo que queda entre ellos, con `surface-2`. Deshabilita lo que sale de `min, max`. Con `fluid` (por defecto) ocupa el ancho disponible hasta 416 dp, con días de 44 dp de alto y 4 dp entre filas; sin `fluid` (zc-date-range) las siete columnas miden 308 dp (7 × 44): en un panel con margen de 16 dp sobresalen unos pocos dp, sin recortarse. /
 
-`ZcCalendar(month: String, onMonthChange: (String) -> Unit, today: String, onPick: (String) -> Unit, modifier: Modifier = …, selected: String? = …, rangeStart: String? = …, rangeEnd: String? = …, min: String? = …, max: String? = …, /** Fechas que no se pueden elegir además de las que quedan fuera de [min, max] (feriados, días sin cupo). */ unavailable: ((String) -> Boolean)? = …, hideOutside: Boolean = …, lang: String = …)`
+`ZcCalendar(month: String, onMonthChange: (String) -> Unit, today: String, onPick: (String) -> Unit, modifier: Modifier = …, selected: String? = …, rangeStart: String? = …, rangeEnd: String? = …, min: String? = …, max: String? = …, /** Fechas que no se pueden elegir además de las que quedan fuera de [min, max] (feriados, días sin cupo). */ unavailable: ((String) -> Boolean)? = …, hideOutside: Boolean = …, lang: String = …, /** true: ancho fluido hasta 416 dp y 4 dp entre filas; false: 308 dp fijos (el panel de zc-date-range). */ fluid: Boolean = …)`
 
 ### ZcDateRange
 
@@ -525,7 +531,7 @@ Marco de un campo, como zc-field: etiqueta (14/20, medium) con * o "(opcional)" 
 
 Campo de texto (input de la web): caja de 56 dp (táctil), radio 8, texto 16, un solo ícono a la derecha (contraseña: mostrar/ocultar). `allowed` rechaza caracteres y avisa con `rejectMessage` (flash); `onBlur` normaliza. Con el teclado abierto, el campo enfocado se desplaza para quedar visible (patrón móvil). /
 
-`ZcTextField(value: String, onValueChange: (String) -> Unit, label: String, modifier: Modifier = …, placeholder: String? = …, hint: String? = …, error: String? = …, success: String? = …, info: String? = …, required: Boolean = …, optional: Boolean = …, enabled: Boolean = …, password: Boolean = …, keyboardType: KeyboardType = …, capitalization: KeyboardCapitalization = …, imeAction: ImeAction = …, onImeAction: (() -> Unit)? = …, allowed: Regex? = …, rejectMessage: String? = …, maxLength: Int? = …, showCounter: Boolean = …, minLines: Int = …, prefix: String? = …, suffix: String? = …, visualTransformation: VisualTransformation = …, trailingIcon: Int? = …, trailingLabel: String? = …, onTrailingClick: (() -> Unit)? = …, onBlur: (() -> Unit)? = …, /** Control a la izquierda dentro del campo (selector de país del teléfono, tipo de documento). */ leading: (() -> Unit)? = …, /** Sin etiqueta visible (buscadores): la etiqueta queda como nombre para TalkBack. */ hideLabel: Boolean = …, flash: ZcFlash = …, /** Contenido bajo la caja y sobre el mensaje del campo (medidor de seguridad de la contraseña). */ below: (() -> Unit)? = …, /** false: no reserva la línea del mensaje (formularios cortos, como el acceso). */ reserve: Boolean = …, /** Para llevar el foco al campo desde afuera (por ejemplo, al primer campo con error del servidor: `ZcServerErrors`). */ focusRequester: FocusRequester? = …)`
+`ZcTextField(value: String, onValueChange: (String) -> Unit, label: String, modifier: Modifier = …, placeholder: String? = …, hint: String? = …, error: String? = …, success: String? = …, info: String? = …, required: Boolean = …, optional: Boolean = …, enabled: Boolean = …, password: Boolean = …, keyboardType: KeyboardType = …, capitalization: KeyboardCapitalization = …, imeAction: ImeAction = …, onImeAction: (() -> Unit)? = …, allowed: Regex? = …, rejectMessage: String? = …, maxLength: Int? = …, showCounter: Boolean = …, minLines: Int = …, prefix: String? = …, suffix: String? = …, visualTransformation: VisualTransformation = …, trailingIcon: Int? = …, trailingLabel: String? = …, onTrailingClick: (() -> Unit)? = …, onBlur: (() -> Unit)? = …, /** Control a la izquierda dentro del campo (selector de país del teléfono, tipo de documento). */ leading: (() -> Unit)? = …, /** Sin etiqueta visible (buscadores): la etiqueta queda como nombre para TalkBack. */ hideLabel: Boolean = …, flash: ZcFlash = …, /** Contenido bajo la caja y sobre el mensaje del campo (medidor de seguridad de la contraseña). */ below: (() -> Unit)? = …, /** false: no reserva la línea del mensaje (formularios cortos, como el acceso). */ reserve: Boolean = …, /** Para llevar el foco al campo desde afuera (por ejemplo, al primer campo con error del servidor: `ZcServerErrors`). */ focusRequester: FocusRequester? = …, /** true: al ganar el foco selecciona todo el texto (monto: escribir reemplaza, no se pega a lo existente). */ selectAllOnFocus: Boolean = …)`
 
 ### ZcTextArea
 
@@ -649,7 +655,7 @@ Introducción a pantalla completa de la primera vez: una diapositiva a la vez so
 
 Mapa de calles con teselas dibujado a mano (sin SDK de mapas): arrastrar mueve el mapa, tocar coloca el punto, arrastrar el pin lo mueve, y +/− acercan o alejan. TalkBack ve un grupo con el punto y acciones para moverlo al norte, sur, este u oeste. Si fallan las teselas avisa con Reintentar. Atribución de OpenStreetMap siempre visible. /
 
-`ZcTileMap(label: String, point: ZcLatLng?, onPointChange: (ZcLatLng) -> Unit, modifier: Modifier = …, center: ZcLatLng = …, fetchTile: suspend (ZcTile) -> ImageBitmap? = …, attribution: String = …, mapHeight: androidx.compose.ui.unit.Dp = …)`
+`ZcTileMap(label: String, point: ZcLatLng?, onPointChange: (ZcLatLng) -> Unit, modifier: Modifier = …, center: ZcLatLng = …, fetchTile: suspend (ZcTile) -> ImageBitmap? = …, attribution: String = …, mapHeight: androidx.compose.ui.unit.Dp = …, /** Controles dibujados sobre el mapa (por ejemplo, "Usar mi ubicación" arriba a la derecha). */ overlay: (androidx.compose.foundation.layout.BoxScope.() -> Unit)? = …)`
 
 ### ZcLocationPicker
 
@@ -723,7 +729,7 @@ Bottom sheet: asa de 40×5, encabezado con título y X, cuerpo con subpantallas 
 
 Modal: en teléfono es un bottom sheet; desde 600 dp, un diálogo centrado (fundido + zoom 98 %), ancho 520 (LG 760), con la X y el pie alineado a la derecha. Título y subtítulo, sin ícono al costado; lo destructivo con el botón DANGER. /
 
-`ZcModal(onDismiss: () -> Unit, title: String, subtitle: String? = …, size: ZcModalSize = …, closable: Boolean = …, busy: Boolean = …, footer: (RowScope.() -> Unit)? = …, content: () -> Unit)`
+`ZcModal(onDismiss: () -> Unit, title: String, subtitle: String? = …, size: ZcModalSize = …, closable: Boolean = …, busy: Boolean = …, footer: (RowScope.() -> Unit)? = …, /** Cuerpo del modal. `null` (o sin pasarlo): sin cuerpo y sin el relleno inferior que lo acompaña (solo título, subtítulo y pie). */ content: (() -> Unit)? = …)`
 
 ### ZcDrawer
 

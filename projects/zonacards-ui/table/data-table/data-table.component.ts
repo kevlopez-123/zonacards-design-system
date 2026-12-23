@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
-  ChangeDetectionStrategy, Component, DestroyRef, Directive, ElementRef, TemplateRef, afterRenderEffect, computed, contentChild, contentChildren, inject, input, linkedSignal, model, signal, viewChild,
+  ChangeDetectionStrategy, Component, DestroyRef, Directive, ElementRef, InjectionToken, TemplateRef, WritableSignal, effect, afterRenderEffect, computed, contentChild, contentChildren, inject, input, linkedSignal, model, signal, viewChild,
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import {
@@ -42,6 +42,11 @@ export interface ZcColumn<T> {
    */
   pin?: 'start' | 'end';
 }
+/**
+ * Lo provee zc-data-view: la tabla que vive dentro le entrega su plantilla de herramientas (Columnas y Densidad) para que las dibuje en
+ * su barra, junto al selector de vista, y no haya dos barras apiladas. Fuera de un data-view no existe y la tabla dibuja su propia barra.
+ */
+export const DATA_VIEW_TOOLS = new InjectionToken<WritableSignal<TemplateRef<unknown> | null>>('zc-data-view-tools');
 export type ZcSort = { id: string; desc: boolean } | null;
 export type ZcDensity = 'comfortable' | 'compact';
 
@@ -79,6 +84,8 @@ export function compareValues(a: unknown, b: unknown, lang = 'es'): number {
  *   fila expandible (zcRowDetail); primera columna, selección y acciones fijas con sombra.
  * - Cargando: filas skeleton. Sin filas: muestra [zcTableEmpty] (vacía, sin resultados) en lugar de la tabla.
  * - Menos de 768 px: tarjetas (zcRowCard) y se ocultan columnas y densidad.
+ * - Dentro de un zc-data-view, Columnas y Densidad suben a la barra del data-view (una sola barra); [zcTableTools] sigue en la tabla.
+ * - [showDensity]="false" quita el selector de densidad (listados con una sola altura de fila); Columnas queda.
  * Plantillas: zcCell="id" (let-row, let-value="value"), zcRowActions, zcRowDetail, zcRowCard, zcBulkActions (let-ids).
  */
 @Component({
@@ -88,25 +95,9 @@ export function compareValues(a: unknown, b: unknown, lang = 'es'): number {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3' },
   template: `
-    <div class="flex min-w-0 flex-wrap items-center gap-2" [hidden]="!toolbar()">
-      <div class="flex min-w-0 flex-[1_1_220px] flex-wrap items-center gap-2"><ng-content select="[zcTableTools]" /></div>
-      @if (!narrow() && toolbar()) {
-        @if (hideable().length) {
-          <button #colBtn type="button" class="inline-flex h-target-sm shrink-0 cursor-pointer items-center gap-2 rounded-full border border-border-strong bg-surface px-4 text-body-sm font-medium hover:bg-(--state-hover-bg)"
-            aria-haspopup="dialog" [attr.aria-expanded]="panel.isOpen()" (click)="openColumns()">
-            <zc-icon name="l:columns-3" [size]="16" />{{ 'org.columnas' | transloco }}
-          </button>
-        }
-        <div role="radiogroup" [attr.aria-label]="'org.densidad' | transloco" class="inline-flex shrink-0 gap-1 rounded-full bg-surface-2 p-1" (keydown)="onDensityKey($event)">
-          @for (d of densities; track d.v) {
-            <button type="button" role="radio" [attr.aria-checked]="density() === d.v" [attr.tabindex]="density() === d.v ? 0 : -1" [attr.aria-label]="d.key | transloco"
-              [zcTooltip]="d.key | transloco" (click)="density.set(d.v)"
-              class="grid h-[calc(var(--target-sm)-8px)] w-10 cursor-pointer place-items-center rounded-full text-muted aria-checked:bg-surface aria-checked:text-fg aria-checked:shadow-1">
-              <zc-icon [name]="d.icon" [size]="16" />
-            </button>
-          }
-        </div>
-      }
+    <div [class]="'flex min-w-0 flex-wrap items-center gap-2' + (embedded ? ' [&:not(:has(>:not(:empty)))]:hidden' : '')" [hidden]="!toolbar()">
+      <div class="flex min-w-0 flex-[1_1_220px] flex-wrap items-center gap-2 empty:hidden"><ng-content select="[zcTableTools]" /></div>
+      @if (!embedded && !narrow() && toolbar()) { <ng-container *ngTemplateOutlet="toolsTpl()" /> }
     </div>
 
     <span class="sr-only" aria-live="polite">{{ selection().length ? ('ui.nSeleccionados' | transloco: { n: selection().length }) : '' }}</span>
@@ -226,6 +217,26 @@ export function compareValues(a: unknown, b: unknown, lang = 'es'): number {
     }
     <ng-content select="[zcTableFooter]" />
 
+    <!-- Columnas y Densidad: dentro de un zc-data-view las dibuja él en su barra (la plantilla conserva el contexto de esta tabla). -->
+    <ng-template #toolsRef>
+      @if (hideable().length) {
+        <button #colBtn type="button" class="inline-flex h-target-sm shrink-0 cursor-pointer items-center gap-2 rounded-full border border-border-strong bg-surface px-4 text-body-sm font-medium hover:bg-(--state-hover-bg)"
+          aria-haspopup="dialog" [attr.aria-expanded]="panel.isOpen()" (click)="openColumns($any($event.currentTarget))">
+          <zc-icon name="l:columns-3" [size]="16" />{{ 'org.columnas' | transloco }}
+        </button>
+      }
+      @if (showDensity()) {
+        <div role="radiogroup" [attr.aria-label]="'org.densidad' | transloco" class="inline-flex shrink-0 gap-1 rounded-full bg-surface-2 p-1" (keydown)="onDensityKey($event)">
+          @for (d of densities; track d.v) {
+            <button type="button" role="radio" [attr.aria-checked]="density() === d.v" [attr.tabindex]="density() === d.v ? 0 : -1" [attr.aria-label]="d.key | transloco"
+              [zcTooltip]="d.key | transloco" (click)="density.set(d.v)"
+              class="grid h-[calc(var(--target-sm)-8px)] w-10 cursor-pointer place-items-center rounded-full text-muted aria-checked:bg-surface aria-checked:text-fg aria-checked:shadow-1">
+              <zc-icon [name]="d.icon" [size]="16" />
+            </button>
+          }
+        </div>
+      }
+    </ng-template>
     <ng-template #plain let-value="value">{{ value ?? '—' }}</ng-template>
     <ng-template #columnsTpl>
       <div class="grid px-1" role="group" [attr.aria-label]="'org.columnasVisibles' | transloco">
@@ -250,6 +261,8 @@ export class DataTableComponent<T> {
   readonly maxHeight = input<string | null>(null);
   /** Barra con Columnas y Densidad. Sin ella para tablas cortas de detalle (resultado parcial, guías): sin columna fija y con texto en varias líneas. */
   readonly toolbar = input(true);
+  /** Selector de densidad (Cómoda / Compacta) en la barra. Con false se quita: listados con una sola altura de fila. */
+  readonly showDensity = input(true);
   readonly sort = model<ZcSort>(null);
   readonly selection = model<string[]>([]);
   readonly density = model<ZcDensity>('comfortable');
@@ -309,6 +322,16 @@ export class DataTableComponent<T> {
   readonly cardTpl = contentChild(RowCardDirective);
   readonly bulkTpl = contentChild(BulkActionsDirective);
   private readonly colBtn = viewChild<ElementRef<HTMLButtonElement>>('colBtn');
+  readonly toolsTpl = viewChild<TemplateRef<unknown>>('toolsRef');
+  private readonly dvTools = inject(DATA_VIEW_TOOLS, { optional: true });
+  /** Dentro de un zc-data-view: Columnas y Densidad las dibuja el data-view en su barra. */
+  readonly embedded = !!this.dvTools;
+  /** Entrega las herramientas al data-view (solo con barra visible y en pantallas anchas); al destruirse las retira. */
+  private readonly publishTools = effect(() => {
+    const on = this.toolbar() && !this.narrow();
+    this.dvTools?.set(on ? (this.toolsTpl() ?? null) : null);
+  });
+  private readonly unpublishTools = inject(DestroyRef).onDestroy(() => this.dvTools?.set(null));
   private readonly columnsTpl = viewChild.required<TemplateRef<unknown>>('columnsTpl');
 
   readonly skeletons = [1, 2, 3, 4, 5];
@@ -484,11 +507,11 @@ export class DataTableComponent<T> {
   toggleExpanded(id: string) { this.expanded.update(e => ({ ...e, [id]: !e[id] })); }
   setVisible(id: string, v: boolean) { this.visibility.update(s => ({ ...s, [id]: v })); }
 
-  openColumns() {
+  openColumns(origin?: HTMLElement) {
     if (this.panel.isOpen()) { this.panel.close(); return; }
-    const el = this.colBtn()?.nativeElement;
+    const el = origin ?? this.colBtn()?.nativeElement;
     if (!el) return;
-    this.panel.open(this.columnsTpl(), { title: this.t('org.columnasVisibles'), origin: el, align: 'end', width: 260, trap: true, role: 'dialog', ariaLabel: this.t('org.columnasVisibles') });
+    this.panel.open(this.columnsTpl(), { title: this.t('org.columnasVisibles'), origin: el, align: 'end', width: 260, scroll: true, trap: true, role: 'dialog', ariaLabel: this.t('org.columnasVisibles') });
   }
 
   onDensityKey(e: KeyboardEvent): void {

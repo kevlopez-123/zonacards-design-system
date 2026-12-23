@@ -17,6 +17,9 @@ class Host {
   required = signal(false);
 }
 
+@Component({ imports: [FieldComponent, InputDirective], template: `<zc-field label="X" reserve="compact"><input zcInput /></zc-field>` })
+class CompactHost {}
+
 async function setup() {
   TestBed.configureTestingModule({
     imports: [TranslocoTestingModule.forRoot({
@@ -68,5 +71,14 @@ describe('zc-field', () => {
     const label = field('f').querySelector('label')!;
     expect(label.querySelector('[aria-hidden="true"]')?.textContent).toContain('*');
     expect(label.querySelector('.sr-only')?.textContent).toContain('obligatorio');
+  });
+
+  it("reserve='compact' reserva una línea corta para el mensaje", async () => {
+    TestBed.configureTestingModule({ imports: [TranslocoTestingModule.forRoot({ langs: { es: { comun: {} } }, translocoConfig: { availableLangs: ['es'], defaultLang: 'es' }, preloadLangs: true })] });
+    const f = TestBed.createComponent(CompactHost);
+    await f.whenStable(); f.detectChanges();
+    const p = (f.nativeElement as HTMLElement).querySelector('p')!;
+    expect(p.classList.contains('min-h-3')).toBe(true);
+    expect(p.classList.contains('min-h-5')).toBe(false);
   });
 });

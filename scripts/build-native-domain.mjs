@@ -132,6 +132,14 @@ for (const iso of INSTANTS) for (const lang of ['es', 'en']) for (const timeZone
 }
 const RANGES = [['2026-03-01T15:00:00Z', '2026-03-15T15:00:00Z'], ['2026-03-01T15:00:00Z', '2026-04-15T15:00:00Z'], ['2025-12-20T15:00:00Z', '2026-01-15T15:00:00Z'], ['2026-03-01T15:00:00Z', '2026-03-01T20:00:00Z'], ['2026-05-31T03:00:00Z', '2026-06-01T03:00:00Z']];
 for (const [a, b] of RANGES) for (const lang of ['es', 'en']) for (const timeZone of ['America/Lima', 'UTC']) V.dates.push({ fn: 'formatRange', from: a, to: b, lang, timeZone, out: d.formatRange(new Date(a), new Date(b), { lang, timeZone }) });
+// formatDateRange: estilo 'medium' sin repetir mes ni año. Incluye invertidos, cruce de año, bordes de medianoche (Lima = UTC-5) y tres zonas.
+const DATE_RANGES = [
+  ['2027-02-05T15:00:00Z', '2027-02-05T20:00:00Z'], ['2027-02-05T15:00:00Z', '2027-02-20T15:00:00Z'], ['2027-02-20T15:00:00Z', '2027-02-05T15:00:00Z'],
+  ['2026-12-28T15:00:00Z', '2027-01-11T15:00:00Z'], ['2027-01-11T15:00:00Z', '2026-12-28T15:00:00Z'], ['2027-03-28T15:00:00Z', '2027-04-11T15:00:00Z'],
+  ['2027-01-01T04:59:00Z', '2027-01-01T05:00:00Z'], ['2027-05-31T04:59:00Z', '2027-06-01T05:00:00Z'], ['2026-12-31T23:30:00Z', '2027-01-01T01:00:00Z'],
+  ['2027-02-05T03:00:00Z', '2027-02-05T23:59:00Z'], ['2027-02-27T22:00:00Z', '2027-03-01T02:00:00Z'], ['2028-02-27T15:00:00Z', '2028-03-01T15:00:00Z'],
+];
+for (const [a, b] of DATE_RANGES) for (const lang of ['es', 'en']) for (const timeZone of ['America/Lima', 'UTC', 'Asia/Tokyo']) V.dates.push({ fn: 'formatDateRange', from: a, to: b, lang, timeZone, out: d.formatDateRange(new Date(a), new Date(b), { lang, timeZone }) });
 const NOW = '2026-03-05T19:07:00Z';
 for (const s of [0, -10, 30, -59, 60, -90, 600, -3599, 3600, -7200, 86399, -86400, 172800, -2591000, 2592000, -31536000, 0.4, -0.4, 89.5, -150]) for (const lang of ['es', 'en']) {
   V.dates.push({ fn: 'formatRelative', instant: new Date(Date.parse(NOW) + s * 1000).toISOString(), now: NOW, lang, out: d.formatRelative(new Date(Date.parse(NOW) + s * 1000), new Date(NOW), lang) });

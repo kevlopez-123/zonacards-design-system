@@ -82,6 +82,21 @@ class FormsTest {
         field("Monto").assert(editable("1,250.50"))
     }
 
+    @Test fun moneyFieldSelectsEverythingOnFocusSoTypingReplaces() {
+        var amount: Double? = 39.0
+        rule.setContent { ZonacardsTheme(dark = false) { Column {
+            var a by remember { mutableStateOf<Double?>(39.0) }
+            ZcMoneyField(a, { a = it; amount = it }, label = "Monto", country = "pe")
+            ZcTextField("", {}, label = "Otro")
+        } } }
+        field("Monto").assert(editable("39.00")) // sin foco, formateado
+        field("Monto").performClick()
+        rule.waitForIdle()
+        field("Monto").performTextInput("90")
+        rule.waitForIdle()
+        assertEquals(90.0, amount!!, 0.0001) // antes: 3990
+    }
+
     @Test fun clpHasNoDecimals() {
         var amount: Double? = null
         rule.setContent { ZonacardsTheme(dark = false) { var a by remember { mutableStateOf<Double?>(null) }; ZcMoneyField(a, { a = it; amount = it }, label = "Monto", country = "cl") } }
