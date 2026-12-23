@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { TranslocoTestingModule } from '@jsverse/transloco';
@@ -7,8 +7,8 @@ import { PageHeaderComponent } from './page-header.component';
 
 @Component({
   imports: [PageHeaderComponent],
-  template: `
-    <zc-page-header id="full" title="Lotes" [subtitle]="sub()" [crumbs]="crumbs">
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: ` <zc-page-header id="full" title="Lotes" [subtitle]="sub()" [crumbs]="crumbs">
       <span zcHeaderLead id="lead">logo</span>
       <span zcHeaderMeta id="meta">Activo</span>
       <button id="action">Nuevo lote</button>
@@ -18,16 +18,28 @@ import { PageHeaderComponent } from './page-header.component';
 })
 class Host {
   sub = signal('144 de 1,240 lotes');
-  crumbs = [{ label: 'Inicio', link: '/inicio' }, { label: 'Lotes', link: '/lotes' }, { label: '#02829' }];
+  crumbs = [
+    { label: 'Inicio', link: '/inicio' },
+    { label: 'Lotes', link: '/lotes' },
+    { label: '#02829' },
+  ];
 }
 
 async function setup() {
   TestBed.configureTestingModule({
     providers: [provideRouter([])],
-    imports: [TranslocoTestingModule.forRoot({ langs: { es: { ui: { migas: 'Ruta', mostrarRuta: 'Mostrar' } } }, translocoConfig: { availableLangs: ['es'], defaultLang: 'es' }, preloadLangs: true })],
+    imports: [
+      TranslocoTestingModule.forRoot({
+        langs: { es: { ui: { migas: 'Ruta', mostrarRuta: 'Mostrar' } } },
+        translocoConfig: { availableLangs: ['es'], defaultLang: 'es' },
+        preloadLangs: true,
+      }),
+    ],
   });
   const f = TestBed.createComponent(Host);
-  await f.whenStable(); f.detectChanges(); await f.whenStable();
+  await f.whenStable();
+  f.detectChanges();
+  await f.whenStable();
   const q = (id: string) => (f.nativeElement as HTMLElement).querySelector('#' + id) as HTMLElement;
   return { f, q };
 }
@@ -50,7 +62,8 @@ describe('zc-page-header', () => {
     const sub = q('full').querySelector('p')!;
     expect(sub.getAttribute('aria-live')).toBe('polite');
     expect(sub.textContent).toContain('144 de 1,240 lotes');
-    f.componentInstance.sub.set('3 de 1,240 lotes'); f.detectChanges();
+    f.componentInstance.sub.set('3 de 1,240 lotes');
+    f.detectChanges();
     expect(q('full').querySelector('p')?.textContent).toContain('3 de 1,240 lotes');
     expect(q('h2').querySelector('p')?.hasAttribute('aria-live')).toBe(false);
   });

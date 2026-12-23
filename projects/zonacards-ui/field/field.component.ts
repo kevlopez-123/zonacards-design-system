@@ -1,4 +1,15 @@
-import { ChangeDetectionStrategy, Component, Directive, DestroyRef, ElementRef, InjectionToken, computed, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Directive,
+  DestroyRef,
+  ElementRef,
+  InjectionToken,
+  computed,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { IconComponent } from '@zonacards/ui/icon';
 import { TooltipDirective } from '@zonacards/ui/tooltip';
@@ -22,24 +33,61 @@ let seq = 0;
   selector: 'zc-field',
   imports: [IconComponent, TooltipDirective, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'grid min-w-0 grid-cols-[minmax(0,1fr)] content-start', '[class.gap-2]': '!inline', '[class.gap-1]': 'inline' },
-  template: `
-    <span class="flex h-5 min-w-0 items-center gap-1" [class.sr-only]="inline">
-      <label [id]="labelId" [attr.for]="controlId" class="truncate text-body-sm font-medium leading-5">
-        {{ label() }}@if (required()) {<span class="text-danger" aria-hidden="true"> *</span><span class="sr-only"> ({{ 'comun.obligatorio' | transloco }})</span>}
-        @if (optional()) {<span class="font-normal text-muted"> {{ 'comun.opcional' | transloco }}</span>}
+  host: {
+    class: 'grid min-w-0 grid-cols-[minmax(0,1fr)] content-start',
+    '[class.gap-2]': '!inline',
+    '[class.gap-1]': 'inline',
+  },
+  template: ` <span class="flex h-5 min-w-0 items-center gap-1" [class.sr-only]="inline">
+      <label
+        [id]="labelId"
+        [attr.for]="controlId"
+        class="truncate text-body-sm font-medium leading-5"
+      >
+        {{ label() }}
+        @if (required()) {
+          <span class="text-danger" aria-hidden="true"> *</span
+          ><span class="sr-only"> ({{ 'comun.obligatorio' | transloco }})</span>
+        }
+        @if (optional()) {
+          <span class="font-normal text-muted"> {{ 'comun.opcional' | transloco }}</span>
+        }
       </label>
       @if (info(); as i) {
-        <button type="button" class="grid size-6 cursor-help place-items-center rounded-full text-subtle hover:bg-(--state-hover-bg) hover:text-fg" [attr.aria-label]="('comun.masInfo' | transloco) + ': ' + i" [zcTooltip]="i"><zc-icon name="s:question-circle" [size]="16" /></button>
+        <button
+          type="button"
+          class="grid size-6 cursor-help place-items-center rounded-full text-subtle hover:bg-(--state-hover-bg) hover:text-fg"
+          [attr.aria-label]="('comun.masInfo' | transloco) + ': ' + i"
+          [zcTooltip]="i"
+        >
+          <zc-icon name="s:question-circle" [size]="16" />
+        </button>
       }
     </span>
     <ng-content />
-    <p [id]="messageId" class="flex items-start gap-1.5 text-caption leading-5" [class]="tone()" [class.min-h-5]="reserve() !== 'compact'" [class.min-h-3]="reserve() === 'compact'"
-      [class.hidden]="!shownError() && !success() && (inline || ((inOverlay || !reserve()) && !hint() && !counter()))" aria-live="polite">
-      @if (shownError(); as e) { <zc-icon name="s:danger-circle" [size]="16" class="mt-0.5 shrink-0" /><span>{{ e }}</span> }
-      @else if (success(); as s) { <zc-icon name="s:check-circle" [size]="16" class="mt-0.5 shrink-0" /><span>{{ s }}</span> }
-      @else { <span>{{ hint() }}</span> }
-      @if (counter(); as c) { <span class="ml-auto shrink-0 text-muted num">{{ c }}</span> }
+    <p
+      [id]="messageId"
+      class="flex items-start gap-1.5 text-caption leading-5"
+      [class]="tone()"
+      [class.min-h-5]="reserve() !== 'compact'"
+      [class.min-h-3]="reserve() === 'compact'"
+      [class.hidden]="
+        !shownError() &&
+        !success() &&
+        (inline || ((inOverlay || !reserve()) && !hint() && !counter()))
+      "
+      aria-live="polite"
+    >
+      @if (shownError(); as e) {
+        <zc-icon name="s:danger-circle" [size]="16" class="mt-0.5 shrink-0" /><span>{{ e }}</span>
+      } @else if (success(); as s) {
+        <zc-icon name="s:check-circle" [size]="16" class="mt-0.5 shrink-0" /><span>{{ s }}</span>
+      } @else {
+        <span>{{ hint() }}</span>
+      }
+      @if (counter(); as c) {
+        <span class="ml-auto shrink-0 text-muted num">{{ c }}</span>
+      }
     </p>`,
 })
 export class FieldComponent {
@@ -58,7 +106,9 @@ export class FieldComponent {
    * 'compact': reserva solo 12 px en vez de 20, un término medio: el formulario salta menos al aparecer un error que sin reserva y deja menos vacío bajo el campo.
    */
   readonly reserve = input<boolean | 'compact'>(true);
-  readonly tone = computed(() => (this.shownError() ? 'text-danger' : this.success() ? 'text-success' : 'text-muted'));
+  readonly tone = computed(() =>
+    this.shownError() ? 'text-danger' : this.success() ? 'text-success' : 'text-muted',
+  );
   readonly controlId = `zc-f-${++seq}`;
   readonly labelId = `${this.controlId}-l`;
   readonly messageId = `${this.controlId}-m`;
@@ -76,13 +126,16 @@ export class FieldComponent {
     clearTimeout(this.timer);
     this.timer = setTimeout(() => this.transient.set(null), 1600);
   }
-  constructor() { inject(DestroyRef).onDestroy(() => clearTimeout(this.timer)); }
+  constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
+  }
 }
 
 /** Lo provee <zc-input-group>: el input pierde su borde (el contenedor dibuja el control, el prefijo y el sufijo). */
 export const INPUT_GROUP = new InjectionToken<{ hasPrefix: () => boolean }>('INPUT_GROUP');
 
-const BOX = 'w-full min-w-0 rounded-control border border-field-bd bg-field-bg px-4 text-body text-fg outline-none! transition placeholder:text-subtle hover:border-muted focus:border-focus focus:shadow-(--focus-halo) disabled:cursor-not-allowed disabled:border-dashed disabled:bg-surface-2 disabled:text-muted read-only:bg-surface-2 aria-invalid:border-danger aria-invalid:focus:shadow-(--focus-halo-danger)';
+const BOX =
+  'w-full min-w-0 rounded-control border border-field-bd bg-field-bg px-4 text-body text-fg outline-none! transition placeholder:text-subtle hover:border-muted focus:border-focus focus:shadow-(--focus-halo) disabled:cursor-not-allowed disabled:border-dashed disabled:bg-surface-2 disabled:text-muted read-only:bg-surface-2 aria-invalid:border-danger aria-invalid:focus:shadow-(--focus-halo-danger)';
 
 /**
  * input[zcInput] y textarea[zcInput] dentro de <zc-field>: estilo de control y conexión accesible.
@@ -92,7 +145,10 @@ const BOX = 'w-full min-w-0 rounded-control border border-field-bd bg-field-bg p
   selector: 'input[zcInput], textarea[zcInput]',
   host: {
     '[class]': 'classes',
-    '[id]': 'field?.controlId', '[attr.aria-describedby]': 'field?.messageId', '[attr.aria-invalid]': 'field?.invalid() || null', '[attr.aria-required]': 'field?.required() || null',
+    '[id]': '$safeNavigationMigration(field?.controlId)',
+    '[attr.aria-describedby]': 'field?.messageId',
+    '[attr.aria-invalid]': 'field?.invalid() || null',
+    '[attr.aria-required]': 'field?.required() || null',
   },
 })
 export class InputDirective {
@@ -100,6 +156,7 @@ export class InputDirective {
   private readonly group = inject(INPUT_GROUP, { optional: true });
   private readonly isTextarea = inject(ElementRef).nativeElement.tagName === 'TEXTAREA';
   readonly classes = this.group
-    ? 'zc-bare h-full w-full min-w-0 flex-1 bg-transparent px-4 text-body text-fg outline-none placeholder:text-subtle disabled:cursor-not-allowed disabled:text-muted ' + (this.group.hasPrefix() ? 'pl-3' : '')
+    ? 'zc-bare h-full w-full min-w-0 flex-1 bg-transparent px-4 text-body text-fg outline-none placeholder:text-subtle disabled:cursor-not-allowed disabled:text-muted ' +
+      (this.group.hasPrefix() ? 'pl-3' : '')
     : BOX + (this.isTextarea ? ' block min-h-24 resize-y py-3 leading-normal' : ' h-field');
 }

@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -7,8 +7,14 @@ import { SectionCardComponent } from './section-card.component';
 
 @Component({
   imports: [SectionCardComponent, CardAsideDirective],
-  template: `
-    <zc-section-card id="full" title="Contacto" icon="s:phone" [count]="count()" [level]="level()">
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: ` <zc-section-card
+      id="full"
+      title="Contacto"
+      icon="s:phone"
+      [count]="count()"
+      [level]="level()"
+    >
       <button zcCardAside id="edit" aria-label="Editar contacto">Editar</button>
       <p id="body">Cuerpo</p>
     </zc-section-card>
@@ -17,7 +23,10 @@ import { SectionCardComponent } from './section-card.component';
     <zc-section-card id="named" label="Datos de pago"><p>Solo cuerpo</p></zc-section-card>
     <zc-section-card id="flush" title="Tabla" [flush]="true"><p>Fila</p></zc-section-card>`,
 })
-class Host { count = signal<string | number | null>(3); level = signal<2 | 3 | 4>(3); }
+class Host {
+  count = signal<string | number | null>(3);
+  level = signal<2 | 3 | 4>(3);
+}
 
 function setup() {
   const f = TestBed.createComponent(Host);
@@ -27,9 +36,17 @@ function setup() {
 }
 
 describe('zc-section-card', () => {
-  beforeEach(() => TestBed.configureTestingModule({
-    imports: [TranslocoTestingModule.forRoot({ langs: { es: { mol: { tarjetaSeccion: { datos: 'Datos' } } } }, translocoConfig: { availableLangs: ['es'], defaultLang: 'es' }, preloadLangs: true })],
-  }));
+  beforeEach(() =>
+    TestBed.configureTestingModule({
+      imports: [
+        TranslocoTestingModule.forRoot({
+          langs: { es: { mol: { tarjetaSeccion: { datos: 'Datos' } } } },
+          translocoConfig: { availableLangs: ['es'], defaultLang: 'es' },
+          preloadLangs: true,
+        }),
+      ],
+    }),
+  );
 
   it('dibuja una región con encabezado (título, ícono) y el cuerpo proyectado', () => {
     const { q } = setup();
@@ -55,11 +72,14 @@ describe('zc-section-card', () => {
     const { f, q } = setup();
     const countOf = () => q('full').querySelector('[role="heading"] span')?.textContent?.trim();
     expect(countOf()).toBe('3');
-    f.componentInstance.count.set(0); f.detectChanges();
+    f.componentInstance.count.set(0);
+    f.detectChanges();
     expect(countOf()).toBe('0');
-    f.componentInstance.count.set('Desde el 12 mar'); f.detectChanges();
+    f.componentInstance.count.set('Desde el 12 mar');
+    f.detectChanges();
     expect(countOf()).toBe('Desde el 12 mar');
-    f.componentInstance.count.set(null); f.detectChanges();
+    f.componentInstance.count.set(null);
+    f.detectChanges();
     expect(countOf()).toBeUndefined();
   });
 
@@ -78,7 +98,8 @@ describe('zc-section-card', () => {
   it('el nivel del encabezado se puede cambiar', () => {
     const { f, q } = setup();
     expect(q('full').querySelector('[role="heading"]')!.getAttribute('aria-level')).toBe('3');
-    f.componentInstance.level.set(2); f.detectChanges();
+    f.componentInstance.level.set(2);
+    f.detectChanges();
     expect(q('full').querySelector('[role="heading"]')!.getAttribute('aria-level')).toBe('2');
   });
 
@@ -92,8 +113,12 @@ describe('zc-section-card', () => {
 
   it('el cuerpo lleva el relleno del sistema salvo con flush', () => {
     const { q } = setup();
-    expect(q('plain').querySelector('section > div:last-child')!.className).toContain('p-(--space-card-inset)');
-    expect(q('flush').querySelector('section > div:last-child')!.className).not.toContain('p-(--space-card-inset)');
+    expect(q('plain').querySelector('section > div:last-child')!.className).toContain(
+      'p-(--space-card-inset)',
+    );
+    expect(q('flush').querySelector('section > div:last-child')!.className).not.toContain(
+      'p-(--space-card-inset)',
+    );
   });
 
   it('ocupa todo el alto de su celda en una grilla (el host es una grilla de una fila)', () => {

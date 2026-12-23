@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslocoTestingModule } from '@jsverse/transloco';
@@ -8,22 +8,39 @@ import { DateTimeFieldComponent } from './datetime-field.component';
 
 @Component({
   imports: [DateTimeFieldComponent, FieldComponent, ReactiveFormsModule],
-  template: `<zc-field label="Envío programado"><zc-datetime-field [formControl]="ctrl" /></zc-field>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `<zc-field label="Envío programado"
+    ><zc-datetime-field [formControl]="ctrl"
+  /></zc-field>`,
 })
 class Host {
   ctrl = new FormControl<string | null>(null, Validators.required);
 }
 
 describe('zc-datetime-field', () => {
-  beforeEach(() => TestBed.configureTestingModule({
-    imports: [TranslocoTestingModule.forRoot({ langs: { es: { ui: { fecha: 'Fecha', hora: 'Hora', fechaYHora: 'Fecha y hora' } } }, translocoConfig: { availableLangs: ['es'], defaultLang: 'es' }, preloadLangs: true })],
-  }));
+  beforeEach(() =>
+    TestBed.configureTestingModule({
+      imports: [
+        TranslocoTestingModule.forRoot({
+          langs: { es: { ui: { fecha: 'Fecha', hora: 'Hora', fechaYHora: 'Fecha y hora' } } },
+          translocoConfig: { availableLangs: ['es'], defaultLang: 'es' },
+          preloadLangs: true,
+        }),
+      ],
+    }),
+  );
 
   async function setup() {
     const f = TestBed.createComponent(Host);
     await f.whenStable();
-    const [date, time] = Array.from((f.nativeElement as HTMLElement).querySelectorAll('input[inputmode="numeric"]')) as HTMLInputElement[];
-    const type = async (el: HTMLInputElement, v: string) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); await f.whenStable(); };
+    const [date, time] = Array.from(
+      (f.nativeElement as HTMLElement).querySelectorAll('input[inputmode="numeric"]'),
+    ) as HTMLInputElement[];
+    const type = async (el: HTMLInputElement, v: string) => {
+      el.value = v;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      await f.whenStable();
+    };
     return { f, ctrl: f.componentInstance.ctrl, date, time, type };
   }
 
@@ -63,7 +80,10 @@ describe('zc-datetime-field', () => {
     expect(date.getAttribute('aria-label')).toBe('Fecha');
     expect(time.getAttribute('aria-label')).toBe('Hora');
     const group = (f.nativeElement as HTMLElement).querySelector('[role="group"]') as HTMLElement;
-    expect((f.nativeElement as HTMLElement).querySelector('#' + group.getAttribute('aria-labelledby'))?.textContent).toContain('Envío programado');
+    expect(
+      (f.nativeElement as HTMLElement).querySelector('#' + group.getAttribute('aria-labelledby'))
+        ?.textContent,
+    ).toContain('Envío programado');
     // Los dos campos de adentro no deben repetir el id del zc-field.
     expect(date.id === time.id && date.id !== '').toBe(false);
   });
@@ -72,11 +92,11 @@ describe('zc-datetime-field', () => {
     const { f, ctrl, date, time } = await setup();
     date.focus();
     time.focus();
-    await new Promise(r => setTimeout(r, 10));
+    await new Promise((r) => setTimeout(r, 10));
     await f.whenStable();
     expect(ctrl.touched).toBe(false);
     time.blur();
-    await new Promise(r => setTimeout(r, 10));
+    await new Promise((r) => setTimeout(r, 10));
     expect(ctrl.touched).toBe(true);
   });
 });

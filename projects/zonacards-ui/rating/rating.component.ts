@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, computed, input, model, signal } from '@angular/core';
-import { TranslocoPipe } from '@jsverse/transloco';
 import { IconComponent } from '@zonacards/ui/icon';
 import { injectLang, injectTranslate } from '@zonacards/ui/core';
 
@@ -17,7 +16,7 @@ const SIZE = { sm: 16, md: 20, lg: 32 } as const;
  */
 @Component({
   selector: 'zc-rating',
-  imports: [IconComponent, TranslocoPipe],
+  imports: [IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'inline-flex min-w-0 items-center gap-2' },
   template: `

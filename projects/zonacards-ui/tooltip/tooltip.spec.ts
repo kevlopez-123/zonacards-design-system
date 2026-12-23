@@ -1,11 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 import { TooltipDirective } from './tooltip.directive';
 
 @Component({
   imports: [TooltipDirective],
-  template: `<button type="button" zcTooltip="Descargar (Excel, CSV, PDF)" aria-label="Descargar">D</button>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `<button type="button" zcTooltip="Descargar (Excel, CSV, PDF)" aria-label="Descargar">
+    D
+  </button>`,
 })
 class Host {}
 

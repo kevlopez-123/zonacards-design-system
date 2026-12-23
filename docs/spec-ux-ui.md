@@ -725,7 +725,7 @@ Las APIs de Zonacards 2.0 son nuevas (C-078) y se construyen en paralelo, así q
 | Mock en el navegador | MSW (Mock Service Worker) | Intercepta las llamadas HTTP reales del `HttpClient`, de modo que el código es el mismo con mock o sin él |
 | Datos de prueba | Fábricas con Faker y semillas fijas | Datos de los 6 países, con monedas, identificadores tributarios válidos y nombres locales; códigos siempre enmascarados |
 | Escenarios | Parámetro `?scenario=` o panel de desarrollo | Vacío, lista larga (10 000 filas), latencia de 3 s, error 500, sesión expirada, sin permisos, operación pendiente de aprobación |
-| Pruebas unitarias | Vitest (corredor por defecto en Angular 21) | Reutilizan los mismos handlers de MSW |
+| Pruebas unitarias | Vitest (corredor por defecto en Angular 21 y 22) | Reutilizan los mismos handlers de MSW |
 | Pruebas de extremo a extremo | Playwright | Flujos críticos de la sección 9 en desktop (1440 px) y móvil (375 px), tema claro y oscuro, español e inglés |
 | Interruptor | `environment.useMocks` | Activo en local y QA de frontend; apagado en integración y producción |
 

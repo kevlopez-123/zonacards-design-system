@@ -3,7 +3,7 @@
 Una tarea por sesión (`/clear` entre tareas). Cada tarea termina con la definición de terminado de `CLAUDE.md` y tu revisión visual contra `docs/design-system/index.html`.
 
 ## Etapa 0 · Lo que ya está en el repositorio
-Angular 21.2 zoneless, Tailwind v4 con tokens, Figtree autoalojada, Transloco (es/en), MSW con escenarios, sesión y permisos simulados, interceptores de correlación y errores, dominio (países, montos, fechas, máquinas de estado) con pruebas, y los componentes piloto: icon, flag, button, badge, spinner, money, field + input, state, shell. Pantallas: catálogo y Lotes (piloto).
+Angular 22 zoneless, Tailwind v4 con tokens, Figtree autoalojada, Transloco (es/en), MSW con escenarios, sesión y permisos simulados, interceptores de correlación y errores, dominio (países, montos, fechas, máquinas de estado) con pruebas, y los componentes piloto: icon, flag, button, badge, spinner, money, field + input, state, shell. Pantallas: catálogo y Lotes (piloto).
 
 ## Etapa 1 · spartan/ui y átomos restantes
 > Instala los componentes helm de spartan/ui que vamos a envolver (`npx @spartan-ng/cli` o `ng g @spartan-ng/cli:ui`): checkbox, radio-group, switch, tooltip, popover, dialog, sheet, menu, select, command, tabs, accordion. Luego crea en shared/ui/atoms: checkbox, radio, switch, chip, avatar, progress, skeleton y tooltip, siguiendo "Entrada de datos" y "Datos y estado" del design system y la tabla de la sección 15 de las reglas. Agrégalos a /catalogo con todos sus estados.

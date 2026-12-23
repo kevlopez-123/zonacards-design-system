@@ -1,17 +1,21 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 import { ButtonDirective, buttonVariants } from './button.directive';
 
 @Component({
   imports: [ButtonDirective],
-  template: `
-    <button zcButton id="default">Crear lote</button>
-    <button zcButton id="outline" variant="outline" size="sm" [block]="true" class="mt-2">Cancelar</button>
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: ` <button zcButton id="default">Crear lote</button>
+    <button zcButton id="outline" variant="outline" size="sm" [block]="true" class="mt-2">
+      Cancelar
+    </button>
     <button zcButton id="load" [loading]="loading()" [type]="'submit'">Guardar</button>
     <a zcButton id="link" variant="link" href="/lotes">Ver lotes</a>`,
 })
-class Host { loading = signal(false); }
+class Host {
+  loading = signal(false);
+}
 
 function setup() {
   const f = TestBed.createComponent(Host);
@@ -45,9 +49,11 @@ describe('zcButton', () => {
   it('cargando marca aria-busy y deja de marcarlo al terminar', () => {
     const { f, q } = setup();
     expect(q('load').hasAttribute('aria-busy')).toBe(false);
-    f.componentInstance.loading.set(true); f.detectChanges();
+    f.componentInstance.loading.set(true);
+    f.detectChanges();
     expect(q('load').getAttribute('aria-busy')).toBe('true');
-    f.componentInstance.loading.set(false); f.detectChanges();
+    f.componentInstance.loading.set(false);
+    f.detectChanges();
     expect(q('load').hasAttribute('aria-busy')).toBe(false);
     expect(q('load').getAttribute('type')).toBe('submit');
   });

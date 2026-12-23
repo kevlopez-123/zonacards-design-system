@@ -13,7 +13,6 @@ export interface IntroSlide { title: string; text: string; image?: string; icon?
  */
 @Component({
   selector: 'zc-step-dots',
-  imports: [TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex items-center justify-center gap-2', role: 'img', '[attr.aria-label]': 'label()' },
   template: `@for (d of dots(); track $index) { <span aria-hidden="true" [class]="d ? 'h-1.5 w-6 rounded-full bg-current' : 'size-1.5 rounded-full bg-current opacity-40'"></span> }`,

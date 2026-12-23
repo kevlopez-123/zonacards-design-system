@@ -22,14 +22,34 @@ const pct = (v: number, min: number, max: number) => ((v - min) / (max - min || 
 @Component({
   selector: 'zc-slider',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'relative flex h-target min-w-0 items-center', '[style.opacity]': "disabled() ? 'var(--opacity-disabled)' : null" },
+  host: {
+    class: 'relative flex h-target min-w-0 items-center',
+    '[style.opacity]': "disabled() ? 'var(--opacity-disabled)' : null",
+  },
   styles: RANGE_STYLES,
-  template: `
-    <span class="absolute inset-x-0 h-1.5 rounded-full bg-surface-3" aria-hidden="true"></span>
-    <span class="absolute h-1.5 rounded-full bg-primary" [style.left.%]="0" [style.width.%]="fill()" aria-hidden="true"></span>
-    <input type="range" [id]="field?.controlId" [attr.aria-describedby]="field?.messageId" [attr.aria-label]="ariaLabel() || null"
-      [min]="min()" [max]="max()" [step]="step()" [value]="value()" [disabled]="disabled()" [attr.aria-valuetext]="text()"
-      (input)="value.set(+$any($event.target).value)" />`,
+  template: ` <span
+      class="absolute inset-x-0 h-1.5 rounded-full bg-surface-3"
+      aria-hidden="true"
+    ></span>
+    <span
+      class="absolute h-1.5 rounded-full bg-primary"
+      [style.left.%]="0"
+      [style.width.%]="fill()"
+      aria-hidden="true"
+    ></span>
+    <input
+      type="range"
+      [id]="$safeNavigationMigration(field?.controlId)"
+      [attr.aria-describedby]="field?.messageId"
+      [attr.aria-label]="ariaLabel() || null"
+      [min]="min()"
+      [max]="max()"
+      [step]="step()"
+      [value]="value()"
+      [disabled]="disabled()"
+      [attr.aria-valuetext]="text()"
+      (input)="value.set(+$any($event.target).value)"
+    />`,
 })
 export class SliderComponent {
   readonly field = inject(FieldComponent, { optional: true });
@@ -40,7 +60,7 @@ export class SliderComponent {
   readonly disabled = input(false);
   readonly ariaLabel = input('');
   /** Texto del valor ("4,5 %"); por defecto, el número. */
-  readonly format = input<(v: number) => string>(v => String(v));
+  readonly format = input<(v: number) => string>((v) => String(v));
   readonly fill = computed(() => pct(this.value(), this.min(), this.max()));
   readonly text = computed(() => this.format()(this.value()));
 }
@@ -52,17 +72,48 @@ export class SliderComponent {
 @Component({
   selector: 'zc-range-slider',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'relative flex h-target min-w-0 items-center', role: 'group', '[attr.aria-labelledby]': 'field?.labelId', '[style.opacity]': "disabled() ? 'var(--opacity-disabled)' : null" },
+  host: {
+    class: 'relative flex h-target min-w-0 items-center',
+    role: 'group',
+    '[attr.aria-labelledby]': 'field?.labelId',
+    '[style.opacity]': "disabled() ? 'var(--opacity-disabled)' : null",
+  },
   styles: RANGE_STYLES,
-  template: `
-    <span class="absolute inset-x-0 h-1.5 rounded-full bg-surface-3" aria-hidden="true"></span>
-    <span class="absolute h-1.5 rounded-full bg-primary" [style.left.%]="from()" [style.width.%]="to() - from()" aria-hidden="true"></span>
-    <input type="range" [id]="field?.controlId" [attr.aria-describedby]="field?.messageId" [attr.aria-label]="minLabel() || t('mol.slider.minimo')"
-      [min]="min()" [max]="max()" [step]="step()" [value]="value()[0]" [disabled]="disabled()" [attr.aria-valuetext]="format()(value()[0])"
-      (input)="set(0, $event)" />
-    <input type="range" [attr.aria-describedby]="field?.messageId" [attr.aria-label]="maxLabel() || t('mol.slider.maximo')"
-      [min]="min()" [max]="max()" [step]="step()" [value]="value()[1]" [disabled]="disabled()" [attr.aria-valuetext]="format()(value()[1])"
-      (input)="set(1, $event)" />`,
+  template: ` <span
+      class="absolute inset-x-0 h-1.5 rounded-full bg-surface-3"
+      aria-hidden="true"
+    ></span>
+    <span
+      class="absolute h-1.5 rounded-full bg-primary"
+      [style.left.%]="from()"
+      [style.width.%]="to() - from()"
+      aria-hidden="true"
+    ></span>
+    <input
+      type="range"
+      [id]="$safeNavigationMigration(field?.controlId)"
+      [attr.aria-describedby]="field?.messageId"
+      [attr.aria-label]="minLabel() || t('mol.slider.minimo')"
+      [min]="min()"
+      [max]="max()"
+      [step]="step()"
+      [value]="value()[0]"
+      [disabled]="disabled()"
+      [attr.aria-valuetext]="format()(value()[0])"
+      (input)="set(0, $event)"
+    />
+    <input
+      type="range"
+      [attr.aria-describedby]="field?.messageId"
+      [attr.aria-label]="maxLabel() || t('mol.slider.maximo')"
+      [min]="min()"
+      [max]="max()"
+      [step]="step()"
+      [value]="value()[1]"
+      [disabled]="disabled()"
+      [attr.aria-valuetext]="format()(value()[1])"
+      (input)="set(1, $event)"
+    />`,
 })
 export class RangeSliderComponent {
   readonly field = inject(FieldComponent, { optional: true });
@@ -76,14 +127,17 @@ export class RangeSliderComponent {
   readonly disabled = input(false);
   readonly minLabel = input('');
   readonly maxLabel = input('');
-  readonly format = input<(v: number) => string>(v => String(v));
+  readonly format = input<(v: number) => string>((v) => String(v));
   readonly from = computed(() => pct(this.value()[0], this.min(), this.max()));
   readonly to = computed(() => pct(this.value()[1], this.min(), this.max()));
 
   set(i: 0 | 1, e: Event) {
     const el = e.target as HTMLInputElement;
-    let [a, b] = this.value(); const v = +el.value; const gap = this.minGap();
-    if (i === 0) a = Math.min(v, b - gap); else b = Math.max(v, a + gap);
+    let [a, b] = this.value();
+    const v = +el.value;
+    const gap = this.minGap();
+    if (i === 0) a = Math.min(v, b - gap);
+    else b = Math.max(v, a + gap);
     el.value = String(i === 0 ? a : b); // el pulgar no pasa al otro
     this.value.set([a, b]);
   }

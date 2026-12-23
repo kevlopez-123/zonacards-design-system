@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { describe, expect, it } from 'vitest';
@@ -6,13 +6,26 @@ import { ActionBarAction, ActionBarComponent } from './action-bar.component';
 
 const ACTIONS: ActionBarAction[] = [
   { id: 'send', label: 'Enviar', icon: 's:plain' },
-  { id: 'export', label: 'Exportar', icon: 's:download-minimalistic', disabled: true, disabledReason: 'Elige solo lotes activos' },
+  {
+    id: 'export',
+    label: 'Exportar',
+    icon: 's:download-minimalistic',
+    disabled: true,
+    disabledReason: 'Elige solo lotes activos',
+  },
   { id: 'void', label: 'Anular', icon: 's:close-circle', danger: true },
 ];
 
 @Component({
   imports: [ActionBarComponent],
-  template: `<zc-action-bar [count]="count()" [actions]="actions" [floating]="floating()" (action)="ran.push($event)" (cleared)="cleared = cleared + 1" />`,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `<zc-action-bar
+    [count]="count()"
+    [actions]="actions"
+    [floating]="floating()"
+    (action)="ran.push($event)"
+    (cleared)="cleared = cleared + 1"
+  />`,
 })
 class Host {
   count = signal(0);
@@ -24,17 +37,30 @@ class Host {
 
 async function setup() {
   TestBed.configureTestingModule({
-    imports: [TranslocoTestingModule.forRoot({
-      langs: { es: { ui: { nSeleccionados: '{{n}} seleccionados', quitarSeleccion: 'Quitar selección', accionesSeleccion: 'Acciones sobre la selección' } } },
-      translocoConfig: { availableLangs: ['es'], defaultLang: 'es' },
-    })],
+    imports: [
+      TranslocoTestingModule.forRoot({
+        langs: {
+          es: {
+            ui: {
+              nSeleccionados: '{{n}} seleccionados',
+              quitarSeleccion: 'Quitar selección',
+              accionesSeleccion: 'Acciones sobre la selección',
+            },
+          },
+        },
+        translocoConfig: { availableLangs: ['es'], defaultLang: 'es' },
+      }),
+    ],
   });
   const f = TestBed.createComponent(Host);
   await f.whenStable();
   const el = f.nativeElement as HTMLElement;
   const bar = () => el.querySelector('[role="region"]') as HTMLElement | null;
   const buttons = () => [...(bar()?.querySelectorAll('button') ?? [])] as HTMLButtonElement[];
-  const set = async (n: number) => { f.componentInstance.count.set(n); await f.whenStable(); };
+  const set = async (n: number) => {
+    f.componentInstance.count.set(n);
+    await f.whenStable();
+  };
   return { f, host: f.componentInstance, el, bar, buttons, set };
 }
 
@@ -61,18 +87,20 @@ describe('zc-action-bar', () => {
   it('emite el id de la acción pulsada y la X quita la selección', async () => {
     const { host, buttons, set } = await setup();
     await set(2);
-    const byText = (t: string) => buttons().find(b => b.textContent?.includes(t))!;
+    const byText = (t: string) => buttons().find((b) => b.textContent?.includes(t))!;
     byText('Enviar').click();
     byText('Anular').click();
     expect(host.ran).toEqual(['send', 'void']);
-    buttons().find(b => b.getAttribute('aria-label') === 'Quitar selección')!.click();
+    buttons()
+      .find((b) => b.getAttribute('aria-label') === 'Quitar selección')!
+      .click();
     expect(host.cleared).toBe(1);
   });
 
   it('una acción deshabilitada no emite y su motivo queda en un contenedor enfocable', async () => {
     const { host, bar, buttons, set, f } = await setup();
     await set(1);
-    const exp = buttons().find(b => b.textContent?.includes('Exportar'))!;
+    const exp = buttons().find((b) => b.textContent?.includes('Exportar'))!;
     expect(exp.disabled).toBe(true);
     exp.click();
     expect(host.ran).toEqual([]);
@@ -84,7 +112,11 @@ describe('zc-action-bar', () => {
   it('con ícono, el texto sigue ahí (nombre accesible) pero se oculta en una barra angosta', async () => {
     const { buttons, set } = await setup();
     await set(1);
-    const label = [...buttons().find(b => b.textContent?.includes('Enviar'))!.querySelectorAll('span')].find(sp => sp.textContent?.trim() === 'Enviar')!;
+    const label = [
+      ...buttons()
+        .find((b) => b.textContent?.includes('Enviar'))!
+        .querySelectorAll('span'),
+    ].find((sp) => sp.textContent?.trim() === 'Enviar')!;
     expect(label.className).toContain('@max-[30rem]:sr-only');
   });
 
@@ -100,7 +132,15 @@ describe('zc-action-bar', () => {
   it('la acción destructiva usa la variante de peligro', async () => {
     const { buttons, set } = await setup();
     await set(1);
-    expect(buttons().find(b => b.textContent?.includes('Anular'))!.getAttribute('data-variant')).toBe('danger-soft');
-    expect(buttons().find(b => b.textContent?.includes('Enviar'))!.getAttribute('data-variant')).toBe('ghost');
+    expect(
+      buttons()
+        .find((b) => b.textContent?.includes('Anular'))!
+        .getAttribute('data-variant'),
+    ).toBe('danger-soft');
+    expect(
+      buttons()
+        .find((b) => b.textContent?.includes('Enviar'))!
+        .getAttribute('data-variant'),
+    ).toBe('ghost');
   });
 });

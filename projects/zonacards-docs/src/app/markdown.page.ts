@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, ElementRef, inject, input, resource, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  inject,
+  input,
+  resource,
+  viewChild,
+} from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { SkeletonComponent } from '@zonacards/ui/skeleton';
 import { TocComponent } from '@zonacards/ui/toc';
@@ -25,17 +33,31 @@ const DOCS: Record<string, () => Promise<{ default: string }>> = {
   imports: [SkeletonComponent, TocComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block min-w-0' },
-  template: `
-    @if (html.hasValue()) {
-      <div class="grid min-w-0 grid-cols-[minmax(0,1fr)] items-start gap-10 xl:grid-cols-[minmax(0,1fr)_14rem]">
-        <article #texto class="zc-prose" [class.zc-prose-wide]="wide()" [innerHTML]="html.value()"></article>
+  template: ` @if (html.hasValue()) {
+      <div
+        class="grid min-w-0 grid-cols-[minmax(0,1fr)] items-start gap-10 xl:grid-cols-[minmax(0,1fr)_14rem]"
+      >
+        <article
+          #texto
+          class="zc-prose"
+          [class.zc-prose-wide]="wide()"
+          [innerHTML]="html.value()"
+        ></article>
         <!-- El sticky va en la propia columna (self-start): dentro de un contenedor que mide solo lo que el índice, no tendría por dónde moverse. -->
-        <zc-toc [for]="cuerpo()?.nativeElement" class="sticky top-[calc(var(--topbar-h)+1.5rem)] hidden max-h-[calc(100dvh-var(--topbar-h)-3rem)] self-start overflow-y-auto pb-4 xl:block" />
+        <zc-toc
+          [for]="$safeNavigationMigration(cuerpo()?.nativeElement)"
+          class="sticky top-[calc(var(--topbar-h)+1.5rem)] hidden max-h-[calc(100dvh-var(--topbar-h)-3rem)] self-start overflow-y-auto pb-4 xl:block"
+        />
       </div>
     } @else if (html.error()) {
       <p class="text-body text-danger">No se pudo cargar la guía.</p>
     } @else {
-      <div class="grid max-w-[76ch] gap-3"><zc-skeleton variant="block" class="h-10 w-2/3" /><zc-skeleton variant="block" class="h-48" /></div>
+      <div class="grid max-w-[76ch] gap-3">
+        <zc-skeleton variant="block" class="h-10 w-2/3" /><zc-skeleton
+          variant="block"
+          class="h-48"
+        />
+      </div>
     }`,
 })
 export class MarkdownPage {
@@ -49,8 +71,11 @@ export class MarkdownPage {
     params: () => this.doc(),
     loader: async ({ params }) => {
       const [{ default: src }, { marked }] = await Promise.all([DOCS[params](), import('marked')]);
-      const linked = src.replace(/\]\((?:\.\.\/)*(?:references\/)?(api|setup|checklist|components|recipes)\.md\)/g, (_, n: string) =>
-        `](/${({ api: 'api', setup: 'empezar', checklist: 'revision', components: 'componentes', recipes: 'recetas' } as Record<string, string>)[n]})`);
+      const linked = src.replace(
+        /\]\((?:\.\.\/)*(?:references\/)?(api|setup|checklist|components|recipes)\.md\)/g,
+        (_, n: string) =>
+          `](/${({ api: 'api', setup: 'empezar', checklist: 'revision', components: 'componentes', recipes: 'recetas' } as Record<string, string>)[n]})`,
+      );
       // Contenido propio del repositorio, no de usuarios.
       return this.sanitizer.bypassSecurityTrustHtml(await marked.parse(linked, { gfm: true }));
     },

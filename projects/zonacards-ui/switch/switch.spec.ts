@@ -1,15 +1,17 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 import { SwitchComponent } from './switch.component';
 
 @Component({
   imports: [SwitchComponent],
-  template: `
-    <zc-switch [(checked)]="on" description="7 días antes">Recordatorio</zc-switch>
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: ` <zc-switch [(checked)]="on" description="7 días antes">Recordatorio</zc-switch>
     <zc-switch [disabled]="true">Recarga de saldo</zc-switch>`,
 })
-class Host { on = signal(false); }
+class Host {
+  on = signal(false);
+}
 
 describe('zc-switch', () => {
   it('es un role="switch" y alterna con clic en toda la fila', async () => {

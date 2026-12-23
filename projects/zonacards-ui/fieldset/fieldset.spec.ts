@@ -1,14 +1,19 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 import { FieldsetComponent } from './fieldset.component';
 
 @Component({
   imports: [FieldsetComponent],
-  template: `
-    <zc-fieldset legend="Datos de contacto" description="Para avisarte del envío." [disabled]="off()" [bordered]="true">
-      <input aria-label="Correo" />
-    </zc-fieldset>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: ` <zc-fieldset
+    legend="Datos de contacto"
+    description="Para avisarte del envío."
+    [disabled]="off()"
+    [bordered]="true"
+  >
+    <input aria-label="Correo" />
+  </zc-fieldset>`,
 })
 class Host {
   off = signal(false);
@@ -20,7 +25,9 @@ describe('zc-fieldset', () => {
     await f.whenStable();
     const fs = f.nativeElement.querySelector('fieldset') as HTMLFieldSetElement;
     expect(fs.querySelector('legend')?.textContent).toContain('Datos de contacto');
-    expect(f.nativeElement.querySelector('#' + fs.getAttribute('aria-describedby'))?.textContent).toContain('Para avisarte del envío.');
+    expect(
+      f.nativeElement.querySelector('#' + fs.getAttribute('aria-describedby'))?.textContent,
+    ).toContain('Para avisarte del envío.');
   });
 
   it('deshabilitado, deshabilita los controles de adentro', async () => {

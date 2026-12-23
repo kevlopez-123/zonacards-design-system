@@ -1,19 +1,22 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 import { ProgressComponent } from './progress.component';
 
 @Component({
   imports: [ProgressComponent],
-  template: `
-    <zc-progress label="Envío en curso" [value]="332" [max]="500" valueText="332/500" />
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: ` <zc-progress label="Envío en curso" [value]="332" [max]="500" valueText="332/500" />
     <zc-progress variant="meter" label="Cupo" [value]="cupo()" />
     <zc-progress variant="circular" label="66% activado" [value]="66" />
     <zc-progress label="Generando" [value]="null" />`,
 })
-class Host { cupo = signal(40); }
+class Host {
+  cupo = signal(40);
+}
 
-const els = (f: ReturnType<typeof TestBed.createComponent<Host>>) => f.nativeElement.querySelectorAll('zc-progress') as NodeListOf<HTMLElement>;
+const els = (f: ReturnType<typeof TestBed.createComponent<Host>>) =>
+  f.nativeElement.querySelectorAll('zc-progress') as NodeListOf<HTMLElement>;
 
 describe('zc-progress', () => {
   it('barra: progressbar con valor, máximo y texto visible', async () => {
@@ -63,8 +66,8 @@ describe('zc-progress', () => {
 
 @Component({
   imports: [ProgressComponent],
-  template: `
-    <zc-progress label="Activados" [value]="25" />
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: ` <zc-progress label="Activados" [value]="25" />
     <zc-progress label="Oculta" [showLabel]="false" [value]="10" />`,
 })
 class TextHost {}
@@ -73,7 +76,9 @@ describe('zc-progress · texto visible', () => {
   it('sin texto propio muestra el porcentaje', async () => {
     const f = TestBed.createComponent(TextHost);
     await f.whenStable();
-    expect((f.nativeElement as HTMLElement).querySelectorAll('zc-progress')[0].textContent).toContain('25%');
+    expect(
+      (f.nativeElement as HTMLElement).querySelectorAll('zc-progress')[0].textContent,
+    ).toContain('25%');
   });
 
   it('con showLabel=false no dibuja la fila de texto pero conserva el nombre accesible', async () => {

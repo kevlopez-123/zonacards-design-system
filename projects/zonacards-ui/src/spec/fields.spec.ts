@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { TranslocoTestingModule } from '@jsverse/transloco';
@@ -14,10 +14,22 @@ import { TaxIdFieldComponent } from '../../tax-id-field/tax-id-field.component';
 import { TimeFieldComponent } from '../../time-field/time-field.component';
 
 @Component({
-  imports: [ReactiveFormsModule, FieldComponent, PhoneFieldComponent, NumberFieldComponent, MoneyFieldComponent, TagsFieldComponent, TaxIdFieldComponent, DateFieldComponent, TimeFieldComponent],
-  template: `
-    <zc-field label="WhatsApp"><zc-phone-field [formControl]="phone" /></zc-field>
-    <zc-field label="Cantidad"><zc-number-field [min]="1" [max]="1000" [formControl]="qty" /></zc-field>
+  imports: [
+    ReactiveFormsModule,
+    FieldComponent,
+    PhoneFieldComponent,
+    NumberFieldComponent,
+    MoneyFieldComponent,
+    TagsFieldComponent,
+    TaxIdFieldComponent,
+    DateFieldComponent,
+    TimeFieldComponent,
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: ` <zc-field label="WhatsApp"><zc-phone-field [formControl]="phone" /></zc-field>
+    <zc-field label="Cantidad"
+      ><zc-number-field [min]="1" [max]="1000" [formControl]="qty"
+    /></zc-field>
     <zc-field label="Monto"><zc-money-field [country]="country" [formControl]="amount" /></zc-field>
     <zc-field label="Correos"><zc-tags-field [max]="3" [formControl]="mails" /></zc-field>
     <zc-field label="RUT"><zc-tax-id-field country="cl" [formControl]="rut" /></zc-field>
@@ -39,12 +51,21 @@ function type(input: HTMLInputElement, text: string) {
   input.value = text;
   input.dispatchEvent(new Event('input'));
 }
-const key = (el: Element, k: string, o: KeyboardEventInit = {}) => el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true, ...o }));
+const key = (el: Element, k: string, o: KeyboardEventInit = {}) =>
+  el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true, ...o }));
 
 describe('campos especiales', () => {
-  beforeEach(() => TestBed.configureTestingModule({
-    imports: [TranslocoTestingModule.forRoot({ langs: { es: {} }, translocoConfig: { availableLangs: ['es'], defaultLang: 'es' }, preloadLangs: true })],
-  }));
+  beforeEach(() =>
+    TestBed.configureTestingModule({
+      imports: [
+        TranslocoTestingModule.forRoot({
+          langs: { es: {} },
+          translocoConfig: { availableLangs: ['es'], defaultLang: 'es' },
+          preloadLangs: true,
+        }),
+      ],
+    }),
+  );
 
   async function setup() {
     const f = TestBed.createComponent(Host);
@@ -66,7 +87,9 @@ describe('campos especiales', () => {
     const { el, input } = await setup();
     const field = el.querySelector('zc-field')!;
     expect(field.querySelector('label')!.getAttribute('for')).toBe(input('zc-phone-field').id);
-    expect(el.querySelector('zc-phone-field zc-select button')!.getAttribute('aria-label')).toBeTruthy();
+    expect(
+      el.querySelector('zc-phone-field zc-select button')!.getAttribute('aria-label'),
+    ).toBeTruthy();
   });
 
   it('número: flechas, Shift ×100 y ajuste al rango al salir', async () => {
@@ -97,9 +120,12 @@ describe('campos especiales', () => {
   it('etiquetas: separa con coma, no repite y respeta el máximo', async () => {
     const { f, host, input } = await setup();
     const t = input('zc-tags-field');
-    t.value = 'ana@bcp.pe'; key(t, ',');
-    t.value = 'ANA@bcp.pe'; key(t, 'Enter');
-    t.value = 'mal@correo'; key(t, 'Enter');
+    t.value = 'ana@bcp.pe';
+    key(t, ',');
+    t.value = 'ANA@bcp.pe';
+    key(t, 'Enter');
+    t.value = 'mal@correo';
+    key(t, 'Enter');
     await f.whenStable();
     expect(host.mails.value).toEqual(['ana@bcp.pe', 'mal@correo']);
     key(t, 'Backspace');

@@ -5,6 +5,8 @@ Cada entrada dice qué ajuste de la app se puede borrar al actualizar.
 
 ## Próxima versión (sin publicar)
 
+- **Se desarrolla y prueba con Angular 22.3 y TypeScript 6.0.** El peer sigue siendo `^21.2.0 || ^22.0.0`; `zc-step-dots` y `zc-rating` dejan de importar `TranslocoPipe` sin usarlo (aviso NG8113 de Angular 22).
+
 Movimiento, adaptado de las ideas de transitions.dev (valores y código propios). Referencia visual: `/catalogo/movimiento`. **Cambio visible:** menús, popovers y selects entran en 250 ms con escala 0,97 y salen en 150 ms; el toast sube 16 px con un desenfoque de 2 px; las cifras de `zc-kpi` que cambian suben 4 px. Con «reducir movimiento» todo pasa en 1 ms, como antes.
 
 - **Menú, popover y select** (`Panel`, `hlm-dropdown-menu`, `hlm-popover`, `hlm-select` y `popoverOut`): usan `--dur-pop-in`, `--dur-pop-out`, `--scale-pop` y la curva `ease-pop`.

@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 import type { Tone } from '@zonacards/ui/core';
@@ -6,11 +6,13 @@ import { BadgeComponent } from './badge.component';
 
 @Component({
   imports: [BadgeComponent],
-  template: `
-    <zc-badge id="plain">Borrador</zc-badge>
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: ` <zc-badge id="plain">Borrador</zc-badge>
     <zc-badge id="tone" [tone]="tone()" icon="s:check-circle">Activo</zc-badge>`,
 })
-class Host { tone = signal<Tone>('success'); }
+class Host {
+  tone = signal<Tone>('success');
+}
 
 function setup() {
   const f = TestBed.createComponent(Host);
@@ -37,7 +39,8 @@ describe('zc-badge', () => {
     const { f, q } = setup();
     const tones: Tone[] = ['success', 'warning', 'danger', 'info', 'accent', 'neutral'];
     for (const t of tones) {
-      f.componentInstance.tone.set(t); f.detectChanges();
+      f.componentInstance.tone.set(t);
+      f.detectChanges();
       const c = q('tone').classList;
       expect(c.contains(`bg-${t}-bg`), t).toBe(true);
       expect(c.contains(`text-${t}`), t).toBe(true);

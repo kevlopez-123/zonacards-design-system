@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { describe, expect, it } from 'vitest';
@@ -6,24 +6,49 @@ import { StateComponent } from './state.component';
 
 @Component({
   imports: [StateComponent],
-  template: `
-    <zc-state id="empty" title="Aún no hay lotes" text="Crea el primero." icon="s:box"><button id="act">Nuevo lote</button></zc-state>
-    <zc-state id="err" kind="error" title="No se pudieron cargar los lotes" text="El servicio no respondió." reference="ZC-91C0-7F2A" />
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: ` <zc-state id="empty" title="Aún no hay lotes" text="Crea el primero." icon="s:box"
+      ><button id="act">Nuevo lote</button></zc-state
+    >
+    <zc-state
+      id="err"
+      kind="error"
+      title="No se pudieron cargar los lotes"
+      text="El servicio no respondió."
+      reference="ZC-91C0-7F2A"
+    />
     <zc-state id="det" kind="error" title="Error" [details]="details" reference="ZC-1" />
     <zc-state id="min" title="Sin acceso" />`,
 })
-class Host { details = { code: 'E-500', service: 'lotes', date: '2026-11-28 10:00' }; }
+class Host {
+  details = { code: 'E-500', service: 'lotes', date: '2026-11-28 10:00' };
+}
 
 async function setup() {
   TestBed.configureTestingModule({
-    imports: [TranslocoTestingModule.forRoot({
-      langs: { es: { comun: { referencia: 'Referencia' }, org: { verDetallesTecnicos: 'Ver detalles técnicos', codigo: 'Código', servicio: 'Servicio', fecha: 'Fecha', copiarDetalles: 'Copiar detalles' } } },
-      translocoConfig: { availableLangs: ['es'], defaultLang: 'es' },
-      preloadLangs: true,
-    })],
+    imports: [
+      TranslocoTestingModule.forRoot({
+        langs: {
+          es: {
+            comun: { referencia: 'Referencia' },
+            org: {
+              verDetallesTecnicos: 'Ver detalles técnicos',
+              codigo: 'Código',
+              servicio: 'Servicio',
+              fecha: 'Fecha',
+              copiarDetalles: 'Copiar detalles',
+            },
+          },
+        },
+        translocoConfig: { availableLangs: ['es'], defaultLang: 'es' },
+        preloadLangs: true,
+      }),
+    ],
   });
   const f = TestBed.createComponent(Host);
-  await f.whenStable(); f.detectChanges(); await f.whenStable();
+  await f.whenStable();
+  f.detectChanges();
+  await f.whenStable();
   const q = (id: string) => (f.nativeElement as HTMLElement).querySelector('#' + id) as HTMLElement;
   return { f, q };
 }
@@ -55,18 +80,22 @@ describe('zc-state', () => {
     const toggle = q('det').querySelector('button[aria-expanded]') as HTMLButtonElement;
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
     expect(q('det').querySelector('dl')).toBeNull();
-    toggle.click(); f.detectChanges();
+    toggle.click();
+    f.detectChanges();
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
     const dl = q('det').querySelector('dl')!;
     expect(dl.textContent).toContain('E-500');
     expect(dl.textContent).toContain('lotes');
     expect(dl.textContent).toContain('2026-11-28 10:00');
-    expect(toggle.getAttribute('aria-controls')).toBe(q('det').querySelector('[id^="zc-state-"]')!.id);
+    expect(toggle.getAttribute('aria-controls')).toBe(
+      q('det').querySelector('[id^="zc-state-"]')!.id,
+    );
   });
 
   it('nunca muestra un stack trace: solo los datos que se pasan', async () => {
     const { f, q } = await setup();
-    (q('det').querySelector('button[aria-expanded]') as HTMLButtonElement).click(); f.detectChanges();
+    (q('det').querySelector('button[aria-expanded]') as HTMLButtonElement).click();
+    f.detectChanges();
     expect(q('det').textContent).not.toMatch(/at\s+\w+\s*\(|Error:/);
   });
 });

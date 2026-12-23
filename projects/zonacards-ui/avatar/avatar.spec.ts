@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -8,17 +8,29 @@ import { initials } from './initials';
 
 @Component({
   imports: [AvatarComponent, AvatarGroupComponent],
-  template: `
-    <zc-avatar name="Lucía Mendoza" [presence]="true" />
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: ` <zc-avatar name="Lucía Mendoza" [presence]="true" />
     <zc-avatar name="Interbank" shape="square" size="lg" />
     <zc-avatar-group label="5 aprobadores" [people]="people" [max]="3" />`,
 })
-class Host { people = ['Ana Torres', 'Lucía Mendoza', 'Carlos Ríos', 'Iván Baca', 'Rosa Paz'].map((name) => ({ name })); }
+class Host {
+  people = ['Ana Torres', 'Lucía Mendoza', 'Carlos Ríos', 'Iván Baca', 'Rosa Paz'].map((name) => ({
+    name,
+  }));
+}
 
 describe('zc-avatar', () => {
-  beforeEach(() => TestBed.configureTestingModule({
-    imports: [TranslocoTestingModule.forRoot({ langs: { es: { ui: { enLinea: 'En línea', masPersonas: '{{n}} más' } } }, translocoConfig: { availableLangs: ['es'], defaultLang: 'es' }, preloadLangs: true })],
-  }));
+  beforeEach(() =>
+    TestBed.configureTestingModule({
+      imports: [
+        TranslocoTestingModule.forRoot({
+          langs: { es: { ui: { enLinea: 'En línea', masPersonas: '{{n}} más' } } },
+          translocoConfig: { availableLangs: ['es'], defaultLang: 'es' },
+          preloadLangs: true,
+        }),
+      ],
+    }),
+  );
 
   it('calcula iniciales de las dos primeras palabras', () => {
     expect(initials('Lucía Mendoza Paz')).toBe('LM');

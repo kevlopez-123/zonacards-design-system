@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { describe, expect, it } from 'vitest';
@@ -12,8 +12,16 @@ const OPTIONS: CheckboxOption[] = [
 
 @Component({
   imports: [CheckboxGroupComponent, ReactiveFormsModule],
-  template: `
-    <zc-checkbox-group label="Canales de aviso" [options]="options" [(value)]="chosen" [hint]="hint()" [error]="error()" [required]="true" selectAllLabel="Todos" />
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: ` <zc-checkbox-group
+      label="Canales de aviso"
+      [options]="options"
+      [(value)]="chosen"
+      [hint]="hint()"
+      [error]="error()"
+      [required]="true"
+      selectAllLabel="Todos"
+    />
     <zc-checkbox-group label="Con formulario" [options]="options" [formControl]="ctrl" />`,
 })
 class Host {
@@ -28,7 +36,8 @@ async function setup() {
   const f = TestBed.createComponent(Host);
   await f.whenStable();
   const groups = f.nativeElement.querySelectorAll('[role="group"]') as NodeListOf<HTMLElement>;
-  const boxes = (g: number) => groups[g].querySelectorAll('[role="checkbox"]') as NodeListOf<HTMLButtonElement>;
+  const boxes = (g: number) =>
+    groups[g].querySelectorAll('[role="checkbox"]') as NodeListOf<HTMLButtonElement>;
   return { f, host: f.componentInstance, groups, boxes };
 }
 
@@ -38,7 +47,9 @@ describe('zc-checkbox-group', () => {
     const label = f.nativeElement.querySelector('#' + groups[0].getAttribute('aria-labelledby'));
     expect(label?.textContent).toContain('Canales de aviso');
     expect(groups[0].getAttribute('aria-required')).toBe('true');
-    expect(f.nativeElement.querySelector('#' + groups[0].getAttribute('aria-describedby'))?.textContent).toContain('Elige al menos uno.');
+    expect(
+      f.nativeElement.querySelector('#' + groups[0].getAttribute('aria-describedby'))?.textContent,
+    ).toContain('Elige al menos uno.');
   });
 
   it('marca y desmarca opciones y guarda los valores', async () => {
@@ -62,7 +73,7 @@ describe('zc-checkbox-group', () => {
     expect(boxes(0)[0].getAttribute('aria-checked')).toBe('mixed');
     boxes(0)[0].click();
     await f.whenStable();
-    expect(host.chosen()).toEqual(['mail', 'wa']);   // SMS está deshabilitada: "todos" no la toca
+    expect(host.chosen()).toEqual(['mail', 'wa']); // SMS está deshabilitada: "todos" no la toca
     expect(boxes(0)[0].getAttribute('aria-checked')).toBe('true');
     boxes(0)[0].click();
     await f.whenStable();
@@ -82,7 +93,9 @@ describe('zc-checkbox-group', () => {
     host.error.set('Elige un canal.');
     await f.whenStable();
     expect(groups[0].getAttribute('aria-invalid')).toBe('true');
-    expect(f.nativeElement.querySelector('#' + groups[0].getAttribute('aria-describedby'))?.textContent).toContain('Elige un canal.');
+    expect(
+      f.nativeElement.querySelector('#' + groups[0].getAttribute('aria-describedby'))?.textContent,
+    ).toContain('Elige un canal.');
     expect(f.nativeElement.textContent).not.toContain('Elige al menos uno.');
   });
 

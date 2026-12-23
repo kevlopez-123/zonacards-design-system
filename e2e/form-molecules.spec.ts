@@ -146,6 +146,8 @@ test('autocomplete: sugerencias desde 2 letras, resaltado y búsqueda reciente',
   await expect(input).toHaveValue('Repsol');
   await input.fill('');
   await input.blur();
+  // El panel se despide en 150 ms: se espera a que se vaya antes de volver a abrirlo.
+  await expect(page.locator('.cdk-overlay-container').getByRole('listbox')).toHaveCount(0);
   await input.focus();
   await expect(page.locator('.cdk-overlay-container').getByRole('option', { name: 'Repsol' })).toBeVisible();
   await page.keyboard.press('Escape');

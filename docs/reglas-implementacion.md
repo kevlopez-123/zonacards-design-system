@@ -16,7 +16,7 @@ No se sacrifica funcionalidad por producir muchas pantallas rápido. El orden de
 8. Accesibilidad
 9. Refinamiento visual
 
-Cuando algo no esté especificado, elegir la solución que sea más simple, escalable, de bajo acoplamiento, con buena UX, consistente con Angular 21 y sin dependencias innecesarias. Antes de un patrón complejo, usar lo nativo de Angular (signals, control flow, CDK, formularios reactivos).
+Cuando algo no esté especificado, elegir la solución que sea más simple, escalable, de bajo acoplamiento, con buena UX, consistente con Angular 22 y sin dependencias innecesarias. Antes de un patrón complejo, usar lo nativo de Angular (signals, control flow, CDK, formularios reactivos).
 
 Dependencias aprobadas; cualquier otra requiere justificarla en el PR:
 

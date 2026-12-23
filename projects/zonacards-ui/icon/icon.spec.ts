@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 import { IconComponent } from './icon.component';
@@ -6,9 +6,12 @@ import { ICONS, IconName } from './icon-registry.generated';
 
 @Component({
   imports: [IconComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<zc-icon id="a" [name]="name()" /><zc-icon id="b" name="s:gift" [size]="32" />`,
 })
-class Host { name = signal<IconName>('s:box'); }
+class Host {
+  name = signal<IconName>('s:box');
+}
 
 function setup() {
   const f = TestBed.createComponent(Host);
@@ -37,14 +40,15 @@ describe('zc-icon', () => {
   it('al cambiar el nombre cambia el dibujo', () => {
     const { f, q } = setup();
     const before = q('a').innerHTML;
-    f.componentInstance.name.set('s:gift'); f.detectChanges();
+    f.componentInstance.name.set('s:gift');
+    f.detectChanges();
     expect(q('a').innerHTML).not.toBe(before);
   });
 
   it('el registro trae los dos juegos: Solar (s:) y Lucide (l:)', () => {
     const names = Object.keys(ICONS);
-    expect(names.some(n => n.startsWith('s:'))).toBe(true);
-    expect(names.some(n => n.startsWith('l:'))).toBe(true);
-    expect(names.every(n => /^[sl]:/.test(n))).toBe(true);
+    expect(names.some((n) => n.startsWith('s:'))).toBe(true);
+    expect(names.some((n) => n.startsWith('l:'))).toBe(true);
+    expect(names.every((n) => /^[sl]:/.test(n))).toBe(true);
   });
 });

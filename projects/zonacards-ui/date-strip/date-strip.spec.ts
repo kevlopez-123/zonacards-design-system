@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -11,7 +11,14 @@ const d = (n: number) => addDays(D0, n);
 
 @Component({
   imports: [DateStripComponent],
-  template: `<zc-date-strip [(value)]="value" [min]="min" [max]="max" [days]="5" [unavailable]="off" />`,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `<zc-date-strip
+    [(value)]="value"
+    [min]="min"
+    [max]="max"
+    [days]="5"
+    [unavailable]="off"
+  />`,
 })
 class Host {
   value = signal<string | null>(null);
@@ -21,12 +28,30 @@ class Host {
 }
 
 describe('zc-date-strip', () => {
-  beforeEach(() => TestBed.configureTestingModule({
-    imports: [TranslocoTestingModule.forRoot({ langs: { es: { ui: { diasAnteriores: 'Días anteriores', diasSiguientes: 'Días siguientes', elegirFecha: 'Elegir fecha' } } }, translocoConfig: { availableLangs: ['es'], defaultLang: 'es' }, preloadLangs: true })],
-  }));
+  beforeEach(() =>
+    TestBed.configureTestingModule({
+      imports: [
+        TranslocoTestingModule.forRoot({
+          langs: {
+            es: {
+              ui: {
+                diasAnteriores: 'Días anteriores',
+                diasSiguientes: 'Días siguientes',
+                elegirFecha: 'Elegir fecha',
+              },
+            },
+          },
+          translocoConfig: { availableLangs: ['es'], defaultLang: 'es' },
+          preloadLangs: true,
+        }),
+      ],
+    }),
+  );
 
-  const day = (root: HTMLElement, iso: string) => root.querySelector(`[data-day="${iso}"]`) as HTMLButtonElement;
-  const nav = (root: HTMLElement, label: string) => root.querySelector(`button[aria-label="${label}"]`) as HTMLButtonElement;
+  const day = (root: HTMLElement, iso: string) =>
+    root.querySelector(`[data-day="${iso}"]`) as HTMLButtonElement;
+  const nav = (root: HTMLElement, label: string) =>
+    root.querySelector(`button[aria-label="${label}"]`) as HTMLButtonElement;
 
   it('muestra los días pedidos, elige uno y deshabilita los no disponibles', async () => {
     const f = TestBed.createComponent(Host);

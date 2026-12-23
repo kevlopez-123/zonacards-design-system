@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { describe, expect, it } from 'vitest';
@@ -6,8 +6,14 @@ import { CheckboxComponent } from './checkbox.component';
 
 @Component({
   imports: [CheckboxComponent, ReactiveFormsModule],
-  template: `
-    <zc-checkbox [(checked)]="on" [(indeterminate)]="partial" [disabled]="off()" description="Aplica IGV/IVA">Afecto a impuesto</zc-checkbox>
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: ` <zc-checkbox
+      [(checked)]="on"
+      [(indeterminate)]="partial"
+      [disabled]="off()"
+      description="Aplica IGV/IVA"
+      >Afecto a impuesto</zc-checkbox
+    >
     <zc-checkbox [formControl]="ctrl">Con formulario</zc-checkbox>`,
 })
 class Host {
@@ -20,7 +26,9 @@ class Host {
 async function setup() {
   const f = TestBed.createComponent(Host);
   await f.whenStable();
-  const boxes = f.nativeElement.querySelectorAll('[role="checkbox"]') as NodeListOf<HTMLButtonElement>;
+  const boxes = f.nativeElement.querySelectorAll(
+    '[role="checkbox"]',
+  ) as NodeListOf<HTMLButtonElement>;
   const labels = f.nativeElement.querySelectorAll('label') as NodeListOf<HTMLLabelElement>;
   return { f, host: f.componentInstance, boxes, labels };
 }

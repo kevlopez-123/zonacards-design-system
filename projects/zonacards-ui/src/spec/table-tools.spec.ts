@@ -1,60 +1,115 @@
-import { Component, TemplateRef, signal } from '@angular/core';
+import { Component, TemplateRef, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { PageHeaderComponent } from '../../page-header/page-header.component';
 import { OverlayComponent } from '../../overlay/overlay.component';
-import { DATA_VIEW_TOOLS, DataTableComponent, FilterBarComponent, ZcColumn } from '@zonacards/ui/table';
+import {
+  DATA_VIEW_TOOLS,
+  DataTableComponent,
+  FilterBarComponent,
+  ZcColumn,
+} from '@zonacards/ui/table';
 
 const transloco = TranslocoTestingModule.forRoot({
-  langs: { es: {
-    ui: { cerrar: 'Cerrar', borrarBusqueda: 'Borrar búsqueda' },
-    org: { filtros: 'Filtros', masFiltros: 'Más filtros', densidad: 'Densidad', comoda: 'Cómoda', compacta: 'Compacta', columnas: 'Columnas', columnasVisibles: 'Columnas visibles', limpiarTodo: 'Limpiar todo' },
-  } },
+  langs: {
+    es: {
+      ui: { cerrar: 'Cerrar', borrarBusqueda: 'Borrar búsqueda' },
+      org: {
+        filtros: 'Filtros',
+        masFiltros: 'Más filtros',
+        densidad: 'Densidad',
+        comoda: 'Cómoda',
+        compacta: 'Compacta',
+        columnas: 'Columnas',
+        columnasVisibles: 'Columnas visibles',
+        limpiarTodo: 'Limpiar todo',
+      },
+    },
+  },
   translocoConfig: { availableLangs: ['es'], defaultLang: 'es' },
 });
 
-interface Row { id: string; name: string; qty: number }
-const cols: ZcColumn<Row>[] = [{ id: 'name', header: 'Lote', value: r => r.name }, { id: 'qty', header: 'Cantidad', value: r => r.qty }];
+interface Row {
+  id: string;
+  name: string;
+  qty: number;
+}
+const cols: ZcColumn<Row>[] = [
+  { id: 'name', header: 'Lote', value: (r) => r.name },
+  { id: 'qty', header: 'Cantidad', value: (r) => r.qty },
+];
 const data: Row[] = [{ id: 'a', name: 'Navidad', qty: 3 }];
 
 @Component({
   imports: [DataTableComponent],
-  template: `<zc-data-table caption="Lotes" [data]="data" [columns]="cols" [rowId]="id" [showDensity]="density()" />`,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `<zc-data-table
+    caption="Lotes"
+    [data]="data"
+    [columns]="cols"
+    [rowId]="id"
+    [showDensity]="density()"
+  />`,
 })
-class DensityHost { data = data; cols = cols; id = (r: Row) => r.id; density = signal(true); }
+class DensityHost {
+  data = data;
+  cols = cols;
+  id = (r: Row) => r.id;
+  density = signal(true);
+}
 
 @Component({
   imports: [DataTableComponent],
-  providers: [{ provide: DATA_VIEW_TOOLS, useFactory: () => signal<TemplateRef<unknown> | null>(null) }],
+  providers: [
+    { provide: DATA_VIEW_TOOLS, useFactory: () => signal<TemplateRef<unknown> | null>(null) },
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<zc-data-table caption="Lotes" [data]="data" [columns]="cols" [rowId]="id" />`,
 })
-class EmbeddedHost { data = data; cols = cols; id = (r: Row) => r.id; }
+class EmbeddedHost {
+  data = data;
+  cols = cols;
+  id = (r: Row) => r.id;
+}
 
 @Component({
   imports: [FilterBarComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<zc-filter-bar searchLabel="Buscar lotes" [(query)]="q" />`,
 })
-class SearchHost { q = signal(''); }
+class SearchHost {
+  q = signal('');
+}
 
 @Component({
   imports: [PageHeaderComponent],
-  template: `
-    <zc-page-header id="solo" title="Lotes"><button id="s1" data-variant="outline">Importar</button></zc-page-header>
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: ` <zc-page-header id="solo" title="Lotes"
+      ><button id="s1" data-variant="outline">Importar</button></zc-page-header
+    >
     <zc-page-header id="tres" title="Lotes">
-      <button data-variant="outline">A</button><button data-variant="outline">B</button><button id="p" data-variant="primary">Nuevo</button>
+      <button data-variant="outline">A</button><button data-variant="outline">B</button
+      ><button id="p" data-variant="primary">Nuevo</button>
     </zc-page-header>`,
 })
 class HeaderHost {}
 
 @Component({
   imports: [OverlayComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<zc-drawer title="Editar" [(open)]="open" [busy]="busy()">
     <input id="first" />
-    @if (late()) { <input id="late" data-autofocus /> }
+    @if (late()) {
+      <input id="late" data-autofocus />
+    }
   </zc-drawer>`,
 })
-class DrawerHost { open = signal(true); busy = signal(false); late = signal(false); }
+class DrawerHost {
+  open = signal(true);
+  busy = signal(false);
+  late = signal(false);
+}
 
 describe('filter-bar: buscador', () => {
   beforeEach(() => TestBed.configureTestingModule({ imports: [transloco] }));
@@ -67,7 +122,8 @@ describe('filter-bar: buscador', () => {
     const input = el.querySelector('input[type="search"]') as HTMLInputElement;
     expect(el.querySelector('button[aria-label="Borrar búsqueda"]')).toBeNull();
     expect(input.className).toContain('-webkit-search-cancel-button');
-    input.value = 'nav'; input.dispatchEvent(new Event('input'));
+    input.value = 'nav';
+    input.dispatchEvent(new Event('input'));
     await f.whenStable();
     const clear = el.querySelector('button[aria-label="Borrar búsqueda"]') as HTMLButtonElement;
     expect(clear).toBeTruthy();
@@ -82,7 +138,9 @@ describe('filter-bar: buscador', () => {
   it('el campo tiene nombre accesible y el placeholder se recorta con puntos suspensivos (#9)', async () => {
     const f = TestBed.createComponent(SearchHost);
     await f.whenStable();
-    const input = (f.nativeElement as HTMLElement).querySelector('input[type="search"]') as HTMLInputElement;
+    const input = (f.nativeElement as HTMLElement).querySelector(
+      'input[type="search"]',
+    ) as HTMLInputElement;
     expect(input.getAttribute('aria-label')).toBe('Buscar lotes');
     expect(input.className).toContain('placeholder-shown:text-ellipsis');
   });
@@ -143,7 +201,8 @@ describe('overlay: foco y marco', () => {
   it('el marco recorta con overflow-clip, no es un contenedor desplazable (#29)', async () => {
     const f = TestBed.createComponent(DrawerHost);
     document.body.appendChild(f.nativeElement);
-    await f.whenStable(); await new Promise(r => setTimeout(r));
+    await f.whenStable();
+    await new Promise((r) => setTimeout(r));
     const dlg = document.querySelector('[role="dialog"]') as HTMLElement;
     expect(dlg.className).toContain('overflow-clip');
     expect(dlg.className).not.toContain('overflow-hidden');
@@ -153,10 +212,12 @@ describe('overlay: foco y marco', () => {
   it('un data-autofocus que aparece después recibe el foco (#18)', async () => {
     const f = TestBed.createComponent(DrawerHost);
     document.body.appendChild(f.nativeElement);
-    await f.whenStable(); await new Promise(r => setTimeout(r));
+    await f.whenStable();
+    await new Promise((r) => setTimeout(r));
     expect(document.activeElement?.id).toBe('first');
     f.componentInstance.late.set(true);
-    await f.whenStable(); await new Promise(r => setTimeout(r));
+    await f.whenStable();
+    await new Promise((r) => setTimeout(r));
     expect(document.activeElement?.id).toBe('late');
     f.nativeElement.remove();
   });
@@ -164,12 +225,14 @@ describe('overlay: foco y marco', () => {
   it('al terminar busy el foco perdido vuelve al primer campo (#18)', async () => {
     const f = TestBed.createComponent(DrawerHost);
     document.body.appendChild(f.nativeElement);
-    await f.whenStable(); await new Promise(r => setTimeout(r));
+    await f.whenStable();
+    await new Promise((r) => setTimeout(r));
     f.componentInstance.busy.set(true);
     await f.whenStable();
     (document.activeElement as HTMLElement | null)?.blur();
     f.componentInstance.busy.set(false);
-    await f.whenStable(); await new Promise(r => setTimeout(r));
+    await f.whenStable();
+    await new Promise((r) => setTimeout(r));
     expect(document.activeElement?.id).toBe('first');
     f.nativeElement.remove();
   });

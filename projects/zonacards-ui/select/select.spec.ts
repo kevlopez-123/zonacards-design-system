@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { TranslocoTestingModule } from '@jsverse/transloco';
@@ -7,34 +7,80 @@ import { FieldComponent } from '@zonacards/ui/field';
 import { ZcOption } from '@zonacards/ui/listbox';
 import { SelectComponent } from './select.component';
 
-const DOCS: ZcOption<string>[] = [{ value: 'dni', label: 'DNI' }, { value: 'ce', label: 'Carné de extranjería' }, { value: 'pas', label: 'Pasaporte' }, { value: 'ruc', label: 'RUC', disabled: true }];
-const MANY: ZcOption<string>[] = 'Lima Arequipa Trujillo Quito Guayaquil Cuenca Bogotá Medellín Cali'.split(' ').map(l => ({ value: l, label: l }));
+const DOCS: ZcOption<string>[] = [
+  { value: 'dni', label: 'DNI' },
+  { value: 'ce', label: 'Carné de extranjería' },
+  { value: 'pas', label: 'Pasaporte' },
+  { value: 'ruc', label: 'RUC', disabled: true },
+];
+const MANY: ZcOption<string>[] =
+  'Lima Arequipa Trujillo Quito Guayaquil Cuenca Bogotá Medellín Cali'
+    .split(' ')
+    .map((l) => ({ value: l, label: l }));
 
 @Component({
   imports: [SelectComponent, FieldComponent, ReactiveFormsModule],
-  template: `
-    <zc-field label="Tipo de documento" hint="Ayuda"><zc-select [options]="docs" [(value)]="doc" /></zc-field>
-    <zc-field label="Ciudades"><zc-combobox [options]="many" [multiple]="true" [formControl]="cities" /></zc-field>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: ` <zc-field label="Tipo de documento" hint="Ayuda"
+      ><zc-select [options]="docs" [(value)]="doc"
+    /></zc-field>
+    <zc-field label="Ciudades"
+      ><zc-combobox [options]="many" [multiple]="true" [formControl]="cities"
+    /></zc-field>`,
 })
-class Host { docs = DOCS; many = MANY; doc = signal<unknown>(null); cities = new FormControl<string[]>(['Lima'], { nonNullable: true }); }
+class Host {
+  docs = DOCS;
+  many = MANY;
+  doc = signal<unknown>(null);
+  cities = new FormControl<string[]>(['Lima'], { nonNullable: true });
+}
 
-@Component({ imports: [SelectComponent, ReactiveFormsModule], template: `<zc-select [options]="docs" [disabled]="true" [formControl]="ctrl" />` })
-class DisabledHost { docs = DOCS; ctrl = new FormControl<string | null>(null); }
+@Component({
+  imports: [SelectComponent, ReactiveFormsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `<zc-select [options]="docs" [disabled]="true" [formControl]="ctrl" />`,
+})
+class DisabledHost {
+  docs = DOCS;
+  ctrl = new FormControl<string | null>(null);
+}
 
-const key = (el: Element, k: string) => el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
+const key = (el: Element, k: string) =>
+  el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
 
 describe('zc-select / zc-combobox', () => {
-  beforeEach(() => TestBed.configureTestingModule({
-    imports: [TranslocoTestingModule.forRoot({ langs: { es: { ui: { nSeleccionados: '{{n}} seleccionados', limpiar: 'Limpiar', listo: 'Listo', sinResultados: 'Sin resultados' } } }, translocoConfig: { availableLangs: ['es'], defaultLang: 'es' } })],
-  }));
+  beforeEach(() =>
+    TestBed.configureTestingModule({
+      imports: [
+        TranslocoTestingModule.forRoot({
+          langs: {
+            es: {
+              ui: {
+                nSeleccionados: '{{n}} seleccionados',
+                limpiar: 'Limpiar',
+                listo: 'Listo',
+                sinResultados: 'Sin resultados',
+              },
+            },
+          },
+          translocoConfig: { availableLangs: ['es'], defaultLang: 'es' },
+        }),
+      ],
+    }),
+  );
 
   async function setup() {
     const f = TestBed.createComponent(Host);
     await f.whenStable();
-    const triggers = f.nativeElement.querySelectorAll('zc-select > button, zc-combobox > button') as NodeListOf<HTMLButtonElement>;
+    const triggers = f.nativeElement.querySelectorAll(
+      'zc-select > button, zc-combobox > button',
+    ) as NodeListOf<HTMLButtonElement>;
     return { f, host: f.componentInstance, triggers };
   }
-  const options = () => Array.from(document.querySelectorAll('.cdk-overlay-container [role="option"]')) as HTMLElement[];
+  const options = () =>
+    Array.from(
+      document.querySelectorAll('.cdk-overlay-container [role="option"]'),
+    ) as HTMLElement[];
 
   it('se nombra con la etiqueta del campo y su valor, y se describe con el mensaje', async () => {
     const { f, triggers } = await setup();
@@ -73,16 +119,21 @@ describe('zc-select / zc-combobox', () => {
     const { f, host, triggers } = await setup();
     triggers[1].click();
     await f.whenStable();
-    const search = document.querySelector('.cdk-overlay-container input[role="combobox"]') as HTMLInputElement;
+    const search = document.querySelector(
+      '.cdk-overlay-container input[role="combobox"]',
+    ) as HTMLInputElement;
     expect(search).toBeTruthy();
-    search.value = 'bog'; search.dispatchEvent(new Event('input'));
+    search.value = 'bog';
+    search.dispatchEvent(new Event('input'));
     await f.whenStable();
-    expect(options().map(o => o.textContent!.trim())).toEqual(['Bogotá']);
+    expect(options().map((o) => o.textContent!.trim())).toEqual(['Bogotá']);
     options()[0].click();
     await f.whenStable();
     expect(host.cities.value).toEqual(['Lima', 'Bogotá']);
     expect(triggers[1].textContent).toContain('Lima, Bogotá');
-    (Array.from(document.querySelectorAll('.cdk-overlay-container button')) as HTMLButtonElement[]).find(b => b.textContent!.includes('Limpiar'))!.click();
+    (Array.from(document.querySelectorAll('.cdk-overlay-container button')) as HTMLButtonElement[])
+      .find((b) => b.textContent!.includes('Limpiar'))!
+      .click();
     await f.whenStable();
     expect(host.cities.value).toEqual([]);
   });
