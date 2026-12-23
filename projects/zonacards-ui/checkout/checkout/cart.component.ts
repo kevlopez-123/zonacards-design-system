@@ -6,7 +6,7 @@ import { ArtComponent } from '@zonacards/ui/art';
 import { ButtonDirective } from '@zonacards/ui/button';
 import { IconComponent } from '@zonacards/ui/icon';
 import { TooltipDirective } from '@zonacards/ui/tooltip';
-import { injectTranslate } from '@zonacards/ui/core';
+import { injectMotionReady, injectTranslate } from '@zonacards/ui/core';
 import { NumberFieldComponent } from '@zonacards/ui/number-field';
 import { ToastService } from '@zonacards/ui/toast';
 import { StateComponent } from '@zonacards/ui/state';
@@ -29,7 +29,7 @@ export interface ZcCartFee { label: string; amount: number; /** Explicación del
     @if (lines().length) {
       <ul class="m-0 grid list-none grid-cols-[minmax(0,1fr)] p-0" [attr.aria-label]="t('mol.carrito.productos')">
         @for (l of lines(); track l.id) {
-          <li class="grid grid-cols-[56px_minmax(0,1fr)] gap-x-3 gap-y-2 border-b border-border py-3 last:border-b-0 max-[479px]:grid-cols-[44px_minmax(0,1fr)]">
+          <li class="grid grid-cols-[56px_minmax(0,1fr)] gap-x-3 gap-y-2 border-b border-border py-3 last:border-b-0 max-[479px]:grid-cols-[44px_minmax(0,1fr)]" [animate.enter]="ready() ? 'animate-row-in' : ''" animate.leave="animate-row-out">
             <span class="row-span-2 size-14 overflow-hidden rounded-[10px] max-[479px]:size-11"><zc-art [category]="l.category" [size]="20" /></span>
             <span class="grid min-w-0 gap-0.5">
               <strong class="break-words text-body leading-5.25">{{ l.name }}</strong>
@@ -65,6 +65,7 @@ export interface ZcCartFee { label: string; amount: number; /** Explicación del
     }`,
 })
 export class CartComponent {
+  protected readonly ready = injectMotionReady();
   readonly t = injectTranslate();
   private readonly toast = inject(ToastService);
   private readonly live = inject(LiveAnnouncer);

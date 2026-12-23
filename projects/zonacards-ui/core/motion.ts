@@ -3,6 +3,8 @@
  * el nodo, así que usa la Web Animations API y avisa al terminar. Con "reducir movimiento" (o sin la API, en pruebas) termina al instante.
  * Mismos valores que los tokens de styles/tokens.css (--motion-ease-*, --dur-*).
  */
+import { Signal, afterNextRender, signal } from '@angular/core';
+
 export const EASE_ENTER = 'cubic-bezier(0.32, 0.72, 0, 1)';
 export const EASE_EXIT = 'cubic-bezier(0.3, 0, 0.8, 0.15)';
 /** Superficies que crecen desde su disparador (menú, popover, select): mismo valor que --motion-ease-pop. */
@@ -63,4 +65,14 @@ export function placeIndicator(indicator: HTMLElement | null | undefined, active
   indicator.style.width = `${active.offsetWidth}px`;
   indicator.style.transform = `translateX(${active.offsetLeft}px)`;
   indicator.style.opacity = '1';
+}
+
+/**
+ * Verdadero desde el primer dibujo del componente. Las filas y chips que se agregan después entran con animación (`[animate.enter]="ready() ? 'animate-row-in' : ''"`);
+ * los que ya estaban al cargar no se animan. Llamar en el contexto de inyección del componente (campo o constructor).
+ */
+export function injectMotionReady(): Signal<boolean> {
+  const ready = signal(false);
+  afterNextRender(() => ready.set(true));
+  return ready.asReadonly();
 }

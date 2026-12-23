@@ -2299,10 +2299,12 @@ public enum ZCMotion {
     public static let toastIn: Double = 0.35
     public static let toastOut: Double = 0.25
     public static let digit: Double = 0.25
+    public static let check: Double = 0.3
     public static let standardCurve: (Double, Double, Double, Double) = (0.2, 0, 0, 1)
     public static let enterCurve: (Double, Double, Double, Double) = (0.32, 0.72, 0, 1)
     public static let exitCurve: (Double, Double, Double, Double) = (0.3, 0, 0.8, 0.15)
     public static let popCurve: (Double, Double, Double, Double) = (0.22, 1, 0.36, 1)
+    public static let bounceCurve: (Double, Double, Double, Double) = (0.34, 1.36, 0.64, 1)
 
     public static func animation(_ duration: Double, curve: (Double, Double, Double, Double) = standardCurve, reduceMotion: Bool) -> Animation? {
         reduceMotion ? nil : .timingCurve(curve.0, curve.1, curve.2, curve.3, duration: duration)

@@ -3330,6 +3330,11 @@
      "doc": "Indicador deslizante (pestañas, control segmentado): lo lleva bajo el elemento activo con transform y ancho. La primera vez se coloca sin animar; después se desliza con la curva estándar."
     },
     {
+     "name": "injectMotionReady",
+     "signature": "(): Signal<boolean>",
+     "doc": "Verdadero desde el primer dibujo del componente. Las filas y chips que se agregan después entran con animación (`[animate.enter]=\"ready() ? 'animate-row-in' : ''\"`); los que ya estaban al cargar no se animan. Llamar en e"
+    },
+    {
      "name": "injectMedia",
      "signature": "(query: string): Signal<boolean>",
      "doc": "Una media query como signal; se desuscribe al destruir el componente."

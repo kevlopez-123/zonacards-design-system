@@ -159,7 +159,7 @@
       <button zcButton variant="ghost" [disabled]="step() === 0 || saving()" (click)="back()">Atrás</button>
       <span class="flex-1 max-md:hidden"></span>
       <button zcButton type="submit" [loading]="saving()" [disabled]="saving()">
-        @if (saving()) { <zc-spinner [size]="16" />Creando… } @else { {{ step() === steps.length - 1 ? 'Crear cliente' : 'Continuar' }} }
+        {{ step() === steps.length - 1 ? 'Crear cliente' : 'Continuar' }}
       </button>
     </div>
   </form>

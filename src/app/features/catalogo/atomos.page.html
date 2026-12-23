@@ -28,7 +28,7 @@
       <div class="min-w-0">
         <button zcButton [block]="true" [loading]="saveState() === 'loading'" (click)="save()">
           @switch (saveState()) {
-            @case ('loading') { <zc-spinner [size]="16" />Guardando… }
+            @case ('loading') { Guardar campaña }
             @case ('done') { <zc-icon name="s:check-circle" [size]="16" />Guardado }
             @default { Guardar campaña }
           }

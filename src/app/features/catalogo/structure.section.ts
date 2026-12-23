@@ -10,7 +10,6 @@ import { ButtonDirective } from '@zonacards/ui/button';
 import { FlagComponent } from '@zonacards/ui/flag';
 import { IconComponent } from '@zonacards/ui/icon';
 import { ProgressComponent } from '@zonacards/ui/progress';
-import { SpinnerComponent } from '@zonacards/ui/spinner';
 import { TooltipDirective } from '@zonacards/ui/tooltip';
 import { Crumb } from '@zonacards/ui/breadcrumbs';
 import { DateFieldComponent } from '@zonacards/ui/date-field';
@@ -69,7 +68,7 @@ const STEPS = ['Empresa', 'Contacto', 'Comercial', 'Resumen'];
 @Component({
   selector: 'zc-catalogo-structure',
   imports: [
-    InputGroupComponent, PhoneFieldComponent, SessionTimeoutComponent, SegmentedComponent, SubnavComponent, SwitchComponent, ReactiveFormsModule, BadgeComponent, ButtonDirective, FlagComponent, IconComponent, ProgressComponent, SpinnerComponent,
+    InputGroupComponent, PhoneFieldComponent, SessionTimeoutComponent, SegmentedComponent, SubnavComponent, SwitchComponent, ReactiveFormsModule, BadgeComponent, ButtonDirective, FlagComponent, IconComponent, ProgressComponent,
     TooltipDirective, DateFieldComponent, FieldComponent, InputDirective, MenuComponent, SelectComponent, TaxIdFieldComponent, AlertDialogComponent, OverlayComponent,
     PageHeaderComponent, SidebarComponent, StepperComponent, FormSummaryComponent,
   ],

@@ -55,9 +55,9 @@ export const HLM_CHECKBOX_VALUE_ACCESSOR = {
       (touched)="_onTouched?.()"
     >
       @if (indeterminate()) {
-        <zc-icon [size]="16" name="l:minus" />
+        <zc-icon [size]="16" name="l:minus" class="[&_path]:animate-draw" />
       } @else if (checked()) {
-        <zc-icon [size]="16" name="l:check" />
+        <zc-icon [size]="16" name="l:check" class="[&_path]:animate-draw" />
       }
     </brn-checkbox>
   `,

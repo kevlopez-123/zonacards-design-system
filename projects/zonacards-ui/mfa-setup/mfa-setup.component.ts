@@ -7,7 +7,6 @@ import { downloadBlob, injectTranslate } from '@zonacards/ui/core';
 import { FieldComponent } from '@zonacards/ui/field';
 import { IconComponent } from '@zonacards/ui/icon';
 import { OtpComponent } from '@zonacards/ui/otp';
-import { SpinnerComponent } from '@zonacards/ui/spinner';
 
 type Step = 'scan' | 'verify' | 'codes' | 'done';
 
@@ -21,7 +20,7 @@ type Step = 'scan' | 'verify' | 'codes' | 'done';
  */
 @Component({
   selector: 'zc-mfa-setup',
-  imports: [AlertComponent, ButtonDirective, CheckboxComponent, FieldComponent, IconComponent, OtpComponent, SpinnerComponent],
+  imports: [AlertComponent, ButtonDirective, CheckboxComponent, FieldComponent, IconComponent, OtpComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6' },
   template: `
@@ -78,7 +77,7 @@ type Step = 'scan' | 'verify' | 'codes' | 'done';
         <div class="flex flex-wrap justify-between gap-2">
           <button zcButton type="button" variant="ghost" (click)="go('scan')"><zc-icon name="s:alt-arrow-left" [size]="16" />{{ t('ui.volver') }}</button>
           <button zcButton type="button" [disabled]="code().length < 6 || busy()" [loading]="busy()" (click)="check(code())">
-            @if (busy()) { <zc-spinner [size]="16" /> }{{ t('mol.mfa.verificar.boton') }}
+            {{ t('mol.mfa.verificar.boton') }}
           </button>
         </div>
       }

@@ -3,7 +3,6 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { AppError } from '../../core/http/interceptors';
 import { ButtonDirective } from '@zonacards/ui/button';
 import { IconComponent } from '@zonacards/ui/icon';
-import { SpinnerComponent } from '@zonacards/ui/spinner';
 import { injectTranslate } from '@zonacards/ui/core';
 import { FieldComponent, InputDirective } from '@zonacards/ui/field';
 import { ToastService } from '@zonacards/ui/toast';
@@ -19,7 +18,7 @@ import { AprobacionesService } from './aprobaciones.service';
  */
 @Component({
   selector: 'zc-decision-dialog',
-  imports: [TranslocoPipe, ButtonDirective, IconComponent, SpinnerComponent, FieldComponent, InputDirective, OverlayComponent],
+  imports: [TranslocoPipe, ButtonDirective, IconComponent, FieldComponent, InputDirective, OverlayComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'hidden' },
   template: `
@@ -48,7 +47,6 @@ import { AprobacionesService } from './aprobaciones.service';
       <div zcOverlayFooter>
         <button zcButton variant="outline" [disabled]="busy()" (click)="close()">{{ 'aprobaciones.dialogo.cancelar' | transloco }}</button>
         <button zcButton [variant]="decision() === 'reject' ? 'danger' : 'primary'" [disabled]="busy() || !valid()" [loading]="busy()" (click)="confirm()">
-          @if (busy()) { <zc-spinner [size]="16" /> }
           {{ (decision() === 'reject' ? 'aprobaciones.dialogo.confirmarRechazar' : 'aprobaciones.dialogo.confirmarAprobar') | transloco: { n: items().length } }}
         </button>
       </div>

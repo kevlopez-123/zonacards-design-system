@@ -19,7 +19,7 @@ export class HlmRadioIndicator {
   constructor() {
     classes(
       () =>
-        'relative block size-5 shrink-0 rounded-full border-[1.5px] border-border-strong bg-surface transition-[border-color,border-width] duration-(--dur) motion-reduce:transition-none group-data-[checked=true]:border-[5px] group-data-[checked=true]:border-primary group-data-[disabled=true]:border-dashed group-data-[disabled=true]:bg-surface-2 group-data-[disabled=true]:group-data-[checked=true]:border-solid group-data-[disabled=true]:group-data-[checked=true]:border-muted group-has-[:focus-visible]:outline-2 group-has-[:focus-visible]:outline-offset-2 group-has-[:focus-visible]:outline-focus group-data-[invalid=true]:border-danger',
+        'relative block size-5 shrink-0 rounded-full border-[1.5px] border-border-strong bg-surface transition-[border-color,border-width] duration-(--dur-base) ease-bounce motion-reduce:transition-none group-data-[checked=true]:border-[5px] group-data-[checked=true]:border-primary group-data-[disabled=true]:border-dashed group-data-[disabled=true]:bg-surface-2 group-data-[disabled=true]:group-data-[checked=true]:border-solid group-data-[disabled=true]:group-data-[checked=true]:border-muted group-has-[:focus-visible]:outline-2 group-has-[:focus-visible]:outline-offset-2 group-has-[:focus-visible]:outline-focus group-data-[invalid=true]:border-danger',
     );
   }
 }

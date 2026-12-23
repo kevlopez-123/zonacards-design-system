@@ -43,11 +43,11 @@ test.describe('átomos', () => {
     expect(Math.round(b!.y - a!.y - a!.height)).toBe(16);
   });
 
-  test('button: clic pasa por "Guardando…" a "Guardado" con toast y vuelve al inicio', async ({ page }) => {
+  test('button: clic pasa por cargando (mismo texto, aria-busy) a "Guardado" con toast y vuelve al inicio', async ({ page }) => {
     const region = page.getByRole('region', { name: 'Button, ButtonGroup, CloseButton, Link' });
     const btn = region.getByRole('button', { name: 'Guardar campaña' }).last();
     await btn.click();
-    await expect(region.getByRole('button', { name: 'Guardando…' })).toHaveAttribute('aria-busy', 'true');
+    await expect(btn).toHaveAttribute('aria-busy', 'true');
     await expect(region.getByRole('button', { name: 'Guardado' })).toBeVisible();
     await expect(page.getByRole('status').filter({ hasText: 'Campaña guardada' })).toBeVisible();
     await expect(region.getByRole('button', { name: 'Guardar campaña' })).toHaveCount(4, { timeout: 4000 });

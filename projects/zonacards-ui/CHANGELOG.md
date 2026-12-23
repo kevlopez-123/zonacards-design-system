@@ -10,6 +10,9 @@ Movimiento, adaptado de las ideas de transitions.dev (valores y código propios)
 - **Menú, popover y select** (`Panel`, `hlm-dropdown-menu`, `hlm-popover`, `hlm-select` y `popoverOut`): usan `--dur-pop-in`, `--dur-pop-out`, `--scale-pop` y la curva `ease-pop`.
 - **`zc-toast`:** entra con `animate-rise` (16 px, escala 0,97, desenfoque 2 px, 350 ms). La salida sigue siendo inmediata.
 - **`zc-kpi`:** al cambiar el valor solo las cifras distintas suben desde un desenfoque; al cargar no se anima. Un lector de pantalla lee el valor completo (copia `sr-only`).
+- **`zcButton [loading]`:** el botón conserva su ancho y su alto: la etiqueta y los íconos se ocultan y un anillo gira al centro con el color de cada variante (CSS global sobre `[aria-busy]`). Los botones de `zc-auth`, `zc-mfa-setup` y `zc-alert-dialog` ya no cambian de texto ni dibujan su propio spinner (`auth.ingresando` queda sin uso). **Ajuste de la app que se puede borrar:** el `@if (busy()) { <zc-spinner> }` dentro de un botón con `[loading]`.
+- **Checkbox, radio y switch:** el checkbox dibuja su trazo (`--dur-check`); el anillo del radio y el pulgar del switch rebotan (`--motion-ease-bounce`).
+- **Filas y chips que entran y salen:** `zc-tags-field`, `zc-recipients-editor` y `zc-cart` animan lo que se agrega o se quita (`animate.enter`/`animate.leave`); lo que ya estaba al cargar no se anima. Nuevo `injectMotionReady()` en `@zonacards/ui/core`.
 - **Duraciones sueltas migradas a tokens** (`duration-100/150/180/200/300` pasan a `--dur-fast`, `--dur`, `--dur-base` o `--dur-slow`; los cambios son de 20 ms o menos). `check:tokens` tiene la regla `duracion-suelta`.
 
 ## 2.1.0

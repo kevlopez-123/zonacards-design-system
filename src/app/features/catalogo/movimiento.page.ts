@@ -1,7 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { ButtonDirective } from '@zonacards/ui/button';
 import { IconComponent } from '@zonacards/ui/icon';
+import { CheckboxComponent } from '@zonacards/ui/checkbox';
 import { SegmentedComponent, ZcSegment } from '@zonacards/ui/segmented';
+import { SwitchComponent } from '@zonacards/ui/switch';
+import { TagsFieldComponent } from '@zonacards/ui/tags-field';
 import { DsGroupComponent, DsLevelComponent, DsSectionComponent } from './ds/ds-layout';
 
 type Demo = 'menu' | 'toast' | 'check' | 'cifras';
@@ -14,7 +17,7 @@ const VALUES = ['1.248', '1.249', '1.302', '1.299', '2.001', '1.998'];
  */
 @Component({
   selector: 'zc-catalogo-movimiento',
-  imports: [DsLevelComponent, DsGroupComponent, DsSectionComponent, ButtonDirective, IconComponent, SegmentedComponent],
+  imports: [DsLevelComponent, DsGroupComponent, DsSectionComponent, ButtonDirective, IconComponent, SegmentedComponent, CheckboxComponent, SwitchComponent, TagsFieldComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[style.--k]': 'k()' },
   styles: `
@@ -37,7 +40,7 @@ const VALUES = ['1.248', '1.249', '1.302', '1.299', '2.001', '1.998'];
       transition: opacity calc(var(--dur-toast-out) * var(--k)) var(--motion-ease-pop), transform calc(var(--dur-toast-out) * var(--k)) var(--motion-ease-pop), filter calc(var(--dur-toast-out) * var(--k)) var(--motion-ease-pop); }
     .on .p-toast { opacity: 1; transform: none; filter: none;
       transition: opacity calc(var(--dur-toast-in) * var(--k)) var(--motion-ease-pop), transform calc(var(--dur-toast-in) * var(--k)) var(--motion-ease-pop), filter calc(var(--dur-toast-in) * var(--k)) var(--motion-ease-pop); }
-    /* Check (aún no aplicado a los componentes: segunda tanda). */
+    /* Check: el checkbox real dibuja su trazo (--dur-check); aquí se muestra la versión ampliada con el disco. */
     .p-disc { opacity: 0; transform: scale(.8); transition: opacity calc(150ms * var(--k)) ease-out, transform calc(150ms * var(--k)) ease-out; }
     .on .p-disc { opacity: 1; transform: none; transition: opacity calc(250ms * var(--k)) cubic-bezier(.34, 1.36, .64, 1), transform calc(250ms * var(--k)) cubic-bezier(.34, 1.36, .64, 1); }
     .p-tick { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset calc(100ms * var(--k)) ease-out; }
@@ -49,7 +52,7 @@ const VALUES = ['1.248', '1.249', '1.302', '1.299', '2.001', '1.998'];
       <zc-ds-group title="Comparación" [count]="4" />
 
       <zc-ds-section dsId="mov-compara" title="Movimiento: antes y después" [panel]="false"
-        description="Ya aplicado en menú, popover, select, toast y KPI; el check queda como propuesta. Pulsa Alternar en cada caso: se ve la apertura y el cierre. «Lenta ×4» estira los tiempos para ver la curva. Con «reducir movimiento» activado en el sistema operativo todo pasa en 1 ms, como en el resto del sistema.">
+        description="Ya aplicado en menú, popover, select, toast, KPI, checkbox, radio, switch, botón con carga y chips y filas que entran y salen. Pulsa Alternar en cada caso: se ve la apertura y el cierre. «Lenta ×4» estira los tiempos para ver la curva. Con «reducir movimiento» activado en el sistema operativo todo pasa en 1 ms, como en el resto del sistema.">
         <div class="flex flex-wrap items-center gap-3">
           <zc-segmented size="sm" label="Velocidad" [options]="speeds" [(value)]="speed" />
           <span class="text-caption text-muted">Las dos columnas comparten velocidad y se activan a la vez.</span>
@@ -113,14 +116,14 @@ const VALUES = ['1.248', '1.249', '1.302', '1.299', '2.001', '1.998'];
                 <zc-icon name="s:check-circle" [size]="32" class="a-check text-success" />
               </div>
               <span class="text-caption text-muted">El ícono con fade de 200 ms.</span></div>
-            <div class="grid content-start gap-2"><span class="text-caption font-semibold uppercase tracking-wide text-primary">Propuesta (segunda tanda)</span>
+            <div class="grid content-start gap-2"><span class="text-caption font-semibold uppercase tracking-wide text-primary">Nuevo (aplicado a checkbox)</span>
               <div class="grid h-32 place-items-center rounded-md border border-border bg-surface-2">
                 <svg viewBox="0 0 56 56" class="size-8" aria-hidden="true">
                   <circle class="p-disc" cx="28" cy="28" r="26" fill="var(--success-bg)" stroke="var(--success-fg)" stroke-width="2" style="transform-origin:center" />
                   <path class="p-tick" pathLength="1" d="M17 29.5l8 8 15-17" fill="none" stroke="var(--success-fg)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </div>
-              <span class="text-caption text-muted">El disco entra con un pequeño rebote y el trazo se dibuja 150 ms después.</span></div>
+              <span class="text-caption text-muted">El disco entra con un pequeño rebote y el trazo se dibuja 150 ms después. El checkbox ya dibuja su trazo (300 ms); radio y switch usan el rebote.</span></div>
           </div>
         </section>
 
@@ -143,6 +146,34 @@ const VALUES = ['1.248', '1.249', '1.302', '1.299', '2.001', '1.998'];
               <span class="text-caption text-muted">Solo las cifras que cambian suben 4 px desde un desenfoque de 2 px, en 250 ms (así lo hace ahora zc-kpi).</span></div>
           </div>
         </section>
+
+        <!-- Componentes reales -->
+        <section class="grid gap-4 rounded-lg border border-border bg-surface p-5 shadow-1 md:p-6" aria-labelledby="mov-real-t">
+          <div class="grid gap-1">
+            <h4 id="mov-real-t" class="text-title-sm font-semibold">Componentes reales</h4>
+            <p class="max-w-[76ch] text-body-sm text-muted">Sin réplicas: el botón con carga, el checkbox, el switch y los chips que entran y salen son los de la librería.</p>
+          </div>
+          <div class="grid gap-5 md:grid-cols-2">
+            <div class="grid content-start gap-3">
+              <span class="text-caption font-semibold uppercase tracking-wide text-muted">Botón con carga</span>
+              <div class="flex flex-wrap gap-3">
+                <button zcButton [loading]="saving()" (click)="save()">Guardar campaña</button>
+                <button zcButton variant="outline" [loading]="saving()" (click)="save()">Exportar</button>
+                <button zcButton variant="danger" [loading]="saving()" (click)="save()">Anular</button>
+              </div>
+              <span class="text-caption text-muted">Ocupa el mismo ancho: la etiqueta se oculta y un anillo gira en su lugar.</span>
+            </div>
+            <div class="grid content-start gap-3">
+              <span class="text-caption font-semibold uppercase tracking-wide text-muted">Checkbox y switch</span>
+              <zc-checkbox [(checked)]="check">Incluir en liquidaciones</zc-checkbox>
+              <zc-switch [(checked)]="sw">Alertas de stock</zc-switch>
+            </div>
+            <div class="grid content-start gap-3 md:col-span-2">
+              <span class="text-caption font-semibold uppercase tracking-wide text-muted">Chips que entran y salen</span>
+              <zc-tags-field [(value)]="tags" placeholder="Escribe y pulsa Enter" />
+            </div>
+          </div>
+        </section>
       </zc-ds-section>
     </div>
   `,
@@ -158,6 +189,11 @@ export class MovimientoPage {
   protected readonly value = computed(() => VALUES[this.index() % VALUES.length]);
   protected readonly digits = computed(() => [...this.value()]);
 
+  protected readonly saving = signal(false);
+  protected readonly check = signal(false);
+  protected readonly sw = signal(false);
+  protected readonly tags = signal<string[]>(['Navidad', 'Interbank']);
+  protected save() { if (this.saving()) return; this.saving.set(true); setTimeout(() => this.saving.set(false), 1800); }
   protected flip(d: Demo) { this.on.update(o => ({ ...o, [d]: !o[d] })); }
   protected nextValue() { this.index.update(i => i + 1); }
 }

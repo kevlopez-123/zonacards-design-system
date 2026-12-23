@@ -4,7 +4,7 @@ Versionado semántico, con el mismo número que `@zonacards/ui` y que los paquet
 
 ## Próxima versión (sin publicar)
 
-- Tokens de movimiento nuevos: `--motion-ease-pop` (curva frenada al final), `--dur-pop-in` 250 ms, `--dur-pop-out` 150 ms, `--dur-toast-in` 350 ms, `--dur-toast-out` 250 ms, `--dur-digit` 250 ms, `--scale-pop` 0,97, `--distance-rise` 16 px, `--distance-digit` 4 px y `--blur-soft` 2 px. Android e iOS los reciben con `npm run native`; las animaciones de sus componentes aún no los usan.
+- Tokens de movimiento nuevos: `--motion-ease-pop` (curva frenada al final), `--dur-pop-in` 250 ms, `--dur-pop-out` 150 ms, `--dur-toast-in` 350 ms, `--dur-toast-out` 250 ms, `--dur-digit` 250 ms, `--scale-pop` 0,97, `--distance-rise` 16 px, `--distance-digit` 4 px y `--blur-soft` 2 px, más `--motion-ease-bounce` y `--dur-check` 300 ms (check y rebote). Android e iOS los reciben con `npm run native`; las animaciones de sus componentes aún no los usan.
 
 ## 2.1.0
 

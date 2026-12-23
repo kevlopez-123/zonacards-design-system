@@ -8,7 +8,7 @@ import { injectTranslate, isValidPhone, phoneDigits, formatPhone, dialCountry } 
 import { AlertComponent } from '@zonacards/ui/alert';
 import { FieldComponent, InputDirective } from '@zonacards/ui/field';
 import { NumberFieldComponent } from '@zonacards/ui/number-field';
-import { Viewport } from '@zonacards/ui/core';
+import { Viewport, injectMotionReady } from '@zonacards/ui/core';
 import { KpiComponent } from '@zonacards/ui/kpi';
 import { StateComponent } from '@zonacards/ui/state';
 
@@ -56,7 +56,7 @@ let seq = 0;
     } @else if (viewport.mobile()) {
       <div class="grid grid-cols-[minmax(0,1fr)] gap-3" role="list" [attr.aria-label]="t('mol.destinatarios.titulo')">
         @for (r of rows(); track r.id; let i = $index) {
-          <article role="listitem" class="grid gap-3 rounded-card border border-border bg-surface p-4" [attr.aria-label]="t('mol.destinatarios.destinatarioN', { n: i + 1 })">
+          <article role="listitem" class="grid gap-3 rounded-card border border-border bg-surface p-4" [animate.enter]="ready() ? 'animate-row-in' : ''" animate.leave="animate-row-out" [attr.aria-label]="t('mol.destinatarios.destinatarioN', { n: i + 1 })">
             <div class="flex min-w-0 items-center gap-3">
               <zc-avatar [name]="fullName(r) || String(i + 1)" [initials]="String(i + 1)" size="sm" />
               <span class="min-w-0 flex-1 break-words font-semibold">{{ fullName(r) || t('mol.destinatarios.destinatarioN', { n: i + 1 }) }}</span>
@@ -91,7 +91,7 @@ let seq = 0;
           </thead>
           <tbody>
             @for (r of rows(); track r.id; let i = $index) {
-              <tr class="border-t border-border align-middle" [class.bg-info-bg]="r.id === fresh()">
+              <tr class="border-t border-border align-middle" [class.bg-info-bg]="r.id === fresh()" [animate.enter]="ready() ? 'animate-fade-in' : ''" animate.leave="animate-fade-out">
                 <td class="px-3 py-2 text-muted num">{{ i + 1 }}</td>
                 @for (k of keys(); track k) {
                   <td class="px-2 py-2">
@@ -117,6 +117,7 @@ let seq = 0;
     }`,
 })
 export class RecipientsEditorComponent {
+  protected readonly ready = injectMotionReady();
   readonly t = injectTranslate();
   readonly viewport = inject(Viewport);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;

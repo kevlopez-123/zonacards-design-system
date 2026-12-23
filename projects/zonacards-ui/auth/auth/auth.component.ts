@@ -2,7 +2,6 @@ import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyR
 import { ButtonDirective } from '@zonacards/ui/button';
 import { CheckboxComponent } from '@zonacards/ui/checkbox';
 import { IconComponent } from '@zonacards/ui/icon';
-import { SpinnerComponent } from '@zonacards/ui/spinner';
 import { injectTranslate } from '@zonacards/ui/core';
 import { AlertComponent } from '@zonacards/ui/alert';
 import { FieldComponent, InputDirective } from '@zonacards/ui/field';
@@ -34,7 +33,7 @@ const RESEND_S = 30;
  */
 @Component({
   selector: 'zc-auth',
-  imports: [ButtonDirective, CheckboxComponent, IconComponent, SpinnerComponent, AlertComponent, FieldComponent, InputDirective, InputGroupComponent, OtpComponent, SsoButtonComponent, ProgressComponent],
+  imports: [ButtonDirective, CheckboxComponent, IconComponent, AlertComponent, FieldComponent, InputDirective, InputGroupComponent, OtpComponent, SsoButtonComponent, ProgressComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'grid min-w-0 grid-cols-[minmax(0,1fr)] overflow-hidden rounded-card border border-border bg-bg min-[900px]:min-h-[620px] min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]' },
   template: `
@@ -78,7 +77,7 @@ const RESEND_S = 30;
               </div>
               <ng-content select="[zcAuthCaptcha]" />
               <button zcButton type="submit" [block]="true" [disabled]="locked() || busy() || submitBlocked()" [loading]="busy()">
-                @if (busy()) { <zc-spinner [size]="16" />{{ t('auth.ingresando') }} } @else { {{ t('auth.ingresar') }} }
+                {{ t('auth.ingresar') }}
               </button>
             </form>
           }
@@ -114,7 +113,7 @@ const RESEND_S = 30;
               </zc-field>
               @if (forgotFailed()) { <zc-alert tone="danger" [title]="t('auth.olvidoError')">{{ t('auth.olvidoErrorTexto') }}</zc-alert> }
               <button zcButton type="submit" [block]="true" [disabled]="busy()" [loading]="busy()">
-                @if (busy()) { <zc-spinner [size]="16" /> }{{ t('auth.enviarEnlace') }}
+                {{ t('auth.enviarEnlace') }}
               </button>
             </form>
           }
@@ -156,7 +155,7 @@ const RESEND_S = 30;
                   [value]="recoveryV()" (input)="recoveryV.set($any($event.target).value); recoveryError.set(null)" />
               </zc-field>
               <button zcButton type="submit" [block]="true" [disabled]="busy()" [loading]="busy()">
-                @if (busy()) { <zc-spinner [size]="16" /> }{{ t('auth.recuperacion.boton') }}
+                {{ t('auth.recuperacion.boton') }}
               </button>
             </form>
           }

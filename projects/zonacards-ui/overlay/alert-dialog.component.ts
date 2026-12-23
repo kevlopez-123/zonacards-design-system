@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, effect, input, model, output, signal } from '@angular/core';
 import { ButtonDirective } from '@zonacards/ui/button';
-import { SpinnerComponent } from '@zonacards/ui/spinner';
 import { FieldComponent, InputDirective } from '@zonacards/ui/field';
 import { injectTranslate } from '@zonacards/ui/core';
 import { OverlayComponent } from './overlay.component';
@@ -15,7 +14,7 @@ export interface AlertDialogResult { reason: string; }
  */
 @Component({
   selector: 'zc-alert-dialog',
-  imports: [OverlayComponent, FieldComponent, InputDirective, ButtonDirective, SpinnerComponent],
+  imports: [OverlayComponent, FieldComponent, InputDirective, ButtonDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'hidden' },
   template: `
@@ -36,7 +35,7 @@ export interface AlertDialogResult { reason: string; }
       <div zcOverlayFooter>
         <button zcButton variant="outline" [attr.data-autofocus]="reasonLabel() || confirmWord() ? null : ''" [disabled]="busy()" (click)="open.set(false)">{{ cancelLabel() }}</button>
         <button zcButton [variant]="confirmVariant()" [disabled]="!valid() || busy()" [loading]="busy()" (click)="confirm.emit({ reason: reason().trim() })">
-          @if (busy()) { <zc-spinner [size]="16" /> }{{ confirmLabel() }}
+          {{ confirmLabel() }}
         </button>
       </div>
     </zc-modal>`,

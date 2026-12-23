@@ -2287,8 +2287,10 @@ object ZcMotion {
     const val toastIn = 350
     const val toastOut = 250
     const val digit = 250
+    const val check = 300
     val standardEasing = CubicBezierEasing(0.2f, 0f, 0f, 1f)
     val enterEasing = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
     val exitEasing = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
     val popEasing = CubicBezierEasing(0.22f, 1f, 0.36f, 1f)
+    val bounceEasing = CubicBezierEasing(0.34f, 1.36f, 0.64f, 1f)
 }

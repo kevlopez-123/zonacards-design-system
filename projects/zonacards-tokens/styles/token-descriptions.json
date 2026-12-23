@@ -90,13 +90,14 @@
   "dur-slow": "Duración larga (transiciones de página o paneles grandes).",
   "dur-pop-*": "Duración de un menú, popover o select: 250 ms al abrir y 150 ms al cerrar (la salida es más corta).",
   "dur-toast-*": "Duración de un toast: 350 ms al entrar y 250 ms al salir.",
+  "dur-check": "Duración del trazo de un check al dibujarse (checkbox): 300 ms.",
   "dur-digit": "Duración del cambio de una cifra (KPI): 250 ms.",
   "scale-pop": "Escala inicial de una superficie que crece desde su disparador: 0,97.",
   "distance-rise": "Distancia que sube un toast al entrar: 16 px.",
   "distance-digit": "Distancia que sube una cifra al cambiar: 4 px.",
   "blur-soft": "Desenfoque de entrada de un toast o una cifra: 2 px.",
   "dur-exit": "Duración de una salida (más corta que la entrada).",
-  "motion-ease-*": "Curva de movimiento: standard, enter (entrada) y exit (salida).",
+  "motion-ease-*": "Curva de movimiento: standard, enter (entrada), exit (salida), pop (lo que crece desde su disparador) y bounce (rebote corto: pulgar del switch, anillo del radio).",
 
   "z-*": "Capa de apilamiento (raised, sticky, floating, drawer, tour, toast…). Nunca un z-index suelto.",
 

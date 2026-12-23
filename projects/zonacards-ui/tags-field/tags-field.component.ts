@@ -1,3 +1,4 @@
+import { injectMotionReady } from '@zonacards/ui/core';
 import { ChangeDetectionStrategy, Component, computed, ElementRef, forwardRef, inject, input, linkedSignal, model, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { TranslocoService } from '@jsverse/transloco';
@@ -22,7 +23,7 @@ import { FieldComponent } from '@zonacards/ui/field';
   template: `
     <div [class]="box" [attr.data-invalid]="invalidState()" [attr.data-disabled]="isDisabled()" (click)="focusInput($event)">
       @for (t of value(); track t) {
-        <zc-chip [label]="t" [removable]="!isDisabled()" [invalid]="!isValid(t)" (remove)="remove(t)" />
+        <zc-chip [label]="t" [removable]="!isDisabled()" [invalid]="!isValid(t)" (remove)="remove(t)" [animate.enter]="ready() ? 'animate-chip-in' : ''" animate.leave="animate-chip-out" />
       }
       <input #inp class="zc-bare h-8 min-w-0 flex-[1_0_10rem] bg-transparent px-1 text-body placeholder:text-subtle disabled:cursor-not-allowed"
         [type]="kind() === 'email' ? 'email' : 'text'" autocomplete="off" [id]="field?.controlId"
@@ -32,6 +33,7 @@ import { FieldComponent } from '@zonacards/ui/field';
     </div>`,
 })
 export class TagsFieldComponent implements ControlValueAccessor {
+  protected readonly ready = injectMotionReady();
   readonly max = input<number | null>(null);
   readonly kind = input<'email' | 'text'>('email');
   readonly placeholder = input('');

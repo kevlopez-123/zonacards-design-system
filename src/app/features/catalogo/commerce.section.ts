@@ -162,7 +162,7 @@ interface Dest { name: string; wa: boolean; phone: PhoneValue; mail: boolean; em
                   }
                 </zc-radio-group>
                 @if (payNote(); as n) { <zc-alert tone="warning" title="Antes de pagar">{{ n }}</zc-alert> }
-                <button zcButton [block]="true" [loading]="paying()" (click)="payNow()">{{ paying() ? 'Procesando pago…' : 'Pagar ' + money(cartRef()?.total() ?? 0) }}</button>
+                <button zcButton [block]="true" [loading]="paying()" (click)="payNow()">{{ 'Pagar ' + money(cartRef()?.total() ?? 0) }}</button>
               </ng-template>
             </zc-checkout-steps>
             <zc-help-card title="¿Necesitas ayuda?" text="Te asesoramos gratis para que completes tu compra.">

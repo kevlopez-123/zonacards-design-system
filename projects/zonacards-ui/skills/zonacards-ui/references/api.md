@@ -853,6 +853,7 @@ Funciones:
 - `modalOut(modal: Element | null | undefined, backdrop: Element | null | undefined, done: ()` · Modal: se desvanece y se achica apenas (inverso de su entrada).
 - `popoverOut(panel: Element | null | undefined, done: ()` · Popover y menú: se desvanecen hacia su ancla.
 - `placeIndicator(indicator: HTMLElement | null | undefined, active: HTMLElement | null | undefined, animate: boolean): void` · Indicador deslizante (pestañas, control segmentado): lo lleva bajo el elemento activo con transform y ancho. La primera vez se coloca sin animar; después se desliza con la curva estándar.
+- `injectMotionReady(): Signal<boolean>` · Verdadero desde el primer dibujo del componente. Las filas y chips que se agregan después entran con animación (`[animate.enter]="ready() ? 'animate-row-in' : ''"`); los que ya estaban al cargar no se animan. Llamar en e
 - `injectMedia(query: string): Signal<boolean>` · Una media query como signal; se desuscribe al destruir el componente.
 - `stripAccents(s: string)`
 - `normalizeHeader(s: string)` · Encabezado normalizado: sin tildes, sin «*», en minúsculas.
@@ -2504,7 +2505,7 @@ Asa de arrastre: botón con aria-pressed mientras está tomado. Ponle aria-label
 ### `zc-spinner` · SpinnerComponent
 
 ```html
-<zc-spinner [size]="16" />
+<zc-spinner />
 ```
 
 ## `@zonacards/ui/split`
