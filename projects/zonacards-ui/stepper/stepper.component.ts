@@ -37,7 +37,7 @@ export interface ZcFormError {
       <span class="shrink-0 num" aria-live="polite">{{ 'org.pasoDe' | transloco: { n: current() + 1, total: steps().length, label: steps()[current()] } }}</span>
       <span class="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-3" role="progressbar" [attr.aria-label]="'org.progreso' | transloco"
         aria-valuemin="1" [attr.aria-valuemax]="steps().length" [attr.aria-valuenow]="current() + 1">
-        <span class="block h-full rounded-full bg-primary transition-[width] duration-200" [style.width.%]="progress()"></span>
+        <span class="block h-full rounded-full bg-primary transition-[width] duration-(--dur-base)" [style.width.%]="progress()"></span>
       </span>
     </div>`,
 })

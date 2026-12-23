@@ -7,6 +7,8 @@
 export const FOCO: Record<string, readonly string[]> = {
   // Fundamentos
   color: [], 'f-palette': [], tipo: [], 'f-dates': ['core'], espacio: [], scroll: ['core'], iconos: ['icon', 'flag'], 'f-logos': ['logo'],
+  // Movimiento
+  'mov-compara': ['toast', 'menu', 'kpi', 'icon'],
   // Átomos
   'a-button': ['button', 'misc'], 'a-input': ['field', 'input-group'], 'a-choice': ['checkbox', 'radio', 'switch', 'fieldset'], 'a-badge': ['badge', 'chip', 'count'],
   'a-money': ['money'], 'a-avatar': ['avatar', 'misc'], 'a-progress': ['progress', 'spinner', 'skeleton', 'tooltip'], 'a-rating': ['rating'],

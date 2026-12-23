@@ -33,7 +33,7 @@ export interface ActionBarAction {
     @if (count() > 0) {
       <div [class]="wrapClass()">
         <div role="region" [attr.aria-label]="'ui.accionesSeleccion' | transloco"
-          class="pointer-events-auto flex min-h-target min-w-0 max-w-full flex-wrap items-center gap-1 rounded-card bg-primary py-1.5 pr-2 pl-4 text-on-primary shadow-2 zc-on-primary animate-in fade-in-0 slide-in-from-bottom-3 duration-180 ease-out motion-reduce:animate-none">
+          class="pointer-events-auto flex min-h-target min-w-0 max-w-full flex-wrap items-center gap-1 rounded-card bg-primary py-1.5 pr-2 pl-4 text-on-primary shadow-2 zc-on-primary animate-in fade-in-0 slide-in-from-bottom-3 duration-(--dur-base) ease-out motion-reduce:animate-none">
           <span class="num mr-2 text-body font-medium">{{ 'ui.nSeleccionados' | transloco: { n: count() } }}</span>
           <span class="flex-1"></span>
           @for (a of actions(); track a.id) {

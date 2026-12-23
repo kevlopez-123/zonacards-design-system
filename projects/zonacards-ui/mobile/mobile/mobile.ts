@@ -73,7 +73,7 @@ export class SystemBannerComponent { readonly tone = input<'offline' | 'update'>
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block', '(pointerdown)': 'down($event)', '(pointermove)': 'move($event)', '(pointerup)': 'up()', '(pointercancel)': 'up()' },
   template: `
-    <div class="grid place-items-center overflow-hidden transition-[height] duration-200" [style.height.px]="busy() ? 48 : pull()" [style.opacity]="busy() ? 1 : pull() / 70" aria-hidden="true"><zc-spinner [size]="20" /></div>
+    <div class="grid place-items-center overflow-hidden transition-[height] duration-(--dur-base)" [style.height.px]="busy() ? 48 : pull()" [style.opacity]="busy() ? 1 : pull() / 70" aria-hidden="true"><zc-spinner [size]="20" /></div>
     <ng-content />`,
 })
 export class PullRefreshComponent {
@@ -103,7 +103,7 @@ export interface ZcSwipeAction { id: string; label: string; icon: IconName; tone
         </button>
       }
     </div>
-    <div class="relative flex touch-pan-y items-center gap-3 rounded-card border border-border bg-surface py-2.5 pr-1 pl-3 transition-transform duration-200"
+    <div class="relative flex touch-pan-y items-center gap-3 rounded-card border border-border bg-surface py-2.5 pr-1 pl-3 transition-transform duration-(--dur-base)"
       [style.transform]="'translateX(' + offset() + 'px)'" [class.transition-none]="dragging()"
       (pointerdown)="down($event)" (pointermove)="move($event)" (pointerup)="up()" (pointercancel)="up()">
       <ng-content />

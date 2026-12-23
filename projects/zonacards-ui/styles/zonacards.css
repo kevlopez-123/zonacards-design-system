@@ -22,6 +22,15 @@
   .animate-in, .animate-out { transition-property: none; }
 }
 /*
+ * Entrada de un toast: sube --distance-rise con escala --scale-pop y un desenfoque de --blur-soft (--zc-rise-from cambia el sentido si entra desde arriba).
+ * Cifra que cambia (zc-kpi): sube --distance-digit desde el desenfoque; el contenedor define --zc-digit-* solo después del primer cambio, así
+ * lo que se pinta al cargar no se anima (las cifras que no cambian no vuelven a correr: su animación ya terminó).
+ */
+@keyframes zc-rise { from { opacity: 0; transform: translateY(var(--zc-rise-from, var(--distance-rise))) scale(var(--scale-pop)); filter: blur(var(--blur-soft)); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes zc-digit { from { opacity: var(--zc-digit-op, 1); transform: translateY(var(--zc-digit-dy, 0px)); filter: blur(var(--zc-digit-blur, 0px)); } to { opacity: 1; transform: none; filter: none; } }
+@utility animate-rise { animation: zc-rise var(--dur-toast-in) var(--motion-ease-pop) both; }
+@utility animate-digit { animation: zc-digit var(--dur-digit) var(--motion-ease-pop) both; }
+/*
  * Contexto sobre color primario (.zc-on-primary): barra de acciones masivas, banners de marca. Los botones zcButton se invierten:
  * la acción principal en blanco con texto de marca (la más visible de la barra), las demás con texto claro y borde translúcido.
  */
@@ -39,7 +48,7 @@
 
 /* Reducir movimiento: todo lo animado termina al instante (las salidas con Web Animations ya lo respetan en core/motion). */
 @media (prefers-reduced-motion: reduce) {
-  :root { --dur-fast: 1ms; --dur-base: 1ms; --dur-slow: 1ms; --dur-exit: 1ms; --dur: 1ms; }
+  :root { --dur-fast: 1ms; --dur-base: 1ms; --dur-slow: 1ms; --dur-exit: 1ms; --dur: 1ms; --dur-pop-in: 1ms; --dur-pop-out: 1ms; --dur-toast-in: 1ms; --dur-toast-out: 1ms; --dur-digit: 1ms; }
 }
 
 /* Tema oscuro por clase (.dark en <html>) */
@@ -101,7 +110,7 @@
   --text-display: var(--fs-display); --text-display--line-height: var(--lh-display);
   --text-display-lg: var(--fs-display-lg); --text-display-lg--line-height: var(--lh-display-lg);
   --shadow-xs: var(--shadow-xs); --shadow-hairline: var(--shadow-hairline);
-  --ease-standard: var(--motion-ease-standard); --ease-enter: var(--motion-ease-enter); --ease-exit: var(--motion-ease-exit);
+  --ease-standard: var(--motion-ease-standard); --ease-enter: var(--motion-ease-enter); --ease-exit: var(--motion-ease-exit); --ease-pop: var(--motion-ease-pop);
   --spacing-card-sm: var(--card-w-sm); --spacing-card: var(--card-w); --spacing-card-lg: var(--card-w-lg);
   --spacing-chart: var(--chart-h); --spacing-row: var(--table-row); --spacing-row-compact: var(--table-row-compact);
   --color-row-selected: var(--row-selected-bg);

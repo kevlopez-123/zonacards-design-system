@@ -18,6 +18,9 @@ export const CATALOG: DsLevel[] = [
     { title: 'Espacio e interacción', sections: [s('espacio', 'Espacio y targets', 'hecho'), s('scroll', 'Scroll', 'hecho')] },
     { title: 'Iconografía y logos', sections: [s('iconos', 'Iconografía y banderas', 'hecho'), s('f-logos', 'Logos de marcas', 'hecho')] },
   ] },
+  { id: 'lv-mov', route: 'movimiento', title: 'Movimiento', subtitle: 'Antes y después de adaptar transitions.dev', groups: [
+    { title: 'Comparación', sections: [s('mov-compara', 'Movimiento: antes y después', 'hecho')] },
+  ] },
   { id: 'lv-atom', route: 'atomos', title: 'Átomos', subtitle: 'Sin dependencias de otros componentes', groups: [
     { title: 'Acciones', sections: [s('a-button', 'Button', 'hecho')] },
     { title: 'Entrada de datos', sections: [s('a-input', 'Input y Textarea', 'hecho'), s('a-choice', 'Checkbox, Radio, Switch', 'hecho')] },

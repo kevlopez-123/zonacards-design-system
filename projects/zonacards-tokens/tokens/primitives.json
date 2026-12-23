@@ -1183,6 +1183,21 @@
       "$value": "20px",
       "$description": "Grosor de una línea o borde fino."
     },
+    "distance-rise": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$description": "Distancia que sube un toast al entrar: 16 px."
+    },
+    "distance-digit": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$description": "Distancia que sube una cifra al cambiar: 4 px."
+    },
+    "blur-soft": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$description": "Desenfoque de entrada de un toast o una cifra: 2 px."
+    },
     "topbar-h": {
       "$type": "dimension",
       "$value": "68px",
@@ -1246,6 +1261,11 @@
       "$type": "number",
       "$value": 0.97,
       "$description": "Escala de un control mientras se pulsa: 0,97."
+    },
+    "pop": {
+      "$type": "number",
+      "$value": 0.97,
+      "$description": "Escala inicial de una superficie que crece desde su disparador: 0,97."
     }
   },
   "aspect": {
@@ -1359,6 +1379,31 @@
       "$type": "duration",
       "$value": "160ms",
       "$description": "Duración de una salida (más corta que la entrada)."
+    },
+    "pop-in": {
+      "$type": "duration",
+      "$value": "250ms",
+      "$description": "Duración de un menú, popover o select: 250 ms al abrir y 150 ms al cerrar (la salida es más corta)."
+    },
+    "pop-out": {
+      "$type": "duration",
+      "$value": "150ms",
+      "$description": "Duración de un menú, popover o select: 250 ms al abrir y 150 ms al cerrar (la salida es más corta)."
+    },
+    "toast-in": {
+      "$type": "duration",
+      "$value": "350ms",
+      "$description": "Duración de un toast: 350 ms al entrar y 250 ms al salir."
+    },
+    "toast-out": {
+      "$type": "duration",
+      "$value": "250ms",
+      "$description": "Duración de un toast: 350 ms al entrar y 250 ms al salir."
+    },
+    "digit": {
+      "$type": "duration",
+      "$value": "250ms",
+      "$description": "Duración del cambio de una cifra (KPI): 250 ms."
     }
   },
   "z": {
@@ -1448,6 +1493,16 @@
         0,
         0.8,
         0.15
+      ],
+      "$description": "Curva de movimiento: standard, enter (entrada) y exit (salida)."
+    },
+    "pop": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.22,
+        1,
+        0.36,
+        1
       ],
       "$description": "Curva de movimiento: standard, enter (entrada) y exit (salida)."
     }

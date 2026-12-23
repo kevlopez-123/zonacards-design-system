@@ -143,6 +143,10 @@
   --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --motion-ease-enter: cubic-bezier(0.32, 0.72, 0, 1);
   --motion-ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+  /* Superficies que crecen desde su disparador (menú, popover, select, toast): curva frenada al final, entrada más lenta que la salida. */
+  --motion-ease-pop: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-pop-in: 250ms; --dur-pop-out: 150ms; --dur-toast-in: 350ms; --dur-toast-out: 250ms; --dur-digit: 250ms;
+  --scale-pop: 0.97; --distance-rise: 16px; --distance-digit: 4px; --blur-soft: 2px;
   /* Layout: barra superior, sidebar (expandido, riel y drawer) y overlays */
   --topbar-h: 68px; --sidebar-w: 264px; --sidebar-rail-w: 104px; --sidebar-drawer-w: min(288px, 88vw);
   --drawer-w: 460px; --modal-w: 520px; --modal-w-lg: 760px; --sheet-w: 560px;

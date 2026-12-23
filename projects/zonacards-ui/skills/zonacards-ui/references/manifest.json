@@ -204,6 +204,9 @@
       ],
       "Tamaño": [
        "min-h-target"
+      ],
+      "Movimiento": [
+       "--dur-base"
       ]
      }
     }
@@ -1150,6 +1153,9 @@
        "h-target-sm",
        "size-target",
        "size-target-sm"
+      ],
+      "Movimiento": [
+       "--dur"
       ]
      }
     }
@@ -2741,6 +2747,9 @@
       ],
       "Estados": [
        "--state-active-bg"
+      ],
+      "Movimiento": [
+       "--dur-base"
       ]
      }
     }
@@ -6690,6 +6699,9 @@
       ],
       "Estados": [
        "--state-hover-bg"
+      ],
+      "Movimiento": [
+       "--dur-base"
       ]
      }
     },
@@ -6750,6 +6762,9 @@
       ],
       "Estados": [
        "--state-hover-bg"
+      ],
+      "Movimiento": [
+       "--dur-base"
       ]
      }
     },
@@ -6813,6 +6828,9 @@
       ],
       "Estados": [
        "--state-hover-bg"
+      ],
+      "Movimiento": [
+       "--dur-base"
       ]
      }
     },
@@ -6872,6 +6890,9 @@
       ],
       "Estados": [
        "--state-hover-bg"
+      ],
+      "Movimiento": [
+       "--dur-base"
       ]
      }
     },
@@ -6936,6 +6957,9 @@
       ],
       "Estados": [
        "--state-hover-bg"
+      ],
+      "Movimiento": [
+       "--dur-base"
       ]
      }
     },
@@ -7013,6 +7037,9 @@
       ],
       "Estados": [
        "--state-hover-bg"
+      ],
+      "Movimiento": [
+       "--dur-base"
       ]
      }
     },
@@ -7887,7 +7914,6 @@
        "size-icon-btn"
       ],
       "Movimiento": [
-       "--dur-base",
        "--dur-slow",
        "ease-enter"
       ]
@@ -9194,7 +9220,8 @@
        "size-icon-btn"
       ],
       "Movimiento": [
-       "--dur"
+       "--dur",
+       "--dur-base"
       ]
      }
     }
@@ -9891,6 +9918,9 @@
        "font-semibold",
        "text-body-sm",
        "text-caption"
+      ],
+      "Movimiento": [
+       "--dur-base"
       ]
      }
     },
@@ -9935,6 +9965,9 @@
        "font-semibold",
        "text-body-sm",
        "text-caption"
+      ],
+      "Movimiento": [
+       "--dur-base"
       ]
      }
     }
@@ -11972,6 +12005,9 @@
       ],
       "Tamaño": [
        "size-icon-btn"
+      ],
+      "Movimiento": [
+       "--dur-base"
       ]
      }
     }

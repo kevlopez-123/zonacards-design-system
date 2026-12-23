@@ -22,7 +22,28 @@ function setup() {
   return { f, q };
 }
 
+@Component({ imports: [KpiComponent], template: '<zc-kpi label="Activados" [value]="v()" />' })
+class Live { v = signal('1,248'); }
+
 describe('zc-kpi', () => {
+  it('cifras: al cargar no se animan; al cambiar el valor solo las cifras distintas se vuelven a dibujar', () => {
+    const f = TestBed.createComponent(Live);
+    f.detectChanges();
+    const el = f.nativeElement as HTMLElement;
+    const box = () => el.querySelector('[aria-hidden="true"]')!.parentElement as HTMLElement;
+    const digits = () => [...el.querySelectorAll('.animate-digit')] as HTMLElement[];
+    expect(box().className).not.toContain('--zc-digit-op');
+    expect(digits().map(d => d.textContent)).toEqual(['1', ',', '2', '4', '8']);
+    const before = digits();
+    f.componentInstance.v.set('1,249'); f.detectChanges();
+    expect(box().className).toContain('--zc-digit-op:0');
+    const after = digits();
+    expect(after.slice(0, 4).every((d, i) => d === before[i])).toBe(true);
+    expect(after[4]).not.toBe(before[4]);
+    expect(el.querySelector('.sr-only')!.textContent).toBe('1,249');
+  });
+
+
   it('sin filtro solo informa: tarjeta con etiqueta y valor, sin botón', () => {
     const { q } = setup();
     expect(q('info').querySelector('button')).toBeNull();

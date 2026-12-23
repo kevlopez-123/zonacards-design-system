@@ -54,7 +54,7 @@ let seq = 0;
   },
   template: `
     @if (overlayOpen()) {
-      <div [class]="(contained() ? 'absolute' : 'fixed') + ' inset-0 z-(--z-drawer-scrim) bg-(--overlay) animate-in fade-in-0 duration-200'" (click)="close()" aria-hidden="true"></div>
+      <div [class]="(contained() ? 'absolute' : 'fixed') + ' inset-0 z-(--z-drawer-scrim) bg-(--overlay) animate-in fade-in-0 duration-(--dur-base)'" (click)="close()" aria-hidden="true"></div>
     }
     <nav [attr.aria-label]="label() || ('org.nav' | transloco)" [attr.role]="overlayOpen() ? 'dialog' : null" [attr.aria-modal]="overlayOpen() || null"
       [attr.inert]="layout() === 'mobile' && !overlayOpen() ? '' : null" [cdkTrapFocus]="overlayOpen()"
@@ -164,14 +164,14 @@ export class SidebarComponent implements OnInit {
   })[this.appearance()]);
 
   readonly hostClass = computed(() => {
-    const w = this.layout() === 'mobile' ? 'contents' : 'relative block shrink-0 transition-[width] duration-200 ' + (this.rail() || this.layout() === 'tablet' ? 'w-rail' : 'w-sidebar');
+    const w = this.layout() === 'mobile' ? 'contents' : 'relative block shrink-0 transition-[width] duration-(--dur-base) ' + (this.rail() || this.layout() === 'tablet' ? 'w-rail' : 'w-sidebar');
     return w + ' ' + this.vars();
   });
 
   readonly panelClass = computed(() => {
     const base = 'flex flex-col overflow-hidden border-r border-(--sb-border) bg-(--sb-bg) text-(--sb-fg) ';
     const pos = this.contained() ? 'absolute' : 'fixed';
-    if (this.overlayOpen()) return base + `${pos} inset-y-0 left-0 z-(--z-drawer) w-sidebar-drawer shadow-2 animate-in slide-in-from-left-3 fade-in-0 duration-180 ease-out motion-reduce:animate-none`;
+    if (this.overlayOpen()) return base + `${pos} inset-y-0 left-0 z-(--z-drawer) w-sidebar-drawer shadow-2 animate-in slide-in-from-left-3 fade-in-0 duration-(--dur-base) ease-out motion-reduce:animate-none`;
     if (this.layout() === 'mobile') return base + `${pos} invisible inset-y-0 left-0 w-sidebar-drawer -translate-x-full`;
     return base + (this.contained() ? 'h-full w-full' : 'sticky top-topbar h-[calc(100dvh-var(--topbar-h))] w-full');
   });

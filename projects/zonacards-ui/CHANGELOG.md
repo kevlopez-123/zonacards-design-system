@@ -3,6 +3,15 @@
 Versionado semántico: la mayor cambia la API (hay que tocar la app), la menor agrega sin romper y el parche corrige.
 Cada entrada dice qué ajuste de la app se puede borrar al actualizar.
 
+## Próxima versión (sin publicar)
+
+Movimiento, adaptado de las ideas de transitions.dev (valores y código propios). Referencia visual: `/catalogo/movimiento`. **Cambio visible:** menús, popovers y selects entran en 250 ms con escala 0,97 y salen en 150 ms; el toast sube 16 px con un desenfoque de 2 px; las cifras de `zc-kpi` que cambian suben 4 px. Con «reducir movimiento» todo pasa en 1 ms, como antes.
+
+- **Menú, popover y select** (`Panel`, `hlm-dropdown-menu`, `hlm-popover`, `hlm-select` y `popoverOut`): usan `--dur-pop-in`, `--dur-pop-out`, `--scale-pop` y la curva `ease-pop`.
+- **`zc-toast`:** entra con `animate-rise` (16 px, escala 0,97, desenfoque 2 px, 350 ms). La salida sigue siendo inmediata.
+- **`zc-kpi`:** al cambiar el valor solo las cifras distintas suben desde un desenfoque; al cargar no se anima. Un lector de pantalla lee el valor completo (copia `sr-only`).
+- **Duraciones sueltas migradas a tokens** (`duration-100/150/180/200/300` pasan a `--dur-fast`, `--dur`, `--dur-base` o `--dur-slow`; los cambios son de 20 ms o menos). `check:tokens` tiene la regla `duracion-suelta`.
+
 ## 2.1.0
 
 Correcciones y mejoras reportadas por el panel Toyota (`docs/SISTEMA-DISENO.md` de ese proyecto). Cada punto dice qué ajuste local de la app se puede borrar. **Cambio visible:** `--sidebar-rail-w` pasa de 76 a 104 px (el menú contraído ya muestra «Administración» completo).

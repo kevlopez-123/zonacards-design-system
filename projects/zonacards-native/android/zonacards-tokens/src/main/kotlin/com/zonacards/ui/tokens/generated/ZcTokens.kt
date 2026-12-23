@@ -2201,6 +2201,7 @@ object ZcOpacity {
 /** Escala de un control pulsado (igual en las tres plataformas). */
 object ZcScale {
     const val pressed = 0.97f
+    const val pop = 0.97f
 }
 
 /** Proporciones (ancho / alto) de los contenedores de imagen: `media` es la foto por defecto de tarjetas y productos. */
@@ -2244,6 +2245,9 @@ object ZcSize {
     val targetSm = 44.dp
     val iconBtn = 48.dp
     val line = 20.dp
+    val distanceRise = 16.dp
+    val distanceDigit = 4.dp
+    val blurSoft = 2.dp
     val topbarH = 68.dp
     val drawerW = 460.dp
     val modalW = 520.dp
@@ -2278,7 +2282,13 @@ object ZcMotion {
     const val base = 200
     const val slow = 280
     const val exit = 160
+    const val popIn = 250
+    const val popOut = 150
+    const val toastIn = 350
+    const val toastOut = 250
+    const val digit = 250
     val standardEasing = CubicBezierEasing(0.2f, 0f, 0f, 1f)
     val enterEasing = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
     val exitEasing = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
+    val popEasing = CubicBezierEasing(0.22f, 1f, 0.36f, 1f)
 }

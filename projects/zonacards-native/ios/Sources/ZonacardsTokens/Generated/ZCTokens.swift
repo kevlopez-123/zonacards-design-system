@@ -2200,6 +2200,7 @@ public enum ZCOpacity {
 /// Escala de un control pulsado (igual en las tres plataformas).
 public enum ZCScale {
     public static let pressed: Double = 0.97
+    public static let pop: Double = 0.97
 }
 
 /// Proporciones (ancho / alto) de los contenedores de imagen: `media` es la foto por defecto de tarjetas y productos.
@@ -2243,6 +2244,9 @@ public enum ZCSize {
     public static let targetSm: CGFloat = 44
     public static let iconBtn: CGFloat = 48
     public static let line: CGFloat = 20
+    public static let distanceRise: CGFloat = 16
+    public static let distanceDigit: CGFloat = 4
+    public static let blurSoft: CGFloat = 2
     public static let topbarH: CGFloat = 68
     public static let drawerW: CGFloat = 460
     public static let modalW: CGFloat = 520
@@ -2290,9 +2294,15 @@ public enum ZCMotion {
     public static let base: Double = 0.2
     public static let slow: Double = 0.28
     public static let exit: Double = 0.16
+    public static let popIn: Double = 0.25
+    public static let popOut: Double = 0.15
+    public static let toastIn: Double = 0.35
+    public static let toastOut: Double = 0.25
+    public static let digit: Double = 0.25
     public static let standardCurve: (Double, Double, Double, Double) = (0.2, 0, 0, 1)
     public static let enterCurve: (Double, Double, Double, Double) = (0.32, 0.72, 0, 1)
     public static let exitCurve: (Double, Double, Double, Double) = (0.3, 0, 0.8, 0.15)
+    public static let popCurve: (Double, Double, Double, Double) = (0.22, 1, 0.36, 1)
 
     public static func animation(_ duration: Double, curve: (Double, Double, Double, Double) = standardCurve, reduceMotion: Bool) -> Animation? {
         reduceMotion ? nil : .timingCurve(curve.0, curve.1, curve.2, curve.3, duration: duration)

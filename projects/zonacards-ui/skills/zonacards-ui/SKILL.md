@@ -211,7 +211,7 @@ Los slots `zcPage*` son directivas exportadas por `@zonacards/ui/templates` (`Pa
 ## Movimiento
 
 - Los componentes ya traen su movimiento (overlays, menús, pestañas, segmentado, botones, acordeón): no les agregues animaciones.
-- Para movimiento propio usa los tokens: duraciones `--dur-fast` (120 ms, presión y checks), `--dur-base` (200 ms, menús y pestañas), `--dur-slow` (280 ms, sheets y drawers), `--dur-exit` (160 ms); curvas `ease-standard`, `ease-enter` (frena al entrar) y `ease-exit` (acelera al salir). Ej.: `transition-colors duration-(--dur-base) ease-standard`.
+- Para movimiento propio usa los tokens: duraciones `--dur-fast` (120 ms, presión y checks), `--dur-base` (200 ms, menús y pestañas), `--dur-slow` (280 ms, sheets y drawers), `--dur-exit` (160 ms), `--dur-pop-in`/`--dur-pop-out` (250/150 ms, lo que crece desde su disparador); nunca `duration-200` suelto; curvas `ease-pop` (menús, popovers, toast, cifras), `ease-standard`, `ease-enter` (frena al entrar) y `ease-exit` (acelera al salir). Ej.: `transition-colors duration-(--dur-base) ease-standard`.
 - Anima un solo elemento y solo `transform` y `opacity`; nunca ancho, alto, márgenes ni colores de un elemento que se mueve. Las salidas, más cortas que las entradas. Con "reducir movimiento" los tokens valen 1 ms.
 - Salidas propias con `animateOut`, `sheetOut`, `drawerOut`, `modalOut` o `popoverOut` de `@zonacards/ui/core`; indicador deslizante con `placeIndicator`.
 
