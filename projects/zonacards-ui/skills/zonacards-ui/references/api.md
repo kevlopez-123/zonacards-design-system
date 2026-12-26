@@ -1303,7 +1303,7 @@ Anatomía fija: etiqueta (20 px, una línea) · control
 | `[info]` | `string \| null` | `null` |  |
 | `[success]` | `string \| null` | `null` | Confirmación en la misma línea del mensaje ("Código válido (Luhn)."), en verde con ícono. |
 | `[counter]` | `string \| null` | `null` | Contador a la derecha del mensaje ("0/280"), lo calcula la página. |
-| `[reserve]` | `boolean \| 'compact'` | `true` | false: el mensaje vacío no reserva su línea (formularios de acceso, como .auth-card de index.html). 'compact': reserva solo 12 px en vez de 20, un término medio: el formulario salta menos al aparecer  |
+| `[reserve]` | `boolean \| 'compact' \| 'auto' \| null` | `null` | null: el valor de ZC_FIELD_RESERVE (por defecto true). false: el mensaje vacío no reserva su línea (formularios de acceso, como .auth-card de index.html). 'auto': el mensaje vacío sale del flujo: no o |
 
 ```html
 <zc-field label="Nombre de la campaña" [required]="true" hint="Lo verá el equipo y el cliente."><input zcInput placeholder="Ej. Navidad 2026" maxlength="60" /></zc-field>

@@ -319,8 +319,13 @@ Cuándo: desde una ficha en un panel lateral se abre un **registro relacionado**
   el panel se cierra. El encabezado del panel dice a dónde vuelve («Volver a Evento X»).
 - El foco va al título de la ficha nueva y, al volver, al elemento que la abrió.
 
-**Pendiente:** el sistema no trae la pila de fichas (`sheet-stack`) ni un panel de ficha reutilizable: la lógica de «empujar, volver y cerrar»
-vive hoy en cada panel (en el panel Toyota, `sheet-stack.ts` y `sheet-panel.component.ts`). Es el candidato más claro a pasar al sistema.
+**La pila de fichas ya está en el sistema:** `SheetStack<T>` (`@zonacards/ui/core`) guarda las fichas y expone `open`, `push`, `back`, `close`, `current`, `previous` y
+`backTo()` (el texto de «Volver a …»); devuelve el foco a quien abrió cada ficha. La pantalla dibuja la ficha actual dentro de un único `zc-drawer`.
+
+```ts
+readonly stack = new SheetStack<{ kind: 'evento' | 'inscripcion'; id: string; title: string }>();
+// (click)="stack.push({ kind: 'inscripcion', id: i.id, title: i.name })"   ·   [(open)]="stack.isOpen()"   ·   «Volver a {{ stack.backTo()?.title }}» → stack.back()
+```
 
 ## 9. Panel o página para un formulario (P6)
 
@@ -549,4 +554,30 @@ oculta la celda que lo contiene, el dato pasa a su propia columna.
 // Columnas: cada dato declara dónde vive. visible() sigue a la casilla; si el contenedor se oculta, el dato pasa a su propia columna.
 interface Col { key: string; inside?: string }
 readonly standalone = (c: Col) => !c.inside || !this.visible().has(c.inside);
+```
+
+
+## 17. Dos o tres opciones a la vista y separación de formularios (P19, P20)
+
+**Dos o tres opciones, a la vista (P20).** Un selector esconde las alternativas y suma un clic. Con 2 o 3 opciones fijas se usan tarjetas, cada una con una línea
+que dice qué implica. El selector (`zc-select`) queda para listas largas, filtros y la unidad de un número (horas o días). `zc-radio-group` recibe `required` (marca la etiqueta con *),
+`hint` y `error` como `zc-field`; con dos tarjetas las columnas se reparten el ancho (`auto-fit`).
+
+```html
+<zc-radio-group [label]="'envio.cuando' | transloco" variant="card" [hint]="'envio.cuandoAyuda' | transloco" [error]="whenError()" formControlName="when">
+  <zc-radio value="now" [description]="'envio.ahoraTexto' | transloco">{{ 'envio.ahora' | transloco }}</zc-radio>
+  <zc-radio value="later" [description]="'envio.programarTexto' | transloco">{{ 'envio.programar' | transloco }}</zc-radio>
+</zc-radio-group>
+```
+
+**Espaciado de formularios (P19).** 20 px entre un campo y el siguiente, contados desde lo último que se ve (el control o su mensaje); 8 px dentro del
+campo; 16 px entre columnas de un grupo y 24 px entre secciones. Un campo sin mensaje no reserva lugar: con `reserve="auto"` la línea vacía del mensaje sale del
+flujo (sigue en el DOM para anunciar el error) y el formulario pone la separación de 20 px. Para toda la app, una vez: `{ provide: ZC_FIELD_RESERVE, useValue: 'auto' }`
+en `app.config.ts`; `reserve` en un campo concreto manda sobre el valor de la app.
+
+```html
+<form class="grid gap-5" novalidate>
+  <zc-field [label]="'marca.nombre' | transloco" [error]="nameError()" [reserve]="'auto'"><input zcInput formControlName="name" /></zc-field>
+  <zc-field [label]="'marca.web' | transloco" [reserve]="'auto'"><input zcInput formControlName="web" /></zc-field>
+</form>
 ```

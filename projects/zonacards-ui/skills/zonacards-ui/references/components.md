@@ -553,7 +553,7 @@ Generado desde el código del paquete (`node scripts/build-components-doc.mjs`):
 
 ### `@zonacards/ui/radio`
 
-- **Para:** Opción única visible (2–5); variant="card" con [icon] para elegir con tarjetas
+- **Para:** Opción única visible: con 2 o 3 opciones fijas es el componente por defecto (variant="card" con [icon] y una línea que dice qué implica cada una); acepta required, hint y error como zc-field
 - **No para:** Muchas opciones: zc-select
 - **Selectores:** `zc-radio-group`, `zc-radio`
 - **Exporta:** `RadioGroupComponent`, `RadioComponent`
@@ -613,7 +613,7 @@ Generado desde el código del paquete (`node scripts/build-components-doc.mjs`):
 ### `@zonacards/ui/select`
 
 - **Para:** zc-select (lista cerrada, multiple, searchable) y zc-combobox (con escritura)
-- **No para:** <select> nativo
+- **No para:** <select> nativo. Tampoco para 2 o 3 opciones fijas: usa zc-radio-group variant="card" con una línea que diga qué implica cada una (el selector es para listas largas, filtros y la unidad de un número)
 - **Selectores:** `zc-select`, `zc-combobox`
 - **Exporta:** `SelectComponent`
 

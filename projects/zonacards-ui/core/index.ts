@@ -11,4 +11,5 @@ export * from './input-filter';
 export * from './lang';
 export * from './motion';
 export * from './scroll-area';
+export * from './sheet-stack';
 export * from './viewport';

@@ -5168,10 +5168,10 @@
       },
       {
        "name": "reserve",
-       "type": "boolean | 'compact'",
+       "type": "boolean | 'compact' | 'auto' | null",
        "required": false,
-       "default": "true",
-       "doc": "false: el mensaje vacío no reserva su línea (formularios de acceso, como .auth-card de index.html). 'compact': reserva solo 12 px en vez de 20, un término medio: el formulario salta menos al aparecer un error que sin reserva y deja menos vacío bajo el campo."
+       "default": "null",
+       "doc": "null: el valor de ZC_FIELD_RESERVE (por defecto true). false: el mensaje vacío no reserva su línea (formularios de acceso, como .auth-card de index.html). 'auto': el mensaje vacío sale del flujo: no ocupa alto ni separación y el campo siguiente queda a la separación del formulario (20 px) de lo último que se ve; al haber error o ayuda, el mensaje entra y empuja. Sigue en el DOM para anunciar el error (aria-live). 'compact': reserva solo 12 px en vez de 20, un término medio: el formulario salta menos al aparecer un error que sin reserva y deja menos vacío bajo el campo."
       }
      ],
      "models": [],
@@ -8694,7 +8694,7 @@
   },
   "radio": {
    "import": "@zonacards/ui/radio",
-   "use": "Opción única visible (2–5); variant=\"card\" con [icon] para elegir con tarjetas",
+   "use": "Opción única visible: con 2 o 3 opciones fijas es el componente por defecto (variant=\"card\" con [icon] y una línea que dice qué implica cada una); acepta required, hint y error como zc-field",
    "notFor": "Muchas opciones: zc-select",
    "components": [
     {
@@ -9382,7 +9382,7 @@
   "select": {
    "import": "@zonacards/ui/select",
    "use": "zc-select (lista cerrada, multiple, searchable) y zc-combobox (con escritura)",
-   "notFor": "<select> nativo",
+   "notFor": "<select> nativo. Tampoco para 2 o 3 opciones fijas: usa zc-radio-group variant=\"card\" con una línea que diga qué implica cada una (el selector es para listas largas, filtros y la unidad de un número)",
    "components": [
     {
      "selector": "zc-select, zc-combobox",

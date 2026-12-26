@@ -21,6 +21,12 @@ import { SUBSCREEN_HOST } from '@zonacards/ui/panel';
  */
 export const FIELD_INLINE = new InjectionToken<boolean>('FIELD_INLINE');
 
+/**
+ * Valor por defecto de `reserve` para todos los campos de una app o de una parte de ella: `{ provide: ZC_FIELD_RESERVE, useValue: 'auto' }`.
+ * Sin proveerlo, `true` (reserva 20 px para el mensaje, como hasta ahora).
+ */
+export const ZC_FIELD_RESERVE = new InjectionToken<boolean | 'compact' | 'auto'>('ZC_FIELD_RESERVE', { providedIn: 'root', factory: () => true });
+
 let seq = 0;
 
 /**
@@ -34,7 +40,7 @@ let seq = 0;
   imports: [IconComponent, TooltipDirective, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'grid min-w-0 grid-cols-[minmax(0,1fr)] content-start',
+    class: 'relative grid min-w-0 grid-cols-[minmax(0,1fr)] content-start',
     '[class.gap-2]': '!inline',
     '[class.gap-1]': 'inline',
   },
@@ -69,12 +75,13 @@ let seq = 0;
       [id]="messageId"
       class="flex items-start gap-1.5 text-caption leading-5"
       [class]="tone()"
-      [class.min-h-5]="reserve() !== 'compact'"
-      [class.min-h-3]="reserve() === 'compact'"
+      [class.min-h-5]="mode() !== 'compact' && mode() !== 'auto'"
+      [class.min-h-3]="mode() === 'compact'"
+      [class.absolute]="mode() === 'auto' && !shownError() && !success() && !hint() && !counter()"
       [class.hidden]="
         !shownError() &&
         !success() &&
-        (inline || ((inOverlay || !reserve()) && !hint() && !counter()))
+        (inline || ((inOverlay || !mode()) && !hint() && !counter()))
       "
       aria-live="polite"
     >
@@ -102,10 +109,15 @@ export class FieldComponent {
   /** Contador a la derecha del mensaje ("0/280"), lo calcula la página. */
   readonly counter = input<string | null>(null);
   /**
-   * false: el mensaje vacío no reserva su línea (formularios de acceso, como .auth-card de index.html).
+   * null: el valor de ZC_FIELD_RESERVE (por defecto true). false: el mensaje vacío no reserva su línea (formularios de acceso, como .auth-card de index.html).
+   * 'auto': el mensaje vacío sale del flujo: no ocupa alto ni separación y el campo siguiente queda a la separación del formulario (20 px) de
+   * lo último que se ve; al haber error o ayuda, el mensaje entra y empuja. Sigue en el DOM para anunciar el error (aria-live).
    * 'compact': reserva solo 12 px en vez de 20, un término medio: el formulario salta menos al aparecer un error que sin reserva y deja menos vacío bajo el campo.
    */
-  readonly reserve = input<boolean | 'compact'>(true);
+  readonly reserve = input<boolean | 'compact' | 'auto' | null>(null);
+  private readonly defaultReserve = inject(ZC_FIELD_RESERVE);
+  /** Modo efectivo: el input, o el valor por defecto de la app (`ZC_FIELD_RESERVE`). */
+  readonly mode = computed(() => this.reserve() ?? this.defaultReserve);
   readonly tone = computed(() =>
     this.shownError() ? 'text-danger' : this.success() ? 'text-success' : 'text-muted',
   );

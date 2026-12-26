@@ -84,3 +84,47 @@ describe('zc-alert-actions', () => {
     expect(f.nativeElement.querySelector('#resolver')).toBeNull();
   });
 });
+
+import { FieldComponent } from '@zonacards/ui/field';
+describe('zc-field reserve="auto" (P19)', () => {
+  it('el mensaje vacío sale del flujo y al haber error vuelve a ocupar su línea', async () => {
+    @Component({ imports: [FieldComponent], changeDetection: ChangeDetectionStrategy.Eager, template: `<zc-field label="Nombre" reserve="auto" [error]="err()"><input /></zc-field>` })
+    class H { err = signal<string | null>(null); }
+    TestBed.configureTestingModule({ imports: [TranslocoTestingModule.forRoot({ langs: { es: {} }, translocoConfig: { availableLangs: ['es'], defaultLang: 'es' }, preloadLangs: true })] });
+    const f = TestBed.createComponent(H);
+    await f.whenStable();
+    const p = f.nativeElement.querySelector('zc-field > p') as HTMLElement;
+    expect(p.classList.contains('absolute')).toBe(true);
+    f.componentInstance.err.set('Falta el nombre');
+    await f.whenStable();
+    expect(p.classList.contains('absolute')).toBe(false);
+    expect(p.textContent).toContain('Falta el nombre');
+  });
+});
+
+import { SheetStack } from '@zonacards/ui/core';
+describe('SheetStack (P5)', () => {
+  it('empuja, vuelve y cierra al vaciarse', () => {
+    const s = new SheetStack<{ title: string }>();
+    expect(s.isOpen()).toBe(false);
+    s.open({ title: 'Evento X' }, null);
+    s.push({ title: 'Inscripción de Ana' }, null);
+    expect(s.depth()).toBe(2);
+    expect(s.current()?.title).toBe('Inscripción de Ana');
+    expect(s.backTo()?.title).toBe('Evento X');
+    s.back();
+    expect(s.current()?.title).toBe('Evento X');
+    expect(s.backTo()).toBeUndefined();
+    s.back();
+    expect(s.isOpen()).toBe(false);
+  });
+  it('close vacía la pila y devuelve el foco al elemento que abrió el panel', async () => {
+    const btn = document.createElement('button'); document.body.append(btn);
+    const s = new SheetStack<string>();
+    s.open('a', btn); s.push('b', null); s.close();
+    await Promise.resolve();
+    expect(s.depth()).toBe(0);
+    expect(document.activeElement).toBe(btn);
+    btn.remove();
+  });
+});

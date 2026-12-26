@@ -3,6 +3,12 @@
 Versionado semántico: la mayor cambia la API (hay que tocar la app), la menor agrega sin romper y el parche corrige.
 Cada entrada dice qué ajuste de la app se puede borrar al actualizar.
 
+## Próxima versión (sin publicar)
+
+- **Pendientes del documento de Toyota (P19, P20).** `zc-field` acepta `reserve="auto"` (el mensaje vacío sale del flujo: 20 px entre campos contados desde lo último que se ve) y el token `ZC_FIELD_RESERVE` para fijarlo en toda la app; sin proveerlo todo sigue como antes. P20: la guía de `zc-select` y `zc-radio-group` y la receta 17 dicen que 2 o 3 opciones fijas van en tarjetas.
+
+- **`SheetStack<T>`** (`@zonacards/ui/core`, P5): la pila de fichas de un panel («ficha sobre ficha») con `open`, `push`, `back`, `close`, `backTo()` y devolución del foco.
+
 ## 2.2.0
 
 - **Ajustes que Toyota llevaba por su cuenta (tanda A).** Cada uno permite borrar su parche local:
