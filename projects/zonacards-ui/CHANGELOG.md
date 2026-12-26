@@ -5,6 +5,8 @@ Cada entrada dice qué ajuste de la app se puede borrar al actualizar.
 
 ## Próxima versión (sin publicar)
 
+- **`zc-avatar` con `@spartan-ng/brain` 1.11 (corrige NG0201 «No provider found for BrnAvatar»).** En brain 1.11 `BrnAvatar` es una directiva que sus hijos piden por inyección; `HlmAvatar` la heredaba con `extends` y ya no se la ofrecía. Ahora la usa como `hostDirectives`. **El peer pasa a `@spartan-ng/brain ^1.11.3`** (antes `^1.5.0`, que dejaba instalar 1.11 y romper el avatar). Las pruebas incluyen un avatar dentro de un `zc-modal`. En brain 1.11 el tooltip abre solo con foco de teclado real (`:focus-visible`) o con puntero de mouse/lápiz, nunca con toque.
+
 - **Se desarrolla y prueba con Angular 22.3 y TypeScript 6.0.** El peer sigue siendo `^21.2.0 || ^22.0.0`; `zc-step-dots` y `zc-rating` dejan de importar `TranslocoPipe` sin usarlo (aviso NG8113 de Angular 22).
 
 Movimiento, adaptado de las ideas de transitions.dev (valores y código propios). Referencia visual: `/catalogo/movimiento`. **Cambio visible:** menús, popovers y selects entran en 250 ms con escala 0,97 y salen en 150 ms; el toast sube 16 px con un desenfoque de 2 px; las cifras de `zc-kpi` que cambian suben 4 px. Con «reducir movimiento» todo pasa en 1 ms, como antes.

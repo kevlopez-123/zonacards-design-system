@@ -19,7 +19,9 @@ describe('[zcTooltip]', () => {
     const f = TestBed.createComponent(Host);
     await f.whenStable();
     const btn = f.nativeElement.querySelector('button') as HTMLButtonElement;
-    btn.dispatchEvent(new FocusEvent('focus'));
+    // brain 1.11 solo abre con foco de teclado real (:focus-visible), no con un evento sintético.
+    document.body.appendChild(f.nativeElement);
+    btn.focus();
     await tick();
     await f.whenStable();
     const tip = document.querySelector('[role="tooltip"]') as HTMLElement;

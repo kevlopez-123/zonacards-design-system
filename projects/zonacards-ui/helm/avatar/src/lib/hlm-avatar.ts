@@ -11,21 +11,15 @@ import { classes } from '../../../utils/src/index';
     '[attr.data-size]': 'size()',
     '[attr.data-shape]': 'shape()',
   },
-  template: `
-    @if (_image()?.canShow()) {
-      <ng-content select="[hlmAvatarImage],[brnAvatarImage]" />
-    } @else {
-      <ng-content select="[hlmAvatarFallback],[brnAvatarFallback]" />
-    }
-    <ng-content />
-  `,
+  // brain 1.11: BrnAvatar es una directiva que lleva el estado de la imagen; imagen y fallback se ocultan solos (visibility).
+  hostDirectives: [BrnAvatar],
+  template: `<ng-content />`,
 })
-export class HlmAvatar extends BrnAvatar {
+export class HlmAvatar {
   public readonly size = input<'default' | 'sm' | 'lg'>('default');
   public readonly shape = input<'circle' | 'square'>('circle');
 
   constructor() {
-    super();
     classes(
       () =>
         'group/avatar relative flex size-10 shrink-0 select-none rounded-full data-[shape=square]:rounded-ms data-[size=lg]:size-14 data-[size=sm]:size-8',

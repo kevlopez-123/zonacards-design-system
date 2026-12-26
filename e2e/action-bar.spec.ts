@@ -25,6 +25,8 @@ test('una acción deshabilitada explica el motivo y no se ejecuta', async ({ pag
   await section(page).getByText('Lote #02831', { exact: true }).click();
   const exportar = bar(page).getByRole('button', { name: 'Exportar' });
   await expect(exportar).toBeDisabled();
+  // brain 1.11: el tooltip abre con foco de teclado (:focus-visible); tras un clic, un foco por código no cuenta.
+  await page.keyboard.press('Shift');
   await bar(page).locator('span[tabindex="0"]').focus();
   await expect(page.getByRole('tooltip')).toContainText('Un borrador no se puede exportar');
 });
