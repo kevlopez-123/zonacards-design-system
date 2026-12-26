@@ -128,3 +128,16 @@ describe('SheetStack (P5)', () => {
     btn.remove();
   });
 });
+
+import { OverlayComponent } from '@zonacards/ui/overlay';
+describe('zc-modal: margen inferior del pie', () => {
+  it('es el mismo que el de los lados (24 px; 16 px en celular)', () => {
+    TestBed.configureTestingModule({ imports: [TranslocoTestingModule.forRoot({ langs: { es: {} }, translocoConfig: { availableLangs: ['es'], defaultLang: 'es' }, preloadLangs: true })] });
+    const f = TestBed.createComponent(OverlayComponent);
+    f.componentRef.setInput('title', 'T');
+    const cls = f.componentInstance.footClass();
+    expect(cls).toContain('px-6');
+    expect(cls).toContain('max-md:px-4');
+    expect(cls).toContain('pb-6 max-md:pb-4');
+  });
+});

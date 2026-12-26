@@ -108,8 +108,8 @@ export class OverlayComponent implements SubscreenHost {
   /** El pie se proyecta en un contenedor (<div zcOverlayFooter>): se aplana para que sus botones midan lo mismo. */
   readonly footClass = computed(() => 'flex shrink-0 gap-3 px-6 pt-3 empty:hidden max-md:px-4 [&>*]:contents [&>*>*]:min-w-0 [&>*>*]:flex-1 '
     // Con tres botones o más, el pie pasa a otra fila (basis 40 %: dos por fila y el resto se estira) en vez de cortarse. En un modal el margen
-    // de abajo es el mismo que a los lados (20 px); en un sheet suma el área segura del dispositivo.
-    + (this.mode() === 'modal' ? 'pb-5 max-md:flex-wrap max-md:[&>*>*]:basis-[40%] sm:justify-end sm:[&>*>*]:flex-none'
+    // de abajo es el mismo que a los lados (24 px; 16 px en menos de 768 px); en un sheet suma el área segura del dispositivo.
+    + (this.mode() === 'modal' ? 'pb-6 max-md:pb-4 max-md:flex-wrap max-md:[&>*>*]:basis-[40%] sm:justify-end sm:[&>*>*]:flex-none'
       : 'pb-[calc(12px+env(safe-area-inset-bottom,0px))] flex-wrap [&>*>*]:basis-[40%] border-t border-border'));
 
   constructor() {
