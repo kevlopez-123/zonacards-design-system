@@ -256,7 +256,7 @@ export class AuthComponent {
   private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
   private readonly emailEl = viewChild<ElementRef<HTMLInputElement>>('email');
   private readonly pwEl = viewChild<ElementRef<HTMLInputElement>>('pw');
-  private readonly codeBox = viewChild<ElementRef<HTMLElement>>('codeBox');
+  private readonly codeBox = viewChild('codeBox', { read: ElementRef<HTMLElement> });
 
   constructor() {
     // El reloj (bloqueo y reenvío del código) solo corre en el navegador: en el servidor un intervalo no termina nunca.
