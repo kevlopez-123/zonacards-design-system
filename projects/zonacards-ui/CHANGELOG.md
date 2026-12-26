@@ -41,6 +41,8 @@ Movimiento, adaptado de las ideas de transitions.dev (valores y código propios)
   - `zc-linked-location` y `matchDistrict()` (P41): distrito y pin que se siguen, con aviso, «Deshacer» y solo sugerencia en el límite entre distritos.
   - `zc-chart`: tipo `columns` (columnas verticales agrupadas), `[vector]` (SVG nítido al imprimir y exportar), estilos de impresión (sin botones ni pestañas, sin partirse entre hojas) y `[partial]` para avisar que el último periodo no termina (P39, P40).
 
+- **Tanda D: recetas de los patrones de pura UX** (`references/recipes.md`, secciones 11 a 16): P10 a P13, P21 a P24, P26 a P32, P34 a P38 y P42 a P45, con bloques comprobados por `check:recipes`. `compareMissingLast()` (en `@zonacards/tokens`) ordena dejando «sin dato» al final en los dos sentidos.
+
 ## 2.1.0
 
 Correcciones y mejoras reportadas por el panel Toyota (`docs/SISTEMA-DISENO.md` de ese proyecto). Cada punto dice qué ajuste local de la app se puede borrar. **Cambio visible:** `--sidebar-rail-w` pasa de 76 a 104 px (el menú contraído ya muestra «Administración» completo).

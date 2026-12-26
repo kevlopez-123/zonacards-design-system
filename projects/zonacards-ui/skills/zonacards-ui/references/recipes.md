@@ -390,3 +390,163 @@ readonly startError = fieldError(this.form.controls.start); // lo mismo para end
 
 **Qué sigue siendo del panel:** declarar qué campos del recurso son `future`, `after` o `before` (la definición del recurso, `form-builder.ts` de
 Toyota) es una convención de ese panel; el sistema pone el validador, el campo y la función pura del servidor.
+
+
+## 11. Un dato y su situación, una sola puerta, y datos sin completar (P26, P27, P30, P38, P43)
+
+**Una fila, no una tarjeta (P26).** En celular, un registro que solo tiene nombre y situación va en una lista con divisiones: nombre, estado y menú
+en la misma línea. La tarjeta (`zc-card`) queda para 3 datos o más. «Seleccionar» es un ícono junto a «Descargar», no un texto suelto en otra fila.
+
+```html
+<ul class="m-0 list-none divide-y divide-border p-0">
+  @for (r of rows(); track r.id) {
+    <li class="flex min-w-0 items-center gap-3 py-3">
+      <span class="min-w-0 flex-1 break-words font-medium">{{ r.name }}</span>
+      <zc-badge [tone]="r.look.tone" [icon]="r.look.icon">{{ r.look.labelKey | transloco }}</zc-badge>
+      <zc-menu [label]="'comun.acciones' | transloco" [items]="menu(r)" (select)="onMenu($event, r)" />
+    </li>
+  }
+</ul>
+```
+
+**Una persona se muestra por su nombre (P30).** El usuario o el código va debajo, nunca de título. Si el dato no corresponde a nadie se dice
+(«Usuario no registrado») en vez de dejarlo vacío. Si la fila no tiene más que mostrar, abrirla lleva a la ficha de esa persona.
+
+```html
+<div class="flex min-w-0 items-center gap-3">
+  <zc-avatar [name]="p.name ?? ('comun.usuarioNoRegistrado' | transloco)" size="sm" />
+  <div class="grid min-w-0">
+    <span class="break-words font-medium">{{ p.name ?? ('comun.usuarioNoRegistrado' | transloco) }}</span>
+    <span class="break-words text-caption text-muted">{{ p.username }}</span>
+  </div>
+</div>
+```
+
+**Una sola puerta (P27).** Si dos opciones del menú abren la misma pantalla con otro filtro, queda una; la variante se ofrece adentro, con su cantidad
+(«Descargar incompletos (2)»). **Sin etiqueta cuando no hay dato (P38):** se escribe «Sin fecha de fin», nunca «Hasta Sin fecha de fin».
+**Sin dato, al final (P43):** al ordenar, lo que no tiene ese dato va último en los dos sentidos con `compareMissingLast()` de `@zonacards/tokens`,
+y el texto dice qué falta («Sin orden»), no dónde quedará.
+
+```ts
+import { compareMissingLast } from '@zonacards/ui/core';
+readonly sorted = computed(() => [...this.rows()].sort((a, b) => compareMissingLast(a.order, b.order, this.dir())));
+```
+
+## 12. Formularios: lo que no aplica, lo que se calcula y los límites (P13, P31, P32, P34)
+
+**Un campo que no aplica no desaparece (P31).** Se queda en su lugar, desactivado, y dice por qué; así nada cambia de sitio al elegir una opción.
+Solo aparece y desaparece lo que va al final de su bloque.
+
+```html
+<zc-field [label]="'beneficio.limite' | transloco" [hint]="unlimited() ? ('beneficio.limiteNoHaceFalta' | transloco) : ''">
+  <zc-number-field formControlName="limit" [disabled]="unlimited()" />
+</zc-field>
+```
+
+**Lo que se puede calcular no se pide (P32).** Los departamentos de un beneficio salen de sus locales: el formulario muestra el resultado debajo de lo
+que se eligió, no un campo más. **Límite que no baja de lo usado (P13):** la nota bajo el campo dice cuánto se usó y cuánto quedará mientras se
+escribe, y avisa antes de guardar.
+
+```html
+<zc-field [label]="'beneficio.cupos' | transloco" [error]="limitError()" [hint]="'beneficio.cuposUsados' | transloco: { usados: used(), quedan: left() }">
+  <zc-number-field formControlName="seats" [min]="used()" />
+</zc-field>
+```
+
+**Sin botones que no hacen nada (P34).** Con un solo elemento no hay flechas de ordenar; si además es obligatorio que quede uno, tampoco hay botón de
+quitar: `[disabled]` no basta, el control no se dibuja.
+
+```html
+@if (items().length > 1) { <button zcButton variant="ghost" size="icon" [attr.aria-label]="'comun.subir' | transloco" (click)="up(i)"><zc-icon name="s:alt-arrow-up" /></button> }
+@if (items().length > 1 || !required()) { <button zcButton variant="ghost" size="icon" [attr.aria-label]="'comun.quitar' | transloco" (click)="remove(i)"><zc-icon name="s:trash-bin-trash" /></button> }
+```
+
+## 13. Avisos con solución y acciones sobre un lote (P35, P36)
+
+**Un aviso trae su solución (P35).** Si algo no se muestra por otro registro, el aviso de la ficha tiene el botón que lo resuelve, con confirmación.
+Sin permiso, dice a quién pedírselo.
+
+```html
+<zc-alert tone="warning" [title]="'beneficio.ocultoTitulo' | transloco: { por: hiddenBy() }">
+  {{ 'beneficio.ocultoTexto' | transloco }}
+  @if (canFix()) { <button zcAlertAction zcButton variant="outline" size="sm" (click)="confirmFix()">{{ 'beneficio.activarMarca' | transloco }}</button> }
+  @else { {{ 'beneficio.pideA' | transloco: { quien: owner() } }} }
+</zc-alert>
+```
+
+**Acción sobre un lote (P36).** Antes de confirmar se dice cuántos registros cambian, de cuántos grupos son y cuántos quedan igual; el botón de
+confirmar repite la cantidad. Se calcula con una función pura de la app (`planBatch`), no en la plantilla.
+
+```html
+<zc-alert-dialog [(open)]="confirmOpen" [title]="'lote.anularTitulo' | transloco: { n: plan().change }"
+  [text]="'lote.anularResumen' | transloco: { cambian: plan().change, grupos: plan().groups, iguales: plan().same }"
+  [confirmLabel]="'lote.anularN' | transloco: { n: plan().change }" [cancelLabel]="'comun.cancelar' | transloco" (confirm)="run($event)" />
+```
+
+## 14. Cargas masivas y listas dentro de un registro (P21, P23, P24, P42, P44)
+
+**Lo más simple, primero (P23).** En una carga masiva, la lista de lo que falta va antes que las reglas para nombrar archivos. **Instrucciones para
+nombrar archivos (P21):** una tabla con nombre, para qué es y medida, más el ejemplo explicado («Ejemplo con el ID 125»); nunca todo en una frase.
+Para cargar imágenes: `zc-image-assign`.
+
+```html
+<zc-image-assign [targets]="targets()" (saved)="save($event)" />
+<table class="w-full text-body-sm">
+  <caption class="sr-only">{{ 'carga.reglas' | transloco }}</caption>
+  <thead><tr><th scope="col">{{ 'carga.nombre' | transloco }}</th><th scope="col">{{ 'carga.paraQue' | transloco }}</th><th scope="col">{{ 'carga.medida' | transloco }}</th></tr></thead>
+  <tbody>@for (r of rules; track r.name) { <tr><td class="font-mono">{{ r.name }}</td><td>{{ r.forKey | transloco }}</td><td class="num">{{ r.size }}</td></tr> }</tbody>
+</table>
+<p class="text-caption text-muted">{{ 'carga.ejemplo' | transloco: { id: 125 } }}</p>
+```
+
+**Un listado dentro de un registro se basta solo (P24).** Si la persona ya está en el beneficio, busca, filtra, elige, descarga y anula ahí; sin «Ver todo» que
+lleve a la misma lista en otra página. Con 5 registros o menos no se dibujan la búsqueda ni los filtros. **Una lista, no dos que se repiten (P42):** si un
+grupo sale de otro (los inscritos, de los invitados), va una sola lista con el estado de cada persona y un filtro. **Dos vistas con las mismas filas son una
+tabla (P44):** si solo cambian las columnas, va una tabla y el menú «Columnas», no dos pestañas.
+
+```html
+@if (people().length > 5) {
+  <zc-filter-bar [searchLabel]="'persona.buscar' | transloco" [(query)]="q" [chips]="chips()" />
+}
+<zc-segmented [label]="'persona.estado' | transloco" [options]="states" [(value)]="state" />
+```
+
+## 15. Imagen, vista previa y texto en su lugar (P28, P37, P45)
+
+**Si ya hay una imagen, se usa (P28).** Un registro que habla de un beneficio o una marca muestra su foto o su logo, no un ícono genérico. Foto:
+cuadrada con esquinas suaves; logo o persona: círculo. Sin foto queda el ícono; sin logo, las iniciales de la marca.
+
+```html
+<zc-avatar [name]="brand.name" [src]="brand.logo" shape="circle" size="md" />
+<zc-avatar [name]="benefit.name" [src]="benefit.photo" shape="square" size="md" />
+```
+
+**Vista previa de otra aplicación (P37).** Copia sus medidas y no usa los tokens del panel ni cambia con el tema oscuro; solo el color viene de la
+configuración. Para correos: `zc-email-preview` (siempre claro). **Texto que se edita en su lugar (P45):** dentro de un reporte el texto se edita ahí, con las
+cifras a la vista, no en un panel; pregunta antes de descartar y devuelve el foco al botón que lo abrió. El botón va a la izquierda si queda al final de la
+página: abajo a la derecha lo tapan los avisos.
+
+```html
+@if (editing()) {
+  <zc-field [label]="'reporte.recomendaciones' | transloco">
+    <textarea zcInput rows="5" [value]="draft()" (input)="draft.set($any($event.target).value)"></textarea>
+  </zc-field>
+  <div class="flex gap-2"><button zcButton (click)="save()">{{ 'comun.guardar' | transloco }}</button><button zcButton variant="outline" (click)="cancel()">{{ 'comun.cancelar' | transloco }}</button></div>
+} @else {
+  <p>{{ text() }}</p>
+  <button #editBtn zcButton variant="outline" size="sm" (click)="edit()">{{ 'comun.editar' | transloco }}</button>
+}
+```
+
+## 16. Listas enormes y columnas (P12, P29)
+
+**Listas enormes, agrupadas (P12).** Miles de registros iguales se muestran como una fila por grupo con sus cantidades; al abrirlo, el resumen y sus
+registros van en una sola página, sin pestañas. **La casilla controla lo que se ve (P29):** en «Columnas», la casilla de un dato que va dentro de otra celda
+(la foto, la marca bajo el nombre, la hora junto a la fecha) sale marcada y lo muestra u oculta ahí; no existe una segunda columna con lo mismo. Si se
+oculta la celda que lo contiene, el dato pasa a su propia columna.
+
+```ts
+// Columnas: cada dato declara dónde vive. visible() sigue a la casilla; si el contenedor se oculta, el dato pasa a su propia columna.
+interface Col { key: string; inside?: string }
+readonly standalone = (c: Col) => !c.inside || !this.visible().has(c.inside);
+```

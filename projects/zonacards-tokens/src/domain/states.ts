@@ -127,3 +127,15 @@ export function recordActivityLook(i: RecordActivityInput): RecordActivityLook {
   if (i.soldOut) return { key: 'sinStock', tone: 'warning', icon: 's:box', labelKey: 'estadoActividad.sinStock' };
   return { key: 'activo', tone: 'success', icon: 's:check-circle', labelKey: 'estadoActividad.activo' };
 }
+
+/**
+ * Orden con «sin dato» al final en los dos sentidos (patrón «Sin dato, al final»): lo que no tiene ese dato (null, undefined o vacío)
+ * nunca sube al principio al invertir el orden. Se usa como `rows.sort((a, b) => compareMissingLast(a.fecha, b.fecha, dir))`.
+ */
+export function compareMissingLast<T extends string | number | Date>(a: T | null | undefined, b: T | null | undefined, dir: 'asc' | 'desc' = 'asc'): number {
+  const miss = (v: unknown) => v === null || v === undefined || v === '';
+  if (miss(a) || miss(b)) return miss(a) && miss(b) ? 0 : miss(a) ? 1 : -1;
+  const x = a instanceof Date ? a.getTime() : a as string | number, y = b instanceof Date ? b.getTime() : b as string | number;
+  const c = typeof x === 'string' && typeof y === 'string' ? x.localeCompare(y, undefined, { numeric: true, sensitivity: 'base' }) : (x as number) - (y as number);
+  return dir === 'asc' ? c : -c;
+}
