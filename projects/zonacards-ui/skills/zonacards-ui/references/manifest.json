@@ -472,6 +472,75 @@
     }
    ]
   },
+  "audience-picker": {
+   "import": "@zonacards/ui/audience-picker",
+   "use": "Elegir a quién va algo combinando grupos, búsqueda de personas con chips y una lista en Excel; muestra el total sin repetidos",
+   "notFor": "Elegir una sola persona: zc-autocomplete. Una lista fija de opciones: zc-select",
+   "components": [
+    {
+     "selector": "zc-audience-picker",
+     "class": "AudiencePickerComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "groups",
+       "type": "readonly AudienceGroup[]",
+       "required": false,
+       "default": "[]"
+      },
+      {
+       "name": "kinds",
+       "type": "readonly { id: string; label: string }[]",
+       "required": false,
+       "default": "[]",
+       "doc": "Tipos de persona para acotar la búsqueda («Clientes», «Colaboradores»). Sin tipos, el buscador no muestra el selector."
+      },
+      {
+       "name": "search",
+       "type": "((q: string, kind: string | null) => Promise<AudiencePerson[]> | AudiencePerson[]) | null",
+       "required": false,
+       "default": "(q: string, kind: string | null) => Promise<AudiencePerson[]> | AudiencePerson[]",
+       "doc": "Búsqueda de personas; sin ella no se dibuja el camino «Buscar»."
+      },
+      {
+       "name": "excelMissing",
+       "type": "",
+       "required": false,
+       "default": "0",
+       "doc": "Filas del Excel que no se encontraron: se explican en el total."
+      }
+     ],
+     "models": [
+      {
+       "name": "value",
+       "type": "AudienceValue"
+      }
+     ],
+     "outputs": [],
+     "methods": [],
+     "slots": [
+      "[zcAudienceExcel]"
+     ],
+     "parts": [
+      "[zcAudienceExcel]"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-surface-2",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-card"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body",
+       "text-body-sm"
+      ]
+     }
+    }
+   ]
+  },
   "auth": {
    "import": "@zonacards/ui/auth",
    "use": "Pantallas de acceso: login, recuperación, MFA",
@@ -489,15 +558,36 @@
        "default": "'admin'"
       },
       {
+       "name": "method",
+       "type": "'password' | 'code'",
+       "required": false,
+       "default": "'password'",
+       "doc": "password: correo y contraseña (por defecto). code: correo y un código de 6 dígitos que llega al correo, sin contraseña."
+      },
+      {
+       "name": "sendCode",
+       "type": "((email: string) => Promise<void>) | null",
+       "required": false,
+       "default": "(email: string) => Promise<void>"
+      },
+      {
+       "name": "verifyCode",
+       "type": "((email: string, code: string) => Promise<boolean>) | null",
+       "required": false,
+       "default": "(email: string, code: string) => Promise<boolean>"
+      },
+      {
        "name": "login",
        "type": "(email: string, password: string) => Promise<LoginResult>",
-       "required": true,
+       "required": false,
+       "default": "email: string, password: string",
        "doc": "Valida correo y contraseña (en la app, el servicio de identidad)."
       },
       {
        "name": "verifyOtp",
        "type": "(code: string) => Promise<boolean>",
-       "required": true
+       "required": false,
+       "default": "code: string"
       },
       {
        "name": "userName",
@@ -989,6 +1079,34 @@
        "doc": "Llave que identifica cada fila para rechazar repetidas (\"el correo\")."
       },
       {
+       "name": "mode",
+       "type": "'create' | 'update' | 'both'",
+       "required": false,
+       "default": "'create'",
+       "doc": "create: solo crea (por defecto). update: solo actualiza. both: la persona elige el camino."
+      },
+      {
+       "name": "existing",
+       "type": "readonly BulkValues[]",
+       "required": false,
+       "default": "[]",
+       "doc": "Registros que ya existen (para el camino «Actualizar existentes»); sus llaves son las de `columns`, incluido el ID."
+      },
+      {
+       "name": "idKey",
+       "type": "",
+       "required": false,
+       "default": "'id'",
+       "doc": "Columna con el ID que identifica cada registro al actualizar."
+      },
+      {
+       "name": "allowNew",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Al actualizar, un ID que no existe se importa como nuevo en vez de rechazarse."
+      },
+      {
        "name": "maxRows",
        "type": "",
        "required": false,
@@ -1027,22 +1145,31 @@
        "name": "downloadErrors",
        "params": "it: UploadItem",
        "doc": "Informe de errores: CSV con Fila, Columna y Error."
+      },
+      {
+       "name": "downloadRecords",
+       "params": "",
+       "doc": "Registros actuales en Excel, con la columna de ID al principio, para editarlos y volver a subirlos."
       }
      ],
      "tokens": {
       "Color": [
+       "bg-surface",
        "bg-surface-2",
+       "border-border",
        "text-danger",
        "text-muted"
       ],
       "Forma": [
-       "rounded-card"
+       "rounded-card",
+       "rounded-sm"
       ],
       "Tipografía": [
        "font-medium",
        "font-semibold",
        "text-body",
-       "text-body-sm"
+       "text-body-sm",
+       "text-caption"
       ]
      }
     }
@@ -1911,6 +2038,20 @@
        "required": false,
        "default": "(v: number) => string",
        "doc": "Formato de los valores (montos con formatMoney); por defecto, número del idioma."
+      },
+      {
+       "name": "partial",
+       "type": "{ category: string; until: string } | null",
+       "required": false,
+       "default": "null",
+       "doc": "Periodo sin terminar: el último punto es parcial (p. ej. el mes en curso). El gráfico lo dice debajo del título para que no parezca una caída. `category` es la categoría incompleta y `until` hasta cuándo llegan los datos, ya formateado («12 dic»)."
+      },
+      {
+       "name": "vector",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Dibuja el gráfico como vector (SVG): nítido al imprimir o exportar a PDF. La pantalla usa lienzo."
       },
       {
        "name": "frame",
@@ -3413,6 +3554,11 @@
      "doc": "Plantilla descargable: hoja «Datos» (encabezados, con «*» en los obligatorios, y una fila de ejemplo) y hoja de instrucciones con qué escribir en cada columna. Se escribe con `toXlsxSheets`."
     },
     {
+     "name": "diffImport",
+     "signature": "(result: readonly BulkRow[], existing: readonly BulkValues[], idKey: string, opts: { allowNew?: boolean } = {}): ImportDiff",
+     "doc": "Compara las filas válidas de un archivo con los registros que ya existen (por la columna de ID) para el modo «Actualizar existentes». Una celda vacía significa «no cambiar»: solo se comparan las columnas con dato. Un ID "
+    },
+    {
      "name": "isHex",
      "signature": "(v: string): boolean"
     },
@@ -3628,6 +3774,11 @@
     {
      "name": "downloadBlob",
      "signature": "(data: BlobPart, type: string, fileName: string)"
+    },
+    {
+     "name": "nameSimilarity",
+     "signature": "(a: string, b: string): number",
+     "doc": "Parecido entre dos textos por palabras en común (0 a 1)."
     },
     {
      "name": "inflateRaw",
@@ -5217,6 +5368,13 @@
        "required": false,
        "default": "''",
        "doc": "Ayuda; por defecto, \"Solo .xlsx, hasta 5 MB.\""
+      },
+      {
+       "name": "showList",
+       "type": "",
+       "required": false,
+       "default": "true",
+       "doc": "Oculta la lista de archivos de la zona: para pantallas que ya muestran los archivos con más detalle (zc-image-assign)."
       }
      ],
      "models": [
@@ -5420,6 +5578,67 @@
      "models": [],
      "outputs": [],
      "methods": []
+    }
+   ]
+  },
+  "image-assign": {
+   "import": "@zonacards/ui/image-assign",
+   "use": "Subir muchas imágenes y asignarlas a sus registros en una sola pantalla (por ID o nombre del archivo), con las dudas por resolver",
+   "notFor": "Una sola imagen por registro: zc-file-upload. Una galería de un registro: zc-image-gallery",
+   "components": [
+    {
+     "selector": "zc-image-assign",
+     "class": "ImageAssignComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "targets",
+       "type": "readonly ZcImageTarget[]",
+       "required": true
+      },
+      {
+       "name": "maxMb",
+       "type": "",
+       "required": false,
+       "default": "5"
+      },
+      {
+       "name": "busy",
+       "type": "",
+       "required": false,
+       "default": "false"
+      }
+     ],
+     "models": [],
+     "outputs": [
+      {
+       "name": "saved",
+       "type": "ZcAssignedImage[]",
+       "doc": "Las imágenes resueltas, listas para guardar; las demás se quedan en la lista."
+      }
+     ],
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "bg-danger-bg",
+       "bg-surface",
+       "bg-surface-2",
+       "border-border",
+       "border-danger",
+       "text-danger",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-sm"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body",
+       "text-body-sm",
+       "text-caption"
+      ]
+     }
     }
    ]
   },
@@ -6028,6 +6247,65 @@
       "Tipografía": [
        "font-semibold",
        "text-body",
+       "text-body-sm"
+      ]
+     }
+    }
+   ]
+  },
+  "linked-location": {
+   "import": "@zonacards/ui/linked-location",
+   "use": "Un distrito y un pin de mapa que dicen lo mismo y se siguen, con aviso de qué cambió y Deshacer",
+   "notFor": "Solo el distrito: zc-ubigeo-select. Solo el punto: zc-location-picker",
+   "components": [
+    {
+     "selector": "zc-linked-location",
+     "class": "LinkedLocationComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "label",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "required",
+       "type": "",
+       "required": false,
+       "default": "false"
+      },
+      {
+       "name": "data",
+       "type": "Ubigeo | null",
+       "required": false,
+       "default": "null",
+       "doc": "Datos ya cargados; si se omite, se descargan de `url`."
+      },
+      {
+       "name": "url",
+       "type": "",
+       "required": false,
+       "default": "'geo/ubigeo-pe.json'"
+      }
+     ],
+     "models": [
+      {
+       "name": "district",
+       "type": "string | null",
+       "doc": "Código INEI del distrito (6 dígitos)."
+      },
+      {
+       "name": "point",
+       "type": "ZcLatLng | null"
+      }
+     ],
+     "outputs": [],
+     "methods": [],
+     "tokens": {
+      "Color": [
+       "text-muted"
+      ],
+      "Tipografía": [
        "text-body-sm"
       ]
      }

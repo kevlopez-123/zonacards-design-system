@@ -52,6 +52,8 @@
         <button zcButton (click)="sheetOpen.set(false)">Ver resultados</button>
       </div>
     </zc-drawer>
+    <h4 class="text-caption font-semibold uppercase tracking-wide text-muted">Elegir un público combinando grupos, búsqueda y Excel (el total no repite personas)</h4>
+    <zc-audience-picker class="max-w-xl" [groups]="audienceGroups" [kinds]="audienceKinds" [search]="audienceSearch" [(value)]="audience" />
   </zc-ds-section>
 }
 
@@ -154,6 +156,8 @@
       </p>
       <zc-location-picker [(value)]="point" label="Ubica el punto de entrega" [center]="mapCenter()" />
     </div>
+    <h4 class="text-caption font-semibold uppercase tracking-wide text-muted">Distrito y pin que se siguen: manda lo último que cambiaste, se dice qué cambió y se puede deshacer</h4>
+    <zc-linked-location [(district)]="citySelectedLinked" [(point)]="linkedPoint" label="Ubicación del local" />
   </zc-ds-section>
 }
 
@@ -202,6 +206,12 @@
     <div class="grid max-w-3xl grid-cols-[minmax(0,1fr)] gap-5">
       <zc-bulk-import [columns]="importColumns" [keyOf]="importKey" [maxRows]="500" templateName="plantilla-destinatarios" (imported)="imported.set($event)" />
       @if (imported(); as rows) { <p class="m-0 text-muted num" role="status">Se importaron {{ rows.length }} filas.</p> }
+      <h4 class="text-caption font-semibold uppercase tracking-wide text-muted">Crear nuevos o actualizar existentes (con ID, y la revisión muestra el antes y el ahora)</h4>
+      <zc-bulk-import mode="both" [columns]="updateColumns" [existing]="existingRecords" idKey="id" [maxRows]="500" templateName="plantilla-regalos" (imported)="updated.set($event)" />
+      @if (updated(); as rows) { <p class="m-0 text-muted num" role="status">Se actualizarán {{ rows.length }} registros.</p> }
+      <h4 class="text-caption font-semibold uppercase tracking-wide text-muted">Subir muchas imágenes y asignarlas (125.jpg, «Café Central.png»…)</h4>
+      <zc-image-assign [targets]="imageTargets" (saved)="onImagesSaved($event)" />
+      @if (savedImages()) { <p class="m-0 text-muted num" role="status">Se guardaron {{ savedImages() }} imágenes.</p> }
       <div><button zcButton variant="outline" size="sm" (click)="exportDemoPdf()">Exportar a PDF</button></div>
     </div>
   </zc-ds-section>

@@ -26,6 +26,9 @@ import { SupportInfo, SupportSheetComponent } from '@zonacards/ui/support';
 import { IntroSlide, IntroSlidesComponent } from '@zonacards/ui/intro';
 import { DeleteAccountComponent, DeletionRequest, DeletionSubmit } from '@zonacards/ui/delete-account';
 import { BulkImportComponent } from '@zonacards/ui/bulk-import';
+import { AudienceGroup, AudiencePerson, AudiencePickerComponent, AudienceValue, EMPTY_AUDIENCE } from '@zonacards/ui/audience-picker';
+import { ImageAssignComponent, ZcAssignedImage, ZcImageTarget } from '@zonacards/ui/image-assign';
+import { LinkedLocationComponent } from '@zonacards/ui/linked-location';
 import { BulkColumn, BulkValues, MIME, downloadBlob, exportFileName, toPdf } from '@zonacards/ui/core';
 import { TagsFieldComponent } from '@zonacards/ui/tags-field';
 import { TaxIdFieldComponent } from '@zonacards/ui/tax-id-field';
@@ -66,7 +69,7 @@ const SEARCH_DATA: ZcOption<string>[] = [
 @Component({
   selector: 'zc-catalogo-form-molecules',
   imports: [
-    OverlayComponent, ReactiveFormsModule, ButtonDirective, IconComponent, FieldComponent, SelectComponent, AutocompleteComponent, PhoneFieldComponent, TaxIdFieldComponent,
+    AudiencePickerComponent, ImageAssignComponent, LinkedLocationComponent, OverlayComponent, ReactiveFormsModule, ButtonDirective, IconComponent, FieldComponent, SelectComponent, AutocompleteComponent, PhoneFieldComponent, TaxIdFieldComponent,
     NumberFieldComponent, MoneyFieldComponent, TagsFieldComponent, DateFieldComponent, DateRangeComponent, DateStripComponent, DateTimeFieldComponent, TimeFieldComponent, DsSectionComponent, UbigeoSelectComponent, LocationPickerComponent, LegalSheetComponent, LegalConsentComponent, SupportSheetComponent, IntroSlidesComponent, DeleteAccountComponent, BulkImportComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -108,6 +111,32 @@ export class FormMoleculesSection {
   ];
   readonly importKey = (v: BulkValues) => String(v['email']);
   readonly imported = signal<BulkValues[] | null>(null);
+  // Actualizar existentes: columnas con ID y los registros actuales.
+  readonly updateColumns: BulkColumn[] = [
+    { key: 'id', title: 'ID', type: 'integer', required: true, min: 1, help: 'El ID del registro; no lo cambies.', example: 1 },
+    ...this.importColumns.map(c => ({ ...c, required: false })),
+  ];
+  readonly existingRecords: BulkValues[] = [
+    { id: 1, email: 'ana@empresa.com', amount: 100, expiry: '2026-12-31', kind: 'Regalo' },
+    { id: 2, email: 'luis@empresa.com', amount: 250, expiry: '2027-03-31', kind: 'Beneficio' },
+    { id: 3, email: 'rosa@empresa.com', amount: 50, expiry: '2026-11-30', kind: 'Regalo' },
+  ];
+  readonly updated = signal<BulkValues[] | null>(null);
+  // Imágenes por registro
+  readonly imageTargets: ZcImageTarget[] = [
+    { id: 125, name: 'Café Central' }, { id: 126, name: 'Café del Parque' }, { id: 300, name: 'Panadería Lima' }, { id: 410, name: 'Librería Sur', image: 'x' }, { id: 502, name: 'Farmacia Norte' },
+  ];
+  readonly savedImages = signal(0);
+  onImagesSaved(list: ZcAssignedImage[]) { this.savedImages.update(n => n + list.length); }
+  // Elegir un público
+  readonly audienceGroups: AudienceGroup[] = [
+    { id: 'gold', label: 'Clientes Gold', memberIds: ['c1', 'c2', 'c3', 'c4'] }, { id: 'nuevos', label: 'Clientes nuevos', memberIds: ['c3', 'c5', 'c6'] },
+  ];
+  readonly audienceKinds = [{ id: 'cli', label: 'Clientes' }, { id: 'col', label: 'Colaboradores' }];
+  readonly audienceSearch = (q: string, kind: string | null): AudiencePerson[] => (kind === 'col' ? ['Ana Torres', 'Luis Pérez'] : ['Carla Ríos', 'Diego Vega', 'Elena Soto', 'Ana Torres']).filter(n => n.toLowerCase().includes(q.toLowerCase())).map((n, i) => ({ id: (kind ?? 'cli') + i + n, label: n }));
+  readonly audience = signal<AudienceValue>(EMPTY_AUDIENCE);
+  readonly citySelectedLinked = signal<string | null>('150122');
+  readonly linkedPoint = signal<ZcLatLng | null>(null);
   exportDemoPdf() {
     const rows = [['Correo', 'Monto', 'Vence', 'Tipo'], ...(this.imported() ?? [{ email: 'ana@empresa.com', amount: 100, expiry: '2026-12-31', kind: 'Regalo' }]).map(v => [v['email'], 'S/ ' + Number(v['amount']).toLocaleString('es-PE', { minimumFractionDigits: 2 }), v['expiry'] ?? '', v['kind'] ?? ''])];
     downloadBlob(toPdf(rows, { title: 'Destinatarios importados', subtitle: 'Gift cards por enviar', notes: [`Filas: ${rows.length - 1}`], generated: 'Generado el ' + todayIso() }), MIME.pdf, exportFileName('destinatarios', 'pdf', todayIso()));

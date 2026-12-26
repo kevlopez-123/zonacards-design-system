@@ -36,6 +36,9 @@ let seq = 0;
       <div class="grid grid-cols-[minmax(0,1fr)] min-w-0 flex-1 gap-0.5">
         <h3 [id]="titleId" class="break-words font-semibold leading-5.5">{{ title() }}</h3>
         @if (subtitle()) { <p class="text-caption leading-4.5 text-muted">{{ subtitle() }}</p> }
+        @if (partial(); as p) {
+          <p class="m-0 inline-flex items-start gap-1.5 text-caption leading-4.5 text-muted"><zc-icon name="s:clock-circle" [size]="16" class="shrink-0" />{{ 'org.periodoParcial' | transloco: { categoria: p.category, hasta: p.until } }}</p>
+        }
       </div>
       @if (showData() && frame()) {
         <zc-menu [label]="'org.descargarGrafico' | transloco" [tooltip]="'org.descargar' | transloco" triggerIcon="s:download-minimalistic" [dense]="true"
@@ -130,6 +133,13 @@ export class ChartComponent {
   readonly format = input<((v: number) => string) | null>(null);
   readonly retry = output<void>();
   /**
+   * Periodo sin terminar: el último punto es parcial (p. ej. el mes en curso). El gráfico lo dice debajo del título para que no parezca una caída.
+   * `category` es la categoría incompleta y `until` hasta cuándo llegan los datos, ya formateado («12 dic»).
+   */
+  readonly partial = input<{ category: string; until: string } | null>(null);
+  /** Dibuja el gráfico como vector (SVG): nítido al imprimir o exportar a PDF. La pantalla usa lienzo. */
+  readonly vector = input(false);
+  /**
    * false: sin borde, fondo ni título visible (el título queda para lectores de pantalla), con Gráfico/Datos y la descarga en una
    * sola fila. Para un gráfico dentro de un widget o una tarjeta que ya tiene su encabezado.
    */
@@ -137,7 +147,9 @@ export class ChartComponent {
   /** Alto del gráfico ("160px", "12rem"); por defecto el token --chart-h (240 px, 280 desde tablet). */
   readonly height = input<string | null>(null);
   readonly hostClass = computed(() => 'grid min-w-0 grid-cols-[minmax(0,1fr)] content-start '
-    + (this.frame() ? 'gap-(--space-group) rounded-card border border-border bg-surface p-(--space-card-inset)' : 'gap-2'));
+    + (this.frame() ? 'gap-(--space-group) rounded-card border border-border bg-surface p-(--space-card-inset)' : 'gap-2')
+    // Al imprimir: sin botones ni pestañas, a todo el ancho de la hoja y sin partirse entre dos páginas (ver .zc-print-hide).
+    + ' print:break-inside-avoid print:border-0 print:p-0 print:[&_[role=tablist]]:hidden print:[&_zc-menu]:hidden print:[&_[role=img]]:max-w-full');
 
   private readonly t = injectTranslate();
   private readonly lang = injectLang();
@@ -151,6 +163,7 @@ export class ChartComponent {
   private readonly width = signal(0);
   private readonly themeTick = signal(0);
   private chart?: ECharts;
+  private renderer: 'canvas' | 'svg' = 'canvas';
 
   readonly views = [{ v: 'chart' as const, key: 'org.grafico', icon: 's:chart-2' as const }, { v: 'table' as const, key: 'org.datos', icon: 'l:table-2' as const }];
   readonly showData = computed(() => !this.loading() && !this.error() && hasData(this.data()));
@@ -185,18 +198,20 @@ export class ChartComponent {
     effect(() => {
       // ECharts necesita el DOM: en el servidor (SSR) no se dibuja; el navegador lo hace al hidratar.
       if (!this.browser) return;
-      const data = this.data(); const show = this.showData(); const kind = this.kind(); const narrow = this.narrow(); const width = this.width();
+      const data = this.data(); const show = this.showData(); const kind = this.kind(); const narrow = this.narrow(); const width = this.width(); const vector = this.vector();
       this.themeTick(); const lang = this.lang(); const fmt = this.fmt(); const total = this.totalLabel();
       if (!show || !data) return;
-      void this.draw(kind, data, narrow, width, lang, fmt, total);
+      void this.draw(kind, data, narrow, width, lang, fmt, total, vector);
     });
     destroy.onDestroy(() => { mo?.disconnect(); ro?.disconnect(); this.chart?.dispose(); });
   }
 
-  private async draw(kind: ChartKind, data: ChartData, narrow: boolean, width: number, lang: 'es' | 'en', format: (v: number) => string, totalLabel: string) {
+  private async draw(kind: ChartKind, data: ChartData, narrow: boolean, width: number, lang: 'es' | 'en', format: (v: number) => string, totalLabel: string, vector: boolean) {
     const { echarts } = await import('./echarts-setup');
     const el = this.chartEl().nativeElement;
-    if (!this.chart || this.chart.isDisposed()) this.chart = echarts.init(el, null, { renderer: 'canvas' });
+    const renderer = vector ? 'svg' : 'canvas';
+    if (this.chart && !this.chart.isDisposed() && this.renderer !== renderer) { this.chart.dispose(); this.chart = undefined; }
+    if (!this.chart || this.chart.isDisposed()) { this.chart = echarts.init(el, null, { renderer }); this.renderer = renderer; }
     const reducedMotion = !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const ctx = { theme: this.theme(), narrow, width, format, totalLabel, reducedMotion };
     const option = isOpsKind(kind) ? (await import('./chart-options-ops')).buildOpsOption(kind, data, ctx, lang) : buildChartOption(kind, data, ctx, lang);
@@ -231,9 +246,10 @@ export class ChartComponent {
     if (!data) return;
     const today = new Date().toISOString().slice(0, 10);
     if (it.id === 'png') {
+      // Con vector (SVG) ECharts entrega el dibujo como SVG: se descarga como .svg, que también es nítido al ampliar.
       const url = this.chart?.getDataURL({ type: 'png', pixelRatio: 2, backgroundColor: this.theme().surface });
       if (!url) return;
-      const a = document.createElement('a'); a.href = url; a.download = exportFileName(this.title(), 'png', today); a.click();
+      const a = document.createElement('a'); a.href = url; a.download = exportFileName(this.title(), this.renderer === 'svg' ? 'svg' : 'png', today); a.click();
       return;
     }
     const rows = chartRows(data, this.categoryLabel());

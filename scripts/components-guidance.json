@@ -53,6 +53,18 @@
                    "para":  "Vista previa de un contenido dirigido a un segmento al que esta persona no pertenece: gris, candado y «Solo para {segmento}», sin acción",
                    "noPara":  "Un botón o campo deshabilitado: usa disabled con su motivo"
                },
+    "audience-picker":  {
+                   "para":  "Elegir a quién va algo combinando grupos, búsqueda de personas con chips y una lista en Excel; muestra el total sin repetidos",
+                   "noPara":  "Elegir una sola persona: zc-autocomplete. Una lista fija de opciones: zc-select"
+               },
+    "image-assign":  {
+                   "para":  "Subir muchas imágenes y asignarlas a sus registros en una sola pantalla (por ID o nombre del archivo), con las dudas por resolver",
+                   "noPara":  "Una sola imagen por registro: zc-file-upload. Una galería de un registro: zc-image-gallery"
+               },
+    "linked-location":  {
+                   "para":  "Un distrito y un pin de mapa que dicen lo mismo y se siguen, con aviso de qué cambió y Deshacer",
+                   "noPara":  "Solo el distrito: zc-ubigeo-select. Solo el punto: zc-location-picker"
+               },
     "bullet":  {
                    "para":  "Avance contra meta o stock",
                    "noPara":  "Series en el tiempo: zc-sparkline"

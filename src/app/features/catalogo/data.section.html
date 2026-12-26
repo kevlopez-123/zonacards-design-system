@@ -181,6 +181,7 @@
         <zc-select zcChartFilters size="sm" ariaLabel="País" [options]="chartCountries" [(value)]="mixCountry" />
         <zc-segmented zcChartFilters size="sm" label="Escala" [options]="scaleSegs" [(value)]="mixPct" />
       </zc-chart>
+      <zc-chart kind="columns" title="Las redenciones de 2026 superan a las de 2025 cada mes" subtitle="Redenciones por mes · miles · Perú" [data]="yoy" categoryLabel="Mes" [vector]="true" [partial]="{ category: 'Oct', until: '12 oct' }" />
       <zc-chart kind="donut" title="Gastronomía lidera las redenciones" [subtitle]="'Redenciones por categoría · ' + periodText(catPeriod()) + ' · ' + countryText(catCountry())" [data]="cats()" categoryLabel="Categoría" totalLabel="redenciones" [loading]="chartState() === 'loading'" [error]="chartState() === 'error'" reference="ZC-91C0-7F2A" (retry)="retryChart()">
         <zc-select zcChartFilters size="sm" ariaLabel="País" [options]="chartCountries" [(value)]="catCountry" />
         <zc-segmented zcChartFilters size="sm" label="Periodo" [options]="periodSegs" [(value)]="catPeriod" />

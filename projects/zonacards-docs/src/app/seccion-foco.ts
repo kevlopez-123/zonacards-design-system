@@ -13,10 +13,10 @@ export const FOCO: Record<string, readonly string[]> = {
   'a-button': ['button', 'misc'], 'a-input': ['field', 'input-group'], 'a-choice': ['checkbox', 'radio', 'switch', 'fieldset'], 'a-badge': ['badge', 'chip', 'count'],
   'a-money': ['money'], 'a-avatar': ['avatar', 'misc'], 'a-progress': ['progress', 'spinner', 'skeleton', 'tooltip'], 'a-rating': ['rating'],
   // Moléculas
-  'm-select': ['select'], 'm-auto': ['autocomplete'], 'm-special': ['money-field', 'number-field', 'phone-field', 'tax-id-field', 'tags-field'],
+  'm-select': ['select', 'audience-picker'], 'm-auto': ['autocomplete'], 'm-special': ['money-field', 'number-field', 'phone-field', 'tax-id-field', 'tags-field'],
   'm-dates': ['date-field', 'date-range', 'datetime-field', 'time-field'], 'm-slider': ['slider', 'otp', 'color'], 'm-color': ['color'], 'm-rte': ['rich-text'],
-  'm-recur': ['recurrence'], 'm-sign': ['signature'], 'm-commerce': ['commerce'], 'm-ubigeo': ['ubigeo', 'location-picker', 'geo-map'], 'm-legal': ['legal'],
-  'm-support': ['support'], 'm-intro': ['intro'], 'm-delete': ['delete-account'], 'm-import': ['bulk-import', 'file-upload'], 'm-social': ['sso-button'],
+  'm-recur': ['recurrence'], 'm-sign': ['signature'], 'm-commerce': ['commerce'], 'm-ubigeo': ['ubigeo', 'location-picker', 'geo-map', 'linked-location'], 'm-legal': ['legal'],
+  'm-support': ['support'], 'm-intro': ['intro'], 'm-delete': ['delete-account'], 'm-import': ['bulk-import', 'file-upload', 'image-assign'], 'm-social': ['sso-button'],
   'm-nav': ['tabs', 'breadcrumbs'], 'm-pager': ['pagination'], 'm-feedback': ['alert', 'toast', 'menu', 'popover'], 'm-accordion': ['accordion'],
   'm-action-bar': ['action-bar'], 'm-upload': ['file-upload', 'secret-field'],
   // Organismos

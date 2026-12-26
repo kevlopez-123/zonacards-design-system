@@ -12,3 +12,4 @@ export * from './recurrence';
 export * from './states';
 export * from './tax-id';
 export * from './xlsx-read';
+export * from './image-match';

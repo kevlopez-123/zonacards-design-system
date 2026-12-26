@@ -2,9 +2,9 @@
 import { BarChart, FunnelChart, GaugeChart, HeatmapChart, LineChart, PieChart, SankeyChart, ScatterChart, TreemapChart } from 'echarts/charts';
 import { CalendarComponent, GeoComponent, GridComponent, LegendComponent, TooltipComponent, VisualMapComponent } from 'echarts/components';
 import * as echarts from 'echarts/core';
-import { CanvasRenderer } from 'echarts/renderers';
+import { CanvasRenderer, SVGRenderer } from 'echarts/renderers';
 
 echarts.use([LineChart, BarChart, PieChart, FunnelChart, HeatmapChart, TreemapChart, SankeyChart, GaugeChart, ScatterChart,
-  GeoComponent, GridComponent, LegendComponent, TooltipComponent, VisualMapComponent, CalendarComponent, CanvasRenderer]);
+  GeoComponent, GridComponent, LegendComponent, TooltipComponent, VisualMapComponent, CalendarComponent, CanvasRenderer, SVGRenderer]);
 
 export { echarts };

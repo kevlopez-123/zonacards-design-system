@@ -76,9 +76,10 @@ const PREVIEW: Record<AppLang, PreviewText> = {
         description="Dos variantes: administrador (acceso corporativo con Microsoft Entra ID vía Keycloak y correo para usuarios externos) y portal o e-commerce (Google, Apple y correo). Incluye recuperar contraseña, segundo factor, intentos fallidos, bloqueo temporal, aviso de Bloq Mayús y mensajes que no revelan si una cuenta existe. Prueba con ana@promotick.com / Demo#2026 y el código 123456.">
         <div class="flex flex-wrap items-center gap-3">
           <zc-segmented size="sm" label="Variante" [options]="authVariants" [(value)]="authVariant" />
+          <zc-segmented size="sm" label="Método" [options]="authMethods" [(value)]="authMethod" />
           <button zcLink class="text-body-sm" (click)="auth.reset()">Reiniciar demostración</button>
         </div>
-        <zc-auth #auth [variant]="$any(authVariant())" [login]="demoLogin" [verifyOtp]="demoOtp" userName="Ana" (signedIn)="toastDone()" (ssoStart)="ssoToast($event)" />
+        <zc-auth #auth [variant]="$any(authVariant())" [method]="$any(authMethod())" [sendCode]="demoSendCode" [verifyCode]="demoVerifyCode" [login]="demoLogin" [verifyOtp]="demoOtp" userName="Ana" (signedIn)="toastDone()" (ssoStart)="ssoToast($event)" />
 
         <h3 class="m-0 mt-4 text-title-sm font-semibold">Segundo factor: configurar la app de autenticación</h3>
         <p class="m-0 text-body-sm text-muted">Tres pasos: escanear el QR (o escribir la clave), confirmar con el código de 6 dígitos y guardar los códigos de recuperación. El servidor genera el QR y valida el código. Prueba con 123456.</p>
@@ -155,6 +156,10 @@ export class StructureAdvancedSection {
   // Autenticación (demostración: ana@promotick.com / Demo#2026 y código 123456)
   readonly authVariants: ZcSegment[] = [{ value: 'admin', label: 'Administrador' }, { value: 'shop', label: 'Portal / e-commerce' }];
   readonly authVariant = signal<string | null>('admin');
+  readonly authMethods: ZcSegment[] = [{ value: 'password', label: 'Contraseña' }, { value: 'code', label: 'Código por correo (123456)' }];
+  readonly authMethod = signal<string | null>('password');
+  readonly demoSendCode = (_email: string) => new Promise<void>(r => setTimeout(r, 500));
+  readonly demoVerifyCode = (_email: string, code: string) => Promise.resolve(code === '123456');
   readonly demoLogin = (email: string, pw: string) => new Promise<LoginResult>(r => setTimeout(() => r(email.toLowerCase() === 'ana@promotick.com' && pw === 'Demo#2026' ? 'otp' : 'bad'), 700));
   readonly demoOtp = (code: string) => Promise.resolve(code === '123456');
   readonly recoveryCodes = ['4F7K-9QX2', 'B8TM-3LD6', 'W2RN-7HC5', 'P6VE-1ZJ8', 'S9AY-4GU3', 'D5KX-8MB7', 'N3QH-6TF2', 'L7WC-2RV9'];

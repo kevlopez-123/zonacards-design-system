@@ -11,7 +11,7 @@ import { SsoButtonComponent, SsoProvider } from '@zonacards/ui/sso-button';
 import { ProgressComponent } from '@zonacards/ui/progress';
 
 export type AuthVariant = 'admin' | 'shop';
-export type AuthView = 'login' | 'otp' | 'recovery' | 'setup' | 'forgot' | 'sent' | 'signup' | 'done';
+export type AuthView = 'login' | 'otp' | 'code' | 'recovery' | 'setup' | 'forgot' | 'sent' | 'signup' | 'done';
 /** otp: pedir el código; setup: la cuenta debe configurar el segundo factor antes de entrar. */
 export type LoginResult = 'otp' | 'setup' | 'ok' | 'bad';
 
@@ -29,6 +29,9 @@ const RESEND_S = 30;
  * - [zcAuthLogo]: logo de la marca en el panel lateral (opcional).
  * - CAPTCHA del ingreso: <zc-captcha zcAuthCaptcha> se proyecta antes de "Ingresar"; [submitBlocked] mientras no tenga token.
  * - "Usar otro método" en el OTP: código de recuperación validado con [verifyRecoveryCode].
+ * - method="code": ingreso sin contraseña. Primero el correo (y SSO); después «Revisa tu correo» con seis casillas, foco en la primera y envío solo al completarlas;
+ *   un código incorrecto se borra y se puede escribir otro sin tocar nada. «Usar otro correo» a la izquierda, «Reenviar código» a la derecha con cuenta regresiva.
+ *   El texto es el mismo exista o no la cuenta (no revela cuentas). La app resuelve [sendCode] y [verifyCode]; [login] y [verifyOtp] no se usan en este método.
  * - login() → 'setup': la cuenta debe configurar el segundo factor; se muestra <zc-mfa-setup zcAuthMfaSetup> y, al terminar, setupDone().
  */
 @Component({
@@ -49,7 +52,8 @@ const RESEND_S = 30;
           @case ('login') {
             <div class="grid grid-cols-[minmax(0,1fr)] gap-2">
               <div #heading role="heading" [attr.aria-level]="headingLevel()" tabindex="-1" class="text-heading font-semibold leading-8 outline-none">{{ t('auth.login.titulo.' + variant()) }}</div>
-              @if (variant() === 'admin') { <p class="text-body text-muted">{{ t('auth.login.sub') }}</p> }
+              @if (method() === 'code') { <p class="text-body text-muted">{{ t('auth.codigoAcceso.sub') }}</p> }
+              @else if (variant() === 'admin') { <p class="text-body text-muted">{{ t('auth.login.sub') }}</p> }
               @else { <p class="text-body text-muted">{{ t('auth.login.sinCuenta') }} <button type="button" class="cursor-pointer text-fg underline underline-offset-[3px]" (click)="go('signup')">{{ t('auth.login.registrate') }}</button></p> }
             </div>
             <div class="grid grid-cols-[minmax(0,1fr)] gap-3">
@@ -58,28 +62,46 @@ const RESEND_S = 30;
               }
             </div>
             <div class="flex items-center gap-3 text-caption text-muted before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">{{ t('auth.login.divisor.' + variant()) }}</div>
-            @if (locked()) {
+            @if (method() === 'password' && locked()) {
               <zc-alert tone="danger" [title]="t('auth.bloqueo.titulo')">{{ t('auth.bloqueo.texto', { tiempo: lockText() }) }}</zc-alert>
-            } @else if (fails()) {
+            } @else if (method() === 'password' && fails()) {
               <zc-alert tone="danger" [title]="t('auth.error.titulo')">{{ fails() >= 3 ? t('auth.error.quedan', { n: maxFails - fails() }) + ' ' : '' }}{{ t('auth.error.texto') }}</zc-alert>
             }
             <form class="grid grid-cols-[minmax(0,1fr)] gap-4" novalidate (submit)="submit($event)">
               <zc-field [reserve]="false" [label]="t('auth.correo')" [required]="true" [error]="emailError()">
                 <input #email zcInput type="email" autocomplete="username" inputmode="email" [disabled]="locked()" [value]="emailV()" (input)="emailV.set($any($event.target).value); emailError.set(null)" />
               </zc-field>
-              <zc-field [reserve]="false" [label]="t('auth.clave')" [required]="true" [error]="pwError()">
-                <zc-input-group [revealable]="true"><input #pw zcInput type="password" autocomplete="current-password" [disabled]="locked()" [value]="pwV()"
-                  (input)="pwV.set($any($event.target).value); pwError.set(null)" (keyup)="caps($event)" (keydown)="caps($event)" /></zc-input-group>
-              </zc-field>
+              @if (method() === 'password') {
+                <zc-field [reserve]="false" [label]="t('auth.clave')" [required]="true" [error]="pwError()">
+                  <zc-input-group [revealable]="true"><input #pw zcInput type="password" autocomplete="current-password" [disabled]="locked()" [value]="pwV()"
+                    (input)="pwV.set($any($event.target).value); pwError.set(null)" (keyup)="caps($event)" (keydown)="caps($event)" /></zc-input-group>
+                </zc-field>
+              }
               <div class="flex min-h-10 flex-wrap items-center justify-between gap-3">
                 <zc-checkbox>{{ t('auth.recordarme') }}</zc-checkbox>
-                <button type="button" class="cursor-pointer text-body-sm text-fg underline underline-offset-[3px]" (click)="go('forgot')">{{ t('auth.olvido') }}</button>
+                @if (method() === 'password') { <button type="button" class="cursor-pointer text-body-sm text-fg underline underline-offset-[3px]" (click)="go('forgot')">{{ t('auth.olvido') }}</button> }
               </div>
               <ng-content select="[zcAuthCaptcha]" />
               <button zcButton type="submit" [block]="true" [disabled]="locked() || busy() || submitBlocked()" [loading]="busy()">
-                {{ t('auth.ingresar') }}
+                {{ method() === 'code' ? t('auth.continuar') : t('auth.ingresar') }}
               </button>
             </form>
+          }
+          @case ('code') {
+            <div class="grid grid-cols-[minmax(0,1fr)] gap-2">
+              <span class="grid size-11 place-items-center rounded-ms bg-surface-2"><zc-icon name="s:letter" /></span>
+              <div #heading role="heading" [attr.aria-level]="headingLevel()" tabindex="-1" class="text-heading font-semibold leading-8 outline-none">{{ t('auth.codigoAcceso.titulo') }}</div>
+              <p class="text-body text-muted">{{ t('auth.codigoAcceso.texto', { correo: emailV() }) }}</p>
+            </div>
+            <zc-field [reserve]="false" [label]="t('auth.codigoAcceso.etiqueta')" [error]="otpError()" [success]="otpOk() ? t('auth.otp.correcto') : null">
+              <zc-otp #codeBox [value]="otpV()" (valueChange)="otpV.set($event); otpError.set(null)" [disabled]="busy()" [state]="otpError() ? 'invalid' : otpOk() ? 'valid' : null" (complete)="checkCode($event)" />
+            </zc-field>
+            <div class="flex min-h-10 flex-wrap items-center justify-between gap-3 text-body-sm">
+              <button type="button" class="cursor-pointer text-fg underline underline-offset-[3px]" (click)="otherEmail()">{{ t('auth.codigoAcceso.otroCorreo') }}</button>
+              <button type="button" class="cursor-pointer text-fg underline underline-offset-[3px] disabled:cursor-not-allowed disabled:text-subtle disabled:no-underline" [disabled]="resendIn() > 0 || busy()" (click)="resendCode()">
+                {{ resendIn() > 0 ? t('auth.codigoAcceso.reenviarEn', { s: resendIn() }) : t('auth.codigoAcceso.reenviar') }}
+              </button>
+            </div>
           }
           @case ('otp') {
             <button type="button" class="-mb-3 inline-flex cursor-pointer items-center gap-1 justify-self-start text-body-sm text-fg" (click)="go('login')"><zc-icon name="s:alt-arrow-left" [size]="16" />{{ t('ui.volver') }}</button>
@@ -184,9 +206,13 @@ const RESEND_S = 30;
 export class AuthComponent {
   readonly t = injectTranslate();
   readonly variant = input<AuthVariant>('admin');
+  /** password: correo y contraseña (por defecto). code: correo y un código de 6 dígitos que llega al correo, sin contraseña. */
+  readonly method = input<'password' | 'code'>('password');
+  readonly sendCode = input<((email: string) => Promise<void>) | null>(null);
+  readonly verifyCode = input<((email: string, code: string) => Promise<boolean>) | null>(null);
   /** Valida correo y contraseña (en la app, el servicio de identidad). */
-  readonly login = input.required<(email: string, password: string) => Promise<LoginResult>>();
-  readonly verifyOtp = input.required<(code: string) => Promise<boolean>>();
+  readonly login = input<(email: string, password: string) => Promise<LoginResult>>(async () => 'bad');
+  readonly verifyOtp = input<(code: string) => Promise<boolean>>(async () => false);
   readonly userName = input('');
   /** Envía el enlace de recuperación (en la app, POST /auth/recuperar). Siempre se muestra "Revisa tu correo", exista o no la cuenta;
    *  solo un error de red o del servidor (promesa rechazada) muestra el aviso. Sin función, el enlace no se envía a ningún lado. */
@@ -230,6 +256,7 @@ export class AuthComponent {
   private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
   private readonly emailEl = viewChild<ElementRef<HTMLInputElement>>('email');
   private readonly pwEl = viewChild<ElementRef<HTMLInputElement>>('pw');
+  private readonly codeBox = viewChild<ElementRef<HTMLElement>>('codeBox');
 
   constructor() {
     // El reloj (bloqueo y reenvío del código) solo corre en el navegador: en el servidor un intervalo no termina nunca.
@@ -241,8 +268,9 @@ export class AuthComponent {
   /** Cambia de vista y lleva el foco al título (se anuncia la pantalla nueva). */
   go(v: AuthView) {
     this.view.set(v); this.emailError.set(null); this.pwError.set(null); this.otpError.set(null); this.otpOk.set(false);
-    if (v === 'otp') { this.otpV.set(''); this.resendAt.set(Date.now() + RESEND_S * 1000); }
-    setTimeout(() => this.heading()?.nativeElement.focus());
+    if (v === 'otp' || v === 'code') { this.otpV.set(''); this.resendAt.set(Date.now() + RESEND_S * 1000); }
+    // En «Revisa tu correo» el foco va a la primera casilla (se escribe el código sin tocar nada); en las demás vistas, al título.
+    setTimeout(() => (v === 'code' ? this.codeBox()?.nativeElement.querySelector('input') : null)?.focus() ?? this.heading()?.nativeElement.focus());
   }
   reset() { this.fails.set(0); this.lockUntil.set(0); this.pwV.set(''); this.go('login'); }
 
@@ -254,6 +282,7 @@ export class AuthComponent {
 
   async submit(e: Event) {
     e.preventDefault();
+    if (this.method() === 'code') { await this.requestCode(); return; }
     const em = this.emailV().trim();
     const e1 = !em ? this.t('auth.err.correo') : !EMAIL.test(em) ? this.t('auth.err.correoValido') : null;
     const e2 = !this.pwV() ? this.t('auth.err.clave') : null;
@@ -269,6 +298,29 @@ export class AuthComponent {
     if (this.fails() >= MAX_FAILS) this.lockUntil.set(Date.now() + LOCK_MS);
     else setTimeout(() => this.pwEl()?.nativeElement.focus());
   }
+  /** Método «code»: valida el correo, pide el código y pasa a «Revisa tu correo» sin decir si la cuenta existe. */
+  private async requestCode() {
+    const em = this.emailV().trim();
+    const err = !em ? this.t('auth.err.correo') : !EMAIL.test(em) ? this.t('auth.err.correoValido') : null;
+    this.emailError.set(err);
+    if (err) { this.emailEl()?.nativeElement.focus(); return; }
+    this.busy.set(true);
+    try { await this.sendCode()?.(em); } catch { /* el texto es el mismo exista o no la cuenta */ }
+    this.busy.set(false);
+    this.go('code');
+  }
+  async checkCode(code: string) {
+    this.busy.set(true);
+    let ok = false;
+    try { ok = (await this.verifyCode()?.(this.emailV().trim(), code)) ?? false; } catch { ok = false; }
+    this.busy.set(false);
+    if (ok) { this.otpOk.set(true); setTimeout(() => this.finish(), 500); return; }
+    // El código incorrecto se borra y el foco vuelve a la primera casilla: se puede escribir otro de inmediato.
+    this.otpError.set(this.t('auth.codigoAcceso.error')); this.otpV.set('');
+    setTimeout(() => this.codeBox()?.nativeElement.querySelector('input')?.focus());
+  }
+  resendCode() { this.resendAt.set(Date.now() + RESEND_S * 1000); void this.sendCode()?.(this.emailV().trim()); }
+  otherEmail() { this.emailV.set(''); this.go('login'); setTimeout(() => this.emailEl()?.nativeElement.focus(), 50); }
   async checkOtp(code: string) {
     if (await this.verifyOtp()(code)) { this.otpOk.set(true); setTimeout(() => this.finish(), 500); }
     else { this.otpError.set(this.t('auth.otp.error')); this.otpV.set(''); }

@@ -71,7 +71,7 @@ export function rejectReason(file: File, accept: string, maxBytes: number): 'typ
       <span class="text-caption text-muted">{{ hintText() }} <ng-content /></span>
     </div>
 
-    @if (items().length) {
+    @if (showList() && items().length) {
       <ul class="m-0 grid list-none gap-2 p-0" [attr.aria-label]="'ui.archivos' | transloco">
         @for (it of items(); track it.id) {
           <li class="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-2">
@@ -127,6 +127,8 @@ export class FileUploadComponent {
   readonly title = input('');
   /** Ayuda; por defecto, "Solo .xlsx, hasta 5 MB." */
   readonly hint = input('');
+  /** Oculta la lista de archivos de la zona: para pantallas que ya muestran los archivos con más detalle (zc-image-assign). */
+  readonly showList = input(true);
   readonly items = model<UploadItem[]>([]);
   readonly added = output<UploadAdded[]>();
   readonly removed = output<UploadItem>();

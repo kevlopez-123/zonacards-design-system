@@ -1,8 +1,8 @@
 /** Tipos de zc-chart (sección 7): línea con comparación, barras horizontales, barras apiladas y dona con total; más los de operación (o-charts2). */
 export type OpsChartKind = 'funnel' | 'waterfall' | 'heatmap' | 'treemap' | 'calendar' | 'sankey' | 'gauge';
-export type ChartKind = 'line' | 'bar-h' | 'stacked' | 'donut' | OpsChartKind;
+export type ChartKind = 'line' | 'bar-h' | 'stacked' | 'columns' | 'donut' | OpsChartKind;
 /** Los de operación se arman en chart-options-ops (se carga con import() solo cuando se dibuja uno). */
-export const isOpsKind = (k: ChartKind): k is OpsChartKind => !['line', 'bar-h', 'stacked', 'donut'].includes(k);
+export const isOpsKind = (k: ChartKind): k is OpsChartKind => !['line', 'bar-h', 'stacked', 'columns', 'donut'].includes(k);
 
 export interface ChartSeries {
   name: string;
@@ -102,6 +102,20 @@ export function buildChartOption(kind: Exclude<ChartKind, OpsChartKind>, data: C
     };
   }
 
+  // Columnas agrupadas: varias series por categoría, lado a lado (comparar meses entre años, canales por mes).
+  if (kind === 'columns') {
+    return {
+      ...base,
+      tooltip: { ...base.tooltip, axisPointer: { type: 'shadow' } },
+      xAxis: { type: 'category', data: data.categories, ...axis, splitLine: { show: false } },
+      yAxis: valueAxis,
+      series: data.series.map((s, i) => ({
+        name: s.name, type: 'bar', data: s.values, barMaxWidth: narrow ? 14 : 22, barGap: '20%',
+        itemStyle: { color: s.dashed ? color(5) : color(i), borderRadius: [4, 4, 0, 0] },
+      })),
+    };
+  }
+
   if (kind === 'stacked') {
     return {
       ...base,
@@ -144,7 +158,7 @@ export function buildChartOption(kind: Exclude<ChartKind, OpsChartKind>, data: C
 export interface LegendItem { name: string; mark: 'line' | 'dash' | 'box'; color: number; }
 export function chartLegend(kind: ChartKind, data: ChartData): LegendItem[] {
   if (kind === 'line') return data.series.map((s, i) => ({ name: s.name, mark: s.dashed ? 'dash' : 'line', color: s.dashed ? 6 : i + 1 }));
-  if (kind === 'stacked') return data.series.map((s, i) => ({ name: s.name, mark: 'box', color: i + 1 }));
+  if (kind === 'stacked' || kind === 'columns') return data.series.map((s, i) => ({ name: s.name, mark: 'box', color: i + 1 }));
   return [];
 }
 

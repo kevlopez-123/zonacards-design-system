@@ -422,6 +422,13 @@ Generado desde el código del paquete (`node scripts/build-components-doc.mjs`):
 - **Selectores:** `zc-art`
 - **Exporta:** `ArtComponent`
 
+### `@zonacards/ui/audience-picker`
+
+- **Para:** Elegir a quién va algo combinando grupos, búsqueda de personas con chips y una lista en Excel; muestra el total sin repetidos
+- **No para:** Elegir una sola persona: zc-autocomplete. Una lista fija de opciones: zc-select
+- **Selectores:** `zc-audience-picker`
+- **Exporta:** `AudiencePickerComponent`
+
 ### `@zonacards/ui/auth`
 
 - **Para:** Pantallas de acceso: login, recuperación, MFA
@@ -711,6 +718,13 @@ Generado desde el código del paquete (`node scripts/build-components-doc.mjs`):
 - **Selectores:** `zc-icon`
 - **Exporta:** `IconComponent`
 
+### `@zonacards/ui/image-assign`
+
+- **Para:** Subir muchas imágenes y asignarlas a sus registros en una sola pantalla (por ID o nombre del archivo), con las dudas por resolver
+- **No para:** Una sola imagen por registro: zc-file-upload. Una galería de un registro: zc-image-gallery
+- **Selectores:** `zc-image-assign`
+- **Exporta:** `ImageAssignComponent`
+
 ### `@zonacards/ui/image-gallery`
 
 - **Para:** Galería con subida, orden y validación
@@ -749,6 +763,13 @@ Generado desde el código del paquete (`node scripts/build-components-doc.mjs`):
 - **No para:** Un modal cualquiera: zc-modal
 - **Selectores:** `zc-legal-sheet`, `zc-legal-consent`
 - **Exporta:** `LegalSheetComponent`, `LegalConsentComponent`
+
+### `@zonacards/ui/linked-location`
+
+- **Para:** Un distrito y un pin de mapa que dicen lo mismo y se siguen, con aviso de qué cambió y Deshacer
+- **No para:** Solo el distrito: zc-ubigeo-select. Solo el punto: zc-location-picker
+- **Selectores:** `zc-linked-location`
+- **Exporta:** `LinkedLocationComponent`
 
 ### `@zonacards/ui/listbox`
 

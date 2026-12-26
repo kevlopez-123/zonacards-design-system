@@ -8,12 +8,12 @@ test.beforeEach(async ({ page }) => {
 });
 
 const upload = (page: import('@playwright/test').Page, name: string, csv: string) =>
-  page.locator('zc-bulk-import input[type=file]').setInputFiles({ name, mimeType: 'text/csv', buffer: Buffer.from(csv, 'utf8') });
+  page.locator('zc-bulk-import').first().locator('input[type=file]').setInputFiles({ name, mimeType: 'text/csv', buffer: Buffer.from(csv, 'utf8') });
 
 test('la plantilla se descarga como un libro de Excel (ZIP)', async ({ page }) => {
   const [download] = await Promise.all([
     page.waitForEvent('download'),
-    page.getByRole('button', { name: 'Descargar plantilla' }).click(),
+    page.getByRole('button', { name: 'Descargar plantilla' }).first().click(),
   ]);
   expect(download.suggestedFilename()).toMatch(/^plantilla-destinatarios-\d{4}-\d{2}-\d{2}\.xlsx$/);
   const bytes = readFileSync((await download.path())!);
@@ -29,7 +29,7 @@ test('un CSV con filas buenas y malas: resumen, errores por fila y solo se impor
     'rosa@empresa.com,250,31/12/2026,Beneficio',
     'ANA@empresa.com,300,,',
   ].join('\n'));
-  const box = page.locator('zc-bulk-import');
+  const box = page.locator('zc-bulk-import').first();
   await expect(box.getByText('2 filas válidas, 3 con errores').first()).toBeVisible();
   await expect(box.getByText('Correo no es un correo válido.')).toBeVisible();
   await expect(box.getByText('Monto no puede ser menor que 10.')).toBeVisible();
@@ -42,7 +42,7 @@ test('un CSV con filas buenas y malas: resumen, errores por fila y solo se impor
 
 test('un archivo al que le faltan columnas obligatorias se rechaza con un mensaje claro', async ({ page }) => {
   await upload(page, 'malo.csv', 'Correo\nana@empresa.com');
-  await expect(page.locator('zc-bulk-import').getByText(/Faltan columnas en el archivo: Monto/)).toBeVisible();
+  await expect(page.locator('zc-bulk-import').first().getByText(/Faltan columnas en el archivo: Monto/)).toBeVisible();
   await expect(page.getByRole('button', { name: /Importar \d+ filas/ })).toHaveCount(0);
 });
 

@@ -1,4 +1,4 @@
-import { BulkColumn, bulkTemplate, parseBulkDate, parseCsv, processMatrix } from './bulk-import';
+import { BulkColumn, diffImport, bulkTemplate, parseBulkDate, parseCsv, processMatrix } from './bulk-import';
 import { toXlsxSheets } from './export';
 import { inflateRaw } from './inflate';
 import { InvalidWorkbookError, readXlsx, serialToDate } from './xlsx-read';
@@ -104,5 +104,26 @@ describe('CSV', () => {
   });
   it('detecta el punto y coma de Excel en español', () => {
     expect(parseCsv('Correo;Monto\nana@x.com;10')).toEqual([['Correo', 'Monto'], ['ana@x.com', '10']]);
+  });
+});
+
+describe('diffImport (actualizar existentes)', () => {
+  const rows = (v: Record<string, string | number>[]) => v.map((values, i) => ({ row: i + 2, values }));
+  const existing = [{ id: '1', nombre: 'Ana', ciudad: 'Lima' }, { id: '2', nombre: 'Luis', ciudad: 'Cusco' }];
+
+  it('cuenta nuevos, con cambios, iguales y desconocidos, con el antes y el ahora', () => {
+    const d = diffImport(rows([{ id: '1', nombre: 'Ana' }, { id: '2', nombre: 'Luisa' }, { id: '9', nombre: 'X' }]), existing, 'id');
+    expect(d.counts).toEqual({ new: 0, changed: 1, same: 1, unknown: 1, errors: 0 });
+    expect(d.rows.find(r => r.kind === 'changed')!.changes).toEqual([{ field: 'nombre', before: 'Luis', after: 'Luisa' }]);
+  });
+
+  it('un ID que no existe es nuevo si se permite, y las filas con error se cuentan aparte', () => {
+    const d = diffImport([...rows([{ id: '9', nombre: 'X' }]), { row: 5, values: {}, error: { code: 'required' } }], existing, 'id', { allowNew: true });
+    expect(d.counts).toMatchObject({ new: 1, errors: 1, unknown: 0 });
+  });
+
+  it('compara sin importar espacios ni el tipo (número o texto)', () => {
+    expect(diffImport(rows([{ id: '1', nombre: ' Ana ' }]), existing, 'id').counts.same).toBe(1);
+    expect(diffImport(rows([{ id: 1, nombre: 'Ana' }]), existing, 'id').counts.same).toBe(1);
   });
 });

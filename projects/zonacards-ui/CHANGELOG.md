@@ -33,6 +33,14 @@ Movimiento, adaptado de las ideas de transitions.dev (valores y código propios)
   - `recordActivityLook()` en `@zonacards/ui/core`: un solo estado para un registro activo (`activo`, `oculto` con su causa, `invitado`, `sinStock`) o `inactivo`; textos en `estadoActividad.*`.
   - `zc-select` / `zc-combobox` múltiples con grupos: un botón por grupo, con su cantidad, marca o desmarca todas sus opciones (`[groupActions]`, activo por defecto).
 
+- **Tanda C de los hallazgos de Toyota.**
+  - `zc-auth` con `method="code"` (P9): ingreso sin contraseña, con «Revisa tu correo», seis casillas con foco en la primera, código malo que se borra y «Usar otro correo» / «Reenviar código». Inputs `sendCode` y `verifyCode`; `login` y `verifyOtp` ya no son obligatorios.
+  - `zc-bulk-import` con `mode="update" | "both"`, `existing`, `idKey` y `allowNew` (P14): descarga los registros con su ID y la revisión cuenta nuevos, con cambios, iguales y con ID que no existe, con el antes y el ahora. Motor `diffImport()` en `@zonacards/tokens`.
+  - `zc-image-assign` (P15, P22): subir muchas imágenes y asignarlas por ID o nombre (`matchImages()`); «Por resolver» primero, hasta 3 opciones con un clic y «Buscar otro»; al final, los registros sin imagen con «Elegir imagen». `zc-file-upload` suma `[showList]`.
+  - `zc-audience-picker` (P16): grupos, búsqueda con chips (8 y «Ver más») y Excel, con el total sin repetidos en una zona `status`.
+  - `zc-linked-location` y `matchDistrict()` (P41): distrito y pin que se siguen, con aviso, «Deshacer» y solo sugerencia en el límite entre distritos.
+  - `zc-chart`: tipo `columns` (columnas verticales agrupadas), `[vector]` (SVG nítido al imprimir y exportar), estilos de impresión (sin botones ni pestañas, sin partirse entre hojas) y `[partial]` para avisar que el último periodo no termina (P39, P40).
+
 ## 2.1.0
 
 Correcciones y mejoras reportadas por el panel Toyota (`docs/SISTEMA-DISENO.md` de ese proyecto). Cada punto dice qué ajuste local de la app se puede borrar. **Cambio visible:** `--sidebar-rail-w` pasa de 76 a 104 px (el menú contraído ya muestra «Administración» completo).

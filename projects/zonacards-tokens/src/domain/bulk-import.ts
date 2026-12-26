@@ -33,7 +33,7 @@ export type BulkValues = Record<string, string | number>;
 
 /** Códigos de error de una fila o del archivo; los parámetros completan el texto traducido. */
 export type BulkErrorCode = 'required' | 'maxLength' | 'code' | 'integer' | 'min' | 'max' | 'date' | 'option' | 'email' | 'duplicate'
-  | 'emptyFile' | 'missingColumns' | 'tooManyRows' | 'invalidFile';
+  | 'unknownId' | 'emptyFile' | 'missingColumns' | 'tooManyRows' | 'invalidFile';
 
 export interface BulkError { code: BulkErrorCode; field?: string; params?: Record<string, string | number> }
 
@@ -167,4 +167,43 @@ export function bulkTemplate(columns: readonly BulkColumn[], l: BulkTemplateLabe
     { name: l.data, rows: [columns.map(c => c.title + (c.required ? ' *' : '')), columns.map(c => c.example)] },
     { name: l.instructions, rows: [[l.column, l.required, l.whatToWrite, l.example], ...columns.map(c => [c.title, c.required ? l.yes : l.no, c.help, c.example])] },
   ];
+}
+
+/** Qué pasaría con cada fila al importar para actualizar: es nueva, cambia algo, queda igual, o su ID no existe. */
+export type ImportKind = 'new' | 'changed' | 'same' | 'unknown';
+export interface ImportChange { field: string; before: string | number | undefined; after: string | number }
+export interface ImportDiffRow { row: number; id: string; values: BulkValues; kind: ImportKind; changes: ImportChange[] }
+export interface ImportDiff {
+  rows: ImportDiffRow[];
+  /** Por tipo; `errors` son las filas que no pasaron la validación. */
+  counts: { new: number; changed: number; same: number; unknown: number; errors: number };
+}
+
+/**
+ * Compara las filas válidas de un archivo con los registros que ya existen (por la columna de ID) para el modo «Actualizar existentes».
+ * Una celda vacía significa «no cambiar»: solo se comparan las columnas con dato. Un ID que no existe es «new» si `allowNew`, si no
+ * «unknown» (no se importa). Los números y textos se comparan como texto, sin importar espacios al borde.
+ */
+export function diffImport(result: readonly BulkRow[], existing: readonly BulkValues[], idKey: string, opts: { allowNew?: boolean } = {}): ImportDiff {
+  const byId = new Map(existing.map(e => [String(e[idKey] ?? '').trim(), e]));
+  const counts = { new: 0, changed: 0, same: 0, unknown: 0, errors: 0 };
+  const rows: ImportDiffRow[] = [];
+  for (const r of result) {
+    if (r.error) { counts.errors++; continue; }
+    const id = String(r.values[idKey] ?? '').trim();
+    const current = byId.get(id);
+    if (!current) {
+      const kind: ImportKind = opts.allowNew ? 'new' : 'unknown';
+      counts[kind]++; rows.push({ row: r.row, id, values: r.values, kind, changes: [] }); continue;
+    }
+    const changes: ImportChange[] = [];
+    for (const [field, after] of Object.entries(r.values)) {
+      if (field === idKey) continue;
+      const before = current[field];
+      if (String(before ?? '').trim() !== String(after).trim()) changes.push({ field, before, after });
+    }
+    const kind: ImportKind = changes.length ? 'changed' : 'same';
+    counts[kind]++; rows.push({ row: r.row, id, values: r.values, kind, changes });
+  }
+  return { rows, counts };
 }

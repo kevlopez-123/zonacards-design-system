@@ -123,6 +123,26 @@ Anuncio y guía de inicio (o-commerce de index.html), con fondo de marca y cierr
 <zc-art category="Tecnología" [size]="20" />
 ```
 
+## `@zonacards/ui/audience-picker`
+
+### `zc-audience-picker` · AudiencePickerComponent
+
+<zc-audience-picker [groups] [kinds] [search] [(value)]> · elegir a quién va algo combinando tres caminos: un selector de grupos, un buscador por tipo de persona (lo elegido queda en chips: se ven 8 y «Ver más») y una lista en Excel (se proyecta con [zcAudienceExcel], normalmente un zc-bulk-import, y la app entrega los ids con `value.excelIds`). Al final, en una zona `status`, el total sin repetid
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[groups]` | `readonly AudienceGroup[]` | `[]` |  |
+| `[kinds]` | `readonly { id: string; label: string }[]` | `[]` | Tipos de persona para acotar la búsqueda («Clientes», «Colaboradores»). Sin tipos, el buscador no muestra el selector. |
+| `[search]` | `((q: string, kind: string \| null) => Promise<AudiencePerson[]> \| AudiencePerson[]) \| nu` | `(q: string, kind: string \| null) => Promise<AudiencePerson[` | Búsqueda de personas; sin ella no se dibuja el camino «Buscar». |
+| `[excelMissing]` |  | `0` | Filas del Excel que no se encontraron: se explican en el total. |
+| `[(value)]` | `AudienceValue` | `EMPTY_AUDIENCE` |  |
+
+```html
+<zc-audience-picker class="max-w-xl" [groups]="audienceGroups" [kinds]="audienceKinds" [search]="audienceSearch" [(value)]="audience" />
+```
+
+Slots (atributo en el hijo): `[zcAudienceExcel]`
+
 ## `@zonacards/ui/auth`
 
 ### `zc-auth` · AuthComponent
@@ -132,8 +152,11 @@ Organismo de autenticación (o-auth de index.html). · admin: Microsoft Entra ID
 | Nombre | Tipo | Defecto | Descripción |
 | --- | --- | --- | --- |
 | `[variant]` | `AuthVariant` | `'admin'` |  |
-| `[login]` | `(email: string, password: string) => Promise<LoginResult>` | **obligatorio** | Valida correo y contraseña (en la app, el servicio de identidad). |
-| `[verifyOtp]` | `(code: string) => Promise<boolean>` | **obligatorio** |  |
+| `[method]` | `'password' \| 'code'` | `'password'` | password: correo y contraseña (por defecto). code: correo y un código de 6 dígitos que llega al correo, sin contraseña. |
+| `[sendCode]` | `((email: string) => Promise<void>) \| null` | `(email: string) => Promise<void>` |  |
+| `[verifyCode]` | `((email: string, code: string) => Promise<boolean>) \| null` | `(email: string, code: string) => Promise<boolean>` |  |
+| `[login]` | `(email: string, password: string) => Promise<LoginResult>` | `email: string, password: string` | Valida correo y contraseña (en la app, el servicio de identidad). |
+| `[verifyOtp]` | `(code: string) => Promise<boolean>` | `code: string` |  |
 | `[userName]` |  | `''` |  |
 | `[forgot]` | `((email: string) => Promise<void>) \| null` | `(email: string) => Promise<void>` | Envía el enlace de recuperación (en la app, POST /auth/recuperar). Siempre se muestra "Revisa tu correo", exista o no la cuenta; solo un error de red o del servidor (promesa rechazada) muestra el avis |
 | `[resendOtp]` | `(() => Promise<void>) \| null` | `() => Promise<void>` | Pide un nuevo código OTP. |
@@ -146,7 +169,7 @@ Organismo de autenticación (o-auth de index.html). · admin: Microsoft Entra ID
 | `(ssoStart)` | `SsoProvider` |  |  |
 
 ```html
-<zc-auth #auth [variant]="$any(authVariant())" [login]="demoLogin" [verifyOtp]="demoOtp" userName="Ana" (signedIn)="toastDone()" (ssoStart)="ssoToast($event)" />
+<zc-auth #auth [variant]="$any(authVariant())" [method]="$any(authMethod())" [sendCode]="demoSendCode" [verifyCode]="demoVerifyCode" [login]="demoLogin" [verifyOtp]="demoOtp" userName="Ana" (signedIn)="toastDone()" (ssoStart)="ssoToast($event)" />
 ```
 
 Slots (atributo en el hijo): `[zcAuthLogo]` · `[zcAuthCaptcha]` · `[zcAuthMfaSetup]`
@@ -269,6 +292,10 @@ Estado: siempre ícono + texto, nunca solo color.
 | --- | --- | --- | --- |
 | `[columns]` | `readonly BulkColumn[]` | **obligatorio** |  |
 | `[keyOf]` | `((v: BulkValues) => string) \| undefined` | `(v: BulkValues) => string` | Llave que identifica cada fila para rechazar repetidas ("el correo"). |
+| `[mode]` | `'create' \| 'update' \| 'both'` | `'create'` | create: solo crea (por defecto). update: solo actualiza. both: la persona elige el camino. |
+| `[existing]` | `readonly BulkValues[]` | `[]` | Registros que ya existen (para el camino «Actualizar existentes»); sus llaves son las de `columns`, incluido el ID. |
+| `[idKey]` |  | `'id'` | Columna con el ID que identifica cada registro al actualizar. |
+| `[allowNew]` |  | `false` | Al actualizar, un ID que no existe se importa como nuevo en vez de rechazarse. |
 | `[maxRows]` |  | `1000` |  |
 | `[maxMb]` |  | `5` |  |
 | `[templateName]` |  | `'plantilla'` | Nombre de la plantilla descargada ("plantilla-destinatarios-2026-11-20.xlsx"). |
@@ -279,7 +306,7 @@ Estado: siempre ícono + texto, nunca solo color.
 <zc-bulk-import [columns]="importColumns" [keyOf]="importKey" [maxRows]="500" templateName="plantilla-destinatarios" (imported)="imported.set($event)" />
 ```
 
-Métodos: `downloadErrors(it: UploadItem)` Informe de errores: CSV con Fila, Columna y Error.
+Métodos: `downloadErrors(it: UploadItem)` Informe de errores: CSV con Fila, Columna y Error. · `downloadRecords()` Registros actuales en Excel, con la columna de ID al principio, para editarlos y volver a subirlos.
 
 ## `@zonacards/ui/bullet`
 
@@ -471,6 +498,8 @@ Contenido de cada diapositiva: <ng-template zcSlide let-item let-i="index">…</
 | `[totalLabel]` |  | `''` | Rótulo bajo el total de la dona. |
 | `[format]` | `((v: number) => string) \| null` | `(v: number) => string` | Formato de los valores (montos con formatMoney); por defecto, número del idioma. |
 | `(retry)` | `void` |  |  |
+| `[partial]` | `{ category: string; until: string } \| null` | `null` | Periodo sin terminar: el último punto es parcial (p. ej. el mes en curso). El gráfico lo dice debajo del título para que no parezca una caída. `category` es la categoría incompleta y `until` hasta cuá |
+| `[vector]` |  | `false` | Dibuja el gráfico como vector (SVG): nítido al imprimir o exportar a PDF. La pantalla usa lienzo. |
 | `[frame]` |  | `true` | false: sin borde, fondo ni título visible (el título queda para lectores de pantalla), con Gráfico/Datos y la descarga en una sola fila. Para un gráfico dentro de un widget o una tarjeta que ya tiene  |
 | `[height]` | `string \| null` | `null` | Alto del gráfico ("160px", "12rem"); por defecto el token --chart-h (240 px, 280 desde tablet). |
 
@@ -866,6 +895,7 @@ Funciones:
 - `processMatrix(columns: BulkColumn[], matrix: string[][], keyOf?: (v: BulkValues)` · Procesa la matriz de una hoja. `keyOf` arma la llave que identifica cada fila (las repetidas se rechazan desde la segunda).
 - `parseCsv(text: string): string[][]` · Texto simple de un CSV (comillas dobles, coma o punto y coma como separador, BOM) → matriz de textos.
 - `bulkTemplate(columns: readonly BulkColumn[], l: BulkTemplateLabels): XlsxSheet[]` · Plantilla descargable: hoja «Datos» (encabezados, con «*» en los obligatorios, y una fila de ejemplo) y hoja de instrucciones con qué escribir en cada columna. Se escribe con `toXlsxSheets`.
+- `diffImport(result: readonly BulkRow[], existing: readonly BulkValues[], idKey: string, opts: { allowNew?: boolean } = {}): ImportDiff` · Compara las filas válidas de un archivo con los registros que ya existen (por la columna de ID) para el modo «Actualizar existentes». Una celda vacía significa «no cambiar»: solo se comparan las columnas con dato. Un ID 
 - `isHex(v: string): boolean`
 - `hexToRgb(h: string): Rgb`
 - `rgbToHex(r: number, g: number, b: number): string`
@@ -914,6 +944,7 @@ Funciones:
 - `toPdf(rows: Rows, o: PdfOptions): Uint8Array<ArrayBuffer>`
 - `exportFileName(title: string, ext: string, isoDate: string): string` · Nombre de archivo seguro: minúsculas, sin tildes, con fecha ISO. "ventas-por-dia-2026-10-10.xlsx".
 - `downloadBlob(data: BlobPart, type: string, fileName: string)`
+- `nameSimilarity(a: string, b: string): number` · Parecido entre dos textos por palabras en común (0 a 1).
 - `inflateRaw(datos: Uint8Array): Uint8Array` · Descomprime datos DEFLATE sin encabezado zlib (método 8 de los ZIP). Lanza `Error` si están dañados.
 - `formatMoney(amount: number, country: CountryCode, opts: MoneyOptions = {}): string` · Monto completo con la moneda y los decimales del país.
 - `formatMoneyWhole(amount: number, country: CountryCode, opts: MoneyOptions = {}): string` · Monto entero, sin decimales (chips de monto: "S/ 50").
@@ -1320,6 +1351,7 @@ input[zcInput] y textarea[zcInput] dentro de <zc-field>: estilo de control y con
 | `[label]` | `string` | **obligatorio** | Nombre accesible de la zona: "Subir archivo XLSX de contactos". |
 | `[title]` |  | `''` | Texto principal de la zona (desktop). |
 | `[hint]` |  | `''` | Ayuda; por defecto, "Solo .xlsx, hasta 5 MB." |
+| `[showList]` |  | `true` | Oculta la lista de archivos de la zona: para pantallas que ya muestran los archivos con más detalle (zc-image-assign). |
 | `[(items)]` | `UploadItem[]` | `[]` |  |
 | `(added)` | `UploadAdded[]` |  |  |
 | `(removed)` | `UploadItem` |  |  |
@@ -1377,6 +1409,23 @@ Bandera SVG de flag-icons (MIT), servida desde /flags/<código>.svg y cargada so
 
 ```html
 <zc-icon name="s:add" [size]="16" />
+```
+
+## `@zonacards/ui/image-assign`
+
+### `zc-image-assign` · ImageAssignComponent
+
+<zc-image-assign [targets]="locales" (saved)="guardar($event)" /> · subir muchas imágenes y asignarlas a sus registros en una sola pantalla. El nombre del archivo se reconoce por ID («125.jpg») o por nombre («Café Central.jpg»). «Por resolver» va primero, con el motivo de cada una (varias opciones, sin pistas, archivo rechazado); «Asignadas», después, con la miniatura, el destino y cómo se supo. C
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[targets]` | `readonly ZcImageTarget[]` | **obligatorio** |  |
+| `[maxMb]` |  | `5` |  |
+| `[busy]` |  | `false` |  |
+| `(saved)` | `ZcAssignedImage[]` |  | Las imágenes resueltas, listas para guardar; las demás se quedan en la lista. |
+
+```html
+<zc-image-assign [targets]="imageTargets" (saved)="onImagesSaved($event)" />
 ```
 
 ## `@zonacards/ui/image-gallery`
@@ -1539,6 +1588,25 @@ Métodos: `move(card: T, col: string, idx?: number)` Mueve a la columna y posici
 
 ```html
 <zc-legal-consent [(checked)]="legalChecked" [error]="legalTried()" (openTerms)="legalOpen.set('terms')" (openPrivacy)="legalOpen.set('privacy')" />
+```
+
+## `@zonacards/ui/linked-location`
+
+### `zc-linked-location` · LinkedLocationComponent
+
+<zc-linked-location [(district)]="distrito" [(point)]="punto" label="Ubicación del local" /> · distrito y pin del mapa que se siguen. Manda lo último que cambió la persona: al elegir un distrito, el pin se acerca a su centro; al mover el pin, el distrito se ajusta. Siempre dice qué cambió y deja «Deshacer». Si el pin queda en el límite entre dos distritos no cambia nada: solo sugiere uno («¿Es X?»
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[(district)]` | `string \| null` | `null` | Código INEI del distrito (6 dígitos). |
+| `[(point)]` | `ZcLatLng \| null` | `null` |  |
+| `[label]` | `string` | **obligatorio** |  |
+| `[required]` |  | `false` |  |
+| `[data]` | `Ubigeo \| null` | `null` | Datos ya cargados; si se omite, se descargan de `url`. |
+| `[url]` |  | `'geo/ubigeo-pe.json'` |  |
+
+```html
+<zc-linked-location [(district)]="citySelectedLinked" [(point)]="linkedPoint" label="Ubicación del local" />
 ```
 
 ## `@zonacards/ui/listbox`

@@ -218,6 +218,8 @@ export class DataSection extends LegacyParts {
   readonly chartCountries: ZcOption<string>[] = [{ value: 'all', label: 'Todos los países', icon: 's:global' }, ...(['pe', 'co', 'cl', 'mx'] as CountryCode[]).map(c => ({ value: c, label: this.countryName(c), flag: c }))];
   readonly topCountries = this.chartCountries.slice(1);
   private readonly none = { categories: [], series: [] };
+  /** Columnas agrupadas: dos años por mes; el último mes llega solo hasta el día 12 (periodo sin terminar). */
+  readonly yoy = { categories: ['Jul', 'Ago', 'Sep', 'Oct'], series: [{ name: '2025', values: [420, 455, 470, 510] }, { name: '2026', values: [480, 520, 535, 190] }] };
   readonly trend = computed(() => this.chartState() === 'empty' ? this.none : trendData(this.trendPeriod() as number, this.trendCountry() as string, this.trendCompare()));
   readonly top = computed(() => this.chartState() === 'empty' ? this.none : topClientsData(this.topCountry() as string, this.topMetric() as 'valor' | 'cant'));
   readonly mix = computed(() => (this.chartState() === 'empty' ? { categories: [], series: [] } : mixData(this.mixCountry() as string, this.mixPct() === 'pct')));
