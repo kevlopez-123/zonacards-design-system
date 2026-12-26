@@ -1,6 +1,6 @@
 # Zonacards UI · referencia de la API
 
-> Inputs, models, outputs y métodos públicos de cada componente y directiva de @zonacards/ui 2.1.0, por punto de entrada. Generado desde el código.
+> Inputs, models, outputs y métodos públicos de cada componente y directiva de @zonacards/ui 2.2.0, por punto de entrada. Generado desde el código.
 
 <!-- skills/zonacards-ui/references/api.md -->
 
@@ -65,7 +65,7 @@ Métodos: `toggleAll()` Expandir o contraer todo: solo los ítems habilitados.
 
 ### `zc-alert` · AlertComponent
 
-<zc-alert tone="warning" title="Stock bajo mínimo">Quedan 38 códigos…<button zcAlertAction …>Cargar lote</button></zc-alert> Aviso dentro de la página (no se cierra solo). Siempre ícono + título: nunca solo color. danger usa role="alert" (se anuncia de inmediato); el resto, role="status". Error de servidor de un formulario: tone="danger" al tope, con la referencia de correlación en el texto.
+<zc-alert tone="warning" title="Stock bajo mínimo">Quedan 38 códigos…<button zcAlertAction …>Cargar lote</button></zc-alert> Con acciones condicionales (`@if` anidados o varios botones) van dentro de <zc-alert-actions>: Angular solo proyecta por atributo el elemento raíz de un bloque, así que un `zcAlertAction` dentro de un `@if` anidado caería en medio del texto. Aviso dentro de la página (no se 
 
 | Nombre | Tipo | Defecto | Descripción |
 | --- | --- | --- | --- |
@@ -76,7 +76,11 @@ Métodos: `toggleAll()` Expandir o contraer todo: solo los ítems habilitados.
 <zc-alert tone="warning" title="Antes de pagar">{{ n }}</zc-alert>
 ```
 
-Slots (atributo en el hijo): `[zcAlertAction]`
+Slots (atributo en el hijo): `[zcAlertAction],zc-alert-actions`
+
+### `zc-alert-actions` · AlertActionsComponent
+
+Contenedor de las acciones de un zc-alert cuando dependen de condiciones: lleva sus botones (con o sin @if) a la zona de acciones.
 
 ### `[zcAlertAction]` · AlertActionDirective
 
@@ -174,6 +178,7 @@ Métodos: `go(v: AuthView)` Cambia de vista y lleva el foco al título (se anunc
 | `[searchAll]` |  | `false` |  |
 | `[disabled]` |  | `false` |  |
 | `[invalid]` |  | `false` |  |
+| `[clearOnPick]` |  | `false` | Tras elegir, vacía el campo y deja el foco en él: para agregar varias opciones seguidas (personas, locales) sin borrar a mano. |
 | `[(value)]` |  | `''` |  |
 | `(picked)` | `AutocompletePick<T>` |  |  |
 
@@ -837,7 +842,7 @@ Incluye las reglas de dominio de `@zonacards/tokens/domain` (reexportadas): mont
 
 | Nombre | Tipo | Defecto | Descripción |
 | --- | --- | --- | --- |
-| `[zcScrollAreaFocusable]` |  | `true` |  |
+| `[zcScrollAreaFocusable]` | `boolean \| 'auto'` | `true` |  |
 
 Funciones: 
 
@@ -2134,11 +2139,13 @@ Métodos: `go(p: number, e: Event | null)` Va a la página (limitada a 1..N). Si
 
 ### `zc-radio-group` · RadioGroupComponent
 
-<zc-radio-group label="Canal de envío" [(value)]="canal"> <zc-radio value="mail">Correo</zc-radio> … </zc-radio-group> Sobre spartan radio-group: flechas recorren y marcan, Tab sale del grupo. Funciona con formularios reactivos. variant="card" para tarjetas seleccionables (opciones con descripción, precio o imagen). Indicador: círculo de 20 px; vacío es un anillo fino y marcado un anillo de 5 px e
+<zc-radio-group label="Canal de envío" [(value)]="canal"> <zc-radio value="mail">Correo</zc-radio> … </zc-radio-group> Sobre spartan radio-group: flechas recorren y marcan, Tab sale del grupo. Funciona con formularios reactivos. variant="card" para tarjetas seleccionables (opciones con descripción, precio o imagen). `required` marca la etiqueta con *, `hint` da una ayuda y `error` un mensaje (enla
 
 | Nombre | Tipo | Defecto | Descripción |
 | --- | --- | --- | --- |
 | `[label]` |  | `''` |  |
+| `[hint]` |  | `''` |  |
+| `[error]` |  | `''` |  |
 | `[variant]` | `'list' \| 'card'` | `'list'` |  |
 | `[orientation]` | `'vertical' \| 'horizontal'` | `'vertical'` |  |
 

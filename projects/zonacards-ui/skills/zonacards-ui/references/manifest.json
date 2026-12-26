@@ -238,12 +238,49 @@
      "outputs": [],
      "methods": [],
      "slots": [
-      "[zcAlertAction]"
+      "[zcAlertAction],zc-alert-actions"
      ],
      "defaultSlot": true,
      "parts": [
       "*",
-      "[zcAlertAction]"
+      "[zcAlertAction],zc-alert-actions"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-danger-bg",
+       "bg-info-bg",
+       "bg-success-bg",
+       "bg-warning-bg",
+       "border-danger-bd",
+       "border-info-bd",
+       "border-success-bd",
+       "border-warning-bd",
+       "text-danger",
+       "text-fg",
+       "text-info",
+       "text-success",
+       "text-warning"
+      ],
+      "Forma": [
+       "rounded-md"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-body-sm"
+      ]
+     }
+    },
+    {
+     "selector": "zc-alert-actions",
+     "class": "AlertActionsComponent",
+     "kind": "component",
+     "inputs": [],
+     "models": [],
+     "outputs": [],
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
      ],
      "tokens": {
       "Color": [
@@ -661,6 +698,13 @@
        "type": "",
        "required": false,
        "default": "false"
+      },
+      {
+       "name": "clearOnPick",
+       "type": "",
+       "required": false,
+       "default": "false",
+       "doc": "Tras elegir, vacía el campo y deja el foco en él: para agregar varias opciones seguidas (personas, locales) sin borrar a mano."
       }
      ],
      "models": [
@@ -3229,7 +3273,7 @@
      "inputs": [
       {
        "name": "zcScrollAreaFocusable",
-       "type": "",
+       "type": "boolean | 'auto'",
        "required": false,
        "default": "true"
       }
@@ -8282,6 +8326,18 @@
        "default": "''"
       },
       {
+       "name": "hint",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "error",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
        "name": "variant",
        "type": "'list' | 'card'",
        "required": false,
@@ -8302,9 +8358,14 @@
       "*"
      ],
      "tokens": {
+      "Color": [
+       "text-danger",
+       "text-muted"
+      ],
       "Tipografía": [
        "font-medium",
-       "text-body-sm"
+       "text-body-sm",
+       "text-caption"
       ]
      }
     },

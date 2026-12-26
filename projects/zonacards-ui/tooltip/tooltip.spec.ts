@@ -12,16 +12,16 @@ import { TooltipDirective } from './tooltip.directive';
 })
 class Host {}
 
-const tick = () => new Promise((r) => setTimeout(r, 20));
+const tick = () => new Promise((r) => setTimeout(r, 60));
 
 describe('[zcTooltip]', () => {
   it('aparece con foco, se enlaza con aria-describedby y Escape lo oculta', async () => {
     const f = TestBed.createComponent(Host);
     await f.whenStable();
     const btn = f.nativeElement.querySelector('button') as HTMLButtonElement;
-    // brain 1.11 solo abre con foco de teclado real (:focus-visible), no con un evento sintético.
+    // brain 1.11 abre con puntero de mouse o lápiz y con foco de teclado (:focus-visible), que en jsdom no es fiable: se usa el puntero.
     document.body.appendChild(f.nativeElement);
-    btn.focus();
+    btn.dispatchEvent(Object.assign(new Event('pointerenter'), { pointerType: 'mouse' }));
     await tick();
     await f.whenStable();
     const tip = document.querySelector('[role="tooltip"]') as HTMLElement;

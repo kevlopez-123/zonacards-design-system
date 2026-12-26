@@ -1,6 +1,6 @@
 # Zonacards UI · guías completas
 
-> Guía de uso, principios comunes, catálogo y lista de verificación de @zonacards/ui 2.1.0. La API exacta de cada componente está en llms-api.txt.
+> Guía de uso, principios comunes, catálogo y lista de verificación de @zonacards/ui 2.2.0. La API exacta de cada componente está en llms-api.txt.
 
 <!-- skills/zonacards-ui/SKILL.md -->
 
@@ -405,8 +405,8 @@ Generado desde el código del paquete (`node scripts/build-components-doc.mjs`):
 
 - **Para:** Mensaje persistente en la página o formulario (error, aviso, info)
 - **No para:** Confirmación de una acción puntual: usa toast
-- **Selectores:** `zc-alert`, `[zcAlertAction]`
-- **Exporta:** `AlertComponent`, `AlertActionDirective`
+- **Selectores:** `zc-alert`, `zc-alert-actions`, `[zcAlertAction]`
+- **Exporta:** `AlertComponent`, `AlertActionsComponent`, `AlertActionDirective`
 
 ### `@zonacards/ui/announcement`
 

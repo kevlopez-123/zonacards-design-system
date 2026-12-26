@@ -1,6 +1,6 @@
 # Zonacards UI
 
-> Sistema de diseño para Angular 21 y 22 (standalone, signals, zoneless, OnPush) con Tailwind v4, Transloco y primitivas de spartan/CDK. Cada componente es un punto de entrada propio (`@zonacards/ui/<entrada>`, nunca el barril principal). Versión 2.1.0. Hay una skill equivalente para Android (Compose) e iOS (SwiftUI) en `zonacards-native`.
+> Sistema de diseño para Angular 21 y 22 (standalone, signals, zoneless, OnPush) con Tailwind v4, Transloco y primitivas de spartan/CDK. Cada componente es un punto de entrada propio (`@zonacards/ui/<entrada>`, nunca el barril principal). Versión 2.2.0. Hay una skill equivalente para Android (Compose) e iOS (SwiftUI) en `zonacards-native`.
 
 Para armar pantallas y flujos: compón con los componentes `zc-*` existentes y los tokens del sistema; no inventes UI. Lee primero la guía y después la API del componente que vayas a usar.
 

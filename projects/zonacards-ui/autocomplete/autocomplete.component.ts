@@ -159,6 +159,8 @@ export class AutocompleteComponent<T = unknown> implements ControlValueAccessor 
   readonly searchAll = input(false);
   readonly disabled = input(false);
   readonly invalid = input(false);
+  /** Tras elegir, vacía el campo y deja el foco en él: para agregar varias opciones seguidas (personas, locales) sin borrar a mano. */
+  readonly clearOnPick = input(false);
   readonly value = model('');
   readonly picked = output<AutocompletePick<T>>();
 
@@ -327,6 +329,7 @@ export class AutocompleteComponent<T = unknown> implements ControlValueAccessor 
     if (this.recentKey() && p.kind !== 'create') this.recents.add(this.recentKey(), p.text);
     this.panel.close(false);
     this.picked.emit(p);
+    if (this.clearOnPick()) { this.set(''); this.results.set([]); this.inpRef().nativeElement.focus(); }
   }
 
   clearText() {

@@ -3,7 +3,14 @@
 Versionado semántico: la mayor cambia la API (hay que tocar la app), la menor agrega sin romper y el parche corrige.
 Cada entrada dice qué ajuste de la app se puede borrar al actualizar.
 
-## Próxima versión (sin publicar)
+## 2.2.0
+
+- **Ajustes que Toyota llevaba por su cuenta (tanda A).** Cada uno permite borrar su parche local:
+  - `zc-modal` / `zc-drawer`: el cuerpo recibe `tabindex="0"` si desborda y no tiene nada enfocable adentro (un detalle largo de solo texto se desplaza con el teclado; `zcScrollAreaFocusable="auto"`). El pie con tres botones o más pasa a otra fila en vez de cortarse en celular. El margen inferior del pie del modal es el mismo que a los lados (20 px).
+  - `zc-autocomplete [clearOnPick]`: vacía el campo y deja el foco al elegir, para agregar varias opciones seguidas.
+  - `zc-radio-group`: `required` (marca la etiqueta con *), `hint` y `error` enlazados con `aria-describedby` y `aria-invalid`; las tarjetas usan `auto-fit` (dos tarjetas ya no dejan un tercio vacío).
+  - `zc-radio` en tarjeta: la descripción ya no se separa del título cuando otra tarjeta de la fila es más alta; elegida y desactivada ya no se ve como activa.
+  - Nuevo `zc-alert-actions`: lleva a la zona de acciones los botones de un `zc-alert` que dependen de `@if` (un `zcAlertAction` dentro de `@if` anidados caía en medio del texto).
 
 - **`zc-avatar` con `@spartan-ng/brain` 1.11 (corrige NG0201 «No provider found for BrnAvatar»).** En brain 1.11 `BrnAvatar` es una directiva que sus hijos piden por inyección; `HlmAvatar` la heredaba con `extends` y ya no se la ofrecía. Ahora la usa como `hostDirectives`. **El peer pasa a `@spartan-ng/brain ^1.11.3`** (antes `^1.5.0`, que dejaba instalar 1.11 y romper el avatar). Las pruebas incluyen un avatar dentro de un `zc-modal`. En brain 1.11 el tooltip abre solo con foco de teclado real (`:focus-visible`) o con puntero de mouse/lápiz, nunca con toque.
 

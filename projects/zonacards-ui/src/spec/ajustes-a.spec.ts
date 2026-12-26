@@ -1,0 +1,86 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { TranslocoTestingModule } from '@jsverse/transloco';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { AlertActionsComponent, AlertComponent } from '@zonacards/ui/alert';
+import { RadioComponent, RadioGroupComponent } from '@zonacards/ui/radio';
+
+const transloco = TranslocoTestingModule.forRoot({
+  langs: { es: { comun: { obligatorio: 'obligatorio' } } },
+  translocoConfig: { availableLangs: ['es'], defaultLang: 'es' },
+  preloadLangs: true,
+});
+
+@Component({
+  imports: [RadioGroupComponent, RadioComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `<zc-radio-group label="Tipo de envío" [required]="true" [hint]="hint" [error]="error()" variant="card">
+    <zc-radio value="a" description="Llega hoy">Rápido</zc-radio>
+    <zc-radio value="b" [disabled]="true">Normal</zc-radio>
+  </zc-radio-group>`,
+})
+class RadioHost {
+  hint = 'Elige una opción';
+  error = signal('');
+}
+
+@Component({
+  imports: [AlertComponent, AlertActionsComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `<zc-alert tone="warning" title="Aviso">
+    Hay algo pendiente.
+    <zc-alert-actions>
+      @if (a()) { @if (b()) { <button id="resolver">Resolver</button> } }
+    </zc-alert-actions>
+  </zc-alert>`,
+})
+class AlertHost {
+  a = signal(true);
+  b = signal(true);
+}
+
+describe('zc-radio-group: obligatorio, ayuda y error', () => {
+  beforeEach(() => TestBed.configureTestingModule({ imports: [transloco] }));
+
+  it('marca la etiqueta, muestra la ayuda y con error lo enlaza y marca el grupo inválido', async () => {
+    const f = TestBed.createComponent(RadioHost);
+    await f.whenStable();
+    const g = f.nativeElement.querySelector('zc-radio-group') as HTMLElement;
+    expect(g.querySelector('[aria-hidden="true"]')?.textContent).toContain('*');
+    const hint = g.querySelector('p') as HTMLElement;
+    expect(hint.textContent).toContain('Elige una opción');
+    expect(g.getAttribute('aria-describedby')).toBe(hint.id);
+    expect(g.hasAttribute('aria-invalid')).toBe(false);
+
+    f.componentInstance.error.set('Elige un tipo de envío');
+    await f.whenStable();
+    const err = g.querySelector('p') as HTMLElement;
+    expect(err.textContent).toContain('Elige un tipo de envío');
+    expect(g.getAttribute('aria-describedby')).toBe(err.id);
+    expect(g.getAttribute('aria-invalid')).toBe('true');
+  });
+
+  it('una tarjeta desactivada se atenúa y, si estaba elegida, deja de verse como activa', async () => {
+    const f = TestBed.createComponent(RadioHost);
+    await f.whenStable();
+    const labels = f.nativeElement.querySelectorAll('zc-radio > label') as NodeListOf<HTMLElement>;
+    expect(labels[0].getAttribute('data-disabled')).not.toBe('true');
+    expect(labels[1].getAttribute('data-disabled')).toBe('true');
+    expect(labels[1].className).toContain('data-[disabled=true]:has-[:checked]:shadow-none');
+  });
+});
+
+describe('zc-alert-actions', () => {
+  it('lleva a la zona de acciones un botón que está dentro de @if anidados', async () => {
+    const f = TestBed.createComponent(AlertHost);
+    await f.whenStable();
+    const btn = f.nativeElement.querySelector('#resolver') as HTMLElement;
+    expect(btn).toBeTruthy();
+    const zone = btn.closest('.mt-3');
+    expect(zone).toBeTruthy();
+    expect(btn.closest('span.break-words')).toBeNull();
+    f.componentInstance.b.set(false);
+    await f.whenStable();
+    expect(f.nativeElement.querySelector('#resolver')).toBeNull();
+  });
+});

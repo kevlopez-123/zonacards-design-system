@@ -48,7 +48,7 @@ const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), textar
               [attr.aria-label]="'ui.cerrar' | transloco" (click)="close()"><zc-icon name="l:x" /></button>
           }
         </div>
-        <div zcScrollArea [zcScrollAreaFocusable]="false" [class]="bodyClass()" [attr.inert]="sub() ? '' : null"><ng-content /></div>
+        <div zcScrollArea zcScrollAreaFocusable="auto" [class]="bodyClass()" [attr.inert]="sub() ? '' : null"><ng-content /></div>
         <div [class]="footClass()" [attr.inert]="sub() ? '' : null"><ng-content select="[zcOverlayFooter]" /></div>
         @if (sub(); as s) { <zc-panel class="absolute inset-0 z-(--z-floating)" [subData]="s" /> }
       </div>
@@ -106,8 +106,11 @@ export class OverlayComponent implements SubscreenHost {
     + (this.mode() === 'modal' ? 'pt-5' : this.mode() === 'sheet' ? 'touch-none border-b border-border pt-2 pb-3' : 'border-b border-border pt-4 pb-3'));
   readonly bodyClass = computed(() => 'grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] content-start gap-4 overflow-y-auto px-6 py-5 empty:hidden max-md:px-4');
   /** El pie se proyecta en un contenedor (<div zcOverlayFooter>): se aplana para que sus botones midan lo mismo. */
-  readonly footClass = computed(() => 'flex shrink-0 gap-3 px-6 pt-3 pb-[calc(12px+env(safe-area-inset-bottom,0px))] empty:hidden max-md:px-4 [&>*]:contents [&>*>*]:min-w-0 [&>*>*]:flex-1 '
-    + (this.mode() === 'modal' ? 'pb-5 sm:justify-end sm:[&>*>*]:flex-none' : 'border-t border-border'));
+  readonly footClass = computed(() => 'flex shrink-0 gap-3 px-6 pt-3 empty:hidden max-md:px-4 [&>*]:contents [&>*>*]:min-w-0 [&>*>*]:flex-1 '
+    // Con tres botones o más, el pie pasa a otra fila (basis 40 %: dos por fila y el resto se estira) en vez de cortarse. En un modal el margen
+    // de abajo es el mismo que a los lados (20 px); en un sheet suma el área segura del dispositivo.
+    + (this.mode() === 'modal' ? 'pb-5 max-md:flex-wrap max-md:[&>*>*]:basis-[40%] sm:justify-end sm:[&>*>*]:flex-none'
+      : 'pb-[calc(12px+env(safe-area-inset-bottom,0px))] flex-wrap [&>*>*]:basis-[40%] border-t border-border'));
 
   constructor() {
     effect(() => {

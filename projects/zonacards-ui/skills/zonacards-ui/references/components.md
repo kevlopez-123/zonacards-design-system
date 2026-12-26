@@ -22,8 +22,8 @@ Generado desde el código del paquete (`node scripts/build-components-doc.mjs`):
 
 - **Para:** Mensaje persistente en la página o formulario (error, aviso, info)
 - **No para:** Confirmación de una acción puntual: usa toast
-- **Selectores:** `zc-alert`, `[zcAlertAction]`
-- **Exporta:** `AlertComponent`, `AlertActionDirective`
+- **Selectores:** `zc-alert`, `zc-alert-actions`, `[zcAlertAction]`
+- **Exporta:** `AlertComponent`, `AlertActionsComponent`, `AlertActionDirective`
 
 ### `@zonacards/ui/announcement`
 
