@@ -7,6 +7,7 @@
   },
   "estadoLiquidacion": {"pending_approval": "Pending approval", "pending_signature": "Pending signature", "to_pay": "To pay", "paying": "Being paid", "paid": "Paid", "observada": "Flagged"},
   "estadoLote": {"pendiente_aprobacion": "Pending approval", "rechazado": "Rejected", "activo": "Active", "agotado": "Exhausted", "parcialmente_anulado": "Partially voided", "anulado": "Voided"},
+  "estadoActividad": {"activo": "Active", "inactivo": "Inactive", "oculto": "Hidden: {{por}}", "invitado": "Invited", "sinStock": "Out of stock"},
   "estadoEnvio": {"borrador": "Draft", "pendiente_aprobacion": "Pending approval", "rechazado": "Rejected", "programado": "Scheduled", "en_curso": "In progress", "con_errores": "With errors", "completado": "Completed", "cancelado": "Cancelled"},
   "estadoTraslado": {"pendiente_aprobacion": "Pending approval", "rechazado": "Rejected", "ejecutado": "Executed"},
   "estadoAprobacion": {
@@ -49,6 +50,10 @@
     "accionesSeleccion": "Actions on the selection",
     "limpiar": "Clear",
     "listo": "Done",
+    "porGrupo": "Select by group",
+    "soloPara": "Only for {{segmento}}",
+    "bloqueado": "Locked content",
+    "correo": {"para": "To", "enviado": "Sent", "asunto": "Subject", "vistaPrevia": "Email preview"},
     "paisOPrefijo": "Country or code",
     "codigoPais": "Country code, {{pais}} {{dial}}",
     "soloNumeros": "Only numbers are allowed.",

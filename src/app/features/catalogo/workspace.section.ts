@@ -5,6 +5,7 @@ import { ChipComponent } from '@zonacards/ui/chip';
 import { ToastService } from '@zonacards/ui/toast';
 import { DASHBOARD_GRID, ZcWidget, ZcWidgetDef } from '@zonacards/ui/dashboard';
 import { EmailEditorComponent, ZcEmailBlock } from '@zonacards/ui/email-editor';
+import { EmailPreviewComponent } from '@zonacards/ui/email-preview';
 import { ImageGalleryComponent, ZcGalleryImage } from '@zonacards/ui/image-gallery';
 import { KANBAN, ZcKanbanBoard, ZcKanbanColumn } from '@zonacards/ui/kanban';
 import { DsSectionComponent } from './ds/ds-layout';
@@ -18,7 +19,7 @@ const sample = (label: string, a: string, b: string) => 'data:image/svg+xml;utf8
 /** Catálogo · Espacio de trabajo (Tanda 6): kanban, dashboard configurable, editor de correo y galería con carga. */
 @Component({
   selector: 'zc-catalogo-workspace',
-  imports: [BadgeComponent, ButtonDirective, ChipComponent, DASHBOARD_GRID, EmailEditorComponent, ImageGalleryComponent, KANBAN, DsSectionComponent],
+  imports: [BadgeComponent, ButtonDirective, ChipComponent, DASHBOARD_GRID, EmailEditorComponent, EmailPreviewComponent, ImageGalleryComponent, KANBAN, DsSectionComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'grid min-w-0 grid-cols-[minmax(0,1fr)] gap-12' },
   template: `
@@ -47,6 +48,9 @@ const sample = (label: string, a: string, b: string) => 'data:image/svg+xml;utf8
       <zc-ds-section dsId="o-email" title="Editor de correo por bloques"
         description="Catálogo de bloques (título, texto, imagen, botón, giftcard, separador), lienzo con reordenar arrastrando, panel para editar el bloque elegido y vista previa en escritorio y celular.">
         <zc-email-editor [(blocks)]="email" [(selected)]="emailSel" (test)="toast.success('Correo de prueba enviado', { text: 'A ana.torres@promotick.com' })" />
+        <h4 class="text-caption font-semibold uppercase tracking-wide text-muted">Vista previa de un correo enviado</h4>
+        <zc-email-preview [to]="['ana.torres@promotick.com']" sent="12 dic 2026, 10:30" subject="Tu gift card de Falabella está lista"
+          html="&lt;h2&gt;Hola Ana&lt;/h2&gt;&lt;p&gt;Recibiste una gift card de &lt;strong&gt;S/ 100&lt;/strong&gt;. Úsala en cualquier tienda.&lt;/p&gt;" />
       </zc-ds-section>
     }
 

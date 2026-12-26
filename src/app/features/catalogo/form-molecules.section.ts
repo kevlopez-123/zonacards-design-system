@@ -141,6 +141,7 @@ export class FormMoleculesSection {
   readonly client = signal<unknown>(null);
   readonly cats = signal<unknown>(['Gastronomía', 'Viajes']);
   readonly city = signal<unknown>(null);
+  readonly citySel = signal<unknown>([]);
   readonly state = signal<unknown>('act');
   readonly states = signal<unknown>(['act']);
   readonly currency = signal<unknown>('pe');

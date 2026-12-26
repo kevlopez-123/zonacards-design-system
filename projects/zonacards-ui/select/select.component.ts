@@ -56,6 +56,14 @@ let seq = 0;
             [value]="query()" (input)="onQuery($event)" (keydown)="onSearchKey($event, lb)" />
         </div>
       }
+      @if (groupButtons().length) {
+        <!-- Selección por grupo: un botón por grupo (con su cantidad) marca o desmarca todas sus opciones. -->
+        <div role="group" class="mb-2 flex shrink-0 flex-wrap gap-1.5" [attr.aria-label]="'ui.porGrupo' | transloco">
+          @for (g of groupButtons(); track g.name) {
+            <button type="button" zcButton variant="outline" size="sm" [attr.aria-pressed]="g.all" [class]="g.all ? 'bg-(--state-selected-bg)' : ''" (click)="toggleGroup(g.name)">{{ g.name }} ({{ g.total }})</button>
+          }
+        </div>
+      }
       <zc-listbox #lb [listId]="listId" [options]="visible()" [isSelected]="isSelectedFn" [multiple]="multiple()" [query]="query()"
         [focusable]="!searchOn()" [fill]="panel.mode() !== 'popover'" [label]="title()" [(active)]="active"
         [emptyText]="'ui.sinResultados' | transloco: { q: query() }" (pick)="choose($event)" />
@@ -71,6 +79,8 @@ let seq = 0;
 export class SelectComponent<T = unknown> implements ControlValueAccessor {
   readonly options = input.required<readonly ZcOption<T>[]>();
   readonly multiple = input(false);
+  /** En una selección múltiple con grupos (`option.group`), un botón por grupo con su cantidad marca o desmarca todas sus opciones. */
+  readonly groupActions = input(true);
   /** 'auto': búsqueda solo si hay más de 8 opciones. */
   readonly searchable = input<boolean | 'auto'>('auto');
   readonly placeholder = input('');
@@ -114,6 +124,14 @@ export class SelectComponent<T = unknown> implements ControlValueAccessor {
   readonly searchOn = computed(() => (this.searchable() === 'auto' ? this.options().length > 8 : this.searchable() as boolean));
   readonly visible = computed(() => filterOptions(this.options(), this.query()));
   readonly selectedValues = computed<T[]>(() => { const v = this.value(); return Array.isArray(v) ? v : v === null || v === undefined ? [] : [v]; });
+  readonly groupButtons = computed(() => {
+    if (!this.multiple() || !this.groupActions()) return [];
+    const sel = this.selectedValues();
+    const by = new Map<string, ZcOption<T>[]>();
+    for (const o of this.options()) if (o.group && !o.disabled) by.set(o.group, [...(by.get(o.group) ?? []), o]);
+    if (by.size < 2) return [];
+    return [...by].map(([name, opts]) => ({ name, total: opts.length, all: opts.every(o => sel.includes(o.value)) }));
+  });
   readonly isSelectedFn = (o: ZcOption<T>) => this.selectedValues().includes(o.value);
 
   readonly display = computed(() => {
@@ -181,6 +199,13 @@ export class SelectComponent<T = unknown> implements ControlValueAccessor {
   }
 
   clear() { this.set([]); }
+
+  /** Marca todas las opciones del grupo; si ya estaban todas, las desmarca. */
+  toggleGroup(name: string) {
+    const vals = this.options().filter(o => o.group === name && !o.disabled).map(o => o.value);
+    const cur = this.selectedValues();
+    this.set(vals.every(v => cur.includes(v)) ? cur.filter(v => !vals.includes(v)) : [...cur, ...vals.filter(v => !cur.includes(v))]);
+  }
 
   private set(v: T | T[] | null) { this.value.set(v); this.onChange(v); }
 

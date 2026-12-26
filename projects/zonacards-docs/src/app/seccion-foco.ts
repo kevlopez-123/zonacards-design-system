@@ -21,9 +21,9 @@ export const FOCO: Record<string, readonly string[]> = {
   'm-action-bar': ['action-bar'], 'm-upload': ['file-upload', 'secret-field'],
   // Organismos
   'o-sidebar': ['sidebar', 'page-header'], 'o-auth': ['auth', 'mfa-setup', 'captcha', 'sso-button'], 'o-l10n': ['select', 'flag'], 'o-chat': ['chat'], 'o-tour': ['tour'],
-  'o-cards': ['card', 'kpi', 'bullet', 'sparkline', 'description-list'], 'o-charts': ['charts'], 'o-charts2': ['charts'], 'o-table': ['table', 'pagination'],
+  'o-cards': ['card', 'kpi', 'bullet', 'sparkline', 'description-list', 'stat-group', 'locked-preview'], 'o-charts': ['charts'], 'o-charts2': ['charts'], 'o-table': ['table', 'pagination'],
   'o-grid': ['recipients-editor', 'table'], 'o-dash': ['dashboard'], 'o-filter': ['overlay', 'menu'], 'o-facets': ['facets'], 'o-wizard': ['stepper'],
-  'o-rules': ['rule-builder'], 'o-email': ['email-editor'], 'o-checkout': ['checkout', 'commerce'], 'o-sortable': ['sortable'], 'o-images': ['image-gallery'],
+  'o-rules': ['rule-builder'], 'o-email': ['email-editor', 'email-preview'], 'o-checkout': ['checkout', 'commerce'], 'o-sortable': ['sortable'], 'o-images': ['image-gallery'],
   'o-domain': ['permission-group', 'pipeline', 'timeline', 'notifications'], 'o-commerce': ['commerce', 'announcement', 'brand-logo', 'card'], 'o-kanban': ['kanban'],
   'o-wallet': ['wallet'], 'o-scanner': ['scanner', 'mobile'], 'o-mobile': ['mobile'], 'o-perm': ['mobile'], 'o-errors': ['alert', 'error-page', 'core'],
   'o-states': ['state'], 'o-media': ['carousel', 'charts', 'image-gallery'], 'o-tree': ['tree'], 'o-split': ['split'], 'o-context': ['menu'],

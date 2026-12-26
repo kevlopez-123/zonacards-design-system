@@ -110,3 +110,20 @@ export const TRANSFER_LOOK: Record<TransferState, StateLook> = {
   rechazado: { tone: 'danger', icon: 's:close-circle', labelKey: 'estadoTraslado.rechazado' },
   ejecutado: { tone: 'success', icon: 's:check-circle', labelKey: 'estadoTraslado.ejecutado' },
 };
+
+/**
+ * Registro activo con algo más que decir (patrón «Activo, con algo más»): un solo estado, nunca dos juntos.
+ * Inactivo solo dice «Inactivo» (su situación no se muestra). Activo puede estar oculto por otro registro (`hiddenBy` dice cuál),
+ * invitado (falta un paso de la persona) o sin stock; si nada de eso aplica, es «Activo». Prioridad: oculto, invitado, sin stock.
+ * `labelParams` lleva `{ por }` cuando está oculto: se traduce con `t(labelKey, labelParams)`.
+ */
+export type RecordActivity = 'activo' | 'inactivo' | 'oculto' | 'invitado' | 'sinStock';
+export interface RecordActivityInput { active: boolean; hiddenBy?: string | null; pending?: boolean; soldOut?: boolean }
+export interface RecordActivityLook extends StateLook { key: RecordActivity; labelParams?: { por: string } }
+export function recordActivityLook(i: RecordActivityInput): RecordActivityLook {
+  if (!i.active) return { key: 'inactivo', tone: 'neutral', icon: 's:close-circle', labelKey: 'estadoActividad.inactivo' };
+  if (i.hiddenBy) return { key: 'oculto', tone: 'warning', icon: 's:eye-closed', labelKey: 'estadoActividad.oculto', labelParams: { por: i.hiddenBy } };
+  if (i.pending) return { key: 'invitado', tone: 'info', icon: 's:letter', labelKey: 'estadoActividad.invitado' };
+  if (i.soldOut) return { key: 'sinStock', tone: 'warning', icon: 's:box', labelKey: 'estadoActividad.sinStock' };
+  return { key: 'activo', tone: 'success', icon: 's:check-circle', labelKey: 'estadoActividad.activo' };
+}

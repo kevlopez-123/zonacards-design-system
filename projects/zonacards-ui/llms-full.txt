@@ -649,6 +649,13 @@ Generado desde el código del paquete (`node scripts/build-components-doc.mjs`):
 - **Selectores:** `zc-email-editor`
 - **Exporta:** `EmailEditorComponent`
 
+### `@zonacards/ui/email-preview`
+
+- **Para:** Mostrar al enviarlo, y desde el registro, cómo vio el correo quien lo recibió (para, enviado, asunto y cuerpo), dentro de un zc-modal con Reenviar en el pie
+- **No para:** Armar el correo: zc-email-editor. Texto largo que se publica: zc-rich-text
+- **Selectores:** `zc-email-preview`
+- **Exporta:** `EmailPreviewComponent`
+
 ### `@zonacards/ui/error-page`
 
 - **Para:** 404, 403, 500 y errores de página completa
@@ -756,6 +763,13 @@ Generado desde el código del paquete (`node scripts/build-components-doc.mjs`):
 - **No para:** Mostrar lugares o datos por país: zc-geo-map o zc-map
 - **Selectores:** `zc-location-picker`
 - **Exporta:** `LocationPickerComponent`
+
+### `@zonacards/ui/locked-preview`
+
+- **Para:** Vista previa de un contenido dirigido a un segmento al que esta persona no pertenece: gris, candado y «Solo para {segmento}», sin acción
+- **No para:** Un botón o campo deshabilitado: usa disabled con su motivo
+- **Selectores:** `zc-locked-preview`
+- **Exporta:** `LockedPreviewComponent`
 
 ### `@zonacards/ui/logo`
 
@@ -1028,6 +1042,13 @@ Generado desde el código del paquete (`node scripts/build-components-doc.mjs`):
 - **Para:** Botones de acceso con Google, Microsoft, Apple
 - **Selectores:** `button[zcSso]`
 - **Exporta:** `SsoButtonComponent`
+
+### `@zonacards/ui/stat-group`
+
+- **Para:** Resumen de 3 a 6 cifras de un registro o una campaña, en franja (4 columnas; 2 × 2 en celular), con un botón junto al título si abre otra ficha
+- **No para:** Una sola cifra con tendencia: zc-kpi. Pares etiqueta-valor largos o de texto: zc-description-list
+- **Selectores:** `zc-stat-group`
+- **Exporta:** `StatGroupComponent`
 
 ### `@zonacards/ui/state`
 

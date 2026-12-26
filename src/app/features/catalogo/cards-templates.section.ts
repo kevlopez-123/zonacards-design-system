@@ -6,7 +6,7 @@ import { BulletComponent } from '@zonacards/ui/bullet';
 import { ButtonDirective } from '@zonacards/ui/button';
 import { ChipComponent } from '@zonacards/ui/chip';
 import { FlagComponent } from '@zonacards/ui/flag';
-import { IconComponent } from '@zonacards/ui/icon';
+import { IconComponent, IconName } from '@zonacards/ui/icon';
 import { MoneyComponent } from '@zonacards/ui/money';
 import { ProgressComponent } from '@zonacards/ui/progress';
 import { RadioComponent } from '@zonacards/ui/radio';
@@ -16,6 +16,9 @@ import { MenuComponent, ZcMenuItem } from '@zonacards/ui/menu';
 import { ToastService } from '@zonacards/ui/toast';
 import { CARD, SectionCardComponent } from '@zonacards/ui/card';
 import { KpiComponent } from '@zonacards/ui/kpi';
+import { LockedPreviewComponent } from '@zonacards/ui/locked-preview';
+import { StatGroupComponent, ZcStat } from '@zonacards/ui/stat-group';
+import { recordActivityLook } from '@zonacards/ui/core';
 import { DsSectionComponent } from './ds/ds-layout';
 
 interface Cell { s?: string; t?: 'd' | 'a'; sub?: { s: string; cells: Cell[] } }
@@ -27,11 +30,13 @@ const SUB = (s: string, cells: Cell[]): Cell => ({ sub: { s, cells } });
 interface Block { w?: string; h?: string; dark?: boolean; end?: boolean }
 interface Tpl { name: string; desc: string; component: string; rows: Block[][] }
 
+const ACTIVITY_ES: Record<string, string> = { activo: 'Activo', inactivo: 'Inactivo', oculto: 'Oculto: marca inactiva', invitado: 'Invitado', sinStock: 'Sin stock' };
+
 /** Catálogo · Cards (o-cards), Plantillas (t-templates) y Layouts (t-layouts) de index.html. */
 @Component({
   selector: 'zc-catalogo-cards-templates',
   imports: [NgTemplateOutlet, AvatarComponent, BadgeComponent, BulletComponent, ButtonDirective, ChipComponent, FlagComponent, IconComponent, MoneyComponent,
-    ProgressComponent, RadioComponent, RadioGroupComponent, DescriptionListComponent, MenuComponent, CARD, SectionCardComponent, KpiComponent, DsSectionComponent],
+    ProgressComponent, RadioComponent, RadioGroupComponent, DescriptionListComponent, MenuComponent, CARD, SectionCardComponent, KpiComponent, LockedPreviewComponent, StatGroupComponent, DsSectionComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'grid min-w-0 grid-cols-[minmax(0,1fr)] gap-12' },
   template: `
@@ -136,6 +141,16 @@ interface Tpl { name: string; desc: string; component: string; rows: Block[][] }
             <div class="grid min-h-48 flex-1 place-items-center bg-surface-3 text-muted"><zc-icon name="s:map-point" [size]="32" /></div>
           </zc-section-card>
         </div>
+        <h4 class="text-caption font-semibold uppercase tracking-wide text-muted">Cifras, estado de un registro activo y contenido bloqueado</h4>
+        <zc-stat-group title="Resumen de la campaña" [stats]="stats">
+          <button zcStatAction zcButton variant="outline" size="sm">Ver lotes</button>
+        </zc-stat-group>
+        <div class="flex flex-wrap gap-2">
+          @for (a of activities; track a.key) { <zc-badge [tone]="a.tone" [icon]="a.icon">{{ a.text }}</zc-badge> }
+        </div>
+        <zc-locked-preview class="max-w-sm" segment="clientes Gold">
+          <div class="grid aspect-(--aspect-media) place-items-center bg-linear-135 from-(--chart-1) to-(--chart-3) text-(--on-secondary)"><zc-icon name="s:gift" [size]="32" /></div>
+        </zc-locked-preview>
       </zc-ds-section>
     }
 
@@ -190,6 +205,15 @@ interface Tpl { name: string; desc: string; component: string; rows: Block[][] }
     </ng-template>`,
 })
 export class CardsTemplatesSection {
+  readonly stats: ZcStat[] = [
+    { label: 'Emitidas', value: '1,200' },
+    { label: 'Activadas', value: '980', hint: 'de 1,200' },
+    { label: 'Canjeadas', value: '640', hint: '65 % de las activadas' },
+    { label: 'Por vencer', value: '38', hint: 'en 30 días' },
+  ];
+  readonly activities = [
+    { active: true }, { active: true, hiddenBy: 'marca inactiva' }, { active: true, pending: true }, { active: true, soldOut: true }, { active: false },
+  ].map(i => { const l = recordActivityLook(i); return { key: l.key, tone: l.tone, icon: l.icon as IconName, text: ACTIVITY_ES[l.key] }; });
   readonly parts = input<string[]>([]);
   readonly toast = inject(ToastService);
   readonly show = (id: string) => this.parts().includes(id);

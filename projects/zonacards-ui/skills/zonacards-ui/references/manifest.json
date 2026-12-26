@@ -3708,6 +3708,10 @@
      "doc": "Días ordenados de lunes a domingo (como se leen en la frase)."
     },
     {
+     "name": "recordActivityLook",
+     "signature": "(i: RecordActivityInput): RecordActivityLook"
+    },
+    {
      "name": "isValidRucPe",
      "signature": "(v: string): boolean",
      "doc": "Perú · RUC: 11 dígitos, prefijo 10/15/16/17/20 y verificador módulo 11."
@@ -4648,6 +4652,63 @@
       ],
       "Movimiento": [
        "--dur"
+      ]
+     }
+    }
+   ]
+  },
+  "email-preview": {
+   "import": "@zonacards/ui/email-preview",
+   "use": "Mostrar al enviarlo, y desde el registro, cómo vio el correo quien lo recibió (para, enviado, asunto y cuerpo), dentro de un zc-modal con Reenviar en el pie",
+   "notFor": "Armar el correo: zc-email-editor. Texto largo que se publica: zc-rich-text",
+   "components": [
+    {
+     "selector": "zc-email-preview",
+     "class": "EmailPreviewComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "to",
+       "type": "string | readonly string[]",
+       "required": true
+      },
+      {
+       "name": "subject",
+       "type": "string",
+       "required": true
+      },
+      {
+       "name": "sent",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "html",
+       "type": "",
+       "required": false,
+       "default": "''",
+       "doc": "Cuerpo en HTML; se sanea antes de dibujarlo."
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "border-border",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-control"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-body-sm"
       ]
      }
     }
@@ -6136,6 +6197,50 @@
        "font-semibold",
        "text-body",
        "text-body-sm"
+      ]
+     }
+    }
+   ]
+  },
+  "locked-preview": {
+   "import": "@zonacards/ui/locked-preview",
+   "use": "Vista previa de un contenido dirigido a un segmento al que esta persona no pertenece: gris, candado y «Solo para {segmento}», sin acción",
+   "notFor": "Un botón o campo deshabilitado: usa disabled con su motivo",
+   "components": [
+    {
+     "selector": "zc-locked-preview",
+     "class": "LockedPreviewComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "segment",
+       "type": "string",
+       "required": true,
+       "doc": "A quién está dirigido: «clientes Gold», «Plan Empresas»."
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": [],
+     "defaultSlot": true,
+     "parts": [
+      "*"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-surface-2",
+       "text-fg"
+      ],
+      "Forma": [
+       "rounded-card",
+       "rounded-full"
+      ],
+      "Tipografía": [
+       "font-medium",
+       "text-body-sm"
+      ],
+      "Estados": [
+       "--opacity-disabled"
       ]
      }
     }
@@ -9018,6 +9123,13 @@
        "default": "false"
       },
       {
+       "name": "groupActions",
+       "type": "",
+       "required": false,
+       "default": "true",
+       "doc": "En una selección múltiple con grupos (`option.group`), un botón por grupo con su cantidad marca o desmarca todas sus opciones."
+      },
+      {
        "name": "searchable",
        "type": "boolean | 'auto'",
        "required": false,
@@ -9098,7 +9210,13 @@
       }
      ],
      "outputs": [],
-     "methods": [],
+     "methods": [
+      {
+       "name": "toggleGroup",
+       "params": "name: string",
+       "doc": "Marca todas las opciones del grupo; si ya estaban todas, las desmarca."
+      }
+     ],
      "tokens": {
       "Color": [
        "bg-field-bg",
@@ -9122,7 +9240,8 @@
       "Estados": [
        "--focus-halo",
        "--opacity-disabled",
-       "--state-hover-bg"
+       "--state-hover-bg",
+       "--state-selected-bg"
       ],
       "Tamaño": [
        "h-field",
@@ -9845,6 +9964,67 @@
       ],
       "Movimiento": [
        "--dur"
+      ]
+     }
+    }
+   ]
+  },
+  "stat-group": {
+   "import": "@zonacards/ui/stat-group",
+   "use": "Resumen de 3 a 6 cifras de un registro o una campaña, en franja (4 columnas; 2 × 2 en celular), con un botón junto al título si abre otra ficha",
+   "notFor": "Una sola cifra con tendencia: zc-kpi. Pares etiqueta-valor largos o de texto: zc-description-list",
+   "components": [
+    {
+     "selector": "zc-stat-group",
+     "class": "StatGroupComponent",
+     "kind": "component",
+     "inputs": [
+      {
+       "name": "stats",
+       "type": "readonly ZcStat[]",
+       "required": true
+      },
+      {
+       "name": "title",
+       "type": "",
+       "required": false,
+       "default": "''"
+      },
+      {
+       "name": "columns",
+       "type": "",
+       "required": false,
+       "default": "4",
+       "doc": "Tamaño de la franja en pantallas anchas: 4 por defecto o menos si hay menos cifras."
+      }
+     ],
+     "models": [],
+     "outputs": [],
+     "methods": [],
+     "slots": [
+      "[zcStatAction]"
+     ],
+     "parts": [
+      "[zcStatAction]"
+     ],
+     "tokens": {
+      "Color": [
+       "bg-border",
+       "bg-surface",
+       "border-border",
+       "text-muted"
+      ],
+      "Forma": [
+       "rounded-card"
+      ],
+      "Espacio": [
+       "--space-card"
+      ],
+      "Tipografía": [
+       "font-semibold",
+       "text-caption",
+       "text-heading",
+       "text-title-sm"
       ]
      }
     }

@@ -41,6 +41,18 @@
                         "para":  "Importación masiva desde Excel o CSV: plantilla descargable con ejemplo e instrucciones, validación fila por fila en el navegador, tabla de errores con descarga y entrega de las filas válidas ya convertidas. El núcleo puro está en `core`: `readXlsx`, `parseCsv`, `processMatrix`, `bulkTemplate`, `toXlsxSheets`",
                         "noPara":  "Subir un archivo sin validar (zc-file-upload) o importar sin revisión del servidor"
                     },
+    "stat-group":  {
+                   "para":  "Resumen de 3 a 6 cifras de un registro o una campaña, en franja (4 columnas; 2 × 2 en celular), con un botón junto al título si abre otra ficha",
+                   "noPara":  "Una sola cifra con tendencia: zc-kpi. Pares etiqueta-valor largos o de texto: zc-description-list"
+               },
+    "email-preview":  {
+                   "para":  "Mostrar al enviarlo, y desde el registro, cómo vio el correo quien lo recibió (para, enviado, asunto y cuerpo), dentro de un zc-modal con Reenviar en el pie",
+                   "noPara":  "Armar el correo: zc-email-editor. Texto largo que se publica: zc-rich-text"
+               },
+    "locked-preview":  {
+                   "para":  "Vista previa de un contenido dirigido a un segmento al que esta persona no pertenece: gris, candado y «Solo para {segmento}», sin acción",
+                   "noPara":  "Un botón o campo deshabilitado: usa disabled con su motivo"
+               },
     "bullet":  {
                    "para":  "Avance contra meta o stock",
                    "noPara":  "Series en el tiempo: zc-sparkline"

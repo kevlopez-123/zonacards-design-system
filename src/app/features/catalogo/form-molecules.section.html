@@ -14,6 +14,9 @@
       <zc-field label="Ciudad" hint="Agrupado por país.">
         <zc-combobox [options]="cities" placeholder="Busca una ciudad" [(value)]="city" />
       </zc-field>
+      <zc-field label="Ciudades" hint="Multiselección con grupos: un botón por país marca o desmarca todas sus ciudades.">
+        <zc-combobox [options]="cities" [multiple]="true" placeholder="Elige ciudades" [(value)]="citySel" />
+      </zc-field>
       <zc-field label="Estado" hint="Opciones con ícono.">
         <zc-select [options]="loteStates" [(value)]="state" />
       </zc-field>

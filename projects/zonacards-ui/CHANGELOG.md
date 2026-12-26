@@ -26,6 +26,13 @@ Movimiento, adaptado de las ideas de transitions.dev (valores y código propios)
 - **Filas y chips que entran y salen:** `zc-tags-field`, `zc-recipients-editor` y `zc-cart` animan lo que se agrega o se quita (`animate.enter`/`animate.leave`); lo que ya estaba al cargar no se anima. Nuevo `injectMotionReady()` en `@zonacards/ui/core`.
 - **Duraciones sueltas migradas a tokens** (`duration-100/150/180/200/300` pasan a `--dur-fast`, `--dur`, `--dur-base` o `--dur-slow`; los cambios son de 20 ms o menos). `check:tokens` tiene la regla `duracion-suelta`.
 
+- **Componentes nuevos (tanda B de los hallazgos de Toyota).**
+  - `zc-stat-group` (`@zonacards/ui/stat-group`): franja de cifras, 4 columnas y 2 × 2 en celular, con un botón `[zcStatAction]` junto al título.
+  - `zc-email-preview` (`@zonacards/ui/email-preview`): para, enviado, asunto y cuerpo saneado dentro de un marco claro (tokens `--email-*`).
+  - `zc-locked-preview` (`@zonacards/ui/locked-preview`): contenido en gris e inerte con candado y «Solo para {segmento}».
+  - `recordActivityLook()` en `@zonacards/ui/core`: un solo estado para un registro activo (`activo`, `oculto` con su causa, `invitado`, `sinStock`) o `inactivo`; textos en `estadoActividad.*`.
+  - `zc-select` / `zc-combobox` múltiples con grupos: un botón por grupo, con su cantidad, marca o desmarca todas sus opciones (`[groupActions]`, activo por defecto).
+
 ## 2.1.0
 
 Correcciones y mejoras reportadas por el panel Toyota (`docs/SISTEMA-DISENO.md` de ese proyecto). Cada punto dice qué ajuste local de la app se puede borrar. **Cambio visible:** `--sidebar-rail-w` pasa de 76 a 104 px (el menú contraído ya muestra «Administración» completo).

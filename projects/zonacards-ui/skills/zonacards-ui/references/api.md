@@ -930,6 +930,7 @@ Funciones:
 - `recurInvalid(r: RecurRule): 'days' | null` · La regla no produce fechas (semanal sin días).
 - `occurrences(r: RecurRule, start: IsoDate, max: number): IsoDate[]` · Próximas fechas desde start (incluida) según la regla; como máximo max.
 - `sortWeekdays(days: number[])` · Días ordenados de lunes a domingo (como se leen en la frase).
+- `recordActivityLook(i: RecordActivityInput): RecordActivityLook`
 - `isValidRucPe(v: string): boolean` · Perú · RUC: 11 dígitos, prefijo 10/15/16/17/20 y verificador módulo 11.
 - `isValidRucEc(v: string): boolean` · Ecuador · RUC: 13 dígitos, provincia 01–24 o 30 y establecimiento 001 en adelante.
 - `nitCheckDigit(base: string): number` · Colombia · NIT: 9 dígitos + verificador (módulo 11 con pesos primos de la DIAN).
@@ -1171,6 +1172,24 @@ Métodos: `presetOff(p: RangePreset)` Un periodo predefinido más largo que el t
 ```
 
 Métodos: `add(type: ZcEmailBlockType)` Agrega después del bloque elegido (o al final) y lo deja seleccionado.
+
+## `@zonacards/ui/email-preview`
+
+### `zc-email-preview` · EmailPreviewComponent
+
+<zc-email-preview [to]="['ana@empresa.com']" sent="12 dic 2026, 10:30" subject="Tu gift card" [html]="cuerpo" /> · vista previa de un correo enviado. Quién lo recibe y cuándo se envió, el asunto y el cuerpo dentro de un marco que imita el correo (siempre claro, con los tokens --email-*). El cuerpo llega como HTML (se sanea con la misma lista que zc-rich-text) o como contenido proyectado. Va dentro
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[to]` | `string \| readonly string[]` | **obligatorio** |  |
+| `[subject]` | `string` | **obligatorio** |  |
+| `[sent]` |  | `''` |  |
+| `[html]` |  | `''` | Cuerpo en HTML; se sanea antes de dibujarlo. |
+
+```html
+<zc-email-preview [to]="['ana.torres@promotick.com']" sent="12 dic 2026, 10:30" subject="Tu gift card de Falabella está lista"
+  html="&lt;h2&gt;Hola Ana&lt;/h2&gt;&lt;p&gt;Recibiste una gift card de &lt;strong&gt;S/ 100&lt;/strong&gt;. Úsala en cualquier tienda.&lt;/p&gt;" />
+```
 
 ## `@zonacards/ui/error-page`
 
@@ -1561,6 +1580,22 @@ Métodos: `typeahead(char: string)` Escribir para saltar: busca la siguiente opc
 ```
 
 Métodos: `set(p: ZcLatLng)` Lo que emite el mapa: se redondea, se valida y se refleja en las cajas.
+
+## `@zonacards/ui/locked-preview`
+
+### `zc-locked-preview` · LockedPreviewComponent
+
+<zc-locked-preview segment="clientes Gold"><img … /></zc-locked-preview> · vista previa de un contenido que esta persona no puede usar. El contenido se ve en gris y sin acción; encima, un candado y «Solo para {segmento}». El estado se dice con ícono y texto, nunca solo con color.
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[segment]` | `string` | **obligatorio** | A quién está dirigido: «clientes Gold», «Plan Empresas». |
+
+```html
+<zc-locked-preview class="max-w-sm" segment="clientes Gold">
+  <div class="grid aspect-(--aspect-media) place-items-center bg-linear-135 from-(--chart-1) to-(--chart-3) text-(--on-secondary)"><zc-icon name="s:gift" [size]="32" /></div>
+  </zc-locked-preview>
+```
 
 ## `@zonacards/ui/logo`
 
@@ -2329,6 +2364,7 @@ Métodos: `start()` Abre la cámara (trasera por defecto) y busca códigos cada 
 | --- | --- | --- | --- |
 | `[options]` | `readonly ZcOption<T>[]` | **obligatorio** |  |
 | `[multiple]` |  | `false` |  |
+| `[groupActions]` |  | `true` | En una selección múltiple con grupos (`option.group`), un botón por grupo con su cantidad marca o desmarca todas sus opciones. |
 | `[searchable]` | `boolean \| 'auto'` | `'auto'` | 'auto': búsqueda solo si hay más de 8 opciones. |
 | `[placeholder]` |  | `''` |  |
 | `[searchPlaceholder]` |  | `''` |  |
@@ -2345,6 +2381,8 @@ Métodos: `start()` Abre la cámara (trasera por defecto) y busca códigos cada 
 ```html
 <zc-select [options]="countryOptions" [multiple]="true" placeholder="País" [value]="countries()" (valueChange)="countries.set($any($event))" />
 ```
+
+Métodos: `toggleGroup(name: string)` Marca todas las opciones del grupo; si ya estaban todas, las desmarca.
 
 ## `@zonacards/ui/session-timeout`
 
@@ -2556,6 +2594,26 @@ Slots (atributo en el hijo): `[zcSplitStart]` · `[zcSplitEnd]`
 ```html
 <button zcSso provider="google" [theme]="$any(th)" [text]="ssoText()" [loading]="ssoBusy() === 'g-' + th" (click)="sso('g-' + th, 'Google')">
 ```
+
+## `@zonacards/ui/stat-group`
+
+### `zc-stat-group` · StatGroupComponent
+
+<zc-stat-group title="Resumen" [stats]="cifras"><button zcStatAction zcButton variant="outline" size="sm">Ver ficha</button></zc-stat-group> Franja de cifras: un resumen de números va aquí y no en una tarjeta de etiqueta y valor. 4 columnas (o tantas como cifras si son menos) y 2 × 2 en celular, con divisiones finas entre cifras. Lo que abre otra ficha es un botón junto al título ([zcStatAction]),
+
+| Nombre | Tipo | Defecto | Descripción |
+| --- | --- | --- | --- |
+| `[stats]` | `readonly ZcStat[]` | **obligatorio** |  |
+| `[title]` |  | `''` |  |
+| `[columns]` |  | `4` | Tamaño de la franja en pantallas anchas: 4 por defecto o menos si hay menos cifras. |
+
+```html
+<zc-stat-group title="Resumen de la campaña" [stats]="stats">
+  <button zcStatAction zcButton variant="outline" size="sm">Ver lotes</button>
+  </zc-stat-group>
+```
+
+Slots (atributo en el hijo): `[zcStatAction]`
 
 ## `@zonacards/ui/state`
 
