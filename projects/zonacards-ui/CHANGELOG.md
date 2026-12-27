@@ -3,7 +3,7 @@
 Versionado semántico: la mayor cambia la API (hay que tocar la app), la menor agrega sin romper y el parche corrige.
 Cada entrada dice qué ajuste de la app se puede borrar al actualizar.
 
-## Próxima versión (sin publicar)
+## 2.3.0
 
 - **Corrección de `zc-modal`.** El margen inferior del pie era de 20 px y a los lados de 24 px (16 px en menos de 768 px); ahora es el mismo que a los lados. Toyota puede borrar su regla «Pie de una ventana» de `styles.css` al actualizar.
 
