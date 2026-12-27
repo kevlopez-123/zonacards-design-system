@@ -445,7 +445,7 @@ Una opción de un `ZCRadioGroup`.
 
 Grupo de opciones excluyentes (2 a 6): etiqueta del grupo visible, filas separadas 16 pt, error del grupo con texto.
 
-`ZCRadioGroup(_ label: String, options: [ZCRadioOption<Value>], selection: Binding<Value?>, error: String? = …)`
+`ZCRadioGroup(_ label: String, options: [ZCRadioOption<Value>], selection: Binding<Value?>, error: String? = …, hint: String? = …, required: Bool = …)`
 
 ### ZCProgressVariant
 
@@ -612,13 +612,13 @@ Aviso temporal de un campo (como `field.flash()` de la web): reemplaza la ayuda 
 
 Marco de un campo: etiqueta (con * u "(opcional)" y ayuda "?"), el control y una línea de mensaje que reserva su alto: error con ícono, éxito con ícono, aviso temporal (`flash`) o ayuda, y el contador a la derecha.
 
-`ZCField(_ label: String, required: Bool = …, optional: Bool = …, hint: String? = …, error: String? = …, counter: String? = …, success: String? = …, info: String? = …, flash: ZCFlash? = …, reserve: Bool = …, @ViewBuilder control: () -> Control)`
+`ZCField(_ label: String, required: Bool = …, optional: Bool = …, hint: String? = …, error: String? = …, counter: String? = …, success: String? = …, info: String? = …, flash: ZCFlash? = …, reserve: Bool? = …, @ViewBuilder control: () -> Control)`
 
 ### ZCTextField
 
 Campo de texto: caja de alto `theme.shape.fieldH`, texto de cuerpo y un solo ícono a la derecha (contraseña: mostrar u ocultar). `allowed` (expresión regular de UN carácter, como `\d`) rechaza lo demás y avisa con `rejectMessage`; `maxLength` corta; `onBlur` normaliza. `multiline` lo vuelve área de texto (mínimo 96 pt).
 
-`ZCTextField(_ label: String, text: Binding<String>, placeholder: String? = …, hint: String? = …, error: String? = …, success: String? = …, info: String? = …, required: Bool = …, optional: Bool = …, password: Bool = …, keyboard: UIKeyboardType = …, capitalization: TextInputAutocapitalization = …, submitLabel: SubmitLabel = …, allowed: String? = …, rejectMessage: String? = …, maxLength: Int? = …, showCounter: Bool = …, multiline: Bool = …, prefix: String? = …, suffix: String? = …, trailingIcon: ZCIconName? = …, trailingLabel: String? = …, onTrailingTap: (() -> Void)? = …, hideLabel: Bool = …, flash: ZCFlash? = …, leading: AnyView? = …, below: AnyView? = …, reserve: Bool = …, onSubmit: (() -> Void)? = …, onBlur: (() -> Void)? = …, onFocusChange: ((Bool) -> Void)? = …, focusRequest: Int = …, selectAllOnFocus: Bool = …)`
+`ZCTextField(_ label: String, text: Binding<String>, placeholder: String? = …, hint: String? = …, error: String? = …, success: String? = …, info: String? = …, required: Bool = …, optional: Bool = …, password: Bool = …, keyboard: UIKeyboardType = …, capitalization: TextInputAutocapitalization = …, submitLabel: SubmitLabel = …, allowed: String? = …, rejectMessage: String? = …, maxLength: Int? = …, showCounter: Bool = …, multiline: Bool = …, prefix: String? = …, suffix: String? = …, trailingIcon: ZCIconName? = …, trailingLabel: String? = …, onTrailingTap: (() -> Void)? = …, hideLabel: Bool = …, flash: ZCFlash? = …, leading: AnyView? = …, below: AnyView? = …, reserve: Bool? = …, onSubmit: (() -> Void)? = …, onBlur: (() -> Void)? = …, onFocusChange: ((Bool) -> Void)? = …, focusRequest: Int = …, selectAllOnFocus: Bool = …)`
 
 ### ZCTextArea
 
@@ -933,9 +933,19 @@ Teclado de PIN en pantalla: puntos de 16 pt con borde de 2 (anunciados como "PIN
 
 ### ZCOption
 
-Una opción de un select. `description` es una segunda línea opcional.
+Una opción de un select. `description` es una segunda línea opcional; `group` agrupa las opciones consecutivas bajo un título.
 
-`ZCOption(_ value: Value, label: String, description: String? = …, enabled: Bool = …)`
+`ZCOption(_ value: Value, label: String, description: String? = …, enabled: Bool = …, group: String? = …)`
+
+### ZCGroupButton
+
+Un botón de la selección por grupo: el nombre del grupo, cuántas opciones tiene y si todas están marcadas.
+
+
+### ZCGroupSelection
+
+Selección por grupo de un select múltiple (como `groupActions` de la web): con 2 grupos o más (`option.group`), un botón por grupo con su cantidad marca o desmarca todas sus opciones habilitadas.
+
 
 ### ZCSelect
 
@@ -982,6 +992,14 @@ Una fila de ajustes sola (dentro de un `ZCSettingsGroup` se dibujan con sus sepa
 Un grupo de filas de ajustes en una tarjeta, con separadores entre ellas, un encabezado opcional arriba y un texto de ayuda opcional abajo (equivale a un grupo de ItemCard de HeroUI). El encabezado se anuncia como título de sección.
 
 `ZCSettingsGroup(_ items: [ZCSettingsItem], header: String? = …, footer: String? = …)`
+
+## ZCSheetStack.swift
+
+### ZCSheetStack
+
+Pila de fichas de un sheet o panel (patrón «Ficha sobre ficha», como `SheetStack` de la web): desde una ficha se abre un registro relacionado y el sheet cambia de contenido y ofrece volver; nunca se apilan sheets. Es solo la lógica: la pantalla dibuja `current` y un botón «Volver a {previous}». @State private var stack = ZCSheetStack<Ficha>() stack.open(Ficha(title: "Evento X")) // abre el sheet con la primera ficha stack.push(Ficha(title: "Inscripción de Ana")) stack.backTo()?.title // «Evento X»: el texto de «Volver a …»; nil en la primera (el botón pasa a «Cerrar») stack.back() // saca la actual; al vaciarse, `isOpen` pasa a false Para `.sheet(isPresented:)` usa `Binding(get: { stack.isOpen }, set: { if !$0 { stack.close() } })`. A diferencia de la web no guarda el foco: SwiftUI lo devuelve al elemento que abrió el sheet cuando este se cierra.
+
+`ZCSheetStack()`
 
 ## ZCSpinner.swift
 

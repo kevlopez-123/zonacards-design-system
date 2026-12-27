@@ -9,6 +9,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -33,6 +35,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.state.ToggleableState
@@ -170,10 +173,33 @@ private fun <T> SingleList(options: List<ZcSelectOption<T>>, selected: T?, searc
     }
 }
 
+/** Un botón de la selección por grupo: el nombre del grupo, cuántas opciones tiene y si todas están marcadas. */
+data class ZcGroupButton(val name: String, val total: Int, val all: Boolean)
+
+/**
+ * Selección por grupo de un select múltiple (como `groupActions` de la web): con 2 grupos o más (`option.group`), un botón por grupo con su
+ * cantidad marca o desmarca todas sus opciones habilitadas.
+ */
+object ZcGroupSelection {
+    fun <T> buttons(options: List<ZcSelectOption<T>>, selected: Set<T>): List<ZcGroupButton> {
+        val by = LinkedHashMap<String, MutableList<ZcSelectOption<T>>>()
+        for (o in options) if (o.group != null && !o.disabled) by.getOrPut(o.group) { ArrayList() }.add(o)
+        if (by.size < 2) return emptyList()
+        return by.map { (name, opts) -> ZcGroupButton(name, opts.size, opts.all { it.value in selected }) }
+    }
+
+    /** Marca todas las opciones del grupo; si ya estaban todas, las desmarca. */
+    fun <T> toggle(options: List<ZcSelectOption<T>>, selected: Set<T>, group: String): Set<T> {
+        val vals = options.filter { it.group == group && !it.disabled }.map { it.value }
+        return if (vals.all { it in selected }) selected - vals.toSet() else selected + vals
+    }
+}
+
 /**
  * Lista múltiple como la web: cada casilla aplica al instante; el pie tiene "Limpiar" (fantasma, deshabilitado sin selección)
  * y "Listo", que solo cierra.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun <T> MultiList(options: List<ZcSelectOption<T>>, selected: () -> Set<T>, onChange: (Set<T>) -> Unit, searchable: Boolean, close: () -> Unit) {
     val ctx = LocalContext.current
@@ -181,6 +207,20 @@ private fun <T> MultiList(options: List<ZcSelectOption<T>>, selected: () -> Set<
     var q by remember { mutableStateOf("") }
     Column {
         if (searchable) SearchBox(q) { q = it }
+        val groups = ZcGroupSelection.buttons(options, selected())
+        if (groups.isNotEmpty()) {
+            val byGroup = ctx.getString(R.string.zc_ui_por_grupo)
+            FlowRow(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).semantics { contentDescription = byGroup },
+                horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                for (g in groups) ZcButton(
+                    "${g.name} (${g.total})", { haptic(ZcHaptic.SELECTION); onChange(ZcGroupSelection.toggle(options, selected(), g.name)) },
+                    modifier = Modifier.semantics { selected = g.all },
+                    variant = if (g.all) ZcButtonVariant.SECONDARY else ZcButtonVariant.OUTLINE, size = ZcButtonSize.SM,
+                )
+            }
+        }
         val list = options.filtered(q)
         if (list.isEmpty()) NoResults(q)
         LazyColumn(Modifier.weight(1f, fill = false)) {

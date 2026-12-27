@@ -359,9 +359,9 @@ Casilla simple (sí/no). */
 
 ### ZcRadioGroup
 
-Grupo de opciones excluyentes (2 a 6): etiqueta del grupo visible (14, medium), filas separadas 16, error del grupo. `CARD`: tarjetas seleccionables con borde, fondo tintado al elegir, ícono y subtítulo. /
+Grupo de opciones excluyentes (2 a 6): etiqueta del grupo visible (14, medium; con * si `required`), filas separadas 16, `hint` (ayuda) y error del grupo (el error reemplaza a la ayuda). `CARD`: tarjetas seleccionables con borde, fondo tintado al elegir, ícono y subtítulo. /
 
-`ZcRadioGroup(options: List<ZcRadioOption<T>>, selected: T?, onSelect: (T) -> Unit, modifier: Modifier = …, label: String? = …, variant: ZcRadioVariant = …, horizontal: Boolean = …, error: String? = …)`
+`ZcRadioGroup(options: List<ZcRadioOption<T>>, selected: T?, onSelect: (T) -> Unit, modifier: Modifier = …, label: String? = …, variant: ZcRadioVariant = …, horizontal: Boolean = …, error: String? = …, required: Boolean = …, hint: String? = …)`
 
 ### ZcProgress
 
@@ -519,13 +519,13 @@ Teclado de PIN en pantalla (zc-pin-pad): puntos de 16 con borde de 2 (anunciados
 
 Marco de un campo, como zc-field: etiqueta (14/20, medium) con * o "(opcional)" y botón de ayuda "?", el control, y una línea de mensaje que reserva su alto (salvo dentro de un sheet o modal): error con ícono, éxito con ícono, aviso temporal (`flash`) o ayuda, y el contador a la derecha. /
 
-`ZcField(label: String, modifier: Modifier = …, required: Boolean = …, optional: Boolean = …, hint: String? = …, error: String? = …, counter: String? = …, enabled: Boolean = …, success: String? = …, info: String? = …, flash: ZcFlash? = …, reserve: Boolean = …, control: () -> Unit)`
+`ZcField(label: String, modifier: Modifier = …, required: Boolean = …, optional: Boolean = …, hint: String? = …, error: String? = …, counter: String? = …, enabled: Boolean = …, success: String? = …, info: String? = …, flash: ZcFlash? = …, reserve: Boolean? = …, control: () -> Unit)`
 
 ### ZcTextField
 
 Campo de texto (input de la web): caja de 56 dp (táctil), radio 8, texto 16, un solo ícono a la derecha (contraseña: mostrar/ocultar). `allowed` rechaza caracteres y avisa con `rejectMessage` (flash); `onBlur` normaliza. Con el teclado abierto, el campo enfocado se desplaza para quedar visible (patrón móvil). /
 
-`ZcTextField(value: String, onValueChange: (String) -> Unit, label: String, modifier: Modifier = …, placeholder: String? = …, hint: String? = …, error: String? = …, success: String? = …, info: String? = …, required: Boolean = …, optional: Boolean = …, enabled: Boolean = …, password: Boolean = …, keyboardType: KeyboardType = …, capitalization: KeyboardCapitalization = …, imeAction: ImeAction = …, onImeAction: (() -> Unit)? = …, allowed: Regex? = …, rejectMessage: String? = …, maxLength: Int? = …, showCounter: Boolean = …, minLines: Int = …, prefix: String? = …, suffix: String? = …, visualTransformation: VisualTransformation = …, trailingIcon: Int? = …, trailingLabel: String? = …, onTrailingClick: (() -> Unit)? = …, onBlur: (() -> Unit)? = …, /** Control a la izquierda dentro del campo (selector de país del teléfono, tipo de documento). */ leading: (() -> Unit)? = …, /** Sin etiqueta visible (buscadores): la etiqueta queda como nombre para TalkBack. */ hideLabel: Boolean = …, flash: ZcFlash = …, /** Contenido bajo la caja y sobre el mensaje del campo (medidor de seguridad de la contraseña). */ below: (() -> Unit)? = …, /** false: no reserva la línea del mensaje (formularios cortos, como el acceso). */ reserve: Boolean = …, /** Para llevar el foco al campo desde afuera (por ejemplo, al primer campo con error del servidor: `ZcServerErrors`). */ focusRequester: FocusRequester? = …, /** true: al ganar el foco selecciona todo el texto (monto: escribir reemplaza, no se pega a lo existente). */ selectAllOnFocus: Boolean = …)`
+`ZcTextField(value: String, onValueChange: (String) -> Unit, label: String, modifier: Modifier = …, placeholder: String? = …, hint: String? = …, error: String? = …, success: String? = …, info: String? = …, required: Boolean = …, optional: Boolean = …, enabled: Boolean = …, password: Boolean = …, keyboardType: KeyboardType = …, capitalization: KeyboardCapitalization = …, imeAction: ImeAction = …, onImeAction: (() -> Unit)? = …, allowed: Regex? = …, rejectMessage: String? = …, maxLength: Int? = …, showCounter: Boolean = …, minLines: Int = …, prefix: String? = …, suffix: String? = …, visualTransformation: VisualTransformation = …, trailingIcon: Int? = …, trailingLabel: String? = …, onTrailingClick: (() -> Unit)? = …, onBlur: (() -> Unit)? = …, /** Control a la izquierda dentro del campo (selector de país del teléfono, tipo de documento). */ leading: (() -> Unit)? = …, /** Sin etiqueta visible (buscadores): la etiqueta queda como nombre para TalkBack. */ hideLabel: Boolean = …, flash: ZcFlash = …, /** Contenido bajo la caja y sobre el mensaje del campo (medidor de seguridad de la contraseña). */ below: (() -> Unit)? = …, /** false: no reserva la línea del mensaje (formularios cortos, como el acceso). */ reserve: Boolean? = …, /** Para llevar el foco al campo desde afuera (por ejemplo, al primer campo con error del servidor: `ZcServerErrors`). */ focusRequester: FocusRequester? = …, /** true: al ganar el foco selecciona todo el texto (monto: escribir reemplaza, no se pega a lo existente). */ selectAllOnFocus: Boolean = …)`
 
 ### ZcTextArea
 

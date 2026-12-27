@@ -12,7 +12,9 @@ import { DateFieldComponent } from '@zonacards/ui/date-field';
 import { DateRangeComponent, presetRange } from '@zonacards/ui/date-range';
 import { DateStripComponent } from '@zonacards/ui/date-strip';
 import { DateTimeFieldComponent } from '@zonacards/ui/datetime-field';
-import { FieldComponent } from '@zonacards/ui/field';
+import { FieldComponent, InputDirective } from '@zonacards/ui/field';
+import { RadioComponent, RadioGroupComponent } from '@zonacards/ui/radio';
+import { SheetStack } from '@zonacards/ui/core';
 import { ZcOption } from '@zonacards/ui/listbox';
 import { MoneyFieldComponent } from '@zonacards/ui/money-field';
 import { NumberFieldComponent } from '@zonacards/ui/number-field';
@@ -69,7 +71,7 @@ const SEARCH_DATA: ZcOption<string>[] = [
 @Component({
   selector: 'zc-catalogo-form-molecules',
   imports: [
-    AudiencePickerComponent, ImageAssignComponent, LinkedLocationComponent, OverlayComponent, ReactiveFormsModule, ButtonDirective, IconComponent, FieldComponent, SelectComponent, AutocompleteComponent, PhoneFieldComponent, TaxIdFieldComponent,
+    InputDirective, RadioComponent, RadioGroupComponent, AudiencePickerComponent, ImageAssignComponent, LinkedLocationComponent, OverlayComponent, ReactiveFormsModule, ButtonDirective, IconComponent, FieldComponent, SelectComponent, AutocompleteComponent, PhoneFieldComponent, TaxIdFieldComponent,
     NumberFieldComponent, MoneyFieldComponent, TagsFieldComponent, DateFieldComponent, DateRangeComponent, DateStripComponent, DateTimeFieldComponent, TimeFieldComponent, DsSectionComponent, UbigeoSelectComponent, LocationPickerComponent, LegalSheetComponent, LegalConsentComponent, SupportSheetComponent, IntroSlidesComponent, DeleteAccountComponent, BulkImportComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -182,6 +184,12 @@ export class FormMoleculesSection {
   readonly sheetCity = signal<unknown>(null);
   readonly sheetStates = signal<unknown>([]);
   readonly sheetDate = signal<string | null>(null);
+  // Separación entre campos (reserve) y 2 o 3 opciones en tarjetas
+  readonly reserveErr = signal(false);
+  readonly shipping = signal<unknown>('now');
+  // Ficha sobre ficha (SheetStack)
+  readonly stack = new SheetStack<{ title: string; text: string }>();
+  readonly cards = [{ title: 'Evento de primavera', text: 'Tiene 3 inscripciones.' }, { title: 'Inscripción de Ana', text: 'Entradas: 2. Estado: confirmada.' }, { title: 'Pago de Ana', text: 'S/ 120,00 con tarjeta.' }];
   clearSheet() { this.sheetCity.set(null); this.sheetStates.set([]); this.sheetDate.set(null); }
 
   // Autocomplete

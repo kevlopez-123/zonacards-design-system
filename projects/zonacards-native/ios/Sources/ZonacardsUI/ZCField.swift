@@ -1,6 +1,18 @@
 import SwiftUI
 import ZonacardsTokens
 
+private struct ZCFieldReserveKey: EnvironmentKey { static let defaultValue = true }
+
+public extension EnvironmentValues {
+    /// Si un campo reserva la línea de su mensaje aunque esté vacía (por defecto, sí). Con `false` en toda la app o una pantalla, el mensaje
+    /// vacío no ocupa lugar y los campos quedan a la separación del formulario (equivale a `reserve="auto"` / `ZC_FIELD_RESERVE` de la web).
+    /// Un campo con `reserve:` propio manda sobre este valor.
+    var zcFieldReserve: Bool {
+        get { self[ZCFieldReserveKey.self] }
+        set { self[ZCFieldReserveKey.self] = newValue }
+    }
+}
+
 /// Aviso temporal de un campo (como `field.flash()` de la web): reemplaza la ayuda 1,6 s, en tono de error. Se usa al rechazar caracteres.
 @Observable
 public final class ZCFlash {
@@ -63,7 +75,9 @@ public struct ZCField<Control: View>: View {
     private let success: String?
     private let info: String?
     private let flash: ZCFlash?
-    private let reserve: Bool
+    @Environment(\.zcFieldReserve) private var defaultReserve
+    private let reserveOverride: Bool?
+    private var reserve: Bool { reserveOverride ?? defaultReserve }
     private let control: Control
 
     public init(
@@ -76,7 +90,7 @@ public struct ZCField<Control: View>: View {
         success: String? = nil,
         info: String? = nil,
         flash: ZCFlash? = nil,
-        reserve: Bool = true,
+        reserve: Bool? = nil,
         @ViewBuilder control: () -> Control
     ) {
         self.label = label
@@ -88,7 +102,7 @@ public struct ZCField<Control: View>: View {
         self.success = success
         self.info = info
         self.flash = flash
-        self.reserve = reserve
+        self.reserveOverride = reserve
         self.control = control()
     }
 
@@ -181,7 +195,9 @@ public struct ZCTextField: View {
     private let flash: ZCFlash?
     private let leading: AnyView?
     private let below: AnyView?
-    private let reserve: Bool
+    @Environment(\.zcFieldReserve) private var defaultReserve
+    private let reserveOverride: Bool?
+    private var reserve: Bool { reserveOverride ?? defaultReserve }
     private let onSubmit: (() -> Void)?
     private let onBlur: (() -> Void)?
     private let onFocusChange: ((Bool) -> Void)?
@@ -216,7 +232,7 @@ public struct ZCTextField: View {
         flash: ZCFlash? = nil,
         leading: AnyView? = nil,
         below: AnyView? = nil,
-        reserve: Bool = true,
+        reserve: Bool? = nil,
         onSubmit: (() -> Void)? = nil,
         onBlur: (() -> Void)? = nil,
         onFocusChange: ((Bool) -> Void)? = nil,
@@ -250,7 +266,7 @@ public struct ZCTextField: View {
         self.flash = flash
         self.leading = leading
         self.below = below
-        self.reserve = reserve
+        self.reserveOverride = reserve
         self.onSubmit = onSubmit
         self.onBlur = onBlur
         self.onFocusChange = onFocusChange

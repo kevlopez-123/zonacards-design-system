@@ -226,18 +226,25 @@ public struct ZCRadioGroup<Value: Hashable>: View {
     private let options: [ZCRadioOption<Value>]
     private let selection: Binding<Value?>
     private let error: String?
+    private let hint: String?
+    private let required: Bool
 
-    public init(_ label: String, options: [ZCRadioOption<Value>], selection: Binding<Value?>, error: String? = nil) {
+    public init(_ label: String, options: [ZCRadioOption<Value>], selection: Binding<Value?>, error: String? = nil, hint: String? = nil, required: Bool = false) {
         self.label = label
         self.options = options
         self.selection = selection
         self.error = error
+        self.hint = hint
+        self.required = required
     }
 
     public var body: some View {
         let c = theme.colors
         VStack(alignment: .leading, spacing: ZCSpace.v4) {
-            Text(label).font(.zc(ZCType.bodySm, theme: theme).weight(ZCWeight.medium)).foregroundStyle(c.text)
+            HStack(spacing: 0) {
+                Text(label).font(.zc(ZCType.bodySm, theme: theme).weight(ZCWeight.medium)).foregroundStyle(c.text)
+                if required { Text(" *").font(.zc(ZCType.bodySm, theme: theme)).foregroundStyle(c.dangerFg).accessibilityHidden(true) }
+            }
             ForEach(options) { option in
                 let on = selection.wrappedValue == option.value
                 Button { selection.wrappedValue = option.value } label: {
@@ -259,6 +266,8 @@ public struct ZCRadioGroup<Value: Hashable>: View {
                     Text(error).font(.zc(ZCType.caption, theme: theme))
                 }
                 .foregroundStyle(c.dangerFg)
+            } else if let hint {
+                Text(hint).font(.zc(ZCType.caption, theme: theme)).foregroundStyle(c.textMuted)
             }
         }
         .accessibilityElement(children: .contain)

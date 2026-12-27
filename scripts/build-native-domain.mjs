@@ -20,7 +20,7 @@ const write = (file, text) => { mkdirSync(dirname(file), { recursive: true }); w
 // ---------- Cargar el dominio TypeScript tal cual ----------
 const entry = 'projects/zonacards-tokens/src/domain/__native_entry.ts';
 const bundle = resolve(tmpdir(), `zc-domain-${process.pid}.mjs`);
-writeFileSync(entry, ['money', 'countries', 'dates', 'phone', 'password', 'tax-id', 'states', 'recurrence', 'export', 'xlsx-read', 'bulk-import'].map((m) => `export * from './${m}';`).join('\n'));
+writeFileSync(entry, ['money', 'countries', 'dates', 'phone', 'password', 'tax-id', 'states', 'recurrence', 'export', 'xlsx-read', 'bulk-import', 'image-match'].map((m) => `export * from './${m}';`).join('\n') + "\nexport { distanceKm, matchDistrict } from '../../../zonacards-ui/ubigeo/district-match';");
 try { buildSync({ entryPoints: [entry], bundle: true, format: 'esm', platform: 'node', outfile: bundle, logLevel: 'error' }); } finally { rmSync(entry, { force: true }); }
 const d = await import(pathToFileURL(bundle).href);
 rmSync(bundle, { force: true });
@@ -298,6 +298,57 @@ for (const [name, [tr, look]] of Object.entries(machines)) kt += `    val ${name
 kt += `    val taxIdRules = mapOf(${Object.entries(taxRules).map(([k, r]) => `${sStr(k)} to ZcTaxIdRule(${r.maxLength}, ${sStr(r.inputMode)}, Regex(${sStr(r.allowed).replace(/\$/g, '\\$')}))`).join(', ')})\n`;
 kt += `    const val RECUR_MAX_INTERVAL = ${d.RECUR_MAX_INTERVAL}\n    const val RECUR_MAX_COUNT = ${d.RECUR_MAX_COUNT}\n}\n`;
 write(`${OUT}/android/zonacards-tokens/src/main/kotlin/com/zonacards/ui/tokens/generated/ZcDomainData.kt`, kt);
+
+// ---------- Patrones de la 2.2.0 y 2.3.0: orden con «sin dato» al final, estado de actividad, imágenes por nombre, diff de importación, distrito más cercano ----------
+const sign = (n) => (n > 0 ? 1 : n < 0 ? -1 : 0);
+V.missingLast = [];
+const STRS = ['a', 'A', 'á', 'b', 'B2', 'b10', 'b2', 'Café', 'cafe', 'zeta', 'Ñandú', 'nube', '10', '9', 'item 2', 'item 10'];
+const NUMS = [0, 1, 2, 10, -5, 3.5];
+for (const dir of ['asc', 'desc']) {
+  for (const a of [...STRS, null, '']) for (const b of [...STRS, null, '']) V.missingLast.push({ a, b, dir, out: sign(d.compareMissingLast(a ?? undefined, b ?? undefined, dir)) });
+  for (const a of [...NUMS, null]) for (const b of [...NUMS, null]) V.missingLast.push({ a, b, dir, out: sign(d.compareMissingLast(a, b, dir)) });
+}
+V.activity = [];
+for (const active of [true, false]) for (const hiddenBy of [null, 'Marca Norte']) for (const pending of [false, true]) for (const soldOut of [false, true]) {
+  const out = d.recordActivityLook({ active, hiddenBy, pending, soldOut });
+  V.activity.push({ in: { active, hiddenBy, pending, soldOut }, out: { key: out.key, tone: out.tone, icon: out.icon, labelKey: out.labelKey, por: out.labelParams?.por ?? null } });
+}
+V.similarity = [];
+for (const [a, b] of [['Café Central', 'cafe central'], ['cafe', 'Café del Parque'], ['Tienda Norte', 'Tienda Sur'], ['', 'algo'], ['a b', 'a b'], ['Pollería "El Rey"', 'polleria el rey sac'], ['125-frente', '125'], ['x y z', 'z y x w']]) V.similarity.push({ a, b, out: d.nameSimilarity(a, b) });
+const TARGETS = [{ id: 125, name: 'Café Central' }, { id: 'A-7', name: 'Pollería El Rey' }, { id: 12, name: 'Tienda Norte' }, { id: 13, name: 'Tienda Sur' }, { id: 14, name: 'Tienda Norte' }, { id: 200, name: 'Café del Parque' }];
+V.imageMatch = [{ targets: TARGETS, minSimilarity: null, files: ['125.jpg', '125-frente.png', 'Café Central.jpg', 'cafe-central.JPG', 'a-7.png', 'A-7_logo.webp', 'tienda norte.jpg', 'Tienda Sur.png', '12.png', 'cafe.jpg', 'parque.jpg', 'sin relacion.jpg', 'zzz.png', '999.jpg', '.jpg'] }];
+V.imageMatch[0].out = d.matchImages(V.imageMatch[0].files, TARGETS).map((m) => ({ file: m.file, status: m.status, by: m.by ?? null, target: m.target?.id ?? null, options: m.options?.map((t) => t.id) ?? null, reason: m.reason ?? null }));
+V.imageMatch.push({ targets: TARGETS, minSimilarity: 0.6, files: ['cafe.jpg', 'tienda.jpg', 'Café Central del Parque.jpg'] });
+V.imageMatch[1].out = d.matchImages(V.imageMatch[1].files, TARGETS, { minSimilarity: 0.6 }).map((m) => ({ file: m.file, status: m.status, by: m.by ?? null, target: m.target?.id ?? null, options: m.options?.map((t) => t.id) ?? null, reason: m.reason ?? null }));
+V.diffImport = [];
+const EXISTING = [{ id: 'A1', name: 'Ana', qty: 5, kind: 'Físico' }, { id: 'A2', name: 'Luis', qty: 3 }, { id: ' B3 ', name: 'Eva', qty: 1.5 }];
+const ROWS = [
+  { row: 2, values: { id: 'A1', name: 'Ana', qty: 5 } },
+  { row: 3, values: { id: 'A1', name: ' Ana ', qty: '5' } },
+  { row: 4, values: { id: 'A2', name: 'Luis Mendoza', qty: 4, kind: 'Digital' } },
+  { row: 5, values: { id: 'B3', qty: '1.5' } },
+  { row: 6, values: { id: 'Z9', name: 'Nueva' } },
+  { row: 7, values: { id: 'A2' }, error: { code: 'required', field: 'name', params: {} } },
+  { row: 8, values: { id: 'A1', kind: 'Digital' } },
+];
+for (const allowNew of [false, true]) {
+  const out = d.diffImport(ROWS, EXISTING, 'id', { allowNew });
+  V.diffImport.push({ rows: ROWS, existing: EXISTING, idKey: 'id', allowNew, out });
+}
+V.district = [];
+const DIST = [
+  { codigo: '150101', nombre: 'Lima', lat: -12.0464, lng: -77.0428 }, { codigo: '150122', nombre: 'Miraflores', lat: -12.1191, lng: -77.0292 },
+  { codigo: '150131', nombre: 'San Isidro', lat: -12.0977, lng: -77.0365 }, { codigo: '150140', nombre: 'Santiago de Surco', lat: -12.1453, lng: -76.9916 },
+  { codigo: '040101', nombre: 'Arequipa', lat: -16.3989, lng: -71.5350 }, { codigo: '990001', nombre: 'Sin coordenadas', lat: null, lng: null },
+];
+V.district.push({ districts: DIST, cases: [
+  { lat: -12.1191, lng: -77.0292 }, { lat: -12.1080, lng: -77.0330 }, { lat: -12.0464, lng: -77.0428 }, { lat: -16.40, lng: -71.53 },
+  { lat: -13.5, lng: -71.97 }, { lat: -12.5, lng: -77.5 }, { lat: -12.0700, lng: -77.0400 },
+].flatMap((p) => [{}, { maxKm: 3 }, { ratio: 0.9 }].map((o) => {
+  const m = d.matchDistrict({ file: { distritos: DIST } }, p, o);
+  return { point: p, opts: o, out: m ? { code: m.district.codigo, km: Math.round(m.km * 1e6) / 1e6, certain: m.certain } : null };
+})) });
+V.district.push({ distances: [[[-12.0464, -77.0428], [-12.1191, -77.0292]], [[0, 0], [0, 0]], [[-16.3989, -71.535], [-12.0464, -77.0428]]].map(([a, b]) => ({ a, b, out: Math.round(d.distanceKm({ lat: a[0], lng: a[1] }, { lat: b[0], lng: b[1] }) * 1e6) / 1e6 })) });
 
 // La especificación viaja como recurso (la leen ZCLocaleSpec / ZcLocaleSpec); los casos, solo a las pruebas.
 const specJson = JSON.stringify(spec, null, 1) + '\n';

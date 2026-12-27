@@ -1,19 +1,50 @@
 import SwiftUI
 import ZonacardsTokens
 
-/// Una opción de un select. `description` es una segunda línea opcional.
+/// Una opción de un select. `description` es una segunda línea opcional; `group` agrupa las opciones consecutivas bajo un título.
 public struct ZCOption<Value: Hashable>: Identifiable {
     public var id: Value { value }
     public let value: Value
     public let label: String
     public let description: String?
     public let enabled: Bool
+    public let group: String?
 
-    public init(_ value: Value, label: String, description: String? = nil, enabled: Bool = true) {
+    public init(_ value: Value, label: String, description: String? = nil, enabled: Bool = true, group: String? = nil) {
         self.value = value
         self.label = label
         self.description = description
         self.enabled = enabled
+        self.group = group
+    }
+}
+
+/// Un botón de la selección por grupo: el nombre del grupo, cuántas opciones tiene y si todas están marcadas.
+public struct ZCGroupButton: Sendable, Equatable {
+    public let name: String
+    public let total: Int
+    public let all: Bool
+}
+
+/// Selección por grupo de un select múltiple (como `groupActions` de la web): con 2 grupos o más (`option.group`), un botón por grupo con su
+/// cantidad marca o desmarca todas sus opciones habilitadas.
+public enum ZCGroupSelection {
+    public static func buttons<Value: Hashable>(_ options: [ZCOption<Value>], selected: Set<Value>) -> [ZCGroupButton] {
+        var names: [String] = []
+        var by: [String: [ZCOption<Value>]] = [:]
+        for o in options where o.enabled {
+            guard let g = o.group else { continue }
+            if by[g] == nil { names.append(g) }
+            by[g, default: []].append(o)
+        }
+        if names.count < 2 { return [] }
+        return names.map { n in ZCGroupButton(name: n, total: by[n]!.count, all: by[n]!.allSatisfy { selected.contains($0.value) }) }
+    }
+
+    /// Marca todas las opciones del grupo; si ya estaban todas, las desmarca.
+    public static func toggle<Value: Hashable>(_ options: [ZCOption<Value>], selected: Set<Value>, group: String) -> Set<Value> {
+        let vals = Set(options.filter { $0.group == group && $0.enabled }.map { $0.value })
+        return vals.isSubset(of: selected) ? selected.subtracting(vals) : selected.union(vals)
     }
 }
 
@@ -41,9 +72,30 @@ struct ZCOptionSheet<Value: Hashable>: View {
             if options.count >= 9 {
                 ZCSearchField(query: $query, label: ZCString.text("ui.buscarOpcion")).padding(.horizontal, ZCSpace.v4).padding(.top, ZCSpace.v3)
             }
+            if multiple {
+                let groups = ZCGroupSelection.buttons(options, selected: selected)
+                if !groups.isEmpty {
+                    ZCFlowLayout(spacing: ZCSpace.v2, lineSpacing: ZCSpace.v2) {
+                        ForEach(groups, id: \.name) { g in
+                            ZCButton("\(g.name) (\(g.total))", variant: g.all ? .secondary : .outline, size: .sm) {
+                                selected = ZCGroupSelection.toggle(options, selected: selected, group: g.name)
+                            }
+                            .accessibilityAddTraits(g.all ? [.isSelected] : [])
+                        }
+                    }
+                    .padding(.horizontal, ZCSpace.v4).padding(.top, ZCSpace.v3)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityLabel(ZCString.text("ui.porGrupo"))
+                }
+            }
             ScrollView {
                 LazyVStack(spacing: 0) {
-                    ForEach(visible) { option in
+                    ForEach(Array(visible.enumerated()), id: \.element.id) { i, option in
+                        if let g = option.group, i == 0 || visible[i - 1].group != g {
+                            Text(g).font(.zc(ZCType.caption, theme: theme).weight(ZCWeight.medium)).foregroundStyle(c.textMuted)
+                                .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, ZCSpace.v4).padding(.top, ZCSpace.v2).padding(.bottom, ZCSpace.v1)
+                                .accessibilityAddTraits(.isHeader)
+                        }
                         row(option)
                     }
                     if visible.isEmpty {

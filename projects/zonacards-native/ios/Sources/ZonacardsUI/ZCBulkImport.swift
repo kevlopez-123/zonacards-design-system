@@ -19,6 +19,7 @@ public func zcBulkErrorText(_ e: ZCBulkError) -> String {
     case .max: return ZCString.text(key, p("title"), p("max"))
     case .option: return ZCString.text(key, p("title"), p("list"))
     case .duplicate: return ZCString.text(key, p("row"))
+    case .unknownId: return ZCString.text(key, p("id"))
     case .missingColumns: return ZCString.text(key, p("list"))
     case .tooManyRows: return ZCString.text(key, p("n"), p("max"))
     case .emptyFile, .invalidFile: return ZCString.text(key)

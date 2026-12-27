@@ -1,6 +1,6 @@
 # Zonacards UI · guías completas
 
-> Guía de uso, principios comunes, catálogo y lista de verificación de @zonacards/ui 2.2.0. La API exacta de cada componente está en llms-api.txt.
+> Guía de uso, principios comunes, catálogo y lista de verificación de @zonacards/ui 2.3.0. La API exacta de cada componente está en llms-api.txt.
 
 <!-- skills/zonacards-ui/SKILL.md -->
 
@@ -1767,13 +1767,13 @@ readonly standalone = (c: Col) => !c.inside || !this.visible().has(c.inside);
 ## 17. Dos o tres opciones a la vista y separación de formularios (P19, P20)
 
 **Dos o tres opciones, a la vista (P20).** Un selector esconde las alternativas y suma un clic. Con 2 o 3 opciones fijas se usan tarjetas, cada una con una línea
-que dice qué implica. El selector (`zc-select`) queda para listas largas, filtros y la unidad de un número (horas o días). `zc-radio-group` recibe `required`,
+que dice qué implica. El selector (`zc-select`) queda para listas largas, filtros y la unidad de un número (horas o días). `zc-radio-group` recibe `required` (marca la etiqueta con *),
 `hint` y `error` como `zc-field`; con dos tarjetas las columnas se reparten el ancho (`auto-fit`).
 
 ```html
-<zc-radio-group [label]="'envio.cuando' | transloco" variant="card" [required]="true" [hint]="'envio.cuandoAyuda' | transloco" [error]="whenError()" formControlName="when">
-  <zc-radio value="now" [label]="'envio.ahora' | transloco" [description]="'envio.ahoraTexto' | transloco" />
-  <zc-radio value="later" [label]="'envio.programar' | transloco" [description]="'envio.programarTexto' | transloco" />
+<zc-radio-group [label]="'envio.cuando' | transloco" variant="card" [hint]="'envio.cuandoAyuda' | transloco" [error]="whenError()" formControlName="when">
+  <zc-radio value="now" [description]="'envio.ahoraTexto' | transloco">{{ 'envio.ahora' | transloco }}</zc-radio>
+  <zc-radio value="later" [description]="'envio.programarTexto' | transloco">{{ 'envio.programar' | transloco }}</zc-radio>
 </zc-radio-group>
 ```
 

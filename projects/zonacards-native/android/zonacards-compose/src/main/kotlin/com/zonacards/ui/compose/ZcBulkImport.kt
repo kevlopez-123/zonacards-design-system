@@ -56,6 +56,7 @@ fun zcBulkErrorText(ctx: Context, e: ZcBulkError): String {
         ZcBulkErrorCode.MissingColumns -> ctx.getString(R.string.zc_mol_importar_err_missing_columns, p("list"))
         ZcBulkErrorCode.TooManyRows -> ctx.getString(R.string.zc_mol_importar_err_too_many_rows, p("n"), p("max"))
         ZcBulkErrorCode.InvalidFile -> ctx.getString(R.string.zc_mol_importar_err_invalid_file)
+        ZcBulkErrorCode.UnknownId -> ctx.getString(R.string.zc_mol_importar_err_unknown_id, p("id"))
     }
 }
 

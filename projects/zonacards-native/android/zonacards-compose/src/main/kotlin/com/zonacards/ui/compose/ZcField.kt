@@ -79,6 +79,13 @@ class ZcFlash internal constructor() {
 fun rememberZcFlash() = remember { ZcFlash() }
 
 /**
+ * Si un campo reserva la línea de su mensaje aunque esté vacía (por defecto, sí). Con `false` en toda la app o una pantalla, el mensaje vacío
+ * no ocupa lugar y los campos quedan a la separación del formulario (equivale a `reserve="auto"` / `ZC_FIELD_RESERVE` de la web). Un campo con
+ * `reserve` propio manda sobre este valor.
+ */
+val LocalZcFieldReserve = androidx.compose.runtime.compositionLocalOf { true }
+
+/**
  * Marco de un campo, como zc-field: etiqueta (14/20, medium) con * o "(opcional)" y botón de ayuda "?", el control,
  * y una línea de mensaje que reserva su alto (salvo dentro de un sheet o modal): error con ícono, éxito con ícono, aviso
  * temporal (`flash`) o ayuda, y el contador a la derecha.
@@ -96,7 +103,7 @@ fun ZcField(
     success: String? = null,
     info: String? = null,
     flash: ZcFlash? = null,
-    reserve: Boolean = true,
+    reserve: Boolean? = null,
     control: @Composable () -> Unit,
 ) {
     val c = ZonacardsTheme.colors
@@ -119,7 +126,7 @@ fun ZcField(
             }
         }
         Box(Modifier.alphaIf(!enabled)) { control() }
-        val show = shownError != null || success != null || hint != null || counter != null || (reserve && !inOverlay)
+        val show = shownError != null || success != null || hint != null || counter != null || ((reserve ?: LocalZcFieldReserve.current) && !inOverlay)
         if (show) Row(
             Modifier.fillMaxWidth().heightIn(min = 20.dp).semantics { liveRegion = LiveRegionMode.Polite },
             horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.Top,
@@ -186,7 +193,7 @@ fun ZcTextField(
     /** Contenido bajo la caja y sobre el mensaje del campo (medidor de seguridad de la contraseña). */
     below: (@Composable () -> Unit)? = null,
     /** false: no reserva la línea del mensaje (formularios cortos, como el acceso). */
-    reserve: Boolean = true,
+    reserve: Boolean? = null,
     /** Para llevar el foco al campo desde afuera (por ejemplo, al primer campo con error del servidor: `ZcServerErrors`). */
     focusRequester: FocusRequester? = null,
     /** true: al ganar el foco selecciona todo el texto (monto: escribir reemplaza, no se pega a lo existente). */

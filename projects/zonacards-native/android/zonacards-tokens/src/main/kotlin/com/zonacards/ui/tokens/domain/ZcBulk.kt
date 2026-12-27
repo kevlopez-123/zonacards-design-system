@@ -34,7 +34,7 @@ data class ZcBulkColumn(
 /** Códigos de error de una fila o del archivo; `key` es el de i18n (`mol.importar.err.<key>`). */
 enum class ZcBulkErrorCode(val key: String) {
     Required("required"), MaxLength("maxLength"), Code("code"), Integer("integer"), Min("min"), Max("max"), Date("date"), Option("option"),
-    Email("email"), Duplicate("duplicate"), EmptyFile("emptyFile"), MissingColumns("missingColumns"), TooManyRows("tooManyRows"), InvalidFile("invalidFile"),
+    Email("email"), Duplicate("duplicate"), EmptyFile("emptyFile"), MissingColumns("missingColumns"), TooManyRows("tooManyRows"), InvalidFile("invalidFile"), UnknownId("unknownId"),
 }
 
 /** Un error con sus parámetros (`title`, `max`, `len`, `min`, `list`, `row`, `n`) para completar el texto traducido. */

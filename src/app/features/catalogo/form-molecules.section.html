@@ -52,6 +52,33 @@
         <button zcButton (click)="sheetOpen.set(false)">Ver resultados</button>
       </div>
     </zc-drawer>
+
+    <h4 class="text-caption font-semibold uppercase tracking-wide text-muted">Separación entre campos: reserve="auto" (izquierda) frente a la reserva fija (derecha)</h4>
+    <div id="reserve-demo" class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-(--space-field-x) md:grid-cols-2">
+      <div class="grid gap-y-(--space-field)" data-demo="auto">
+        <zc-field label="Nombre" reserve="auto" [error]="reserveErr() ? 'Escribe el nombre.' : ''"><input zcInput /></zc-field>
+        <zc-field label="Apellido" reserve="auto"><input zcInput /></zc-field>
+      </div>
+      <div class="grid gap-y-(--space-field)" data-demo="fija">
+        <zc-field label="Nombre" [error]="reserveErr() ? 'Escribe el nombre.' : ''"><input zcInput /></zc-field>
+        <zc-field label="Apellido"><input zcInput /></zc-field>
+      </div>
+    </div>
+    <button zcButton variant="outline" size="sm" class="justify-self-start" (click)="reserveErr.set(!reserveErr())">{{ reserveErr() ? 'Quitar error' : 'Mostrar error' }}</button>
+    <zc-radio-group class="max-w-xl" label="Envío" variant="card" hint="Con dos o tres opciones fijas, tarjetas y no un select." [(value)]="shipping">
+      <zc-radio value="now" description="Llega hoy mismo">Enviar ahora</zc-radio>
+      <zc-radio value="later" description="Elige el día y la hora">Programar</zc-radio>
+    </zc-radio-group>
+
+    <h4 class="text-caption font-semibold uppercase tracking-wide text-muted">Ficha sobre ficha: una pila de fichas, nunca paneles apilados</h4>
+    <button zcButton variant="outline" class="justify-self-start" (click)="stack.open(cards[0])">Abrir evento</button>
+    <zc-drawer [title]="stack.current()?.title ?? ''" [open]="stack.isOpen()" (openChange)="$event || stack.close()">
+      <p class="m-0 text-body">{{ stack.current()?.text }}</p>
+      @if (stack.depth() < cards.length) { <button zcButton variant="outline" class="justify-self-start" (click)="stack.push(cards[stack.depth()])">Ver {{ cards[stack.depth()].title }}</button> }
+      <div zcOverlayFooter>
+        <button zcButton variant="outline" (click)="stack.back()">{{ stack.backTo() ? 'Volver a ' + stack.backTo()!.title : 'Cerrar' }}</button>
+      </div>
+    </zc-drawer>
     <h4 class="text-caption font-semibold uppercase tracking-wide text-muted">Elegir un público combinando grupos, búsqueda y Excel (el total no repite personas)</h4>
     <zc-audience-picker class="max-w-xl" [groups]="audienceGroups" [kinds]="audienceKinds" [search]="audienceSearch" [(value)]="audience" />
   </zc-ds-section>

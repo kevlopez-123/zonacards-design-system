@@ -71,6 +71,144 @@
         }
       }
     },
+    "auth.codigoAcceso.error": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El código no es correcto. Escribe el último que te enviamos."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That code is not correct. Enter the latest one we sent."
+          }
+        }
+      }
+    },
+    "auth.codigoAcceso.etiqueta": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código de acceso"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Access code"
+          }
+        }
+      }
+    },
+    "auth.codigoAcceso.otroCorreo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar otro correo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use another email"
+          }
+        }
+      }
+    },
+    "auth.codigoAcceso.reenviar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reenviar código"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resend code"
+          }
+        }
+      }
+    },
+    "auth.codigoAcceso.reenviarEn": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reenviar en %1$@ s"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resend in %1$@ s"
+          }
+        }
+      },
+      "comment": "Argumentos: s"
+    },
+    "auth.codigoAcceso.sub": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te enviaremos un código a tu correo: sin contraseña."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We will email you a code: no password needed."
+          }
+        }
+      }
+    },
+    "auth.codigoAcceso.texto": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si %1$@ tiene acceso al panel, le enviamos un código de 6 dígitos."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If %1$@ has access to the panel, we sent it a 6-digit code."
+          }
+        }
+      },
+      "comment": "Argumentos: correo"
+    },
+    "auth.codigoAcceso.titulo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisa tu correo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check your email"
+          }
+        }
+      }
+    },
     "auth.configurar.texto": {
       "extractionState": "manual",
       "localizations": {
@@ -101,6 +239,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Set up two-step verification"
+          }
+        }
+      }
+    },
+    "auth.continuar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
           }
         }
       }
@@ -1384,6 +1539,92 @@
         }
       }
     },
+    "estadoActividad.activo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active"
+          }
+        }
+      }
+    },
+    "estadoActividad.inactivo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inactivo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inactive"
+          }
+        }
+      }
+    },
+    "estadoActividad.invitado": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invitado"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invited"
+          }
+        }
+      }
+    },
+    "estadoActividad.oculto": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oculto: %1$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hidden: %1$@"
+          }
+        }
+      },
+      "comment": "Argumentos: por"
+    },
+    "estadoActividad.sinStock": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin stock"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Out of stock"
+          }
+        }
+      }
+    },
     "estadoAprobacion.approved": {
       "extractionState": "manual",
       "localizations": {
@@ -1925,6 +2166,280 @@
           "stringUnit": {
             "state": "translated",
             "value": "Expand all"
+          }
+        }
+      }
+    },
+    "mol.asignarImagenes.asignadas": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asignadas"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assigned"
+          }
+        }
+      }
+    },
+    "mol.asignarImagenes.buscarOtro": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar otro"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look for another"
+          }
+        }
+      }
+    },
+    "mol.asignarImagenes.cambiar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change"
+          }
+        }
+      }
+    },
+    "mol.asignarImagenes.elegirImagen": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir imagen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose image"
+          }
+        }
+      }
+    },
+    "mol.asignarImagenes.elegirRegistro": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un registro"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick a record"
+          }
+        }
+      }
+    },
+    "mol.asignarImagenes.guardar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar %1$@ imágenes"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save %1$@ images"
+          }
+        }
+      },
+      "comment": "Argumentos: n"
+    },
+    "mol.asignarImagenes.porId": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por ID"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By ID"
+          }
+        }
+      }
+    },
+    "mol.asignarImagenes.porNombre": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por nombre"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By name"
+          }
+        }
+      }
+    },
+    "mol.asignarImagenes.porResolver": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por resolver"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To resolve"
+          }
+        }
+      }
+    },
+    "mol.asignarImagenes.quedan": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ por resolver se quedan en la lista."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ to resolve stay in the list."
+          }
+        }
+      },
+      "comment": "Argumentos: n"
+    },
+    "mol.asignarImagenes.quitar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        }
+      }
+    },
+    "mol.asignarImagenes.rechazada": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No es una imagen válida o pesa demasiado."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not a valid image or too heavy."
+          }
+        }
+      }
+    },
+    "mol.asignarImagenes.sinImagen": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin imagen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No image"
+          }
+        }
+      }
+    },
+    "mol.asignarImagenes.sinPistas": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No reconocimos a qué registro pertenece."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We could not tell which record it belongs to."
+          }
+        }
+      }
+    },
+    "mol.asignarImagenes.subir": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subir imágenes"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload images"
+          }
+        }
+      }
+    },
+    "mol.asignarImagenes.variasOpciones": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podría ser más de un registro: elige uno."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It could be more than one record: pick one."
           }
         }
       }
@@ -6700,6 +7215,196 @@
         }
       }
     },
+    "mol.importar.actualizar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizar existentes"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update existing"
+          }
+        }
+      }
+    },
+    "mol.importar.actualizarN": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizar %1$@ registros"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update %1$@ records"
+          }
+        }
+      },
+      "comment": "Argumentos: n"
+    },
+    "mol.importar.actualizarTexto": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descarga tus registros con su ID, cambia lo que necesites sin tocar el ID y vuelve a subir el archivo. Una celda vacía deja el dato como está."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download your records with their ID, change what you need without touching the ID and upload the file again. An empty cell leaves the value as it is."
+          }
+        }
+      }
+    },
+    "mol.importar.ahora": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now"
+          }
+        }
+      }
+    },
+    "mol.importar.antes": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antes"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before"
+          }
+        }
+      }
+    },
+    "mol.importar.cambios": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambios por fila"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes by row"
+          }
+        }
+      }
+    },
+    "mol.importar.camino": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qué quieres hacer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What do you want to do"
+          }
+        }
+      }
+    },
+    "mol.importar.conCambios": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ con cambios"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ with changes"
+          }
+        }
+      },
+      "comment": "Argumentos: n"
+    },
+    "mol.importar.conErrores": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ con errores"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ with errors"
+          }
+        }
+      },
+      "comment": "Argumentos: n"
+    },
+    "mol.importar.crear": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crear nuevos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create new"
+          }
+        }
+      }
+    },
+    "mol.importar.dato": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dato"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Field"
+          }
+        }
+      }
+    },
     "mol.importar.descargarPlantilla": {
       "extractionState": "manual",
       "localizations": {
@@ -6716,6 +7421,41 @@
           }
         }
       }
+    },
+    "mol.importar.descargarRegistros": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargar registros"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download records"
+          }
+        }
+      }
+    },
+    "mol.importar.desconocidos": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ con un ID que no existe"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ with an ID that does not exist"
+          }
+        }
+      },
+      "comment": "Argumentos: n"
     },
     "mol.importar.err.code": {
       "extractionState": "manual",
@@ -6967,6 +7707,24 @@
       },
       "comment": "Argumentos: n, max"
     },
+    "mol.importar.err.unknownId": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El ID %1$@ no existe."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID %1$@ does not exist."
+          }
+        }
+      },
+      "comment": "Argumentos: id"
+    },
     "mol.importar.fila": {
       "extractionState": "manual",
       "localizations": {
@@ -6985,6 +7743,24 @@
       },
       "comment": "Argumentos: row, message"
     },
+    "mol.importar.iguales": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ iguales"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ unchanged"
+          }
+        }
+      },
+      "comment": "Argumentos: n"
+    },
     "mol.importar.importar": {
       "extractionState": "manual",
       "localizations": {
@@ -6998,6 +7774,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Import %1$@ rows"
+          }
+        }
+      },
+      "comment": "Argumentos: n"
+    },
+    "mol.importar.nuevos": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ nuevos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ new"
           }
         }
       },
@@ -7244,6 +8038,23 @@
       },
       "comment": "Argumentos: validas"
     },
+    "mol.importar.sinCambios": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay cambios para aplicar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no changes to apply."
+          }
+        }
+      }
+    },
     "mol.importar.sinValidas": {
       "extractionState": "manual",
       "localizations": {
@@ -7274,6 +8085,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Upload the file with the data"
+          }
+        }
+      }
+    },
+    "mol.importar.vacio": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(vacío)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(empty)"
           }
         }
       }
@@ -12439,6 +13267,24 @@
         }
       }
     },
+    "org.periodoParcial": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%1$@» llega hasta el %2$@: el periodo aún no termina."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@” runs until %2$@: the period is not over yet."
+          }
+        }
+      },
+      "comment": "Argumentos: categoria, hasta"
+    },
     "org.png": {
       "extractionState": "manual",
       "localizations": {
@@ -13640,6 +14486,181 @@
         }
       }
     },
+    "ui.audiencia.buscar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar personas"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search people"
+          }
+        }
+      }
+    },
+    "ui.audiencia.buscarPlaceholder": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe un nombre o correo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type a name or email"
+          }
+        }
+      }
+    },
+    "ui.audiencia.grupos": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por grupo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By group"
+          }
+        }
+      }
+    },
+    "ui.audiencia.noEncontradas": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ filas del Excel no se encontraron y no se incluyen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ Excel rows were not found and are not included."
+          }
+        }
+      },
+      "comment": "Argumentos: n"
+    },
+    "ui.audiencia.personas": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ personas"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ people"
+          }
+        }
+      },
+      "comment": "Argumentos: n"
+    },
+    "ui.audiencia.repetidas": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ se repetían entre los caminos y se cuentan una sola vez."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ appeared in more than one path and are counted once."
+          }
+        }
+      },
+      "comment": "Argumentos: n"
+    },
+    "ui.audiencia.tipo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo de persona"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type of person"
+          }
+        }
+      }
+    },
+    "ui.audiencia.total": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ personas en total, sin repetidos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ people in total, without duplicates"
+          }
+        }
+      },
+      "comment": "Argumentos: n"
+    },
+    "ui.audiencia.verMas": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver %1$@ más"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See %1$@ more"
+          }
+        }
+      },
+      "comment": "Argumentos: n"
+    },
+    "ui.audiencia.verMenos": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver menos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See less"
+          }
+        }
+      }
+    },
     "ui.aumentar": {
       "extractionState": "manual",
       "localizations": {
@@ -13674,6 +14695,23 @@
         }
       },
       "comment": "Argumentos: types, max"
+    },
+    "ui.bloqueado": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contenido bloqueado"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locked content"
+          }
+        }
+      }
     },
     "ui.borrar": {
       "extractionState": "manual",
@@ -14015,6 +15053,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copy"
+          }
+        }
+      }
+    },
+    "ui.correo.asunto": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asunto"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subject"
+          }
+        }
+      }
+    },
+    "ui.correo.enviado": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviado"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent"
+          }
+        }
+      }
+    },
+    "ui.correo.para": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To"
+          }
+        }
+      }
+    },
+    "ui.correo.vistaPrevia": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vista previa del correo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Email preview"
           }
         }
       }
@@ -15175,6 +16281,23 @@
       },
       "comment": "Argumentos: size, max"
     },
+    "ui.porGrupo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir por grupo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select by group"
+          }
+        }
+      }
+    },
     "ui.preset.anio": {
       "extractionState": "manual",
       "localizations": {
@@ -15760,6 +16883,24 @@
         }
       }
     },
+    "ui.soloPara": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo para %1$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only for %1$@"
+          }
+        }
+      },
+      "comment": "Argumentos: segmento"
+    },
     "ui.subiendo": {
       "extractionState": "manual",
       "localizations": {
@@ -15795,6 +16936,95 @@
         }
       },
       "comment": "Argumentos: types"
+    },
+    "ui.ubicacionLigada.deshacer": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deshacer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
+          }
+        }
+      }
+    },
+    "ui.ubicacionLigada.distritoCambiado": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiamos el distrito a %1$@ según el pin."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We changed the district to %1$@ based on the pin."
+          }
+        }
+      },
+      "comment": "Argumentos: distrito"
+    },
+    "ui.ubicacionLigada.pinMovido": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Movimos el pin al centro de %1$@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We moved the pin to the center of %1$@."
+          }
+        }
+      },
+      "comment": "Argumentos: distrito"
+    },
+    "ui.ubicacionLigada.sugerencia": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El pin está cerca del límite. ¿Es %1$@?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The pin is near a boundary. Is it %1$@?"
+          }
+        }
+      },
+      "comment": "Argumentos: distrito"
+    },
+    "ui.ubicacionLigada.usar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar %1$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use %1$@"
+          }
+        }
+      },
+      "comment": "Argumentos: distrito"
     },
     "ui.ubigeo.departamento": {
       "extractionState": "manual",

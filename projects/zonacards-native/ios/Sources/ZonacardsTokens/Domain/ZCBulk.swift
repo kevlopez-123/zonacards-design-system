@@ -34,7 +34,7 @@ public struct ZCBulkColumn: Sendable {
 
 /// Códigos de error de una fila o del archivo; el `rawValue` es el de i18n (`mol.importar.err.<rawValue>`).
 public enum ZCBulkErrorCode: String, Sendable {
-    case required, maxLength, code, integer, min, max, date, option, email, duplicate, emptyFile, missingColumns, tooManyRows, invalidFile
+    case required, maxLength, code, integer, min, max, date, option, email, duplicate, emptyFile, missingColumns, tooManyRows, invalidFile, unknownId
 }
 
 /// Un valor convertido (texto o entero) o un parámetro de error.

@@ -187,7 +187,8 @@ private fun RadioDot(on: Boolean, invalid: Boolean, enabled: Boolean) {
 }
 
 /**
- * Grupo de opciones excluyentes (2 a 6): etiqueta del grupo visible (14, medium), filas separadas 16, error del grupo.
+ * Grupo de opciones excluyentes (2 a 6): etiqueta del grupo visible (14, medium; con * si `required`), filas separadas 16, `hint` (ayuda) y
+ * error del grupo (el error reemplaza a la ayuda).
  * `CARD`: tarjetas seleccionables con borde, fondo tintado al elegir, ícono y subtítulo.
  */
 @Composable
@@ -200,11 +201,16 @@ fun <T> ZcRadioGroup(
     variant: ZcRadioVariant = ZcRadioVariant.LIST,
     horizontal: Boolean = false,
     error: String? = null,
+    required: Boolean = false,
+    hint: String? = null,
 ) {
     val c = ZonacardsTheme.colors
     val haptic = rememberZcHaptics()
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (label != null) ZcText(label, style = ZcTextTw.sm, weight = ZcWeight.medium, modifier = Modifier.semantics { })
+        if (label != null) Row(Modifier.semantics { }) {
+            ZcText(label, style = ZcTextTw.sm, weight = ZcWeight.medium)
+            if (required) ZcText(" *", style = ZcTextTw.sm, color = c.dangerFg)
+        }
         val items: @Composable (Modifier) -> Unit = { m ->
             for (o in options) {
                 val on = o.value == selected
@@ -247,7 +253,7 @@ fun <T> ZcRadioGroup(
         if (error != null) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             ZcIcon(com.zonacards.ui.tokens.ZcIcons.sDangerCircle, null, size = ZcSize.iconSm, tint = c.dangerFg)
             ZcText(error, style = ZcType.caption, color = c.dangerFg)
-        }
+        } else if (hint != null) ZcText(hint, style = ZcType.caption, color = c.textMuted)
     }
 }
 

@@ -5,8 +5,17 @@
     <string name="zc_auth_bloqueo_texto">For security, after 5 failed attempts you can try again in %1$s, or reset your password now.</string> <!-- tiempo -->
     <string name="zc_auth_bloqueo_titulo" formatted="false">Account temporarily locked</string>
     <string name="zc_auth_clave" formatted="false">Password</string>
+    <string name="zc_auth_codigo_acceso_error" formatted="false">That code is not correct. Enter the latest one we sent.</string>
+    <string name="zc_auth_codigo_acceso_etiqueta" formatted="false">Access code</string>
+    <string name="zc_auth_codigo_acceso_otro_correo" formatted="false">Use another email</string>
+    <string name="zc_auth_codigo_acceso_reenviar" formatted="false">Resend code</string>
+    <string name="zc_auth_codigo_acceso_reenviar_en">Resend in %1$s s</string> <!-- s -->
+    <string name="zc_auth_codigo_acceso_sub" formatted="false">We will email you a code: no password needed.</string>
+    <string name="zc_auth_codigo_acceso_texto">If %1$s has access to the panel, we sent it a 6-digit code.</string> <!-- correo -->
+    <string name="zc_auth_codigo_acceso_titulo" formatted="false">Check your email</string>
     <string name="zc_auth_configurar_texto" formatted="false">Your account needs it to sign in. It only takes a minute.</string>
     <string name="zc_auth_configurar_titulo" formatted="false">Set up two-step verification</string>
+    <string name="zc_auth_continuar" formatted="false">Continue</string>
     <string name="zc_auth_correo" formatted="false">Email</string>
     <string name="zc_auth_crear_boton" formatted="false">Create account</string>
     <string name="zc_auth_crear_ingresa" formatted="false">Sign in</string>
@@ -82,6 +91,11 @@
     <string name="zc_estado_anulado" formatted="false">Voided</string>
     <string name="zc_estado_creado" formatted="false">Created</string>
     <string name="zc_estado_expirado" formatted="false">Expired</string>
+    <string name="zc_estado_actividad_activo" formatted="false">Active</string>
+    <string name="zc_estado_actividad_inactivo" formatted="false">Inactive</string>
+    <string name="zc_estado_actividad_invitado" formatted="false">Invited</string>
+    <string name="zc_estado_actividad_oculto">Hidden: %1$s</string> <!-- por -->
+    <string name="zc_estado_actividad_sin_stock" formatted="false">Out of stock</string>
     <string name="zc_estado_aprobacion_approved" formatted="false">Approved</string>
     <string name="zc_estado_aprobacion_executed" formatted="false">Executed</string>
     <string name="zc_estado_aprobacion_pending" formatted="false">Pending</string>
@@ -114,6 +128,22 @@
     <string name="zc_mol_anuncio_ocultar_guia" formatted="false">Hide getting started guide</string>
     <string name="zc_mol_arbol_contraer_todo" formatted="false">Collapse all</string>
     <string name="zc_mol_arbol_expandir_todo" formatted="false">Expand all</string>
+    <string name="zc_mol_asignar_imagenes_asignadas" formatted="false">Assigned</string>
+    <string name="zc_mol_asignar_imagenes_buscar_otro" formatted="false">Look for another</string>
+    <string name="zc_mol_asignar_imagenes_cambiar" formatted="false">Change</string>
+    <string name="zc_mol_asignar_imagenes_elegir_imagen" formatted="false">Choose image</string>
+    <string name="zc_mol_asignar_imagenes_elegir_registro" formatted="false">Pick a record</string>
+    <string name="zc_mol_asignar_imagenes_guardar">Save %1$s images</string> <!-- n -->
+    <string name="zc_mol_asignar_imagenes_por_id" formatted="false">By ID</string>
+    <string name="zc_mol_asignar_imagenes_por_nombre" formatted="false">By name</string>
+    <string name="zc_mol_asignar_imagenes_por_resolver" formatted="false">To resolve</string>
+    <string name="zc_mol_asignar_imagenes_quedan">%1$s to resolve stay in the list.</string> <!-- n -->
+    <string name="zc_mol_asignar_imagenes_quitar" formatted="false">Remove</string>
+    <string name="zc_mol_asignar_imagenes_rechazada" formatted="false">Not a valid image or too heavy.</string>
+    <string name="zc_mol_asignar_imagenes_sin_imagen" formatted="false">No image</string>
+    <string name="zc_mol_asignar_imagenes_sin_pistas" formatted="false">We could not tell which record it belongs to.</string>
+    <string name="zc_mol_asignar_imagenes_subir" formatted="false">Upload images</string>
+    <string name="zc_mol_asignar_imagenes_varias_opciones" formatted="false">It could be more than one record: pick one.</string>
     <string name="zc_mol_captcha_cargando" formatted="false">Loading the verification</string>
     <string name="zc_mol_captcha_error_reintentar" formatted="false">Try again</string>
     <string name="zc_mol_captcha_error_texto" formatted="false">Check your connection or turn off the content blocker for this site.</string>
@@ -391,7 +421,20 @@
     <string name="zc_mol_giftcard_terminos" formatted="false">Terms</string>
     <string name="zc_mol_giftcard_vence" formatted="false">Expires</string>
     <string name="zc_mol_giftcard_vence_g" formatted="false">Expiration</string>
+    <string name="zc_mol_importar_actualizar" formatted="false">Update existing</string>
+    <string name="zc_mol_importar_actualizar_n">Update %1$s records</string> <!-- n -->
+    <string name="zc_mol_importar_actualizar_texto" formatted="false">Download your records with their ID, change what you need without touching the ID and upload the file again. An empty cell leaves the value as it is.</string>
+    <string name="zc_mol_importar_ahora" formatted="false">Now</string>
+    <string name="zc_mol_importar_antes" formatted="false">Before</string>
+    <string name="zc_mol_importar_cambios" formatted="false">Changes by row</string>
+    <string name="zc_mol_importar_camino" formatted="false">What do you want to do</string>
+    <string name="zc_mol_importar_con_cambios">%1$s with changes</string> <!-- n -->
+    <string name="zc_mol_importar_con_errores">%1$s with errors</string> <!-- n -->
+    <string name="zc_mol_importar_crear" formatted="false">Create new</string>
+    <string name="zc_mol_importar_dato" formatted="false">Field</string>
     <string name="zc_mol_importar_descargar_plantilla" formatted="false">Download template</string>
+    <string name="zc_mol_importar_descargar_registros" formatted="false">Download records</string>
+    <string name="zc_mol_importar_desconocidos">%1$s with an ID that does not exist</string> <!-- n -->
     <string name="zc_mol_importar_err_code">%1$s: only letters, numbers, dot, hyphen and underscore, no spaces.</string> <!-- title -->
     <string name="zc_mol_importar_err_date">%1$s is not a valid date (use YYYY-MM-DD or dd/mm/yyyy).</string> <!-- title -->
     <string name="zc_mol_importar_err_duplicate">It is repeated: it already appears in row %1$s.</string> <!-- row -->
@@ -406,8 +449,11 @@
     <string name="zc_mol_importar_err_option">%1$s must be one of: %2$s.</string> <!-- title, list -->
     <string name="zc_mol_importar_err_required">%1$s is missing.</string> <!-- title -->
     <string name="zc_mol_importar_err_too_many_rows">The file has %1$s rows and the maximum is %2$s.</string> <!-- n, max -->
+    <string name="zc_mol_importar_err_unknown_id">ID %1$s does not exist.</string> <!-- id -->
     <string name="zc_mol_importar_fila">Row %1$s: %2$s</string> <!-- row, message -->
+    <string name="zc_mol_importar_iguales">%1$s unchanged</string> <!-- n -->
     <string name="zc_mol_importar_importar">Import %1$s rows</string> <!-- n -->
+    <string name="zc_mol_importar_nuevos">%1$s new</string> <!-- n -->
     <string name="zc_mol_importar_omitidas">%1$s rows with errors will be skipped. Fix them in the file and upload it again if you need them.</string> <!-- n -->
     <string name="zc_mol_importar_paso1" formatted="false">1. Download the template</string>
     <string name="zc_mol_importar_paso1_texto" formatted="false">Fill it in without changing the headers. Fields marked * are required and the instructions sheet explains each column.</string>
@@ -422,8 +468,10 @@
     <string name="zc_mol_importar_plantilla_si" formatted="false">Yes</string>
     <string name="zc_mol_importar_resumen">%1$s valid rows, %2$s with errors</string> <!-- validas, errores -->
     <string name="zc_mol_importar_resumen_ok">%1$s valid rows</string> <!-- validas -->
+    <string name="zc_mol_importar_sin_cambios" formatted="false">There are no changes to apply.</string>
     <string name="zc_mol_importar_sin_validas" formatted="false">There are no valid rows to import.</string>
     <string name="zc_mol_importar_subir" formatted="false">Upload the file with the data</string>
+    <string name="zc_mol_importar_vacio" formatted="false">(empty)</string>
     <string name="zc_mol_intro_continuar" formatted="false">Continue</string>
     <string name="zc_mol_intro_empezar" formatted="false">Get started</string>
     <string name="zc_mol_intro_paso">Step %1$s of %2$s</string> <!-- n, total -->
@@ -724,6 +772,7 @@
     <string name="zc_org_paso_completado">%1$s (completed)</string> <!-- label -->
     <string name="zc_org_paso_de">Step %1$s of %2$s: %3$s</string> <!-- n, total, label -->
     <string name="zc_org_pega_soporte" formatted="false">Paste them in your message to support.</string>
+    <string name="zc_org_periodo_parcial">“%1$s” runs until %2$s: the period is not over yet.</string> <!-- categoria, hasta -->
     <string name="zc_org_png" formatted="false">PNG image</string>
     <string name="zc_org_png_ayuda" formatted="false">For presentations</string>
     <string name="zc_org_progreso" formatted="false">Progress</string>
@@ -794,8 +843,19 @@
     <string name="zc_ui_aplicar" formatted="false">Apply</string>
     <string name="zc_ui_archivos" formatted="false">Files</string>
     <string name="zc_ui_arrastra_archivo" formatted="false">Drag the file here</string>
+    <string name="zc_ui_audiencia_buscar" formatted="false">Search people</string>
+    <string name="zc_ui_audiencia_buscar_placeholder" formatted="false">Type a name or email</string>
+    <string name="zc_ui_audiencia_grupos" formatted="false">By group</string>
+    <string name="zc_ui_audiencia_no_encontradas">%1$s Excel rows were not found and are not included.</string> <!-- n -->
+    <string name="zc_ui_audiencia_personas">%1$s people</string> <!-- n -->
+    <string name="zc_ui_audiencia_repetidas">%1$s appeared in more than one path and are counted once.</string> <!-- n -->
+    <string name="zc_ui_audiencia_tipo" formatted="false">Type of person</string>
+    <string name="zc_ui_audiencia_total">%1$s people in total, without duplicates</string> <!-- n -->
+    <string name="zc_ui_audiencia_ver_mas">See %1$s more</string> <!-- n -->
+    <string name="zc_ui_audiencia_ver_menos" formatted="false">See less</string>
     <string name="zc_ui_aumentar" formatted="false">Increase</string>
     <string name="zc_ui_ayuda_archivo">Only %1$s, up to %2$s MB.</string> <!-- types, max -->
+    <string name="zc_ui_bloqueado" formatted="false">Locked content</string>
     <string name="zc_ui_borrar" formatted="false">Clear</string>
     <string name="zc_ui_borrar_busqueda" formatted="false">Clear search</string>
     <string name="zc_ui_borrar_recientes" formatted="false">Clear recent searches</string>
@@ -816,6 +876,10 @@
     <string name="zc_ui_contraer_todo" formatted="false">Collapse all</string>
     <string name="zc_ui_copiado" formatted="false">Copied</string>
     <string name="zc_ui_copiar" formatted="false">Copy</string>
+    <string name="zc_ui_correo_asunto" formatted="false">Subject</string>
+    <string name="zc_ui_correo_enviado" formatted="false">Sent</string>
+    <string name="zc_ui_correo_para" formatted="false">To</string>
+    <string name="zc_ui_correo_vista_previa" formatted="false">Email preview</string>
     <string name="zc_ui_crear_texto">Create “%1$s”</string> <!-- q -->
     <string name="zc_ui_de_n">of %1$s</string> <!-- n -->
     <string name="zc_ui_descargar_errores" formatted="false">Download errors</string>
@@ -883,6 +947,7 @@
     <string name="zc_ui_pais_oprefijo" formatted="false">Country or code</string>
     <string name="zc_ui_periodos" formatted="false">Periods</string>
     <string name="zc_ui_peso_maximo">It weighs %1$s; the maximum is %2$s MB.</string> <!-- size, max -->
+    <string name="zc_ui_por_grupo" formatted="false">Select by group</string>
     <string name="zc_ui_preset_anio" formatted="false">This year</string>
     <string name="zc_ui_preset_ayer" formatted="false">Yesterday</string>
     <string name="zc_ui_preset_hoy" formatted="false">Today</string>
@@ -917,8 +982,14 @@
     <string name="zc_ui_solo_numeros" formatted="false">Only numbers are allowed.</string>
     <string name="zc_ui_solo_numeros_guion" formatted="false">Only numbers and hyphen.</string>
     <string name="zc_ui_solo_numeros_kguion" formatted="false">Only numbers, K and hyphen.</string>
+    <string name="zc_ui_solo_para">Only for %1$s</string> <!-- segmento -->
     <string name="zc_ui_subiendo">Uploading… %1$s%%</string> <!-- p -->
     <string name="zc_ui_tipo_no_permitido">File type not allowed. Use %1$s.</string> <!-- types -->
+    <string name="zc_ui_ubicacion_ligada_deshacer" formatted="false">Undo</string>
+    <string name="zc_ui_ubicacion_ligada_distrito_cambiado">We changed the district to %1$s based on the pin.</string> <!-- distrito -->
+    <string name="zc_ui_ubicacion_ligada_pin_movido">We moved the pin to the center of %1$s.</string> <!-- distrito -->
+    <string name="zc_ui_ubicacion_ligada_sugerencia">The pin is near a boundary. Is it %1$s?</string> <!-- distrito -->
+    <string name="zc_ui_ubicacion_ligada_usar">Use %1$s</string> <!-- distrito -->
     <string name="zc_ui_ubigeo_departamento" formatted="false">Department</string>
     <string name="zc_ui_ubigeo_distrito" formatted="false">District</string>
     <string name="zc_ui_ubigeo_elige_departamento" formatted="false">Choose the department</string>

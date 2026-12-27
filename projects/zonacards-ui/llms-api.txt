@@ -1,6 +1,6 @@
 # Zonacards UI · referencia de la API
 
-> Inputs, models, outputs y métodos públicos de cada componente y directiva de @zonacards/ui 2.2.0, por punto de entrada. Generado desde el código.
+> Inputs, models, outputs y métodos públicos de cada componente y directiva de @zonacards/ui 2.3.0, por punto de entrada. Generado desde el código.
 
 <!-- skills/zonacards-ui/references/api.md -->
 
